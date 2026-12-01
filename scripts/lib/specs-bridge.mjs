@@ -234,7 +234,7 @@ export function toSpecs(spec, tokensTree) {
     default: { configuration: defaults, elements: defaultLayer.elements, layout: [{ [root.id]: layoutOf(root.id) }] },
     ...(rest.length ? { variants: rest } : {}),
     ...(invalidPropCombinations.length ? { invalidPropCombinations } : {}),
-    ...(spec.examples?.length ? { instanceExamples: Object.fromEntries(spec.examples.map((e) => [e.id, { title: e.name, propConfigurations: Object.fromEntries(Object.entries(e.props).filter(([k]) => !listProps.has(k))) }])) } : {}),
+    ...(spec.examples?.length ? { instanceExamples: { items: Object.fromEntries(spec.examples.map((e) => [e.id, { title: e.name, propConfigurations: Object.fromEntries(Object.entries(e.props).filter(([k]) => !listProps.has(k))) }])) } } : {}),
   };
 
   // ---- sidecar: everything the Specs schema has no slot for
@@ -376,7 +376,7 @@ export function fromSpecs(component, sidecar = {}) {
     const back = Object.entries(m.to).find(([, v]) => v === rootStyles[m.key]);
     if (back) layout[k] = k === 'wrap' ? back[0] === 'true' : back[0];
   }
-  const examples = Object.entries(component.instanceExamples ?? {}).map(([eid, e]) => {
+  const examples = Object.entries(component.instanceExamples?.items ?? {}).map(([eid, e]) => {
     // List values were taken out of the Specs configuration and travel in the sidecar.
     const { listProps, ...rest } = sidecar.examples?.[eid] ?? {};
     return { id: eid, name: e.title ?? eid, ...rest, props: { ...(e.propConfigurations ?? {}), ...listProps } };
