@@ -193,7 +193,7 @@ test('list properties: part instances stay out of Specs props and their tokens g
   const tree = { menu: { container: { background: { $type: 'color', accent: alias('c.a'), neutral: alias('c.n') } }, 'item-label': { color: { $type: 'color', accent: { hover: alias('c.t') } } } } };
   const { component, sidecar } = toSpecs(menu, tree);
   assert.ok(validate(component), JSON.stringify(validate.errors?.slice(0, 5)));
-  assert.deepEqual(component.instanceExamples.two.propConfigurations, { tone: 'accent' });
+  assert.deepEqual(component.instanceExamples.items.two.propConfigurations, { tone: 'accent' });
   assert.deepEqual(sidecar.tokens.residue.map((t) => t.path), ['menu.item-label.color.accent.hover']);
   const back = fromSpecs(clone(component), clone(sidecar));
   assert.deepEqual(back.spec.states.map((s) => s.id), ['default', 'disabled', 'hover']);
