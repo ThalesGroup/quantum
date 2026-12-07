@@ -1,2 +1,5 @@
 packages:
   - packages/*
+# @terrazzo/cli pulls esbuild, whose build script only checks the platform binary that pnpm already installs as an optional dependency: deny it
+allowBuilds:
+  esbuild: false

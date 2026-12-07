@@ -35,8 +35,8 @@
     "check:dtcg": "tz check"
   },
   "devDependencies": {
-    "@terrazzo/cli": "^2.10.0",
-    "@types/node": "^26.6.6",
+    "@terrazzo/cli": "^2.11.0",
+    "@types/node": "^26.6.11",
     "fs-extra": "^11.4.1",
     "glob": "^14.0.7",
     "style-dictionary": "^5.8.0",
