@@ -5,7 +5,7 @@
 // exposes no global. This file reads the API from `window.bootstrap` when a
 // build provides it, otherwise imports the bundle (same URL, so the same module
 // instance as the <script type="module"> tag when the page is served unbuilt).
-// Everything else (menus, dialogs, drawers, tabs, chips, OTP, strength meter,
+// Everything else (menus, dialogs, drawers, tabs, OTP, strength meter,
 // range, datepicker, combobox, tooltips and popovers) initialises itself from
 // data attributes.
 

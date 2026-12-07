@@ -362,8 +362,8 @@ export default {
       sass: { map: '$root-tokens', strip: '--bs-' },
       why: 'Bootstrap sizes buttons, inputs and pagination from one set of --btn-input-* tokens. They take the Button sizes (xsmall, small, medium, large = xs, sm, default, lg); the form controls, whose Quantum heights are those of the Button (28, 36, 44) but whose text style and block padding are their own, get their own values on .form-control below.',
       tokens: {
-        '--bs-btn-input-fg': ['text-field.control.color.default', 'Bootstrap\'s shared control foreground (inputs, OTP, chip input): the Text field value color.'],
-        '--bs-btn-input-bg': ['text-field.control.background.default', 'Bootstrap\'s shared control background (inputs, OTP, chip input, floating labels): the Text field background.'],
+        '--bs-btn-input-fg': ['text-field.control.color.default', 'Bootstrap\'s shared control foreground (inputs, OTP, editable Combobox): the Text field value color.'],
+        '--bs-btn-input-bg': ['text-field.control.background.default', 'Bootstrap\'s shared control background (inputs, OTP, editable Combobox, floating labels): the Text field background.'],
         '--bs-btn-input-gap': 'button.container.gap.medium',
         '--bs-btn-input-min-height': 'button.container.min-height.medium',
         '--bs-btn-input-padding-y': 'button.container.padding-block.medium',
@@ -507,15 +507,15 @@ export default {
     },
     {
       id: 'form-control-error-focus', section: 'Text field', component: 'text-field', title: 'Error, focused', tier: 'component',
-      selector: '.form-control.is-invalid:focus-visible',
-      also: ['[data-bs-validate] .form-control:user-invalid:focus-visible'],
+      selector: '.form-control.is-invalid:focus-visible, .form-control.is-invalid.form-adorn:focus-within',
+      also: ['[data-bs-validate] .form-control:user-invalid:focus-visible, [data-bs-validate] .form-control:user-invalid.form-adorn:focus-within'],
       why: 'Bootstrap reads --bs-danger-focus-ring on these rules (the theme sets it on the root to the one focus color for every other use). A focused Quantum field in error keeps the severity color at the focus width (step 7); the ring width is the root --bs-focus-ring-width.',
       tokens: { '--bs-danger-focus-ring': 'text-field.control.outline-color.error' },
     },
     {
       id: 'form-control-success-focus', section: 'Text field', component: 'text-field', title: 'Success, focused', tier: 'component',
-      selector: '.form-control.is-valid:focus-visible',
-      also: ['[data-bs-validate~=valid] .form-control:user-valid:focus-visible'],
+      selector: '.form-control.is-valid:focus-visible, .form-control.is-valid.form-adorn:focus-within',
+      also: ['[data-bs-validate~=valid] .form-control:user-valid:focus-visible, [data-bs-validate~=valid] .form-control:user-valid.form-adorn:focus-within'],
       why: 'Bootstrap reads --bs-success-focus-ring on these rules: a focused Quantum field in success keeps the severity color at the focus width (step 7).',
       tokens: { '--bs-success-focus-ring': 'text-field.control.outline-color.success' },
     },
@@ -540,10 +540,10 @@ export default {
       tokens: { '--bs-control-border-color': 'text-field.control.border-color.success', '--bs-control-bg': ['text-field.control.background.success', 'The subtle success fill, at rest and on hover alike (decision severity-fill-subtle).'] },
     },
     {
-      id: 'chip-input', section: 'Text field', component: 'text-field', title: '.chip-input', tier: 'component',
-      selector: '.chip-input',
-      sass: { map: '$chip-input-tokens', strip: '--bs-' },
-      why: 'Bootstrap\'s chip input is a field holding chips: it takes the Text field control.',
+      id: 'combobox-control', section: 'Text field', component: 'text-field', title: '.combobox-control', tier: 'component',
+      selector: '.combobox-control',
+      sass: { map: '$combobox-control-tokens', strip: '--bs-' },
+      why: 'Bootstrap\'s editable Combobox field (which replaced the chip input in 6.0.0-alpha.2) is a field holding the typed text and, in multiple mode, the selected chips: it takes the Text field control.',
       tokens: {
         '--bs-control-fg': 'text-field.control.color.default',
         '--bs-control-bg': 'text-field.control.background.default',
@@ -621,6 +621,7 @@ export default {
       sass: { map: '$check-tokens', strip: '--bs-' },
       tokens: {
         '--bs-check-size': 'checkbox.control.size.medium',
+        '--bs-check-border-radius': 'checkbox.control.border-radius.medium',
         '--bs-check-bg': 'checkbox.control.background.default',
         '--bs-check-border-color': 'checkbox.control.border-color.default',
         '--bs-check-checked-bg': 'checkbox.control.background.checked',
@@ -633,7 +634,7 @@ export default {
     {
       id: 'check-sm', section: 'Checkbox', component: 'checkbox', title: '.check-sm (small)', tier: 'component',
       selector: '.check-sm',
-      tokens: { '--bs-check-size': 'checkbox.control.size.small' },
+      tokens: { '--bs-check-size': 'checkbox.control.size.small', '--bs-check-border-radius': 'checkbox.control.border-radius.small' },
     },
     {
       id: 'check-error', section: 'Checkbox', component: 'checkbox', title: 'Error (.is-invalid)', tier: 'component',
@@ -761,6 +762,7 @@ export default {
         '--bs-alert-gap': 'alert.container.gap',
         '--bs-alert-padding-x': 'alert.container.padding',
         '--bs-alert-padding-y': 'alert.container.padding',
+        '--bs-alert-border-width': 'alert.container.border-width',
         '--bs-alert-border-radius': 'alert.container.border-radius',
         '--bs-alert-color': ['alert.message.color', 'The color of an alert without a theme class; a themed alert takes the theme fg (Quantum\'s alert title color).'],
       },
@@ -1052,5 +1054,5 @@ export default {
     },
   ],
 
-  bootstrapOnly: ['Chip', 'Chip input', 'OTP input', 'Strength', 'Combobox', 'Datepicker', 'List group', 'Nav and tabs', 'Navbar', 'Dialog', 'Drawer', 'Toasts', 'Tooltip', 'Popover', 'Stepper', 'Table', 'Carousel', 'Close button'],
+  bootstrapOnly: ['Chip', 'OTP input', 'Strength', 'Combobox', 'Datepicker', 'List group', 'Nav and tabs', 'Navbar', 'Dialog', 'Drawer', 'Toasts', 'Tooltip', 'Popover', 'Stepper', 'Table', 'Carousel', 'Close button'],
 };

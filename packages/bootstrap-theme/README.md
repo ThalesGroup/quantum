@@ -22,7 +22,7 @@ color modes by itself.
 ### CSS
 
 ```sh
-pnpm add bootstrap@6.0.0-alpha.1 @quantum-ds/bootstrap-theme@alpha
+pnpm add bootstrap@6.0.0-alpha.2 @quantum-ds/bootstrap-theme@alpha
 ```
 
 Load Bootstrap, then the theme, and the webfonts the tokens name (Inter, Fragment Mono, and
@@ -401,8 +401,8 @@ Button and input sizes (root), on root; Sass `$root-tokens`. Bootstrap sizes but
 
 | Bootstrap | ← Quantum | Light / dark | Why |
 | --- | --- | --- | --- |
-| `--bs-btn-input-fg` | `text-field.control.color.default` | `#0E0E0E` / `#CFCFCF` | Bootstrap's shared control foreground (inputs, OTP, chip input): the Text field value color. |
-| `--bs-btn-input-bg` | `text-field.control.background.default` | `#FDFDFD` / `#191919` | Bootstrap's shared control background (inputs, OTP, chip input, floating labels): the Text field background. |
+| `--bs-btn-input-fg` | `text-field.control.color.default` | `#0E0E0E` / `#CFCFCF` | Bootstrap's shared control foreground (inputs, OTP, editable Combobox): the Text field value color. |
+| `--bs-btn-input-bg` | `text-field.control.background.default` | `#FDFDFD` / `#191919` | Bootstrap's shared control background (inputs, OTP, editable Combobox, floating labels): the Text field background. |
 | `--bs-btn-input-gap` | `button.container.gap.medium` | `0.25rem` |  |
 | `--bs-btn-input-min-height` | `button.container.min-height.medium` | `2.25rem` |  |
 | `--bs-btn-input-padding-y` | `button.container.padding-block.medium` | `0.3125rem` |  |
@@ -533,13 +533,13 @@ Focus ring offset (flush), on `.form-control:focus-visible, .form-control:focus-
 | --- | --- | --- | --- |
 | `--bs-focus-ring-offset` | `calc(-1 * {text-field.control.border-width})` | `calc(-1 * 0.6px)` | The ring covers the 0.6px border exactly (a token alias cannot negate a token). |
 
-Error, focused, on `.form-control.is-invalid:focus-visible` (and `[data-bs-validate] .form-control:user-invalid:focus-visible`); Sass: written after the @use. Bootstrap reads --bs-danger-focus-ring on these rules (the theme sets it on the root to the one focus color for every other use). A focused Quantum field in error keeps the severity color at the focus width (step 7); the ring width is the root --bs-focus-ring-width.
+Error, focused, on `.form-control.is-invalid:focus-visible, .form-control.is-invalid.form-adorn:focus-within` (and `[data-bs-validate] .form-control:user-invalid:focus-visible, [data-bs-validate] .form-control:user-invalid.form-adorn:focus-within`); Sass: written after the @use. Bootstrap reads --bs-danger-focus-ring on these rules (the theme sets it on the root to the one focus color for every other use). A focused Quantum field in error keeps the severity color at the focus width (step 7); the ring width is the root --bs-focus-ring-width.
 
 | Bootstrap | ← Quantum | Light / dark | Why |
 | --- | --- | --- | --- |
 | `--bs-danger-focus-ring` | `text-field.control.outline-color.error` | `#C01619` / `#EE5248` |  |
 
-Success, focused, on `.form-control.is-valid:focus-visible` (and `[data-bs-validate~=valid] .form-control:user-valid:focus-visible`); Sass: written after the @use. Bootstrap reads --bs-success-focus-ring on these rules: a focused Quantum field in success keeps the severity color at the focus width (step 7).
+Success, focused, on `.form-control.is-valid:focus-visible, .form-control.is-valid.form-adorn:focus-within` (and `[data-bs-validate~=valid] .form-control:user-valid:focus-visible, [data-bs-validate~=valid] .form-control:user-valid.form-adorn:focus-within`); Sass: written after the @use. Bootstrap reads --bs-success-focus-ring on these rules: a focused Quantum field in success keeps the severity color at the focus width (step 7).
 
 | Bootstrap | ← Quantum | Light / dark | Why |
 | --- | --- | --- | --- |
@@ -573,7 +573,7 @@ Success (:user-valid), on `[data-bs-validate~=valid] .form-control:user-valid`; 
 | `--bs-control-border-color` | `text-field.control.border-color.success` | `#075D33` / `#16AE64` |  |
 | `--bs-control-bg` | `text-field.control.background.success` | `#DBFAE6` / `#011C16` | The subtle success fill, at rest and on hover alike (decision severity-fill-subtle). |
 
-.chip-input, on `.chip-input`; Sass `$chip-input-tokens`. Bootstrap's chip input is a field holding chips: it takes the Text field control.
+.combobox-control, on `.combobox-control`; Sass `$combobox-control-tokens`. Bootstrap's editable Combobox field (which replaced the chip input in 6.0.0-alpha.2) is a field holding the typed text and, in multiple mode, the selected chips: it takes the Text field control.
 
 | Bootstrap | ← Quantum | Light / dark | Why |
 | --- | --- | --- | --- |
@@ -639,6 +639,7 @@ Selection controls (root), on root; Sass `$root-tokens`.
 | Bootstrap | ← Quantum | Light / dark | Why |
 | --- | --- | --- | --- |
 | `--bs-check-size` | `checkbox.control.size.medium` | `1.25rem` |  |
+| `--bs-check-border-radius` | `checkbox.control.border-radius.medium` | `0.25rem` |  |
 | `--bs-check-bg` | `checkbox.control.background.default` | `#FDFDFD` / `#191919` |  |
 | `--bs-check-border-color` | `checkbox.control.border-color.default` | `#313131` / `#CFCFCF` |  |
 | `--bs-check-checked-bg` | `checkbox.control.background.checked` | `#175DD6` / `#9EE7FA` |  |
@@ -652,6 +653,7 @@ Selection controls (root), on root; Sass `$root-tokens`.
 | Bootstrap | ← Quantum | Light / dark | Why |
 | --- | --- | --- | --- |
 | `--bs-check-size` | `checkbox.control.size.small` | `1rem` |  |
+| `--bs-check-border-radius` | `checkbox.control.border-radius.small` | `0.125rem` |  |
 
 Error (.is-invalid), on `.check.is-invalid`; Sass: written after the @use.
 
@@ -791,6 +793,7 @@ Error (:user-invalid), on `[data-bs-validate] .radio:user-invalid`; Sass: writte
 | `--bs-alert-gap` | `alert.container.gap` | `0.75rem` |  |
 | `--bs-alert-padding-x` | `alert.container.padding` | `1rem` |  |
 | `--bs-alert-padding-y` | `alert.container.padding` | `1rem` |  |
+| `--bs-alert-border-width` | `alert.container.border-width` | `0.6px` |  |
 | `--bs-alert-border-radius` | `alert.container.border-radius` | `0.5rem` |  |
 | `--bs-alert-color` | `alert.message.color` | `#0E0E0E` / `#CFCFCF` | The color of an alert without a theme class; a themed alert takes the theme fg (Quantum's alert title color). |
 
@@ -983,7 +986,7 @@ Error (:user-invalid), on `[data-bs-validate] .radio:user-invalid`; Sass: writte
 | Divider (`divider`) | Reboot hr / .vr (`hr`) | orientation: horizontal = `hr`, vertical = `.vr` |
 | Icon (`icon`) | Color utilities (`.material-symbols-outlined`) | size: small = none, medium = none, large = none, xlarge = none, xxlarge = none; color: current = default, neutral = `.fg-2`, brand = `.fg-primary`, success = `.fg-success`, warning = `.fg-warning`, error = `.fg-danger`, info = `.fg-info`; surface: base = default, accent = `.bg-<theme> > .fg-contrast-<theme>`, subtle = `.bg-subtle-<theme> > .fg-<theme>`; surface accent + color neutral = `.bg-inverse > .fg-contrast-inverse`; surface subtle + color neutral = `.bg-subtle-secondary > .fg-secondary`; surface subtle + color brand = `.bg-subtle-primary > .fg-emphasis-primary` |
 
-Bootstrap components with no Quantum equivalent (themed by the root tokens only): Chip, Chip input, OTP input, Strength, Combobox, Datepicker, List group, Nav and tabs, Navbar, Dialog, Drawer, Toasts, Tooltip, Popover, Stepper, Table, Carousel, Close button.
+Bootstrap components with no Quantum equivalent (themed by the root tokens only): Chip, OTP input, Strength, Combobox, Datepicker, List group, Nav and tabs, Navbar, Dialog, Drawer, Toasts, Tooltip, Popover, Stepper, Table, Carousel, Close button.
 <!-- equivalences:end -->
 
 ## Not themable through Bootstrap's API
@@ -1016,9 +1019,9 @@ them, and the theme restyles nothing directly.
 - **Disabled selection controls.** A disabled checked checkbox, radio or switch keeps the brand
   fill at Bootstrap's opacity (`.65`, the switch indicator `0.4`, hard-coded): Quantum's disabled
   colors only reach the unchecked controls (`--bs-check-disabled-bg`, …).
-- **Checkbox and radio shape.** Bootstrap draws them with a `1px` border and a `33%` (checkbox)
-  radius written in the rule itself (it declares `--check-border-radius` but does not read it):
-  Quantum's `stroke-width.md` border and `checkbox.control.border-radius.*` are not applied.
+- **Checkbox and radio border width.** Bootstrap draws them with a `1px` border written in the
+  rule itself, with no variable: Quantum's `stroke-width.md` border is not applied. (The checkbox
+  radius is themed: Bootstrap reads `--check-border-radius` since 6.0.0-alpha.2.)
 - **Severity line at rest.** A Quantum field in error or success draws its 0.6px border plus a
   1.2px outline in the severity color, flush over it (`text-field.control.outline-width.*`,
   `.outline-color.*`). Bootstrap draws no outline at rest; the theme colors the border only. Measured
@@ -1048,7 +1051,7 @@ them, and the theme restyles nothing directly.
   warning as a `.form-text` description or an alert instead.
 - **The Forms family.** The Forms foundation's `form.*` tokens are the defaults every form control
   aliases (its colors, its text sizes per size, the part gap `form.container.gap`). The theme maps
-  each control's own tokens, whose values are the family's (`--bs-form-text-margin-top` reads
+  each control's own tokens, whose values are the family's (`--bs-label-margin-bottom` reads
   `text-field.container.gap`), so the family itself is not mapped. Its layout gaps space fields
   `form.gap.field` apart, groups of fields `form.gap.group`, a group's title `form.gap.title` above
   its first field and a label column `form.gap.label-column` from its controls: Bootstrap spaces
@@ -1065,7 +1068,7 @@ them, and the theme restyles nothing directly.
   (24px at 16px), where a Quantum label sits on a 1.2 line (`text-field.label.typography.*`).
 - **Spacing between parts.** Quantum spaces the label, control, description and message 6px apart
   (`text-field.container.gap`). Inside `.form-field`, Bootstrap spaces them with a fixed `gap: 0.5rem`
-  (8px) and no variable; `--bs-form-text-margin-top` is declared but read by no rule. The theme sets
+  (8px) and no variable (Bootstrap 6.0.0-alpha.2 removed the unused `--bs-form-text-margin-top`). The theme sets
   `--bs-label-margin-bottom`, so only a label outside `.form-field` gets the 6px.
 - **Severity icon.** A Quantum message can open with its severity icon, or the icon can sit after
   the control (`severityIcon`, `text-field.severity-icon.*`): `.invalid-feedback` and
