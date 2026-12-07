@@ -666,22 +666,28 @@
           <input type="color" class="form-control form-control-color" id="demo-color" value="#242a75" title="Choose a color">
         </div>
       </div>
-      <h3>Chip input</h3>
+      <h3>Editable combobox</h3>
       <div class="demo-grid">
         <div class="form-field">
-          <label class="form-label" for="demo-chip-input">Skills</label>
-          <div class="chip-input theme-primary" data-bs-chips>
-            <span class="chip">JavaScript</span>
-            <span class="chip">TypeScript</span>
-            <input type="text" class="form-ghost" id="demo-chip-input" placeholder="Add more…">
+          <label class="form-label" for="demo-combobox-skills">Skills</label>
+          <div class="combobox-control" data-bs-toggle="combobox" data-bs-name="demo-skills" data-bs-multiple="true" data-bs-allow-custom="true">
+            <input type="text" class="form-ghost combobox-input" id="demo-combobox-skills" placeholder="Add more…" aria-describedby="demo-combobox-skills-help">
           </div>
-          <div class="form-text">Press Enter or comma to add a chip.</div>
+          <div class="menu" aria-label="Skills">
+            <button class="menu-item selected" type="button" data-bs-value="javascript">JavaScript</button>
+            <button class="menu-item selected" type="button" data-bs-value="typescript">TypeScript</button>
+            <button class="menu-item" type="button" data-bs-value="css">CSS</button>
+            <button class="menu-item" type="button" data-bs-value="html">HTML</button>
+          </div>
+          <div id="demo-combobox-skills-help" class="form-text">Pick a skill, or type one and press Enter.</div>
         </div>
         <div class="form-field">
-          <label class="form-label" for="demo-chip-input-disabled">Disabled chip input</label>
-          <div class="chip-input" data-bs-chips>
-            <span class="chip">Read only</span>
-            <input type="text" class="form-ghost" id="demo-chip-input-disabled" placeholder="Disabled…" disabled>
+          <label class="form-label" for="demo-combobox-disabled">Disabled editable combobox</label>
+          <div class="combobox-control" data-bs-toggle="combobox" data-bs-name="demo-disabled" data-bs-multiple="true">
+            <input type="text" class="form-ghost combobox-input" id="demo-combobox-disabled" placeholder="Disabled…" disabled>
+          </div>
+          <div class="menu" aria-label="Disabled editable combobox">
+            <button class="menu-item selected" type="button" data-bs-value="read-only">Read only</button>
           </div>
         </div>
       </div>

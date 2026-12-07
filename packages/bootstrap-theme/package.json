@@ -29,11 +29,11 @@
     "access": "public"
   },
   "peerDependencies": {
-    "bootstrap": "^6.0.0-alpha.1"
+    "bootstrap": "^6.0.0-alpha.2"
   },
   "devDependencies": {
     "@floating-ui/dom": "^1.8.0",
-    "bootstrap": "6.0.0-alpha.1",
+    "bootstrap": "6.0.0-alpha.2",
     "sass": "^1.108.2",
     "vanilla-calendar-pro": "^3.4.1"
   },
