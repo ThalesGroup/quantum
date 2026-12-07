@@ -35,7 +35,7 @@
     "@floating-ui/dom": "^1.8.0",
     "bootstrap": "6.0.0-alpha.2",
     "sass": "^1.108.2",
-    "vanilla-calendar-pro": "^3.4.1"
+    "vanilla-calendar-pro": "^3.4.2"
   },
   "exports": {
     ".": "./dist/quantum.css",
