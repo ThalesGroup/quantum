@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.14.2",
+  "version": "0.14.3",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -784,6 +784,18 @@
   ],
   "decisions": [
     {
+      "id": "description-letter-spacing",
+      "date": "2026-12-09",
+      "version": "0.14.3",
+      "area": "typography",
+      "status": "active",
+      "text": "The description keeps the normal letter spacing, 0 (font.letter-spacing.normal), at every size, as its label (label-option-letter-spacing), the fields' help and every description: the Typography rule scales keeps letter spacing normal everywhere except the Button label, whose tight steps go with its medium weight and compact line height, and the description is regular on 1.5 (description-weight-regular, description-line-height-normal). The Figma prototype tracks its helper at -0.24 px (-2 % of 12 px, the value of font.letter-spacing.tight.xs), as all its text: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 6, point 6.4), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2, regular, on one line: \"We send one email a month. You can unsubscribe at any time.\" 297.00 / 297.44 px at 12 px (282.84 / 283.28 px at -0.24) and 346.50 / 347.00 px at 14 px (329.97 / 330.48 px at -0.28). Set aside: the Button label's tight steps on the description (-0.24 px at small and medium, as the prototype, -0.28 px at large): the Button's tracking without its weight or line height, a second exception to the Typography rule scales, and a description apart from every other one. WCAG 1.4.12 text spacing overrides letter spacing whatever the token. No token change.",
+      "tokens": [
+        "checkbox.description.typography.*"
+      ]
+    },
+    {
       "id": "description-line-height-normal",
       "date": "2026-12-09",
       "version": "0.14.2",
@@ -1147,6 +1159,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.14.3",
+      "date": "2026-12-09",
+      "note": "Decision description-letter-spacing (#147 step 6, point 6.4): the description keeps letter spacing 0. No token change."
+    },
     {
       "version": "0.14.2",
       "date": "2026-12-09",

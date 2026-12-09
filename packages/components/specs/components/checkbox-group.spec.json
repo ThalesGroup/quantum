@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.16.2",
+  "version": "0.16.3",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1047,6 +1047,19 @@
   ],
   "decisions": [
     {
+      "id": "description-letter-spacing",
+      "date": "2026-12-09",
+      "version": "0.16.3",
+      "area": "typography",
+      "status": "active",
+      "text": "The option descriptions and the group's own description keep the normal letter spacing, 0 (font.letter-spacing.normal), at every size, as the Checkbox's description (description-letter-spacing there, mirrored) and every description of the system.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 6, point 6.4), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2, regular, on one line: \"We send one email a month. You can unsubscribe at any time.\" 297.00 / 297.44 px at 12 px (282.84 / 283.28 px at -0.24) and 346.50 / 347.00 px at 14 px (329.97 / 330.48 px at -0.28). Set aside: the Button label's tight steps on the description (-0.24 px at small and medium, as the prototype, -0.28 px at large): the Button's tracking without its weight or line height, a second exception to the Typography rule scales, and a description apart from every other one. WCAG 1.4.12 text spacing overrides letter spacing whatever the token. No token change.",
+      "tokens": [
+        "checkbox-group.option-description.typography.*",
+        "checkbox-group.description.typography.*"
+      ]
+    },
+    {
       "id": "description-line-height-normal",
       "date": "2026-12-09",
       "version": "0.16.2",
@@ -1449,6 +1462,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.16.3",
+      "date": "2026-12-09",
+      "note": "Decision description-letter-spacing (#147 step 6, point 6.4), mirrored: descriptions keep letter spacing 0. No token change."
+    },
     {
       "version": "0.16.2",
       "date": "2026-12-09",
