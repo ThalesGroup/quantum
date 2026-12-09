@@ -18,7 +18,10 @@ and a role each), then write `build/review/session.json` in the worktree (shape:
 [reference/session.example.json](reference/session.example.json)): the pull request and issue
 numbers and titles, the component, the steps of the pull request description in order, the ones
 already decided, and the people (`name` from `gh api users/<login> -q .name`; `login: null` for
-someone without an account, drawn with initials). Update `done` after each decided step.
+someone without an account, drawn with initials), each with the `email` they commit with
+(`git log --all --format='%an <%ae>' | sort -u`, or ask). Update `done` after each decided step.
+Every participant other than the person who commits co-signs each step's commit
+(`stepwise-pr` §3 "Commit").
 
 ## Where things live
 

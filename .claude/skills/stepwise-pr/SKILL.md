@@ -92,7 +92,12 @@ Issues opened along the way.
    (`scripts/lib/mirrors.mjs`), screens, contrast in every mode.
 5. **Verify:** `pnpm check`, `pnpm impact --base origin/<base>`, and look at the site.
 6. **Commit** the step alone: `feat(<component>): <decision as a noun phrase>` (`agents/git.md`); a step
-   that records a "keep as is" decision is still a commit (decision + changelog).
+   that records a "keep as is" decision is still a commit (decision + changelog). The decision
+   is the session's, so every participant of `build/review/session.json` (skill `review-sheet`)
+   signs it: after a blank line, `Signed-off-by:` for the committer then for each other
+   participant, then `Co-authored-by:` for each other participant, then the agent's own
+   `Co-Authored-By:` line (`Name <email>`, from the participant's `email`). Write the message to a
+   file and commit with `-F`, not `-s`, which reorders the trailers.
 7. **Record** on GitHub:
    - Rewrite the description (status line, tick the box with the outcome, "What changes",
      "Departures", "How to review"): `gh pr edit <n> --repo ThalesGroup/quantum --body-file <file>`.
