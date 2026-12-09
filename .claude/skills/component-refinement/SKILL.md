@@ -46,7 +46,9 @@ directory touched.
   2.5.8, contrast 1.4.3 / 1.4.11, focus 2.4.7…) is shown with its criterion and the source you
   opened, and a compliant option is recommended.
 - **One question at a time**, with its context, a review sheet when rendering is involved, and a
-  recommendation. Nothing is applied before the answer. A step with several independent parts
+  recommendation. Only real options (`review-sheet`, "How many options"): a step with one
+  defensible answer is asked Yes / No, a throwaway option is set aside in one line, never
+  analysed. Nothing is applied before the answer. A step with several independent parts
   becomes points (`1`, `2`, `2b`…), each asked, applied and committed alone.
 - **Native first on the web.** Prefer a script-free HTML and CSS answer when it gives the same
   result (`:placeholder-shown`, a grid, an attribute), and show the no-script option on the sheet
@@ -74,7 +76,9 @@ directory touched.
    (borders across states, fills, labels, ghost and disabled), then the focus ring, then the
    accessibility contract, then platform behaviours, then variants the repository models
    differently, then defaults, then the spec and docs fixes, then the Figma blueprint, then the
-   framework themes, and last the closing step. Write "What already matches". Push, open the
+   framework themes, and last the closing step. A step lists only its real options; when one
+   answer is the only defensible one, write it as a proposal ("Proposal: …; set aside: …"), asked
+   Yes / No, rather than inventing alternatives. Write "What already matches". Push, open the
    draft pull request with the plan as its description (`stepwise-pr` §2), with the labels that
    fit and `nextgen` when it applies; with an export, keep a **Departures from Figma so far**
    section.
@@ -186,6 +190,12 @@ platform and in every mode.
 
 Newest first. Each entry: date, component, what was off, what changed in the process.
 
+- **2026-12-09, Checkbox, step 1.** The plan and the session brief gave three options (mirror;
+  the Checkbox only with a `b` step per decision; the Checkbox only with an issue) and the sheet
+  analysed all three, though only the mirror was defensible: the team felt options were padded to
+  three and that reading the throwaway ones wasted their time. Questions now list only real
+  options; one real option is asked Yes / No and the others are set aside in one line
+  (`review-sheet`, "How many options"; `stepwise-pr` §3; plan step 4 above).
 - **2026-11-26, Text field, step 25.** Steps holding several questions were split into points
   as they came (12, 13, 15, 16, 19, 20, 23, 24): the ground rules now plan it. Steps 12 to 16
   concerned every field and waited on the Forms foundation's pull request, on which this one was

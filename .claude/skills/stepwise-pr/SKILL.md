@@ -81,7 +81,10 @@ Issues opened along the way.
 2. **Show.** Build a review sheet per question (skill `review-sheet`): before, after (each
    option), the reference, on the surfaces and in the modes where it matters, plus the real
    site pages and screens where the change shows.
-3. **Ask one question at a time** (format in the `review-sheet` skill), with a recommendation.
+3. **Ask one question at a time** (format in the `review-sheet` skill), with a recommendation,
+   and only the options someone could reasonably choose: one real option is asked Yes / No, the
+   others are set aside in one line (`review-sheet`, "How many options"). A brief that hands a
+   session a list of options does not oblige it to keep the weak ones.
    Wait for the answer. Follow-up requests on the sheet (another variant, a toggle, a
    checkerboard) come before the answer: update the sheet and re-ask.
 4. **Apply** the answer through the decision loop (`agents/workflow.md` "Decisions"): decision in

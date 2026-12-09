@@ -66,8 +66,10 @@ What goes in it:
 
 - **Options:** the reference (a replica drawn from the export's raw values, when there is one;
   `darkNote` when it has no dark values), `today` when it differs from every option, then one
-  option each (`A. Keep today`, `B. …`). Options are review-only CSS in the sheet that override
-  the component's private `--_*` properties; never edit the component to show an option.
+  option each (`A. Keep today`, `B. …`), only the real ones (see "How many options"). Options are
+  review-only CSS in the sheet that override the component's private `--_*` properties; never
+  edit the component to show an option. A set-aside option gets no tile, no rendering and no row:
+  one line in the context.
 - **Variants:** the stack inside each cell, rendered with the component's own template
   (`render({ …, state })`): the states (`default`, `hover`, `active`, `disabled`), the sizes when
   the question is about dimensions, the placements.
@@ -105,6 +107,26 @@ again: that screenshot, with the decision marked and the recommendation still vi
 only screenshot of the sheet posted in the step comment (skill `stepwise-pr`, "Record"); the
 sheet as it was asked is not posted again.
 
+## How many options
+
+As many as someone could reasonably choose, never padded to reach two or three. The team reads
+every option it is given, so a filler option costs their time.
+
+- **An option is real** when a reasonable person could pick it: it meets the ground rules
+  (accessibility, existing tokens or an addition worth asking), and its cost buys something the
+  others do not. An option that reaches the same end state as another with more work and less
+  safety, or that is there only to be rejected, is not real.
+- **One real option:** still a step, asked as a proposal: **Yes / No** (Oui / Non in French), with the
+  reason. "No" lets the team say what they want instead. The sheet has a single option tile
+  (the proposal, recommended) next to the reference and today.
+- **Two or more:** the usual A / B (/ C), with a recommendation.
+- **Set aside:** an option the plan, the brief or the audit named but that is not real is
+  mentioned in one line ("Set aside: X, because Y"), with no analysis, no tile, no row. Options
+  listed in the pull request's plan or in a session brief are candidates, not obligations: drop
+  the ones that are not real and say so in that line.
+- Keeping today is an option only when it is defensible; when the question exists because today
+  fails (contrast, target size), it is not.
+
 ## Asking the question
 
 One question per reply. After the answer, build the next question's sheet and ask it.
@@ -134,6 +156,20 @@ questions).
 - **The component today:** <url> (which tab, which table).
 
 **A or B?**
+```
+
+With one real option:
+
+```markdown
+## Step 1: the Checkbox group mirrors the Checkbox
+
+**Proposal.** What changes, which tokens, what stays out, why it is the only real option.
+
+**Set aside:** X (same result, more work, no check); Y (the two drift apart from step 3).
+
+**Where to check:** the sheet URL, the sections that show the proposal.
+
+**Yes or no?**
 ```
 
 - Give a recommendation and say why; the team decides.
