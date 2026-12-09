@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -769,6 +769,20 @@
   ],
   "decisions": [
     {
+      "id": "two-sizes-figma-small",
+      "date": "2026-12-09",
+      "version": "0.9.0",
+      "area": "size",
+      "status": "active",
+      "text": "Two sizes stay: small, a 16 px box (size.2) with a 14 px label, and medium, a 20 px box (size.3) with a 16 px label, the default. They are the steps of the sibling form controls: the Radio group's circle (16 / 20 px), the Switch's track (20 / 24 px high), and the text of the Text field's label and of the Button (14 / 16 px, decisions label-help-text-sizes and box-height-button of the Text field). A Checkbox takes the size of the fields and Buttons around it: small next to small ones, medium next to medium and large ones, whose label is 16 px too. The Figma prototype draws a single size, a 16 px box in a 20 px frame with a 14 px label and a 12 px helper text: the repository's small. Its 20 px frame is the drawing's slot around the box, not a box size. The sizes decision (2026-10-03) is unchanged; this one records why it holds.",
+      "rationale": "Every sibling form control has the same small and medium steps, and the Forms family sets the text per control size (forms-text-sizes), so a single size, or the Figma prototype read as the medium (whose label is 16 px), would leave a small field without a checkbox of its size. No token changes. Measured in the preview at both sizes, light and dark, levels 0 to 3: box 16 / 20 px, row 21 / 24 px. The row height is decided with the label text (step 5), the target size (WCAG 2.5.8) in step 15, the default in step 20; the Figma prototype's label sits 10 px from its drawn box against 8 px here, asked in step 8. Decided in #147 step 2.",
+      "tokens": [
+        "checkbox.control.size.*",
+        "checkbox.label.typography.*",
+        "checkbox.description.typography.*"
+      ]
+    },
+    {
       "id": "group-mirrors-checkbox",
       "date": "2026-12-09",
       "version": "0.8.0",
@@ -960,6 +974,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.9.0",
+      "date": "2026-12-09",
+      "note": "Decision two-sizes-figma-small (#147 step 2): small (16 px box, size.2) and medium (20 px box, size.3) stay, the steps of the Radio group, the Switch, the Text field and the Button; the Figma prototype's single size is the small. No token value changes; docs: the Sizes section says which size goes with which fields."
+    },
     {
       "version": "0.8.0",
       "date": "2026-12-09",

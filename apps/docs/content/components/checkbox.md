@@ -38,6 +38,9 @@ sub-heading named after it (Web, iOS, Android, Desktop); everything else holds e
 The box, its corner radius, the label, the description and the message scale together. The exact values
 are tokens (Tokens tab). Never mix sizes within one list.
 
+Take the size of the fields and Buttons around the checkbox: small next to small ones, medium next to
+medium and large ones, whose label is the same 16 px. The Radio group and the Switch have the same two sizes.
+
 ## Label and description
 
 The label names the option and is the accessible name of the control. Activating it toggles

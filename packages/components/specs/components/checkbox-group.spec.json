@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1017,6 +1017,20 @@
   ],
   "decisions": [
     {
+      "id": "two-sizes-figma-small",
+      "date": "2026-12-09",
+      "version": "0.11.0",
+      "area": "size",
+      "status": "active",
+      "text": "Two sizes stay, the Checkbox's (decision two-sizes-figma-small, mirrored): small, 16 px boxes (size.2) with 14 px option labels, and medium, 20 px boxes (size.3) with 16 px option labels, the default. The group takes the size of the fields and Buttons around it, as the Checkbox. The Figma prototype has no Checkbox group set; its checkbox set is the small. The sizes decision (2026-10-03) is unchanged; this one records why it holds.",
+      "rationale": "The group mirrors the Checkbox (group-mirrors-checkbox), so the Checkbox's answer holds for its options; the Radio group, its sibling, has the same two steps. No token changes. Decided in #147 step 2.",
+      "tokens": [
+        "checkbox-group.control.size.*",
+        "checkbox-group.option-label.typography.*",
+        "checkbox-group.option-description.typography.*"
+      ]
+    },
+    {
       "id": "group-mirrors-checkbox",
       "date": "2026-12-09",
       "version": "0.10.0",
@@ -1244,6 +1258,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.11.0",
+      "date": "2026-12-09",
+      "note": "Decision two-sizes-figma-small (#147 step 2), mirrored from the Checkbox: small (16 px boxes) and medium (20 px boxes) stay; the Figma prototype's checkbox set is the small. No token value changes."
+    },
     {
       "version": "0.10.0",
       "date": "2026-12-09",
