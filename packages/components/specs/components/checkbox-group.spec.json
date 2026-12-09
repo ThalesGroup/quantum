@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1017,6 +1017,18 @@
   ],
   "decisions": [
     {
+      "id": "label-option-size",
+      "date": "2026-12-09",
+      "version": "0.13.1",
+      "area": "typography",
+      "status": "active",
+      "text": "The option labels keep 14 px at small and 16 px at medium, the option's own size (checkbox-group.option-label.typography.* aliasing body.size.sm and body.size.md, unchanged), the Checkbox's label now aliasing the same tokens (the mirror's label.typography). This answers #132 b4 for the option labels: the Forms sizes hold in value, not as an alias; the legend, a field's name, keeps form.label.font-size.* and the group's required mark follows it.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 5, point 5.1), asked as a proposal, Yes / No: Yes. If the field labels' size changes later, every choice label (Checkbox, Checkbox group, Radio group, Switch) stays together instead of the Checkbox moving alone. Set aside: the box's label and the group's option labels on form.label.font-size.* (a Forms change, parting the box's label from the Radio group's and the Switch's at the next change of field labels); one 14 px at both sizes (the prototype's one size is the small, step 2). Measured in Chromium: 14 px on a 21 px line, 16 px on a 24 px line, equal to the Radio group's options and the Switch's label. No new token.",
+      "tokens": [
+        "checkbox-group.option-label.typography.*"
+      ]
+    },
+    {
       "id": "mark-one-stroke",
       "date": "2026-12-09",
       "version": "0.13.0",
@@ -1282,6 +1294,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.13.1",
+      "date": "2026-12-09",
+      "note": "Decision label-option-size (#147 step 5, point 5.1), mirrored from the Checkbox: the option labels keep body.size.sm / md (14 / 16 px), which the Checkbox's label now aliases too. No token change."
+    },
     {
       "version": "0.13.0",
       "date": "2026-12-09",

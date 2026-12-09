@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -769,6 +769,19 @@
   ],
   "decisions": [
     {
+      "id": "label-option-size",
+      "date": "2026-12-09",
+      "version": "0.11.1",
+      "area": "typography",
+      "status": "active",
+      "text": "The label keeps 14 px at small and 16 px at medium, the option's own size: checkbox.label.typography.* (and the required mark's checkbox.mark.typography.*, the label's size by forms-mark-style) alias body.size.sm and body.size.md, as the Checkbox group's option labels, the Radio group's option labels and the Switch's label, instead of the field labels' form.label.font-size.small and .medium (same values, no rendering change). The box's label names an option, a choice, not a field: the Forms rule anatomy keeps option labels out of the family's text sizes, and token-family gives a box's label only the family's color. This answers #132 b4 for the label: the Forms sizes hold in value, not as an alias. It replaces the label's font sizes in form-family-aliases (its color stays the family's). The Figma prototype's 14 px is the small (two-sizes-figma-small); its weight, line height and letter spacing are decided apart.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 5, point 5.1), asked as a proposal, Yes / No: Yes. If the field labels' size changes later, every choice label (Checkbox, Checkbox group, Radio group, Switch) stays together instead of the Checkbox moving alone. Set aside: the box's label and the group's option labels on form.label.font-size.* (a Forms change, parting the box's label from the Radio group's and the Switch's at the next change of field labels); one 14 px at both sizes (the prototype's one size is the small, step 2). Measured in Chromium: 14 px on a 21 px line, 16 px on a 24 px line, equal to the Radio group's options and the Switch's label. No new token.",
+      "tokens": [
+        "checkbox.label.typography.*",
+        "checkbox.mark.typography.*"
+      ]
+    },
+    {
       "id": "mark-one-stroke",
       "date": "2026-12-09",
       "version": "0.11.0",
@@ -998,6 +1011,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.11.1",
+      "date": "2026-12-09",
+      "note": "Decision label-option-size (#147 step 5, point 5.1): the label and the required mark alias body.size.sm / md, the option's own size, instead of form.label.font-size.* (same values, 14 / 16 px, no rendering change)."
+    },
     {
       "version": "0.11.0",
       "date": "2026-12-09",
