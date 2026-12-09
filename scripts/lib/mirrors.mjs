@@ -73,6 +73,35 @@ export const MIRRORS = [
     // several rows needs from its first line on.
     differs: ['control.padding-block.*'],
   },
+  // The Checkbox group draws the Checkbox's box, label, description, message, severity icon, mark and
+  // asterisk once per option (decision group-mirrors-checkbox in
+  // packages/components/specs/components/checkbox-group.spec.json): a rendering decision on the
+  // Checkbox applies to both in the same change. Its option label, option description and option gaps
+  // are the Checkbox's label, description and gaps; its group description, message and mark are
+  // compared with the Checkbox's too, the group carrying them once for all its options.
+  {
+    component: 'checkbox-group',
+    of: 'checkbox',
+    paths: [
+      ['option-label.', 'label.'],
+      ['option-description.', 'description.'],
+      ['option.', 'container.'],
+      ['container.row-gap', 'container.gap'],
+    ],
+    // A group has no indeterminate state: the mixed state belongs to a parent Checkbox above it.
+    ignore: [
+      'control.background.indeterminate',
+      'control.background.indeterminate-error',
+      'control.border-color.indeterminate',
+      'control.color.indeterminate',
+    ],
+    // The legend and the gaps between options place what a lone Checkbox lacks.
+    own: ['legend.*', 'container.gap.*'],
+    // The group's description is the Forms family's 12 px at medium, where the Checkbox's is 14 px
+    // (an override the refinement's step 6 decides); the mark follows the line height of what it ends,
+    // the legend's 1.2 in a group, the label's 1.5 on a Checkbox.
+    differs: ['description.typography.medium', 'mark.typography.*'],
+  },
 ];
 
 /** A resolved value as people read it: a hex color (with its alpha), a length, or JSON. */

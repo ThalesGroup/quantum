@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -769,6 +769,25 @@
   ],
   "decisions": [
     {
+      "id": "group-mirrors-checkbox",
+      "date": "2026-12-09",
+      "version": "0.8.0",
+      "area": "layout",
+      "status": "active",
+      "text": "The Checkbox group renders the same box as the Checkbox of the same size and state, once per option: box size, corners, border, fills, check, focus ring and motion, the option's label and description (the Checkbox's label and description), the gaps between box, label and description, the message, the severity icon, the mark and the asterisk are the Checkbox's. A rendering decision on the Checkbox applies to the group in the same change, and pnpm validate fails when a token they share differs, in any platform or mode (MIRRORS in scripts/lib/mirrors.mjs). What the group has alone is declared, not compared: the legend and the gaps between its options (checkbox-group.legend.*, checkbox-group.container.gap.*). What it lacks is declared too: the indeterminate state, which belongs to a parent Checkbox above the group. Two shared values differ on purpose: the description at medium (the group's 12 px, the Forms family's, where the Checkbox overrides it to 14 px, asked in step 6) and the mark's line height (the legend's 1.2 in a group, the label's 1.5 on a Checkbox). The mirror covers rendering only: a contract decision (keyboard, target size, text size, default) is asked for each of the two. The Radio group is not mirrored (#132).",
+      "rationale": "Nothing tied the group to the Checkbox: it drew the same box with tokens of its own that resolved to the same values, so a decision on the Checkbox could leave it behind. Mirroring it lets every rendering step of the refinement change both in the same commit and pnpm validate prove they agree, where the alternatives (the Checkbox alone, with a b step per decision or an issue for the group) leave the group out of step in between. Decided in #147 step 1.",
+      "tokens": [
+        "checkbox.container.*",
+        "checkbox.control.*",
+        "checkbox.label.*",
+        "checkbox.description.*",
+        "checkbox.message.*",
+        "checkbox.severity-icon.*",
+        "checkbox.mark.*",
+        "checkbox.asterisk.*"
+      ]
+    },
+    {
       "id": "mark-part",
       "date": "2026-11-27",
       "version": "0.7.0",
@@ -941,6 +960,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.8.0",
+      "date": "2026-12-09",
+      "note": "Decision group-mirrors-checkbox (#147 step 1): the Checkbox group mirrors the Checkbox (entry in scripts/lib/mirrors.mjs: option-label to label, option-description to description, option to container, container.row-gap to container.gap; the indeterminate tokens ignored; the group's legend and option gaps its own; the description at medium and the mark's typography differing on purpose). No token value changes: 54 shared tokens compared in every platform and mode, all equal; contrast unchanged. A rendering decision on the Checkbox now changes the group in the same commit."
+    },
     {
       "version": "0.7.0",
       "date": "2026-11-27",

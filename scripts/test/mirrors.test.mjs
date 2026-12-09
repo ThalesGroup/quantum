@@ -13,6 +13,7 @@ test('every mirror names its original and maps paths by prefix', () => {
   for (const m of MIRRORS) assert.ok(m.component && m.of && Array.isArray(m.paths) && Array.isArray(m.ignore) && Array.isArray(m.own));
   assert.deepEqual(mirrorsOf('button').map((m) => m.component), ['icon-button']);
   assert.deepEqual(mirrorsOf('text-field').map((m) => m.component), ['number-field', 'search-field', 'textarea']);
+  assert.deepEqual(mirrorsOf('checkbox').map((m) => m.component), ['checkbox-group']);
   assert.deepEqual(mirrorsOf('icon-button'), []);
   assert.equal(originalPath(MIRROR, 'icon.color.ghost.brand.default'), 'label.color.ghost.brand.default');
   assert.equal(originalPath(MIRROR, 'container.min-width.large'), 'container.min-height.large');
