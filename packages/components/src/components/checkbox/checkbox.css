@@ -93,8 +93,11 @@
   block-size: var(--_control-size);
   flex: none;
   margin: 0;
-  /* Centers the box on the first line of the label. */
-  margin-block-start: calc((var(--_label-line-height) * var(--_label-font-size) - var(--_control-size)) / 2);
+  /* Centres the box on the label's first line: the control takes the label's font size and line height, so 1lh is the
+     label's actual line, a user's line height (WCAG 1.4.12) included (decision box-first-line-web). */
+  font-size: var(--_label-font-size);
+  line-height: var(--_label-line-height);
+  margin-block-start: calc((1lh - var(--_control-size)) / 2);
   border: var(--checkbox-control-border-width) solid var(--_control-border-color);
   border-radius: var(--_control-radius);
   background-color: var(--_control-background);

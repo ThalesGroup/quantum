@@ -215,7 +215,9 @@
   --_label-color: var(--checkbox-group-option-label-color-default);
   --_option-description-color: var(--checkbox-group-option-description-color-default);
 
-  display: inline-grid;
+  /* A block grid: an inline-grid option would take a line box from the page's font in its list item (decision
+     box-first-line-web). */
+  display: grid;
   grid-template-columns: auto 1fr;
   column-gap: var(--checkbox-group-option-column-gap);
   row-gap: var(--checkbox-group-option-row-gap);
@@ -229,7 +231,11 @@
   inline-size: var(--_control-size);
   block-size: var(--_control-size);
   margin: 0;
-  margin-block-start: calc((var(--_label-line-height) * var(--_label-font-size) - var(--_control-size)) / 2);
+  /* Centres the box on the label's first line: the control takes the label's font size and line height, so 1lh is the
+     label's actual line, a user's line height (WCAG 1.4.12) included (decision box-first-line-web). */
+  font-size: var(--_label-font-size);
+  line-height: var(--_label-line-height);
+  margin-block-start: calc((1lh - var(--_control-size)) / 2);
   border: var(--checkbox-group-control-border-width) solid var(--_control-border-color);
   border-radius: var(--_control-radius);
   background-color: var(--_control-background);

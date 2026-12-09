@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -769,6 +769,15 @@
   ],
   "decisions": [
     {
+      "id": "box-first-line-web",
+      "date": "2026-12-09",
+      "version": "0.12.1",
+      "area": "layout",
+      "status": "active",
+      "text": "Web implementation: the box is centred on the label's first line with the lh unit, the control taking the label's font size and line height, margin-block-start: calc((1lh - size) / 2), so a user's line height (WCAG 1.4.12) moves the box with the text; script-free, no token. At the tokens' line height nothing moves. The Figma blueprint and the native platforms already centre the box from the tokens. The Radio group and the Switch, which share the formula, change in their own refinements (#132).",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 5, point 5.3c, found while measuring 5.3b), asked as Yes / No, Yes recommended. Measured with Playwright, Inter loaded, Chromium 159, WebKit 27.2 and Firefox 159, the same within 0.5 px: before, the pitch between a group's options was 23 / 23.7 px on the docs site (WebKit 22.5 / 23.6) instead of a row plus the 4 px gap, 20.8 / 23.6 px, and 44 px in a page whose base text is 20 px at line height 2; the box ended 2.1 / 2.4 px off the label's first line with the WCAG 1.4.12 text-spacing bookmarklet and 5.6 / 6.4 px with a user line height of 2. After: 20.8 / 23.6 px in every page, the box on the first line in every case, a three-line label included. Sources: CSS Values and Units 4, the lh unit is the computed line-height of the element it is used on (https://www.w3.org/TR/css-values-4/#lh); WCAG 2.2 SC 1.4.12 Text Spacing (packages/components/specs/a11y/wcag.json). Set aside: align-items: first baseline (a box drawn with appearance: none has no text baseline, its bottom edge is taken); a script; making the standalone Checkbox a block (it is inline on purpose)."
+    },
+    {
       "id": "label-option-line-height-tight",
       "date": "2026-12-09",
       "version": "0.12.0",
@@ -1063,6 +1072,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.12.1",
+      "date": "2026-12-09",
+      "note": "Decision box-first-line-web (#147 step 5, point 5.3c): the box centred on the label's first line with 1lh, web CSS only, no token."
+    },
     {
       "version": "0.12.0",
       "date": "2026-12-09",
