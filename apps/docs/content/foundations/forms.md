@@ -332,12 +332,12 @@ get them as variables. They are the same on every platform today; the Tokens tab
 
 **Inside a field and a group, the parts are 6 px apart.** A field's label, control, description
 and message stack 6 px apart, so the label sits nearer to its own control than to anything else. A
-group takes the same 6 px from its legend to its options, from its description to its options and
-from its options to its message. Its description sits right under the legend, with no space, so
-the two read as one heading; its options stack 4 px apart (16 px in a row), closer than the parts
-around them, so the list reads as one unit. The 6 px between a control's parts is a token of the
+group takes the same 6 px from its legend to its options when it has no description, and from its
+options to its message. Its description sits 2 px under the legend, as a checkbox's description
+under its label, so the two read as one heading, and 4 px above the first option; its options stack
+4 px apart (16 px in a row), closer than the parts around them, so the list reads as one unit. The 6 px between a control's parts is a token of the
 Forms family ([Tokens every control starts from](#tokens-every-control-starts-from)), which each
-control's gap points to; a group's 4 px, 16 px and 0 are its own tokens. At these values a small
+control's gap points to; a group's 2 px, 4 px and 16 px are its own tokens. At these values a small
 option is 21 px tall and 25 px from the next one, so the 24 px circles of the spacing exception
 clear each other
 ([WCAG 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).

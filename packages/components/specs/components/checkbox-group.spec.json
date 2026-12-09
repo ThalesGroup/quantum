@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1047,6 +1047,19 @@
   ],
   "decisions": [
     {
+      "id": "description-gaps",
+      "date": "2026-12-09",
+      "version": "0.18.0",
+      "area": "layout",
+      "status": "active",
+      "text": "Forms decision forms-group-description-gaps (#147 step 6b, point 6b.3): the group's description sits 2 px under its legend (description.margin-block-start, space.2; was 0) and 4 px above the first option (description.margin-block-end, space.4; was container.row-gap, 6 px). On the web, the legend's bottom margin is the 2 px and the description takes the row gap back to 4 px. The Figma component draws the 2 px and keeps 6 px before the options (auto layout, listed as not drawn).",
+      "rationale": "Decided by the team on 2026-12-09: see the Forms decision forms-group-description-gaps for the options, the team's words and the measurements in Chromium 159 and WebKit 27.2.",
+      "tokens": [
+        "checkbox-group.description.margin-block-start",
+        "checkbox-group.description.margin-block-end"
+      ]
+    },
+    {
       "id": "help-message-line-height-tight",
       "date": "2026-12-09",
       "version": "0.17.0",
@@ -1482,6 +1495,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.18.0",
+      "date": "2026-12-09",
+      "note": "Decision description-gaps (#147 step 6b, point 6b.3): the description 2 px under the legend (was 0) and 4 px above the options (was 6). New tokens description.margin-block-start and description.margin-block-end."
+    },
     {
       "version": "0.17.0",
       "date": "2026-12-09",

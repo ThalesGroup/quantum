@@ -153,7 +153,8 @@ test('a slot a blueprint does not draw has no variable, unless a drawn token ali
   // Step 32: the focus width in a severity (control.outline-width.focus-visible-<severity>) of the four fields adds 12.
   // #147 step 4: the mark's stroke of the Checkbox and the Checkbox group (control.mark-width) adds 2.
   // #147 point 2b: the large size of the Checkbox (size, radius, four typographies: 22) and the Checkbox group (size, radius, six typographies: 32) adds 54.
-  assert.equal(plan.variables.variables.length, 2035);
+  // #147 point 6b.3: the gap between a group's legend and its description (description.margin-block-start) of the Checkbox group and the Radio group adds 2; the 4 px after the description is not drawn.
+  assert.equal(plan.variables.variables.length, 2037);
 });
 
 test('the Text field draws its outline flush, a severity at its own width at rest and at the focus width, its token for two states, when focused', () => {

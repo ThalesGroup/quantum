@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "forms",
   "name": "Forms",
-  "version": "0.65.0",
+  "version": "0.66.0",
   "status": "draft",
   "summary": "What a form control is, and how every form control is labelled, described, marked as required and validated, and how a form reports its errors, on every platform.",
   "description": "A form control is a component through which people enter or choose a value the product keeps, whether or not it sits in a form that is submitted. Each control is specified on its own page; this foundation says which components are form controls and holds what they share, so that a field behaves the same way next to its neighbours and on every platform: its anatomy (label, description, message), how a required field is marked, which severities exist and how they render, how messages are written, when a value is checked, how errors are announced and summarised, how fields are spaced and how the keyboard moves through a form; and the tokens every form control starts from, the Forms family (form.*).",
@@ -167,7 +167,7 @@
     {
       "id": "spacing",
       "name": "Spacing",
-      "text": "Two fields of a form stack form.gap.field (space.16, 16 px) apart, at every field size, from the bottom of a field's last part (its control, description or message) to the next field's label. A field here is any form control with its label, a Checkbox group or a Radio group included: a group of options is one control. The label then sits closer to its own control than to the field above it. Two groups of fields, sections of a form with their own title (such as a delivery address), stack form.gap.group (space.32, 32 px) apart, twice the field gap, from the bottom of a group's last field to the next group's title, and a group's title sits form.gap.title (space.12, 12 px) above its first field, closer to its fields than they are to each other, so it reads as theirs. A Checkbox group or a Radio group is not a group of fields: it takes the field gap. The space shows the grouping, and the structure carries it too (a fieldset and its legend on the web), never the space alone. The form's actions (its submit button and the buttons next to it) take the gap of what precedes them: form.gap.field after a form without groups, form.gap.group after a grouped form, with no token of their own, since they act on the whole form and not on its last group; the buttons stand space.8 (8 px) apart. The values hold on every platform: Windows, whose Forms page spaces input controls 24 px apart and groups of controls 48 px apart, keeps 16 and 32 px, recorded differences and not platform values. These gaps, with the label column's (form.gap.label-column, rule label-placement), are semantic tokens the design system adds (the Figma library has none for them), the same on every platform today; a platform may override them, none does. Inside a field, the label, the control, the description and the message are 6 px apart (form.container.gap, space.6, which each control's gap token aliases). A group takes the same 6 px from its legend to its options when there is no description, from its description to its options and from its options to its message; its description sits right under its legend (0 px), the two read as one heading, and its options stack 4 px apart (16 px in a row), closer than the parts around them, so the list reads as one unit. These are component values, the same on every platform: on iOS each option row is at least 44 pt tall and on Android 48 dp (Material sets it), both keeping 4 between rows; macOS keeps the web's values, its 20 pt minimum met; Windows' Spacing page gives 8 epx between a control and its header and 12 epx between a control and its label, a recorded difference a product may override."
+      "text": "Two fields of a form stack form.gap.field (space.16, 16 px) apart, at every field size, from the bottom of a field's last part (its control, description or message) to the next field's label. A field here is any form control with its label, a Checkbox group or a Radio group included: a group of options is one control. The label then sits closer to its own control than to the field above it. Two groups of fields, sections of a form with their own title (such as a delivery address), stack form.gap.group (space.32, 32 px) apart, twice the field gap, from the bottom of a group's last field to the next group's title, and a group's title sits form.gap.title (space.12, 12 px) above its first field, closer to its fields than they are to each other, so it reads as theirs. A Checkbox group or a Radio group is not a group of fields: it takes the field gap. The space shows the grouping, and the structure carries it too (a fieldset and its legend on the web), never the space alone. The form's actions (its submit button and the buttons next to it) take the gap of what precedes them: form.gap.field after a form without groups, form.gap.group after a grouped form, with no token of their own, since they act on the whole form and not on its last group; the buttons stand space.8 (8 px) apart. The values hold on every platform: Windows, whose Forms page spaces input controls 24 px apart and groups of controls 48 px apart, keeps 16 and 32 px, recorded differences and not platform values. These gaps, with the label column's (form.gap.label-column, rule label-placement), are semantic tokens the design system adds (the Figma library has none for them), the same on every platform today; a platform may override them, none does. Inside a field, the label, the control, the description and the message are 6 px apart (form.container.gap, space.6, which each control's gap token aliases). A group takes the same 6 px from its legend to its options when there is no description and from its options to its message; its description sits 2 px under its legend, as a Checkbox's description under its label, the two read as one heading, and 4 px above the first option, the gap between two options (forms-group-description-gaps); its options stack 4 px apart (16 px in a row), closer than the parts around them, so the list reads as one unit. These are component values, the same on every platform: on iOS each option row is at least 44 pt tall and on Android 48 dp (Material sets it), both keeping 4 between rows; macOS keeps the web's values, its 20 pt minimum met; Windows' Spacing page gives 8 epx between a control and its header and 12 epx between a control and its label, a recorded difference a product may override."
     },
     {
       "id": "keyboard",
@@ -2092,6 +2092,20 @@
   ],
   "decisions": [
     {
+      "id": "forms-group-description-gaps",
+      "date": "2026-12-09",
+      "version": "0.66.0",
+      "area": "layout",
+      "status": "active",
+      "text": "A group's description sits 2 px under its legend (space.2), as a Checkbox's description under its label, the two reading as one heading, and 4 px above the first option (space.4), the gap between two options; the 6 px of forms-part-gaps stays between the legend and the options when there is no description and between the options and the message. Replaces forms-part-gaps' 0 px between a legend and its description. Applies to the Checkbox group and the Radio group (description.margin-block-start, description.margin-block-end).",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 6b, point 6b.3). Asked as B, 2 px between the legend and its description, the Checkbox's label → description gap (recommended), or C, 4 px; set aside, keeping 0 px. The team chose 2 px under the legend and added the second gap: \"On part sur 2px sous legend, par contre, entre la description de legend et le premier checkbox du groupe ce serait du 4px\". Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2, 4x captures, the Checkbox group and the Radio group at every size, on the 1.2 line heights of forms-text-line-height-tight: the clear ink between the legend's last line and the description's first is -0.56 to +1.05 px in Latin (\"Shipping gjpqy\" over \"École Été hdlk\") and -2.31 to -0.95 px in Vietnamese (\"gặp ộ ỵ gjpq ự ợ\" over \"Ỗ Ể Ẫ Ấ Ở Ữ\") at 0 px; +1.69 to +3.44 and -0.56 to +0.94 at 2 px; +3.94 to +5.05 and +1.19 to +3.19 at 4 px. The 0 px of forms-part-gaps was decided on 1.5 descriptions, whose half-leading kept the two apart. The Figma component draws the 2 px; it draws 6 px between the description and the options, auto layout spacing the heading and the options by one gap whether the description shows or not.",
+      "tokens": [
+        "space.2",
+        "space.4",
+        "form.container.gap"
+      ]
+    },
+    {
       "id": "forms-text-line-height-tight",
       "date": "2026-12-09",
       "version": "0.65.0",
@@ -3203,6 +3217,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.66.0",
+      "date": "2026-12-09",
+      "note": "Decision forms-group-description-gaps (#147 step 6b, point 6b.3): a group's description sits 2 px under its legend (was 0) and 4 px above the first option (was 6); rule spacing says it."
+    },
     {
       "version": "0.65.0",
       "date": "2026-12-09",

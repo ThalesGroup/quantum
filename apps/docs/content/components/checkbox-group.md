@@ -32,8 +32,9 @@ sub-heading named after it (Web, iOS, Android, Desktop); everything else holds e
 Orientation is the Radio group's: vertical by default, horizontal for two or three short options.
 The sizes are the Checkbox's: small (16 px boxes), medium (20 px boxes, the default) or large
 (24 px boxes, next to large fields; the Radio group has no large yet). The spacing is the Radio group's: the
-description right under the legend, 6 px between the legend (or its description), the options and
-the message, and 4 px between options in a column
+description 2 px under the legend and 4 px above the options, 6 px between the legend and the
+options when there is no description and between the options and the message, and 4 px between
+options in a column
 ([Forms: spacing](/foundations/forms#spacing)).
 
 By default the message starts with the severity icon, the Alert's `error` glyph at 16 px, named

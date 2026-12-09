@@ -5,7 +5,7 @@
       "row-gap": {
         "$type": "dimension",
         "$value": "{form.container.gap}",
-        "$description": "Between the legend and the options when no description follows (the legend's bottom margin), and between the description, the options and the message. A description sits right under its legend (0), the two read as one heading."
+        "$description": "Between the legend and the options when no description follows (the legend's bottom margin), and between the options and the message. A description sits 2 px under its legend and 4 px above the options (description.margin-block-start, description.margin-block-end; Forms decision forms-group-description-gaps)."
       },
       "gap": {
         "$type": "dimension",
@@ -100,6 +100,16 @@
             "letterSpacing": "{font.letter-spacing.normal}"
           }
         }
+      },
+      "margin-block-start": {
+        "$type": "dimension",
+        "$value": "{space.2}",
+        "$description": "Between the legend and its description: 2 px, as a Checkbox's label and its description, the two reading as one heading (Forms decision forms-group-description-gaps)."
+      },
+      "margin-block-end": {
+        "$type": "dimension",
+        "$value": "{space.4}",
+        "$description": "Between the description and the first option: 4 px, the gap between two options, closer than the 6 px between the other parts (Forms decision forms-group-description-gaps)."
       }
     },
     "message": {

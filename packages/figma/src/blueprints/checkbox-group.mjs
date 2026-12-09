@@ -61,12 +61,14 @@ export const group = (control) => ({
     bind: { gap: 'container.row-gap' },
     children: [
       {
-        // The web's legend and description: the description sits right under the legend (no
-        // gap), and container.row-gap separates the pair from the options (the legend's bottom
-        // margin on the web when no description follows).
+        // The web's legend and description: the description sits description.margin-block-start
+        // (2 px) under the legend, and container.row-gap separates the pair from the options (the
+        // legend's bottom margin on the web when no description follows; with a description the web
+        // takes 2 px back, DESCRIPTION_END below).
         type: 'frame',
         name: 'heading',
         layout: 'VERTICAL',
+        bind: { gap: 'description.margin-block-start' },
         children: [
           withMark({
             type: 'text',
@@ -90,7 +92,10 @@ export const group = (control) => ({
       messageNode({ fill: false }),
     ],
   },
-  notDrawn: [TRANSITION, SEVERITY_ICON_AXES, ASTERISK],
+  notDrawn: [TRANSITION, SEVERITY_ICON_AXES, ASTERISK, DESCRIPTION_END],
 });
+
+/** Auto layout spaces the heading and the options by one gap whether the description shows or not. */
+export const DESCRIPTION_END = { slot: 'description.margin-block-end', reason: 'Figma auto layout separates the heading and the options by one gap, container.row-gap (6 px), whether the description shows or not, and a padding cannot be negative: the web\'s 4 px between the description and the first option (Forms decision forms-group-description-gaps) is drawn as 6 px.' };
 
 export default group(checkboxControl);
