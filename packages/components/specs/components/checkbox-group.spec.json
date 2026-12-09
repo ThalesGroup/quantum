@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.18.0",
+  "version": "0.18.1",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1047,6 +1047,18 @@
   ],
   "decisions": [
     {
+      "id": "message-size-forms",
+      "date": "2026-12-09",
+      "version": "0.18.1",
+      "area": "typography",
+      "status": "active",
+      "text": "The group's message keeps the Forms family's sizes (form.message.font-size: 14, 16 and 16 px), the legend's size, larger than the descriptions, as the Checkbox's message (message-size-forms there, mirrored) and every form control's.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 7, point 7.1), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2: the message is 14 / 16 / 16 px, medium, on 16.8 / 19.2 / 19.2 px lines, under a 14 / 16 / 16 px label and after a 12 / 12 / 14 px description, the same in the Checkbox group and in a medium Text field beside it. Set aside: 12 px, the Figma prototype's (the error would be the smallest text of the control, below the label it relies on, unlike every other form control's message); 14 px at every size (smaller than the medium's 16 px label, against the Forms rule anatomy). No token change.",
+      "tokens": [
+        "checkbox-group.message.typography.*"
+      ]
+    },
+    {
       "id": "description-gaps",
       "date": "2026-12-09",
       "version": "0.18.0",
@@ -1495,6 +1507,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.18.1",
+      "date": "2026-12-09",
+      "note": "Decision message-size-forms (#147 step 7, point 7.1), mirrored: the message keeps 14 / 16 / 16 px. No token change."
+    },
     {
       "version": "0.18.0",
       "date": "2026-12-09",

@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -784,6 +784,18 @@
   ],
   "decisions": [
     {
+      "id": "message-size-forms",
+      "date": "2026-12-09",
+      "version": "0.15.1",
+      "area": "typography",
+      "status": "active",
+      "text": "The message keeps the Forms family's sizes (form.message.font-size: body.size.sm, md, md; 14, 16 and 16 px), the label's size, larger than the description, as every form control's message (Forms rule anatomy, forms-text-sizes kept by forms-text-line-height-tight): the message is what people act on, so it reads as easily as the label. The Figma prototype sets its message at 12 px, its helper's size, medium, on 1.0, at -0.24 px: the weight matches (medium); the line height is the family's 1.2 (forms-text-line-height-tight) and the letter spacing 0, as every text but the Button label (description-letter-spacing): departures recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 7, point 7.1), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2: the message is 14 / 16 / 16 px, medium, on 16.8 / 19.2 / 19.2 px lines, under a 14 / 16 / 16 px label and after a 12 / 12 / 14 px description, the same in the Checkbox group and in a medium Text field beside it. Set aside: 12 px, the Figma prototype's (the error would be the smallest text of the control, below the label it relies on, unlike every other form control's message); 14 px at every size (smaller than the medium's 16 px label, against the Forms rule anatomy). No token change.",
+      "tokens": [
+        "checkbox.message.typography.*"
+      ]
+    },
+    {
       "id": "help-message-line-height-tight",
       "date": "2026-12-09",
       "version": "0.15.0",
@@ -1178,6 +1190,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.15.1",
+      "date": "2026-12-09",
+      "note": "Decision message-size-forms (#147 step 7, point 7.1): the message keeps 14 / 16 / 16 px. No token change."
+    },
     {
       "version": "0.15.0",
       "date": "2026-12-09",
