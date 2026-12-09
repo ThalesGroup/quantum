@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.13.2",
+  "version": "0.13.3",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1017,6 +1017,18 @@
   ],
   "decisions": [
     {
+      "id": "label-option-line-height",
+      "date": "2026-12-09",
+      "version": "0.13.3",
+      "area": "typography",
+      "status": "active",
+      "text": "The option labels keep the running-text line height, 1.5 (font.line-height.normal), as the Checkbox's label (label-option-line-height there); the legend, a single-line field name, keeps 1.2. The Figma prototype sets its labels at 1.0: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 5, point 5.3): A, keep 1.5, as recommended, among: A (chosen); B, the tight 1.2 of the field label and the legend (rejected). Measured with Playwright, Inter loaded, in Chromium 159 and WebKit 27.2 at 2x, the same in both: with a first line \"gặp ộ ỵ gjpq\" and a second \"Ỗ Ể Ẫ Ấ Ở\", 1.5 leaves 2 px (14 px) and 2.5 px (16 px) clear between the lines, 1.2 overlaps their ink by 2.2 / 2.3 px (the marks touch the descenders) and 1.0 by 5 / 5.5 px; labels do not clip. With WCAG 1.4.12 text spacing (line height 1.5, letter spacing 0.12 em, word spacing 0.16 em) the box stays centred on the first line at 1.5, where at 1.2 it ended 2.1 / 2.4 px above that line's centre (nothing lost, but misaligned). B would have made rows 4.2 / 4.4 px shorter (16.8 / 19.6 px against 21 / 24 px); the row height against WCAG 2.5.8 is step 15. Set aside: the prototype's 1.0 (the Button label's compact line height; marks collide). No token change.",
+      "tokens": [
+        "checkbox-group.option-label.typography.*"
+      ]
+    },
+    {
       "id": "label-option-weight",
       "date": "2026-12-09",
       "version": "0.13.2",
@@ -1307,6 +1319,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.13.3",
+      "date": "2026-12-09",
+      "note": "Decision label-option-line-height (#147 step 5, point 5.3), mirrored from the Checkbox: the option labels keep line height 1.5, the legend 1.2. No token change."
+    },
     {
       "version": "0.13.2",
       "date": "2026-12-09",
