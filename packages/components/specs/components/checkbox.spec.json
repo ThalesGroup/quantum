@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.12.1",
+  "version": "0.13.0",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -93,6 +93,10 @@
         {
           "value": "medium",
           "description": "Default."
+        },
+        {
+          "value": "large",
+          "description": "Large forms, next to large fields and Buttons: a sign-in form, a search page."
         }
       ]
     },
@@ -701,6 +705,17 @@
       }
     },
     {
+      "id": "large-description",
+      "name": "Large, with description",
+      "description": "Next to large fields and a large Button, as in a sign-in form.",
+      "props": {
+        "size": "large",
+        "label": "Remember me",
+        "checked": true,
+        "description": "On this device, for 30 days"
+      }
+    },
+    {
       "id": "medium-required-error",
       "name": "Medium, required and error",
       "description": "A required consent left unchecked; the message says what to do.",
@@ -768,6 +783,27 @@
     "radio-group"
   ],
   "decisions": [
+    {
+      "id": "large-size",
+      "date": "2026-12-09",
+      "version": "0.13.0",
+      "area": "size",
+      "status": "active",
+      "text": "Three sizes: small, a 16 px box (size.2) with a 14 px label; medium, a 20 px box (size.3) with a 16 px label, the default; and large, a 24 px box (size.4) with the large field's text: label 16 px (body.size.md), description 14 px (form.description.font-size.large), message 16 px (form.message.font-size.large), corners 4 px (corner-radius.xs, the Shape foundation's rule components for controls at large) and the mark's 1.2 px stroke, as at every size. The box takes the Text field's icon size at each size (16, 20, 24 px) and the text the Forms family's sizes per control size (forms-text-sizes), as the Text field and the Select, which have the same three sizes. A Checkbox takes the size of the fields and Buttons around it: large next to large ones (a sign-in form, a search page). The 24 px box is taller than the label's 19.2 px line: centred on the first line (box-first-line-web), it overhangs it by 2.4 px above and below. The Figma prototype draws the small only. The medium's description (14 px, an override of the family's 12 px) is asked in point 6.1. The Radio group and the Switch keep two sizes until their own refinements (#132).",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 2, point 2b, added at the Driver's request before point 6.1: \"pourquoi tu n'as pas introduit de size large ... Dans un form large, on aurait un text input large, un bouton large, quid des checkboxes, radio buttons\"), B as recommended, among: A, keep two sizes, a large form taking the medium, whose text is already the large field's (rejected); B, a large size (chosen). Step 2 had set a large box aside in one line without asking it. Measured with Playwright, Inter loaded, in Chromium 159 and WebKit 27.2 at 2x, the same in both and in both modes, in a sign-in form with large Text fields and a large Button (44 px high): box 24 px, corners 4 px, label 16 px on a 19.2 px line, description 14 px, the box centred on the first line (0.01 px off); in a group with today's 4 px gap the large boxes stand 1.6 px apart (3.6 px at medium), a 25.6 px pitch, the gap being point 8.1. Set aside: a 32 px box (size.5, no sibling control of that size), an 18 px label (the Forms family's large label is 16 px). No semantic token added: size.4 and the family's large sizes exist. Bootstrap's .check-lg (1.5rem) maps the large.",
+      "tokens": [
+        "checkbox.control.size.*",
+        "checkbox.control.border-radius.*",
+        "checkbox.label.typography.*",
+        "checkbox.mark.typography.*",
+        "checkbox.description.typography.*",
+        "checkbox.message.typography.*",
+        "checkbox.asterisk.margin-inline-start.*"
+      ],
+      "supersedes": [
+        "two-sizes-figma-small"
+      ]
+    },
     {
       "id": "box-first-line-web",
       "date": "2026-12-09",
@@ -871,7 +907,7 @@
       "date": "2026-12-09",
       "version": "0.9.0",
       "area": "size",
-      "status": "active",
+      "status": "superseded",
       "text": "Two sizes stay: small, a 16 px box (size.2) with a 14 px label, and medium, a 20 px box (size.3) with a 16 px label, the default. They are the steps of the sibling form controls: the Radio group's circle (16 / 20 px), the Switch's track (20 / 24 px high), and the text of the Text field's label and of the Button (14 / 16 px, decisions label-help-text-sizes and box-height-button of the Text field). A Checkbox takes the size of the fields and Buttons around it: small next to small ones, medium next to medium and large ones, whose label is 16 px too. The Figma prototype draws a single size, a 16 px box in a 20 px frame with a 14 px label and a 12 px helper text: the repository's small. Its 20 px frame is the drawing's slot around the box, not a box size. The sizes decision (2026-10-03) is unchanged; this one records why it holds.",
       "rationale": "Every sibling form control has the same small and medium steps, and the Forms family sets the text per control size (forms-text-sizes), so a single size, or the Figma prototype read as the medium (whose label is 16 px), would leave a small field without a checkbox of its size. No token changes. Measured in the preview at both sizes, light and dark, levels 0 to 3: box 16 / 20 px, row 21 / 24 px. The row height is decided with the label text (step 5), the target size (WCAG 2.5.8) in step 15, the default in step 20; the Figma prototype's label sits 10 px from its drawn box against 8 px here, asked in step 8. Decided in #147 step 2.",
       "tokens": [
@@ -1072,6 +1108,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.13.0",
+      "date": "2026-12-09",
+      "note": "Decision large-size (#147 step 2, point 2b), superseding two-sizes-figma-small: a large size, a 24 px box (size.4), 4 px corners, the large field's text (label 16, description 14, message 16 px); new tokens checkbox.control.size.large, control.border-radius.large, label, mark, description and message typography.large, asterisk.margin-inline-start.large."
+    },
     {
       "version": "0.12.1",
       "date": "2026-12-09",

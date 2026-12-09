@@ -83,6 +83,31 @@
   --_message-letter-spacing: var(--checkbox-message-typography-small-letter-spacing);
 }
 
+.ds-checkbox[data-size="large"] {
+  --_control-size: var(--checkbox-control-size-large);
+  --_control-radius: var(--checkbox-control-border-radius-large);
+  --_label-font-family: var(--checkbox-label-typography-large-font-family);
+  --_label-font-size: var(--checkbox-label-typography-large-font-size);
+  --_label-font-weight: var(--checkbox-label-typography-large-font-weight);
+  --_label-line-height: var(--checkbox-label-typography-large-line-height);
+  --_label-letter-spacing: var(--checkbox-label-typography-large-letter-spacing);
+  --_mark-font-family: var(--checkbox-mark-typography-large-font-family);
+  --_mark-font-size: var(--checkbox-mark-typography-large-font-size);
+  --_mark-font-weight: var(--checkbox-mark-typography-large-font-weight);
+  --_mark-line-height: var(--checkbox-mark-typography-large-line-height);
+  --_mark-letter-spacing: var(--checkbox-mark-typography-large-letter-spacing);
+  --_description-font-family: var(--checkbox-description-typography-large-font-family);
+  --_description-font-size: var(--checkbox-description-typography-large-font-size);
+  --_description-font-weight: var(--checkbox-description-typography-large-font-weight);
+  --_description-line-height: var(--checkbox-description-typography-large-line-height);
+  --_description-letter-spacing: var(--checkbox-description-typography-large-letter-spacing);
+  --_message-font-family: var(--checkbox-message-typography-large-font-family);
+  --_message-font-size: var(--checkbox-message-typography-large-font-size);
+  --_message-font-weight: var(--checkbox-message-typography-large-font-weight);
+  --_message-line-height: var(--checkbox-message-typography-large-line-height);
+  --_message-letter-spacing: var(--checkbox-message-typography-large-letter-spacing);
+}
+
 /* ---- Parts --------------------------------------------------------------- */
 
 .ds-checkbox__control {

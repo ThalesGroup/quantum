@@ -637,6 +637,11 @@ export default {
       tokens: { '--bs-check-size': 'checkbox.control.size.small', '--bs-check-border-radius': 'checkbox.control.border-radius.small' },
     },
     {
+      id: 'check-lg', section: 'Checkbox', component: 'checkbox', title: '.check-lg (large)', tier: 'component',
+      selector: '.check-lg',
+      tokens: { '--bs-check-size': 'checkbox.control.size.large', '--bs-check-border-radius': 'checkbox.control.border-radius.large' },
+    },
+    {
       id: 'check-error', section: 'Checkbox', component: 'checkbox', title: 'Error (.is-invalid)', tier: 'component',
       selector: '.check.is-invalid',
       tokens: { '--bs-check-border-color': 'checkbox.control.border-color.error', '--bs-check-bg': 'checkbox.control.background.error' },
@@ -991,8 +996,8 @@ export default {
       options: { size: { small: null, medium: '' } },
       parts: { item: '.breadcrumb-item', link: '.breadcrumb-link', separator: '.breadcrumb-divider' },
     },
-    { component: 'checkbox', bootstrap: 'Checks', base: 'input.check', options: { size: { small: '.check-sm', medium: '' } }, states: { checked: ':checked', indeterminate: ':indeterminate', error: '.is-invalid', disabled: ':disabled' } },
-    { component: 'checkbox-group', bootstrap: 'Checks', base: 'fieldset.form-group of input.check', options: { orientation: { vertical: '', horizontal: null }, size: { small: '.check-sm', medium: '' } } },
+    { component: 'checkbox', bootstrap: 'Checks', base: 'input.check', options: { size: { small: '.check-sm', medium: '', large: '.check-lg' } }, states: { checked: ':checked', indeterminate: ':indeterminate', error: '.is-invalid', disabled: ':disabled' } },
+    { component: 'checkbox-group', bootstrap: 'Checks', base: 'fieldset.form-group of input.check', options: { orientation: { vertical: '', horizontal: null }, size: { small: '.check-sm', medium: '', large: '.check-lg' } } },
     { component: 'radio-group', bootstrap: 'Radios', base: 'fieldset.form-group of input.radio', options: { orientation: { vertical: '', horizontal: null }, size: { small: '.radio-sm', medium: '' } }, states: { checked: ':checked', error: '.is-invalid', disabled: ':disabled' } },
     { component: 'switch', bootstrap: 'Switch', base: '.switch', options: { size: { small: '.switch-sm', medium: '' } }, states: { checked: ':has(input:checked)', disabled: ':has(input:disabled)' } },
     { component: 'slider', bootstrap: 'Range', base: '.form-range > .form-range-input', options: { size: { small: null, medium: '' } }, states: { disabled: ':disabled' } },

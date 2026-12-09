@@ -69,7 +69,8 @@ test('a slot a blueprint does not draw has no Penpot token, unless a drawn token
   // Step 31: the required mark of the Select (5 tokens) and of the Checkbox and the groups (4 each) adds 17.
   // Step 32: the focus width in a severity (control.outline-width.focus-visible-<severity>) of the four fields adds 12.
   // #147 step 4: the mark's stroke of the Checkbox and the Checkbox group (control.mark-width) adds 2.
-  assert.equal(names.size, 1429);
+  // #147 point 2b: the large size of the Checkbox (size, radius, four typographies: 6) and the Checkbox group (size, radius, six typographies: 8) adds 14.
+  assert.equal(names.size, 1443);
 });
 
 test('penpotTokens gives a number as text where Penpot\'s plugin API takes only text', () => {

@@ -655,6 +655,13 @@ Selection controls (root), on root; Sass `$root-tokens`.
 | `--bs-check-size` | `checkbox.control.size.small` | `1rem` |  |
 | `--bs-check-border-radius` | `checkbox.control.border-radius.small` | `0.125rem` |  |
 
+.check-lg (large), on `.check-lg`; Sass: written after the @use.
+
+| Bootstrap | ← Quantum | Light / dark | Why |
+| --- | --- | --- | --- |
+| `--bs-check-size` | `checkbox.control.size.large` | `1.5rem` |  |
+| `--bs-check-border-radius` | `checkbox.control.border-radius.large` | `0.25rem` |  |
+
 Error (.is-invalid), on `.check.is-invalid`; Sass: written after the @use.
 
 | Bootstrap | ← Quantum | Light / dark | Why |
@@ -968,8 +975,8 @@ Error (:user-invalid), on `[data-bs-validate] .radio:user-invalid`; Sass: writte
 | Accordion (`accordion`) | Accordion (`.accordion`) | size: small = `.accordion-sm`, medium = default; states: expanded = `[open]`; parts: item = `.accordion-item (<details>)`, trigger = `.accordion-header (<summary>)`, indicator = `.accordion-icon`, panel = `.accordion-body` |
 | Avatar (`avatar`) | Avatar (`.avatar`) | size: small = `.avatar-xs`, medium = `.avatar-sm`, large = default; shape: circle = default, square = none; parts: image = `.avatar-img`, initials = `text inside .avatar`; Bootstrap only: `.avatar-lg`, `.avatar-xl`, `.avatar-status`, `.avatar-stack` |
 | Breadcrumb (`breadcrumb`) | Breadcrumb (`.breadcrumb`) | size: small = none, medium = default; parts: item = `.breadcrumb-item`, link = `.breadcrumb-link`, separator = `.breadcrumb-divider` |
-| Checkbox (`checkbox`) | Checks (`input.check`) | size: small = `.check-sm`, medium = default; states: checked = `:checked`, indeterminate = `:indeterminate`, error = `.is-invalid`, disabled = `:disabled` |
-| Checkbox group (`checkbox-group`) | Checks (`fieldset.form-group of input.check`) | orientation: vertical = default, horizontal = none; size: small = `.check-sm`, medium = default |
+| Checkbox (`checkbox`) | Checks (`input.check`) | size: small = `.check-sm`, medium = default, large = `.check-lg`; states: checked = `:checked`, indeterminate = `:indeterminate`, error = `.is-invalid`, disabled = `:disabled` |
+| Checkbox group (`checkbox-group`) | Checks (`fieldset.form-group of input.check`) | orientation: vertical = default, horizontal = none; size: small = `.check-sm`, medium = default, large = `.check-lg` |
 | Radio group (`radio-group`) | Radios (`fieldset.form-group of input.radio`) | orientation: vertical = default, horizontal = none; size: small = `.radio-sm`, medium = default; states: checked = `:checked`, error = `.is-invalid`, disabled = `:disabled` |
 | Switch (`switch`) | Switch (`.switch`) | size: small = `.switch-sm`, medium = default; states: checked = `:has(input:checked)`, disabled = `:has(input:disabled)` |
 | Slider (`slider`) | Range (`.form-range > .form-range-input`) | size: small = none, medium = default; states: disabled = `:disabled` |

@@ -34,12 +34,15 @@ sub-heading named after it (Web, iOS, Android, Desktop); everything else holds e
 | --- | --- |
 | Small | Dense lists, tables and filter panels, with a 14 px label. |
 | Medium | Forms and settings, the default, with a 16 px label. |
+| Large | Large forms, a sign-in or a search page, with a 24 px box and the large field's text. |
 
 The box, its corner radius, the label, the description and the message scale together. The exact values
 are tokens (Tokens tab). Never mix sizes within one list.
 
 Take the size of the fields and Buttons around the checkbox: small next to small ones, medium next to
-medium and large ones, whose label is the same 16 px. The Radio group and the Switch have the same two sizes.
+medium ones, large next to large ones. The box grows with the field's icons (16, 20 and 24 px) and
+the text follows the field's label, help and message at each size. The Radio group and the Switch
+have two sizes, small and medium, until their own refinement.
 
 ## Label and description
 

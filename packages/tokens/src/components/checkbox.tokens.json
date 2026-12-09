@@ -11,12 +11,14 @@
       "size": {
         "$type": "dimension",
         "small": { "$value": "{size.2}" },
-        "medium": { "$value": "{size.3}" }
+        "medium": { "$value": "{size.3}" },
+        "large": { "$value": "{size.4}" }
       },
       "border-radius": {
         "$type": "dimension",
         "small": { "$value": "{corner-radius.2xs}" },
-        "medium": { "$value": "{corner-radius.xs}" }
+        "medium": { "$value": "{corner-radius.xs}" },
+        "large": { "$value": "{corner-radius.xs}" }
       },
       "border-width": { "$type": "dimension", "$value": "{stroke-width.md}" },
       "mark-width": { "$type": "dimension", "$value": "{stroke-width.md}", "$description": "The stroke of the mark, the check and the indeterminate bar alike, at every size: the box border's width (stroke-width.md, 1.2 px), a light mark close to the Figma prototype's glyphs (decision mark-one-stroke)." },
@@ -73,9 +75,10 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Label text: the option's own size per control size (body.size.sm, md: 14 and 16 px), as the Checkbox group's option labels, the Radio group's and the Switch's; not the field labels' form.label.font-size (Forms rule anatomy: options are choices, not names; decision label-option-size). Regular, the tight line height (1.2, decision label-option-line-height-tight; a product whose labels stack marks on capitals, as Vietnamese, may set it back to font.line-height.normal) and the normal letter spacing.",
+        "$description": "Label text: the option's own size per control size (body.size.sm, md, md: 14, 16 and 16 px; large takes the large field's label size, 16 px, decision large-size), as the Checkbox group's option labels, the Radio group's and the Switch's; not the field labels' form.label.font-size (Forms rule anatomy: options are choices, not names; decision label-option-size). Regular, the tight line height (1.2, decision label-option-line-height-tight; a product whose labels stack marks on capitals, as Vietnamese, may set it back to font.line-height.normal) and the normal letter spacing.",
         "small": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.sm}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } },
-        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.md}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } }
+        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.md}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } },
+        "large": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.md}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } }
       }
     },
     "description": {
@@ -86,9 +89,10 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Description text per control size: small takes the Forms family's size (form.description.font-size.small, 12 px); medium keeps body.size.sm (14 px), an override of the family's 12 px until the Checkbox's own refinement (decision form-family-aliases).",
+        "$description": "Description text per control size: small takes the Forms family's size (form.description.font-size.small, 12 px); medium keeps body.size.sm (14 px), an override of the family's 12 px until the Checkbox's own refinement (decision form-family-aliases, #147 point 6.1); large takes the family's size (form.description.font-size.large, 14 px, decision large-size).",
         "small": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.description.font-size.small}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.normal}", "letterSpacing": "{font.letter-spacing.normal}" } },
-        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.sm}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.normal}", "letterSpacing": "{font.letter-spacing.normal}" } }
+        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.sm}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.normal}", "letterSpacing": "{font.letter-spacing.normal}" } },
+        "large": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.description.font-size.large}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.normal}", "letterSpacing": "{font.letter-spacing.normal}" } }
       }
     },
     "message": {
@@ -99,9 +103,10 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Message text: the Forms family's message sizes per control size (form.message.font-size: body.size.sm, md), larger than the description, so the message that says what to fix reads as easily as the control; medium weight, the normal line height and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
+        "$description": "Message text: the Forms family's message sizes per control size (form.message.font-size: body.size.sm, md, md), larger than the description, so the message that says what to fix reads as easily as the control; medium weight, the normal line height and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
         "small": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.message.font-size.small}", "fontWeight": "{body.weight.medium}", "lineHeight": "{font.line-height.normal}", "letterSpacing": "{font.letter-spacing.normal}" } },
-        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.message.font-size.medium}", "fontWeight": "{body.weight.medium}", "lineHeight": "{font.line-height.normal}", "letterSpacing": "{font.letter-spacing.normal}" } }
+        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.message.font-size.medium}", "fontWeight": "{body.weight.medium}", "lineHeight": "{font.line-height.normal}", "letterSpacing": "{font.letter-spacing.normal}" } },
+        "large": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.message.font-size.large}", "fontWeight": "{body.weight.medium}", "lineHeight": "{font.line-height.normal}", "letterSpacing": "{font.letter-spacing.normal}" } }
       }
     },
     "severity-icon": {
@@ -179,6 +184,15 @@
             "lineHeight": "{font.line-height.tight}",
             "letterSpacing": "{font.letter-spacing.normal}"
           }
+        },
+        "large": {
+          "$value": {
+            "fontFamily": "{body.family}",
+            "fontSize": "{body.size.md}",
+            "fontWeight": "{body.weight.regular}",
+            "lineHeight": "{font.line-height.tight}",
+            "letterSpacing": "{font.letter-spacing.normal}"
+          }
         }
       }
     },
@@ -201,6 +215,9 @@
           "$value": "{space.2}"
         },
         "medium": {
+          "$value": "{space.4}"
+        },
+        "large": {
           "$value": "{space.4}"
         }
       }

@@ -29,8 +29,9 @@ sub-heading named after it (Web, iOS, Android, Desktop); everything else holds e
 
 ## Orientation and sizes
 
-Orientation and sizes are the Radio group's: vertical by default, horizontal for two or three
-short options; small (16 px boxes) or medium (20 px boxes, the default). So is the spacing: the
+Orientation is the Radio group's: vertical by default, horizontal for two or three short options.
+The sizes are the Checkbox's: small (16 px boxes), medium (20 px boxes, the default) or large
+(24 px boxes, next to large fields; the Radio group has no large yet). The spacing is the Radio group's: the
 description right under the legend, 6 px between the legend (or its description), the options and
 the message, and 4 px between options in a column
 ([Forms: spacing](/foundations/forms#spacing)).

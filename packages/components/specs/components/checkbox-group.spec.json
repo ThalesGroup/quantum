@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.14.1",
+  "version": "0.15.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -175,6 +175,10 @@
         {
           "value": "medium",
           "description": "Default."
+        },
+        {
+          "value": "large",
+          "description": "Large forms, next to large fields and Buttons: a sign-in form, a search page."
         }
       ]
     },
@@ -879,6 +883,32 @@
       }
     },
     {
+      "id": "vertical-large",
+      "name": "Vertical, large",
+      "description": "Next to large fields and a large Button, as in a sign-up form.",
+      "props": {
+        "orientation": "vertical",
+        "size": "large",
+        "label": "Notifications",
+        "name": "notifications",
+        "options": [
+          {
+            "label": "Email",
+            "value": "email",
+            "checked": true
+          },
+          {
+            "label": "Text message",
+            "value": "sms"
+          },
+          {
+            "label": "Phone call",
+            "value": "phone"
+          }
+        ]
+      }
+    },
+    {
       "id": "vertical-medium-description",
       "name": "Vertical, medium, with description and a disabled option",
       "props": {
@@ -1017,6 +1047,29 @@
   ],
   "decisions": [
     {
+      "id": "large-size",
+      "date": "2026-12-09",
+      "version": "0.15.0",
+      "area": "size",
+      "status": "active",
+      "text": "Three sizes, the Checkbox's (decision large-size, mirrored): small, 16 px boxes (size.2) with 14 px option labels; medium, 20 px boxes (size.3) with 16 px option labels, the default; and large, 24 px boxes (size.4), 4 px corners, with the large field's text: legend 16 px (form.label.font-size.large), its description 14 px (form.description.font-size.large), option labels 16 px (body.size.md), option descriptions 14 px (body.size.sm), message 16 px (form.message.font-size.large). The group takes the size of the fields and Buttons around it, large next to large ones. With today's 4 px gap the large boxes stand 1.6 px apart, the gap between options being point 8.1. The Radio group keeps two sizes until its own refinement (#132).",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 2, point 2b, added at the Driver's request before point 6.1: \"pourquoi tu n'as pas introduit de size large ... Dans un form large, on aurait un text input large, un bouton large, quid des checkboxes, radio buttons\"), B as recommended, among: A, keep two sizes, a large form taking the medium, whose text is already the large field's (rejected); B, a large size (chosen). Step 2 had set a large box aside in one line without asking it. Measured with Playwright, Inter loaded, in Chromium 159 and WebKit 27.2 at 2x, the same in both and in both modes, in a sign-in form with large Text fields and a large Button (44 px high): box 24 px, corners 4 px, label 16 px on a 19.2 px line, description 14 px, the box centred on the first line (0.01 px off); in a group with today's 4 px gap the large boxes stand 1.6 px apart (3.6 px at medium), a 25.6 px pitch, the gap being point 8.1. Set aside: a 32 px box (size.5, no sibling control of that size), an 18 px label (the Forms family's large label is 16 px). No semantic token added: size.4 and the family's large sizes exist. Bootstrap's .check-lg (1.5rem) maps the large. The group mirrors the Checkbox (group-mirrors-checkbox).",
+      "tokens": [
+        "checkbox-group.control.size.*",
+        "checkbox-group.control.border-radius.*",
+        "checkbox-group.legend.typography.*",
+        "checkbox-group.description.typography.*",
+        "checkbox-group.option-label.typography.*",
+        "checkbox-group.option-description.typography.*",
+        "checkbox-group.mark.typography.*",
+        "checkbox-group.message.typography.*",
+        "checkbox-group.asterisk.margin-inline-start.*"
+      ],
+      "supersedes": [
+        "two-sizes-figma-small"
+      ]
+    },
+    {
       "id": "box-first-line-web",
       "date": "2026-12-09",
       "version": "0.14.1",
@@ -1118,7 +1171,7 @@
       "date": "2026-12-09",
       "version": "0.11.0",
       "area": "size",
-      "status": "active",
+      "status": "superseded",
       "text": "Two sizes stay, the Checkbox's (decision two-sizes-figma-small, mirrored): small, 16 px boxes (size.2) with 14 px option labels, and medium, 20 px boxes (size.3) with 16 px option labels, the default. The group takes the size of the fields and Buttons around it, as the Checkbox. The Figma prototype has no Checkbox group set; its checkbox set is the small. The sizes decision (2026-10-03) is unchanged; this one records why it holds.",
       "rationale": "The group mirrors the Checkbox (group-mirrors-checkbox), so the Checkbox's answer holds for its options; the Radio group, its sibling, has the same two steps. No token changes. Decided in #147 step 2.",
       "tokens": [
@@ -1355,6 +1408,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.15.0",
+      "date": "2026-12-09",
+      "note": "Decision large-size (#147 step 2, point 2b), mirrored from the Checkbox, superseding two-sizes-figma-small: a large size, 24 px boxes, 4 px corners, the large field's text (legend 16, description 14, option labels 16, option descriptions 14, message 16 px); new tokens for each per-size token at large."
+    },
     {
       "version": "0.14.1",
       "date": "2026-12-09",

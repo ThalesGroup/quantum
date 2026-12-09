@@ -30,7 +30,7 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Legend text: the Forms family's label sizes per control size (form.label.font-size: body.size.sm, md), medium weight, the tight line height of single lines and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
+        "$description": "Legend text: the Forms family's label sizes per control size (form.label.font-size: body.size.sm, md, md), medium weight, the tight line height of single lines and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
         "small": {
           "$value": {
             "fontFamily": "{body.family}",
@@ -44,6 +44,15 @@
           "$value": {
             "fontFamily": "{body.family}",
             "fontSize": "{form.label.font-size.medium}",
+            "fontWeight": "{body.weight.medium}",
+            "lineHeight": "{font.line-height.tight}",
+            "letterSpacing": "{font.letter-spacing.normal}"
+          }
+        },
+        "large": {
+          "$value": {
+            "fontFamily": "{body.family}",
+            "fontSize": "{form.label.font-size.large}",
             "fontWeight": "{body.weight.medium}",
             "lineHeight": "{font.line-height.tight}",
             "letterSpacing": "{font.letter-spacing.normal}"
@@ -63,7 +72,7 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Description text: the Forms family's description sizes per control size, smaller than the label (form.description.font-size: body.size.xs, xs), regular weight, the normal line height and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
+        "$description": "Description text: the Forms family's description sizes per control size, smaller than the label (form.description.font-size: body.size.xs, xs, sm), regular weight, the normal line height and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
         "small": {
           "$value": {
             "fontFamily": "{body.family}",
@@ -81,6 +90,15 @@
             "lineHeight": "{font.line-height.normal}",
             "letterSpacing": "{font.letter-spacing.normal}"
           }
+        },
+        "large": {
+          "$value": {
+            "fontFamily": "{body.family}",
+            "fontSize": "{form.description.font-size.large}",
+            "fontWeight": "{body.weight.regular}",
+            "lineHeight": "{font.line-height.normal}",
+            "letterSpacing": "{font.letter-spacing.normal}"
+          }
         }
       }
     },
@@ -93,7 +111,7 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Message text: the Forms family's message sizes per control size, the label's (form.message.font-size: body.size.sm, md), larger than the description, so the message that says what to fix reads as easily as the field; medium weight, the normal line height and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
+        "$description": "Message text: the Forms family's message sizes per control size, the label's (form.message.font-size: body.size.sm, md, md), larger than the description, so the message that says what to fix reads as easily as the field; medium weight, the normal line height and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
         "small": {
           "$value": {
             "fontFamily": "{body.family}",
@@ -107,6 +125,15 @@
           "$value": {
             "fontFamily": "{body.family}",
             "fontSize": "{form.message.font-size.medium}",
+            "fontWeight": "{body.weight.medium}",
+            "lineHeight": "{font.line-height.normal}",
+            "letterSpacing": "{font.letter-spacing.normal}"
+          }
+        },
+        "large": {
+          "$value": {
+            "fontFamily": "{body.family}",
+            "fontSize": "{form.message.font-size.large}",
             "fontWeight": "{body.weight.medium}",
             "lineHeight": "{font.line-height.normal}",
             "letterSpacing": "{font.letter-spacing.normal}"
@@ -135,6 +162,9 @@
         },
         "medium": {
           "$value": "{size.3}"
+        },
+        "large": {
+          "$value": "{size.4}"
         }
       },
       "border-radius": {
@@ -143,6 +173,9 @@
           "$value": "{corner-radius.2xs}"
         },
         "medium": {
+          "$value": "{corner-radius.xs}"
+        },
+        "large": {
           "$value": "{corner-radius.xs}"
         }
       },
@@ -265,6 +298,15 @@
             "lineHeight": "{font.line-height.tight}",
             "letterSpacing": "{font.letter-spacing.normal}"
           }
+        },
+        "large": {
+          "$value": {
+            "fontFamily": "{body.family}",
+            "fontSize": "{body.size.md}",
+            "fontWeight": "{body.weight.regular}",
+            "lineHeight": "{font.line-height.tight}",
+            "letterSpacing": "{font.letter-spacing.normal}"
+          }
         }
       }
     },
@@ -290,6 +332,15 @@
           }
         },
         "medium": {
+          "$value": {
+            "fontFamily": "{body.family}",
+            "fontSize": "{body.size.sm}",
+            "fontWeight": "{body.weight.regular}",
+            "lineHeight": "{font.line-height.normal}",
+            "letterSpacing": "{font.letter-spacing.normal}"
+          }
+        },
+        "large": {
           "$value": {
             "fontFamily": "{body.family}",
             "fontSize": "{body.size.sm}",
@@ -375,6 +426,15 @@
             "lineHeight": "{font.line-height.tight}",
             "letterSpacing": "{font.letter-spacing.normal}"
           }
+        },
+        "large": {
+          "$value": {
+            "fontFamily": "{body.family}",
+            "fontSize": "{form.label.font-size.large}",
+            "fontWeight": "{body.weight.regular}",
+            "lineHeight": "{font.line-height.tight}",
+            "letterSpacing": "{font.letter-spacing.normal}"
+          }
         }
       }
     },
@@ -397,6 +457,9 @@
           "$value": "{space.2}"
         },
         "medium": {
+          "$value": "{space.4}"
+        },
+        "large": {
           "$value": "{space.4}"
         }
       }
