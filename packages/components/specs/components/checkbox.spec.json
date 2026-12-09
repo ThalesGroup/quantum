@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.11.1",
+  "version": "0.11.2",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -769,6 +769,18 @@
   ],
   "decisions": [
     {
+      "id": "label-option-weight",
+      "date": "2026-12-09",
+      "version": "0.11.2",
+      "area": "typography",
+      "status": "active",
+      "text": "The label stays regular (body.weight.regular, 400) at both sizes, as the Checkbox group's option labels, the Radio group's option labels and the Switch's label: the box's label names an option, and the Forms rule anatomy keeps option labels in their own style, medium being the weight of a field's name (its label, a group's legend). The Typography rule control gives medium to labels inside a control (the Button), which a box's label, beside its control, is not. The Figma prototype sets the label at medium (500), the weight it gives nearly all its text: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 5, point 5.2): A, keep regular, as recommended, among: A (chosen); B, medium (body.weight.medium), as the Figma prototype (rejected: in a group the legend and its options would share size and weight, the line height alone telling them apart, and the Checkbox would part from the Radio group and the Switch until their own refinements). Contrast is unchanged either way (WCAG 1.4.3 depends on the colors). No token change.",
+      "tokens": [
+        "checkbox.label.typography.*"
+      ]
+    },
+    {
       "id": "label-option-size",
       "date": "2026-12-09",
       "version": "0.11.1",
@@ -1011,6 +1023,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.11.2",
+      "date": "2026-12-09",
+      "note": "Decision label-option-weight (#147 step 5, point 5.2): the label stays regular (400), as the other choice labels; the Figma prototype's 500 recorded as a departure. No token change."
+    },
     {
       "version": "0.11.1",
       "date": "2026-12-09",

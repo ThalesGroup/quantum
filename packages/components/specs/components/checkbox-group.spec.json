@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.13.1",
+  "version": "0.13.2",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1017,6 +1017,19 @@
   ],
   "decisions": [
     {
+      "id": "label-option-weight",
+      "date": "2026-12-09",
+      "version": "0.13.2",
+      "area": "typography",
+      "status": "active",
+      "text": "The option labels stay regular (body.weight.regular, 400), as the Checkbox's label (label-option-weight there), while the legend, a field's name, stays medium: at the same size, the weight keeps the legend above its options. The Figma prototype sets its labels at medium (500): a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 5, point 5.2): A, keep regular, as recommended, among: A (chosen); B, medium (body.weight.medium), as the Figma prototype (rejected: in a group the legend and its options would share size and weight, the line height alone telling them apart, and the Checkbox would part from the Radio group and the Switch until their own refinements). Contrast is unchanged either way (WCAG 1.4.3 depends on the colors). No token change.",
+      "tokens": [
+        "checkbox-group.option-label.typography.*",
+        "checkbox-group.legend.typography.*"
+      ]
+    },
+    {
       "id": "label-option-size",
       "date": "2026-12-09",
       "version": "0.13.1",
@@ -1294,6 +1307,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.13.2",
+      "date": "2026-12-09",
+      "note": "Decision label-option-weight (#147 step 5, point 5.2), mirrored from the Checkbox: the option labels stay regular (400), the legend medium. No token change."
+    },
     {
       "version": "0.13.1",
       "date": "2026-12-09",
