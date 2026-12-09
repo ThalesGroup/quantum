@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -769,6 +769,18 @@
   ],
   "decisions": [
     {
+      "id": "radius-controls-rule",
+      "date": "2026-12-09",
+      "version": "0.10.0",
+      "area": "dimension",
+      "status": "active",
+      "text": "The box keeps the corner radius of the controls of its size, the Shape foundation's rule (components): 2 px at small (corner-radius.2xs) and 4 px at medium (corner-radius.xs), the radius of the Text field (decision radius-button of the Text field) and of the Button at the same size, in every state, on every platform. The Figma prototype draws its box, the small (decision two-sizes-figma-small), with 1 px corners (the value of corner-radius.3xs, unbound in the export): a departure recorded here, nothing is reported back. The sizes decision (2026-10-03) is unchanged; this one records why it holds.",
+      "rationale": "A checkbox next to a field or a Button of its size has the same corners, and the rule needs no exception and no token change. Set aside: the prototype's 1 px (with the 1.2 px border drawn inside, the inner corner is square; no component uses corner-radius.3xs). Also asked: 2 px at both sizes (Material 3's 2 dp container shape, Fluent 2 web's borderRadiusSmall on 16 and 20 px boxes) and 4 px at both sizes (Windows' ControlCornerRadius for standard controls, CheckBox listed), each an exception to the Shape rule. Measured in the preview, light and dark, levels 0 to 3: 2 px on the 16 px box (12.5 %), 4 px on the 20 px box (20 %). The focus ring follows the box's radius (step 14). Decided in #147 step 3.",
+      "tokens": [
+        "checkbox.control.border-radius.*"
+      ]
+    },
+    {
       "id": "two-sizes-figma-small",
       "date": "2026-12-09",
       "version": "0.9.0",
@@ -974,6 +986,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.10.0",
+      "date": "2026-12-09",
+      "note": "Decision radius-controls-rule (#147 step 3): the box keeps 2 px corners at small and 4 px at medium, the Shape foundation's rule for controls; the Figma prototype's 1 px is a recorded departure. No token value changes."
+    },
     {
       "version": "0.9.0",
       "date": "2026-12-09",

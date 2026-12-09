@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1017,6 +1017,18 @@
   ],
   "decisions": [
     {
+      "id": "radius-controls-rule",
+      "date": "2026-12-09",
+      "version": "0.12.0",
+      "area": "dimension",
+      "status": "active",
+      "text": "The option boxes keep the Checkbox's corner radius (decision radius-controls-rule, mirrored): 2 px at small (corner-radius.2xs) and 4 px at medium (corner-radius.xs), the Shape foundation's rule for controls. The Figma prototype's 1 px corners are a departure recorded on the Checkbox. The sizes decision (2026-10-03) is unchanged; this one records why it holds.",
+      "rationale": "The group mirrors the Checkbox (group-mirrors-checkbox), so the Checkbox's answer holds for its options. No token changes. Decided in #147 step 3.",
+      "tokens": [
+        "checkbox-group.control.border-radius.*"
+      ]
+    },
+    {
       "id": "two-sizes-figma-small",
       "date": "2026-12-09",
       "version": "0.11.0",
@@ -1258,6 +1270,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.12.0",
+      "date": "2026-12-09",
+      "note": "Decision radius-controls-rule (#147 step 3), mirrored from the Checkbox: 2 px corners at small, 4 px at medium. No token value changes."
+    },
     {
       "version": "0.11.0",
       "date": "2026-12-09",
