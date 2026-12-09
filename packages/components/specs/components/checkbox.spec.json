@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -784,6 +784,21 @@
   ],
   "decisions": [
     {
+      "id": "description-family-size",
+      "date": "2026-12-09",
+      "version": "0.14.0",
+      "area": "typography",
+      "status": "active",
+      "text": "The description takes the Forms family's description sizes per control size (form.description.font-size.*): 12 px at small and medium, 14 px at large, the help of the fields of the same size, under a 14, 16 and 16 px label. The Checkbox no longer overrides the family's 12 px at medium (14 px, body.size.sm, since form-family-aliases): at every size a Checkbox shares its label, help and message sizes with the fields beside it. The Checkbox group's option descriptions follow (mirrored). Regular weight, line height and letter spacing are points 6.2 to 6.4.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 6, point 6.1, #132 \"whether the Checkbox keeps its 14 px medium description\"), B as recommended, among: A, keep 12 / 14 / 14 px, the option's own size one step under the label (rejected); B, the Forms family's 12 / 12 / 14 px (chosen). First asked on two sizes, with A recommended (the medium's 14 px was then the large field's help); re-asked after point 2b added the large size, which took that role. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2, the same in both and in both modes: at medium the description is 12 px on an 18 px line under the 16 px label (was 14 px on 21 px), the medium Text field's help; at large 14 px on 21 px, the large Text field's; a three-line Vietnamese help in a 16 rem column stays three lines (54 px at medium, was 63). Set aside: the Checkbox at one size and its options at another (the group mirrors the Checkbox), 14 px at small (a help as large as the label), 12 px at large (under the large field's help). The Figma prototype's helper is 12 px, its small. The Radio group's option descriptions and the Switch's description keep 14 px at medium until their refinements (#132). Colors unchanged: the description reads 12.09:1 in light mode and 6.65:1 in dark mode at the lowest surface level, as measured for this pull request.",
+      "tokens": [
+        "checkbox.description.typography.*"
+      ],
+      "refs": [
+        "wcag:1.4.3"
+      ]
+    },
+    {
       "id": "large-size",
       "date": "2026-12-09",
       "version": "0.13.0",
@@ -1108,6 +1123,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.14.0",
+      "date": "2026-12-09",
+      "note": "Decision description-family-size (#147 step 6, point 6.1): the description takes form.description.font-size.* at every size, 12 / 12 / 14 px; medium was 14 px (body.size.sm), the override of form-family-aliases. Renders 2 px smaller at medium."
+    },
     {
       "version": "0.13.0",
       "date": "2026-12-09",

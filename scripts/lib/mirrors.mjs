@@ -97,10 +97,10 @@ export const MIRRORS = [
     ],
     // The legend and the gaps between options place what a lone Checkbox lacks.
     own: ['legend.*', 'container.gap.*'],
-    // The group's description is the Forms family's 12 px at medium, where the Checkbox's is 14 px
-    // (an override the refinement's step 6 decides); the mark follows the line height of what it ends,
-    // the legend's 1.2 in a group, the label's 1.5 on a Checkbox.
-    differs: ['description.typography.medium', 'mark.typography.*'],
+    // The mark follows what it ends: the legend in a group (form.label.font-size), the label on a Checkbox
+    // (body.size). (The description, which differed at medium until #147 point 6.1, takes the Forms family's
+    // sizes in both, decision description-family-size.)
+    differs: ['mark.typography.*'],
   },
 ];
 
