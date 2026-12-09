@@ -210,7 +210,17 @@
   letter-spacing: var(--_description-letter-spacing);
 }
 
+@property --_message-line {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 .ds-number-field__message {
+  /* The message's line as drawn, a user's line height (WCAG 1.4.12) included: 1lh resolved here, on the message,
+     through a registered length, so the severity icon (its own line height being its size) is centred on the
+     message's first line (Forms decision forms-text-line-height-tight). */
+  --_message-line: 1lh;
   overflow-wrap: anywhere; /* a word longer than the line breaks at large text sizes (decision long-text-wraps) */
   margin: 0;
   color: var(--_message-color);
@@ -328,7 +338,7 @@
 /* In the message the icon is centred on the first line. */
 .ds-number-field__severity-icon[data-place="message"] {
   --_severity-icon-size: var(--number-field-severity-icon-size-message);
-  block-size: calc(var(--_message-font-size) * var(--_message-line-height));
+  block-size: var(--_message-line); /* the message's first line as drawn (see the message) */
 }
 
 /* ---- States -------------------------------------------------------------- */

@@ -223,10 +223,11 @@ test('the fields draw the message and the severity icon of the severity property
 });
 
 test('the fields center the message\'s icon on its first line: a frame as tall as the line, computed from message.typography', () => {
-  // Small 14 px x 1.5 = 21, medium and large 16 px x 1.5 = 24: the web's calc(font-size * line-height).
+  // Small 14 px x 1.2 = 16.8, medium and large 16 px x 1.2 = 19.2 (Forms forms-text-line-height-tight, #147 step 6b): the
+  // line as the tokens draw it, the web reading the line as drawn (1lh on the message).
   for (const id of ['text-field', 'number-field', 'textarea']) {
     const plan = figmaComponent(loaded, specOf(id), BLUEPRINTS[id]);
-    for (const [size, height] of [['small', 21], ['medium', 24], ['large', 24]]) {
+    for (const [size, height] of [['small', 16.8], ['medium', 19.2], ['large', 19.2]]) {
       const root = plan.variants.find((v) => v.name.startsWith(`Size=${size}, Severity icon=message, Severity=error,`) && v.name.endsWith('State=default')).root;
       const line = findNode(root.children.find((c) => c.name === 'message'), 'severity-icon-line');
       assert.equal(line.height, height, `${id} ${size}`);

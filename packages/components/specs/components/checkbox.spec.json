@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.14.3",
+  "version": "0.15.0",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -784,6 +784,25 @@
   ],
   "decisions": [
     {
+      "id": "help-message-line-height-tight",
+      "date": "2026-12-09",
+      "version": "0.15.0",
+      "area": "typography",
+      "status": "active",
+      "text": "Forms decision forms-text-line-height-tight (#147 step 6b): the description and the message take the tight line height, 1.2 (font.line-height.tight), the label's, instead of the normal 1.5; sizes, weights and letter spacing unchanged. The severity icon at the start of the message is centred on the message's first line as drawn: the message resolves 1lh into a registered length that the icon reads, so a user's line height (WCAG 1.4.12) moves it with the text. Known limit, as the Forms rule anatomy says: Vietnamese capitals with stacked marks on a wrapped line touch the line above; a product whose texts need it sets the line height back to font.line-height.normal. Supersedes description-line-height-normal (6.3).",
+      "rationale": "Decided by the team on 2026-12-09 for every form control at once (#147 step 6b, points 6b.1 and 6b.2): see the Forms decision forms-text-line-height-tight for the options, the measurements in Chromium 159 and WebKit 27.2 and what was set aside. No raw or semantic token changes.",
+      "tokens": [
+        "checkbox.description.typography.*",
+        "checkbox.message.typography.*"
+      ],
+      "refs": [
+        "wcag:1.4.12"
+      ],
+      "supersedes": [
+        "description-line-height-normal"
+      ]
+    },
+    {
       "id": "description-letter-spacing",
       "date": "2026-12-09",
       "version": "0.14.3",
@@ -800,7 +819,7 @@
       "date": "2026-12-09",
       "version": "0.14.2",
       "area": "typography",
-      "status": "active",
+      "status": "superseded",
       "text": "The description keeps the normal line height (font.line-height.normal, 1.5) at every size, 18 / 18 / 21 px lines, as every description and message of the system (the Text field's, the Forms family's): a help wraps more often than a label, which takes the tight 1.2 (label-option-line-height-tight). The Figma prototype sets its helper on 1.0: a departure recorded here, nothing is reported back.",
       "rationale": "Decided by the team on 2026-12-09 (#147 step 6, point 6.3), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2, 4x captures of a Vietnamese line of descenders (\"gặp ộ ỵ gjpq ự ợ\") above a line of stacked capitals (\"Ỗ Ể Ẫ Ấ Ở Ữ\"): the clear space between the ink of the two lines is +1.00 / +0.75 px at 12 px and +1.25 / +1.25 px at 14 px on 1.5; on 1.2 the ink overlaps by 2.75 to 3 px; on 1.0 by 5 to 5.75 px. A wrapped Vietnamese help in a 16 rem column stays three lines at every size, an English one two. Set aside: 1.2 (font.line-height.tight, the label's since label-option-line-height-tight) and 1.0 (font.line-height.compact, the Figma prototype's, whose helper is never wrapped): the ink of wrapped lines overlaps. No token change.",
       "tokens": [
@@ -1159,6 +1178,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.15.0",
+      "date": "2026-12-09",
+      "note": "Decision help-message-line-height-tight (#147 step 6b, Forms forms-text-line-height-tight): the description and the message on line height 1.2 (was 1.5). The severity icon in the message is centred on the line as drawn (1lh)."
+    },
     {
       "version": "0.14.3",
       "date": "2026-12-09",

@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "switch",
   "name": "Switch",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "status": "draft",
   "role": "switch",
   "summary": "Turns a setting on or off, with immediate effect.",
@@ -520,6 +520,21 @@
   ],
   "decisions": [
     {
+      "id": "help-message-line-height-tight",
+      "date": "2026-12-09",
+      "version": "0.2.0",
+      "area": "typography",
+      "status": "active",
+      "text": "Forms decision forms-text-line-height-tight (#147 step 6b): the description take the tight line height, 1.2 (font.line-height.tight), the label's, instead of the normal 1.5; sizes, weights and letter spacing unchanged. Known limit, as the Forms rule anatomy says: Vietnamese capitals with stacked marks on a wrapped line touch the line above; a product whose texts need it sets the line height back to font.line-height.normal.",
+      "rationale": "Decided by the team on 2026-12-09 for every form control at once (#147 step 6b, points 6b.1 and 6b.2): see the Forms decision forms-text-line-height-tight for the options, the measurements in Chromium 159 and WebKit 27.2 and what was set aside. No raw or semantic token changes.",
+      "tokens": [
+        "switch.description.typography.*"
+      ],
+      "refs": [
+        "wcag:1.4.12"
+      ]
+    },
+    {
       "id": "outlined-off-filled-on",
       "date": "2026-10-03",
       "version": "0.1.0",
@@ -567,6 +582,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-09",
+      "note": "Decision help-message-line-height-tight (#147 step 6b, Forms forms-text-line-height-tight): the description on line height 1.2 (was 1.5)."
+    },
     {
       "version": "0.1.2",
       "date": "2026-11-26",

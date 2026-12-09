@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -991,6 +991,23 @@
   ],
   "decisions": [
     {
+      "id": "help-message-line-height-tight",
+      "date": "2026-12-09",
+      "version": "0.9.0",
+      "area": "typography",
+      "status": "active",
+      "text": "Forms decision forms-text-line-height-tight (#147 step 6b): the group's description and the message (the option descriptions too) take the tight line height, 1.2 (font.line-height.tight), the label's, instead of the normal 1.5; sizes, weights and letter spacing unchanged. The severity icon at the start of the message is centred on the message's first line as drawn: the message resolves 1lh into a registered length that the icon reads, so a user's line height (WCAG 1.4.12) moves it with the text. Known limit, as the Forms rule anatomy says: Vietnamese capitals with stacked marks on a wrapped line touch the line above; a product whose texts need it sets the line height back to font.line-height.normal.",
+      "rationale": "Decided by the team on 2026-12-09 for every form control at once (#147 step 6b, points 6b.1 and 6b.2): see the Forms decision forms-text-line-height-tight for the options, the measurements in Chromium 159 and WebKit 27.2 and what was set aside. No raw or semantic token changes.",
+      "tokens": [
+        "radio-group.description.typography.*",
+        "radio-group.option-description.typography.*",
+        "radio-group.message.typography.*"
+      ],
+      "refs": [
+        "wcag:1.4.12"
+      ]
+    },
+    {
       "id": "mark-part",
       "date": "2026-11-27",
       "version": "0.8.0",
@@ -1183,6 +1200,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.9.0",
+      "date": "2026-12-09",
+      "note": "Decision help-message-line-height-tight (#147 step 6b, Forms forms-text-line-height-tight): the group's description and the message (the option descriptions too) on line height 1.2 (was 1.5). The severity icon in the message is centred on the line as drawn (1lh)."
+    },
     {
       "version": "0.8.0",
       "date": "2026-11-27",

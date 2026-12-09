@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "forms",
   "name": "Forms",
-  "version": "0.64.1",
+  "version": "0.65.0",
   "status": "draft",
   "summary": "What a form control is, and how every form control is labelled, described, marked as required and validated, and how a form reports its errors, on every platform.",
   "description": "A form control is a component through which people enter or choose a value the product keeps, whether or not it sits in a form that is submitted. Each control is specified on its own page; this foundation says which components are form controls and holds what they share, so that a field behaves the same way next to its neighbours and on every platform: its anatomy (label, description, message), how a required field is marked, which severities exist and how they render, how messages are written, when a value is checked, how errors are announced and summarised, how fields are spaced and how the keyboard moves through a form; and the tokens every form control starts from, the Forms family (form.*).",
@@ -102,7 +102,7 @@
     {
       "id": "anatomy",
       "name": "Anatomy of a field",
-      "text": "A field stacks a visible label, the control, an optional description (format, example, constraint) and, when it shows a severity, a message saying what is wrong and how to fix it, what to check or what was confirmed. The message sits under the description, for every severity: the help and the message are both visible, and the control's aria-describedby lists the description, then the message. A group of checkboxes or radios takes the same parts around its options, with a legend as its label and the message after the options. The message is never in place of the description, the description is not moved above the control, and no line is reserved for the message (the form's spacing reserves none, rule spacing). Every form control that can show a severity has a message part, after its description (the Checkbox's under its description, aligned with its label); the validator refuses a control with a severity and no message part. Every form control sets its name, help and message at one size per control size, the field family's: the label (or a group's legend) form.label.font-size.<size>, body.size.sm, md, md for small, medium and large (14, 16 and 16 px), medium weight, the tight line height; the description form.description.font-size.<size>, body.size.xs, xs, sm (12, 12, 14 px), regular; the message form.message.font-size.<size>, body.size.sm, md, md, medium weight, larger than the description so the fix reads as easily as the field. A control with two sizes takes the small and medium steps. Options and their labels keep their own styles: they are choices, not names. A default, which each control's own refinement may revisit (forms-text-sizes); the sizes are tokens of the Forms family (rule token-family)."
+      "text": "A field stacks a visible label, the control, an optional description (format, example, constraint) and, when it shows a severity, a message saying what is wrong and how to fix it, what to check or what was confirmed. The message sits under the description, for every severity: the help and the message are both visible, and the control's aria-describedby lists the description, then the message. A group of checkboxes or radios takes the same parts around its options, with a legend as its label and the message after the options. The message is never in place of the description, the description is not moved above the control, and no line is reserved for the message (the form's spacing reserves none, rule spacing). Every form control that can show a severity has a message part, after its description (the Checkbox's under its description, aligned with its label); the validator refuses a control with a severity and no message part. Every form control sets its name, help and message at one size per control size, the field family's: the label (or a group's legend) form.label.font-size.<size>, body.size.sm, md, md for small, medium and large (14, 16 and 16 px), medium weight, the tight line height; the description form.description.font-size.<size>, body.size.xs, xs, sm (12, 12, 14 px), regular; the message form.message.font-size.<size>, body.size.sm, md, md, medium weight, larger than the description so the fix reads as easily as the field. The three take the tight line height, 1.2 (font.line-height.tight), so a field's name, help and message read as one block; Latin text keeps its wrapped lines apart, and a product whose help or messages wrap in a script with stacked marks on capitals (Vietnamese) sets their line height back to font.line-height.normal (forms-text-line-height-tight). A control with two sizes takes the small and medium steps. Options and their labels keep their own styles: they are choices, not names. A default, which each control's own refinement may revisit (forms-text-sizes); the sizes are tokens of the Forms family (rule token-family)."
     },
     {
       "id": "label",
@@ -2092,6 +2092,26 @@
   ],
   "decisions": [
     {
+      "id": "forms-text-line-height-tight",
+      "date": "2026-12-09",
+      "version": "0.65.0",
+      "area": "typography",
+      "status": "active",
+      "text": "Every form control sets its name, help and message on the tight line height, 1.2 (font.line-height.tight): the label or legend as before, and now the description (and an option's description) and the message, which were on 1.5. Sizes and weights stay forms-text-sizes': the label or legend body.size.sm, md, md (small, medium, large), medium weight; the description body.size.xs, xs, sm, regular; the message body.size.sm, md, md, medium weight. Applied at once to the Text field, Textarea, Number field, Search field, Select, Checkbox, Checkbox group, Radio group and the Switch's description. The severity icon at the start of the message stays centred on the message's first line as drawn, a user's line height included. Known limit: Vietnamese capitals with stacked marks on a wrapped line touch the line above; a product whose texts need it sets the description's and the message's line height back to font.line-height.normal.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 6b; point 6b.1, B as recommended, among A, keep 1.5, and B, 1.2; point 6b.2, A as recommended, every form control now, among A and B, the Text field, the Checkbox and the Checkbox group now and the others in their refinements, #132). The Driver's words: \"on se dit qu'il faudrait probablement une line-height de 1.2 au lieu de 1.5 pour les descriptions de tous les form controls, mais aussi pour les messages\". Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2, 4x captures: between two wrapped lines, Latin descenders over French accented capitals (\"gjpqy, page\" over \"École Été hdlk\") keep +0.5 to +2.25 px clear at 1.2 (+4.5 to +6.25 at 1.5); Vietnamese descenders over capitals with stacked marks (\"gặp ộ ỵ gjpq ự ợ\" over \"Ỗ Ể Ẫ Ấ Ở Ữ\") overlap their ink by 2.75 to 3.75 px at 1.2 (+0.75 to +1.25 clear at 1.5), the limit the Checkbox label accepted in label-option-line-height-tight. Between parts at 1.2, the description and the message stay 3.4 to 4.8 px apart (8 to 8.75 before). Heights saved with a description and a message on two lines each: Text field 15.6 / 16.9 / 18 px (small, medium, large), Checkbox 15.6 / 21.7 / 27.1 px; a form of the nine controls, medium, 1410.7 → 1279.6 px. The severity icon in the message is centred on its first line from the line as drawn: the message resolves 1lh into a registered length (--_message-line), read by the icon, whose own line height is its size; with WCAG 1.4.12 text spacing forced, nothing is clipped and the icon stays centred (it was 2.41 px high with a box computed from the token). WCAG 1.4.12 does not set the authored line height (Understanding 1.4.12: \"Content is not required to use these text spacing values\"); 1.4.8, which asks for a mechanism, is AAA and not targeted. Set aside: 1.0, the Figma prototype's (wrapped Latin lines overlap 1.5 to 1.75 px); a value between 1.2 and 1.5 (no token: a semantic addition); 1.2 on one of the two parts only. No raw or semantic token changes: each control's description, option description and message alias font.line-height.tight. The group's legend and its description touching (no gap between them) is a finding measured here, decided apart (6b.3).",
+      "supersedes": [
+        "forms-text-sizes"
+      ],
+      "tokens": [
+        "font.line-height.tight",
+        "font.line-height.normal"
+      ],
+      "refs": [
+        "wcag:1.4.12",
+        "wcag:1.4.8"
+      ]
+    },
+    {
       "id": "forms-label-multiline",
       "date": "2026-11-27",
       "version": "0.64.0",
@@ -2164,7 +2184,7 @@
       "date": "2026-11-27",
       "version": "0.60.0",
       "area": "typography",
-      "status": "active",
+      "status": "superseded",
       "text": "Every form control takes the field family's text sizes per control size, stated once in the rule anatomy: the label or legend body.size.sm, md, md (small, medium, large), medium weight, the tight line height; the description body.size.xs, xs, sm, regular weight, the normal line height; the message body.size.sm, md, md, medium weight, the normal line height. The Select takes all three steps; the Checkbox group and the Radio group, which have a small and a medium size, take the first two (before, every one of these parts was 14 px at every size). Option labels and option descriptions keep their own styles. The Select's 6 px part gap, the other half of the recommendation, was already decided with the form's spacing (forms-part-gaps, step 10 point 5). A default: each control's own refinement may revisit it.",
       "rationale": "Decided by the team on 2026-11-26 (#105 step 2b, point b4): A, every control, a Forms rule, as recommended, among: A (chosen); B, the Select only, the groups waiting for their own refinement (rejected: a Radio group's 14 px legend next to 16 px labels); C, today, every name, help and message at 14 px. The team's words: \"We choose A but we'll probably refine them properly when we'll tackle the Select, Checkbox Group, etc. form controls.\" Hence a default each control's refinement may revisit. The sizes are the Text field's, decided in #103 (the label at the value's size, the description at the helper size, the message at the label's size). Token paths per size: a change of the component tokens at 0.x, a minor bump.",
       "tokens": [
@@ -3183,6 +3203,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.65.0",
+      "date": "2026-12-09",
+      "note": "Decision forms-text-line-height-tight (#147 step 6b), superseding forms-text-sizes: the description and the message of every form control take the tight line height, 1.2, the label's; rule anatomy says it. The severity icon in the message is centred on the line as drawn (1lh). No family token changes."
+    },
     {
       "version": "0.64.1",
       "date": "2026-12-09",
