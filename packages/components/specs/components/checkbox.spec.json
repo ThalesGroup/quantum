@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.11.3",
+  "version": "0.11.4",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -769,6 +769,18 @@
   ],
   "decisions": [
     {
+      "id": "label-option-letter-spacing",
+      "date": "2026-12-09",
+      "version": "0.11.4",
+      "area": "typography",
+      "status": "active",
+      "text": "The label keeps the normal letter spacing, 0 (font.letter-spacing.normal), at both sizes, as the Checkbox group's option labels, the Radio group's option labels, the Switch's label, the field label and the legend: the Typography rule scales keeps letter spacing normal everywhere except the Button label, whose tight steps go with its medium weight and compact line height, and the box's label is regular running text at 1.5 (label-option-weight, label-option-line-height). The Figma prototype tracks the label at -0.28 px (-2 % of 14 px, the value of font.letter-spacing.tight.sm), as all its text: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 5, point 5.4), asked as a proposal, Yes / No: Yes. Set aside: the Button label's tight steps on the box's label (-0.28 px at small, as the prototype, -0.48 px at medium; -2 % of 16 px, -0.32 px, has no token and would be an addition): the Button's tracking without its weight or line height, a second exception to the Typography rule scales, and a box's label apart from the Radio group, the Switch and the legend. Measured in Chromium, regular, on one line: \"Accept the terms and conditions\" 214.85 px at 14 px (206.17 px at -0.28) and 245.54 px at 16 px (230.66 px at -0.48). WCAG 1.4.12 text spacing overrides letter spacing whatever the token; the box's layout does not depend on it. No token change.",
+      "tokens": [
+        "checkbox.label.typography.*"
+      ]
+    },
+    {
       "id": "label-option-line-height",
       "date": "2026-12-09",
       "version": "0.11.3",
@@ -1035,6 +1047,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.11.4",
+      "date": "2026-12-09",
+      "note": "Decision label-option-letter-spacing (#147 step 5, point 5.4): the label keeps letter spacing 0, as the other choice labels; the Figma prototype's -0.28 px recorded as a departure. No token change."
+    },
     {
       "version": "0.11.3",
       "date": "2026-12-09",
