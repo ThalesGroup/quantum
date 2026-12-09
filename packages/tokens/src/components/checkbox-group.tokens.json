@@ -150,6 +150,11 @@
         "$type": "dimension",
         "$value": "{stroke-width.md}"
       },
+      "mark-width": {
+        "$type": "dimension",
+        "$value": "{stroke-width.md}",
+        "$description": "The stroke of the check at every size, the Checkbox's (checkbox.control.mark-width): the box border's width (stroke-width.md, 1.2 px; decision mark-one-stroke)."
+      },
       "background": {
         "$type": "color",
         "default": {

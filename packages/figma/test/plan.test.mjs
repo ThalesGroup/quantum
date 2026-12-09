@@ -151,7 +151,8 @@ test('a slot a blueprint does not draw has no variable, unless a drawn token ali
   // Step 30: the severity icon of the Select (11 variables) and of the Checkbox and the groups (5 each) adds 26.
   // Step 31: the required mark of the Select (17 variables) and of the Checkbox and the groups (12 each) adds 53; the asterisk is not drawn.
   // Step 32: the focus width in a severity (control.outline-width.focus-visible-<severity>) of the four fields adds 12.
-  assert.equal(plan.variables.variables.length, 1979);
+  // #147 step 4: the mark's stroke of the Checkbox and the Checkbox group (control.mark-width) adds 2.
+  assert.equal(plan.variables.variables.length, 1981);
 });
 
 test('the Text field draws its outline flush, a severity at its own width at rest and at the focus width, its token for two states, when focused', () => {

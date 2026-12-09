@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1017,6 +1017,18 @@
   ],
   "decisions": [
     {
+      "id": "mark-one-stroke",
+      "date": "2026-12-09",
+      "version": "0.13.0",
+      "area": "dimension",
+      "status": "active",
+      "text": "The option boxes draw the Checkbox's check with its one stroke at every size (decision mark-one-stroke, mirrored): 1.2 px, checkbox-group.control.mark-width aliasing stroke-width.md, the box border's width; the check's geometry stays a fraction of the box. The Figma prototype's glyph is a departure recorded on the Checkbox.",
+      "rationale": "The group mirrors the Checkbox (group-mirrors-checkbox), so the Checkbox's answer holds for its options; the new token is compared by the mirror check. The group has no indeterminate state. Decided in #147 step 4.",
+      "tokens": [
+        "checkbox-group.control.mark-width"
+      ]
+    },
+    {
       "id": "radius-controls-rule",
       "date": "2026-12-09",
       "version": "0.12.0",
@@ -1270,6 +1282,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.13.0",
+      "date": "2026-12-09",
+      "note": "Decision mark-one-stroke (#147 step 4), mirrored from the Checkbox: the check takes one 1.2 px stroke at every size, the new checkbox-group.control.mark-width (stroke-width.md), instead of 0.12 of the box."
+    },
     {
       "version": "0.12.0",
       "date": "2026-12-09",

@@ -108,7 +108,8 @@
 }
 
 /* The mark: a check (two borders rotated) when checked, a bar when indeterminate. Drawn in currentColor
-   from the control's color token; its geometry is a fraction of the control size, never a literal length. */
+   from the control's color token; its geometry is a fraction of the control size, never a literal length, and its
+   stroke is control.mark-width at every size, the check and the bar alike (decision mark-one-stroke). */
 .ds-checkbox__control::after {
   content: "";
   display: block;
@@ -117,7 +118,7 @@
   block-size: calc(var(--_control-size) * 0.55);
   margin-block-end: calc(var(--_control-size) * 0.12);
   border: solid currentColor;
-  border-width: 0 calc(var(--_control-size) * 0.12) calc(var(--_control-size) * 0.12) 0;
+  border-width: 0 var(--checkbox-control-mark-width) var(--checkbox-control-mark-width) 0;
   transform: rotate(45deg);
   opacity: 0;
 }
@@ -255,7 +256,7 @@
   inline-size: calc(var(--_control-size) * 0.5);
   block-size: 0;
   margin: 0;
-  border-width: 0 0 calc(var(--_control-size) * 0.12) 0;
+  border-width: 0 0 var(--checkbox-control-mark-width) 0;
   transform: none;
   opacity: 1;
 }

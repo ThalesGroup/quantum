@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -769,6 +769,18 @@
   ],
   "decisions": [
     {
+      "id": "mark-one-stroke",
+      "date": "2026-12-09",
+      "version": "0.11.0",
+      "area": "dimension",
+      "status": "active",
+      "text": "The mark is drawn with one stroke at every size, the check and the indeterminate bar alike: 1.2 px (checkbox.control.mark-width aliasing stroke-width.md, the box border's own width), on every platform. Its geometry stays a fraction of the box (the check's legs 0.3 and 0.55 of the size, rotated 45 degrees; the bar half the box), drawn by the component, script-free and without a font, in the mark's color token. Before, the stroke was 0.12 of the box (1.92 px small, 2.40 px medium). The Figma prototype draws Material Symbols glyphs (done, remove; its 20 px variant at 0.8 in the 16 px box: a check of 9.01 x 6.62 px and a bar 0.87 px thick): a departure in the drawing, recorded here, nothing is reported back; the weight is now close to the prototype's.",
+      "rationale": "A light mark, the weight of the box's border and close to the prototype, chosen by the team over the measured trade-off. On the web a border is snapped to whole device pixels: 1.2 px renders 1 px at 1x and at 2x, at both sizes (crisp, the bar at the mark's full color). The check's diagonal legs are anti-aliased: in Chromium at 1x, 30 % (small) and 48 % (medium) of its drawn pixels reach 3:1 against the fill (55 % and 65 % at 2x). WCAG 1.4.11 is met, the mark's color being unchanged (5.72:1 light, 13.05:1 dark at the lowest, the colors are step 10); the Understanding document's advice to avoid particularly thin lines (not normative) was weighed. In forced colors the mark's borders take the system color with the box's, both stay (Chromium, forced colors emulated). Also asked: keep 0.12 of the box (renders 1 px small, 2 px medium at 1x); one stroke of 2.4 px (stroke-width.lg, 2 px rendered everywhere); the icon font's check and remove glyphs (the Iconography foundation's font: hidden until the font loads, and in forced colors its text backplate hid the box's border). Set aside: an optically equal stroke per size (no whole-pixel pair but 4 / 5 px), the prototype's 0.87 px, a filled square for the mixed state. Platforms read: Material 3 draws a path with a 2 dp stroke for the check and the indeterminate line (Compose Checkbox.kt); Fluent 2 and WinUI use icon glyphs; Apple's Toggles page gives a checkmark and a dash, no geometry. Decided in #147 step 4.",
+      "tokens": [
+        "checkbox.control.mark-width"
+      ]
+    },
+    {
       "id": "radius-controls-rule",
       "date": "2026-12-09",
       "version": "0.10.0",
@@ -986,6 +998,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.11.0",
+      "date": "2026-12-09",
+      "note": "Decision mark-one-stroke (#147 step 4): the check and the indeterminate bar take one 1.2 px stroke at every size, the new checkbox.control.mark-width (stroke-width.md), instead of 0.12 of the box (1.92 / 2.40 px). The Figma blueprint binds the mark's stroke to it."
+    },
     {
       "version": "0.10.0",
       "date": "2026-12-09",

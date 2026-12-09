@@ -10,10 +10,10 @@
  * centers it on the label, the same position while the label holds one line.
  *
  * The box is a frame without auto layout, sized by control.size; its mark is drawn from the
- * control size as the CSS draws it: the check (two borders 0.12 x size wide, rotated 45 degrees)
- * as a vector path through the center lines of those borders, the indeterminate bar (0.5 x size
- * wide) as a horizontal vector, both stroked in control.color, centered, in the states that show
- * them. The description is a boolean property (off, as in the template).
+ * control size as the CSS draws it: the check (two borders, rotated 45 degrees) as a vector path
+ * through the center lines of those borders, the indeterminate bar (0.5 x size wide) as a horizontal
+ * vector, both stroked control.mark-width wide in control.color (decision mark-one-stroke), centered,
+ * in the states that show them. The description is a boolean property (off, as in the template).
  *
  * With a severity, the message follows the two rows container.gap below them (the web's grid row gap plus
  * the message's margin), in a `message-row` that starts with an empty `control-column`, so it aligns with
@@ -29,8 +29,9 @@
 
 import { messageNode, withMark, SEVERITY_ICON_AXES, ASTERISK, MARKED_FIELDS } from './text-field.mjs';
 
-/** Center lines of the CSS check, in a 24 x 24 box the size of the control. */
-const CHECK = 'M 5.806 11.663 L 9.879 15.736 L 18.194 7.42';
+/** Center lines of the CSS check, in a 24 x 24 box the size of the control, for the medium box (20 px) and its
+ *  1.2 px stroke (control.mark-width, the same at every size: the small's center lines differ by under 0.1 px). */
+const CHECK = 'M 5.297 12.172 L 9.879 16.754 L 18.703 7.93';
 /** Center line of the CSS indeterminate bar. */
 const BAR = 'M 6 12 L 18 12';
 
@@ -40,8 +41,8 @@ const mark = (name, path, state) => ({
   when: (v) => v.state === state,
   path,
   absolute: { x: 'center', y: 'center' },
-  derive: { size: ['control.size', 1], strokeWeight: ['control.size', 0.12] },
-  bind: { stroke: 'control.color' },
+  derive: { size: ['control.size', 1] },
+  bind: { stroke: 'control.color', strokeWeight: 'control.mark-width' },
 });
 
 /** The box: a fixed square with its border, background and radius, the focus ring outside it. */
