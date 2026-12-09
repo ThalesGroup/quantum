@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.15.2",
+  "version": "0.15.3",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -784,6 +784,15 @@
   ],
   "decisions": [
     {
+      "id": "box-label-gap",
+      "date": "2026-12-09",
+      "version": "0.15.3",
+      "area": "layout",
+      "status": "active",
+      "text": "The label stays 8 px (space.8, checkbox.container.column-gap) from the drawn box at every size, the gap of every choice control. The Figma prototype's label stands 10 px from its drawn 16 px box (8 px from a 20 px slot): a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 8, point 8.1), asked as A (keep 8 px, recommended) / B (10 px, space.10): A. The Figma prototype spaces every choice control 8 px from a 20 px slot, whatever it draws inside it: its 16 px box is inset 2 px, so its label stands 10 px from the drawn box (its radio 9 px from an 18 px circle, its switch 12 px from its track); the repository reads that rule from the drawn control, the gap of the Radio group, the Switch and the Text field's icon (icon.margin-inline). Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike, 4x captures: 8 px at every size (the label at 24 / 28 / 32 px), 9.0 / 9.25 / 9.25 px from the box's edge to the first letter's ink, unchanged under WCAG 1.4.12 text spacing; the focus ring (2.4 px, 4 px off the box) ends 1.6 px before the label by the tokens, 2.75 to 3.25 px of ink, step 14's question. Set aside: the slot rule per size (10 / 8 / 8 px), a gap growing with the box (8 / 10 / 12 px). No token change."
+    },
+    {
       "id": "message-icon-gap-forms",
       "date": "2026-12-09",
       "version": "0.15.2",
@@ -1199,6 +1208,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.15.3",
+      "date": "2026-12-09",
+      "note": "Decision box-label-gap (#147 step 8, point 8.1): the label stays 8 px from the box. No token change."
+    },
     {
       "version": "0.15.2",
       "date": "2026-12-09",
