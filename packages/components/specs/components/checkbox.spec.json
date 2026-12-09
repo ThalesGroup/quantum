@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -784,6 +784,18 @@
   ],
   "decisions": [
     {
+      "id": "description-weight-regular",
+      "date": "2026-12-09",
+      "version": "0.14.1",
+      "area": "typography",
+      "status": "active",
+      "text": "The description stays regular (body.weight.regular, 400) at every size, as every description of the system (Forms rule anatomy; the Text field's label-help-text-sizes) and under the regular label (label-option-weight): smaller and no heavier than the name it explains. The Figma prototype sets its helper at medium (500), as nearly all its text: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 6, point 6.2), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2: the description 400 at every size under the 400 label; the group's description 400 under its 500 legend; a medium Text field's help 400 under its 500 label. Set aside: medium (500, body.weight.medium), the Figma prototype's, the kit's default weight for nearly all its text: the help would weigh more than its regular label. No token change.",
+      "tokens": [
+        "checkbox.description.typography.*"
+      ]
+    },
+    {
       "id": "description-family-size",
       "date": "2026-12-09",
       "version": "0.14.0",
@@ -1123,6 +1135,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.14.1",
+      "date": "2026-12-09",
+      "note": "Decision description-weight-regular (#147 step 6, point 6.2): the description stays regular. No token change."
+    },
     {
       "version": "0.14.0",
       "date": "2026-12-09",

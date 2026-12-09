@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.16.0",
+  "version": "0.16.1",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1047,6 +1047,19 @@
   ],
   "decisions": [
     {
+      "id": "description-weight-regular",
+      "date": "2026-12-09",
+      "version": "0.16.1",
+      "area": "typography",
+      "status": "active",
+      "text": "The option descriptions and the group's own description stay regular (body.weight.regular, 400) at every size, as the Checkbox's description (description-weight-regular there, mirrored) and every description of the system, under regular option labels and the medium legend.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 6, point 6.2), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2: the description 400 at every size under the 400 label; the group's description 400 under its 500 legend; a medium Text field's help 400 under its 500 label. Set aside: medium (500, body.weight.medium), the Figma prototype's, the kit's default weight for nearly all its text: the help would weigh more than its regular label. No token change.",
+      "tokens": [
+        "checkbox-group.option-description.typography.*",
+        "checkbox-group.description.typography.*"
+      ]
+    },
+    {
       "id": "description-family-size",
       "date": "2026-12-09",
       "version": "0.16.0",
@@ -1423,6 +1436,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.16.1",
+      "date": "2026-12-09",
+      "note": "Decision description-weight-regular (#147 step 6, point 6.2), mirrored: descriptions stay regular. No token change."
+    },
     {
       "version": "0.16.0",
       "date": "2026-12-09",
