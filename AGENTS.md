@@ -133,6 +133,8 @@ Claude Code lists them by itself and invokes them by name; another agent reads
   opened ([agents/accessibility.md](agents/accessibility.md)).
 - No raw or semantic token beyond the Figma library and the listed additions
   without asking first ([agents/token-sources.md](agents/token-sources.md)).
+- The repository is the source of truth: nothing is reported back to the Figma prototypes or the
+  Figma library (no issue for the designers); Figma is generated from it ([agents/token-sources.md](agents/token-sources.md)).
 - One development, one branch, one pull request against `main`, Conventional Commits; a human
   reviews and merges. Out-of-scope work becomes an issue in `ThalesGroup/quantum`
   ([agents/git.md](agents/git.md)).

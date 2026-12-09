@@ -26,8 +26,9 @@ request (a step of its own in a step-by-step one), with no issue.
   concerned. A component that mirrors another (`scripts/lib/mirrors.mjs`) gets its label too.
 - **Right-to-left** (`rtl`): RTL layout, icon mirroring, or showing it on the site (`agents/git.md` "Labels").
 - **One label per platform** (`web`, `ios`, `android`, `desktop`), when the set has them and the issue is scoped to it.
-- **Upstream Figma work** (`upstream-figma-ds`, when the set has it): work for the Figma designer (bind a variable, redefine a primitive,
-  backport a decision to the library).
+- **No work for the Figma designers.** The repository is the source of truth: no issue asks the Figma
+  prototype or the Figma library to change (bind a variable, redefine a primitive, backport a
+  decision); the Figma side is generated from the repository (`agents/token-sources.md`).
 - **Quantum NextGen** (`nextgen`): always, on every issue that concerns it (the `nextgen` branch,
   its packages, specs, docs site, guides or skills).
 
@@ -45,8 +46,8 @@ The body stands alone for someone who never saw the chat:
 - **Problem**, measured: values and tokens (`global.bg.subtle.brand.default` → Brand 950 `#…`),
   contrast ratios in every mode against the real surfaces, the WCAG criterion with its link (`agents/accessibility.md`).
 - **Ideas:** the user's proposal first, as stated, then other possibilities with their
-  trade-offs. When the palette lacks a value, give an approximate hint and say a designer must
-  define the real one.
+  trade-offs. When the palette lacks a value, give an approximate hint and say the real one is a
+  raw or semantic addition to decide and ask for in the repository (`agents/token-sources.md`).
 - **Artifacts involved:** paths (spec, tokens, CSS, docs, screens).
 - **Expected:** what closes the issue.
 - **Screenshots** when the problem is visual (skill `review-sheet` for the page and `shot.sh`):

@@ -51,15 +51,16 @@ What needs no step, including values that differ only by export noise.
 - [x] **1. Height.** Reference 20 / 28 / 36 / 44 px, repository 24 / 32 / 40 / 48 px.
   **Decided:** 24 / 28 / 36 / 44 px (`space.24` / …), why in one sentence, decision id.
 - [ ] **2. Padding next to an icon.** Reference …, repository …
-- [ ] **N. Report back** (the closing step: issue, docs, ready for review).
+- [ ] **N. Close** (the closing step: recheck, docs, ready for review).
 
 ## What changes so far
 Per step: decision ids, spec version, tokens (paths, old → new aliases), CSS/template, docs,
 contrast ratios (`agents/workflow.md` step 8), what was measured unchanged.
 
 ## Departures from <reference> so far
-Every point where the decision differs from the reference, with both values.
-(Only when there is a reference to report back to.)
+Every point where the decision differs from the reference, with both values, for the record.
+(Only when there is a reference. Nothing is reported back to Figma: the repository is the
+source of truth and the Figma side is generated from it.)
 
 ## Left unchanged on purpose
 ## How to review
@@ -122,8 +123,8 @@ asking) goes to memory and, when it is a repository rule, to the guide in `agent
 
 ## 4. Close
 
-1. The last step reports back (for a reference such as Figma: an issue listing every departure,
-   skill `component-refinement`).
+1. The last step rechecks the work against its reference and closes (for a component, skill
+   `component-refinement` §4; nothing is reported back to Figma).
 2. Document anything new the work introduced (directories, scripts, rules) in the
    guides of `agents/` and the directory `AGENTS.md` files.
 3. Status line: "Every step is decided". Rebase on `origin/<base>` first (a branch behind its

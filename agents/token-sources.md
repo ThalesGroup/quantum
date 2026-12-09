@@ -13,6 +13,17 @@ read it skip without it. When the work needs it (a comparison with Figma, the or
 and it is missing, ask for it rather than guessing. A new worktree starts without it: copy it
 from the main checkout.
 
+## The repository leads
+
+The repository is the source of truth; Figma follows it. Nothing is reported back to the Figma
+prototypes or to the Figma library: no issue lists departures, variables to bind or values for
+the designers to change, token issues included (since 2026-12-09). A decision taken here
+(a component token, a raw or semantic addition asked first, a dark value) stays here, and the
+Figma side is generated from the repository: the Figma token format and the Figma plugin, which
+draws the components bound to variables recreated from the tokens (`pnpm figma:export`, "Drawing
+a component in Figma" below). The exports in `raw_content/` remain read-only reference material:
+a candidate rendering to compare with, never a target to converge to.
+
 ## Where the tokens come from
 
 The raw and semantic tokens have two origins, kept in separate directories so that the origin
