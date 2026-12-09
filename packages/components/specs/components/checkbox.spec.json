@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.14.1",
+  "version": "0.14.2",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -784,6 +784,18 @@
   ],
   "decisions": [
     {
+      "id": "description-line-height-normal",
+      "date": "2026-12-09",
+      "version": "0.14.2",
+      "area": "typography",
+      "status": "active",
+      "text": "The description keeps the normal line height (font.line-height.normal, 1.5) at every size, 18 / 18 / 21 px lines, as every description and message of the system (the Text field's, the Forms family's): a help wraps more often than a label, which takes the tight 1.2 (label-option-line-height-tight). The Figma prototype sets its helper on 1.0: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 6, point 6.3), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2, 4x captures of a Vietnamese line of descenders (\"gặp ộ ỵ gjpq ự ợ\") above a line of stacked capitals (\"Ỗ Ể Ẫ Ấ Ở Ữ\"): the clear space between the ink of the two lines is +1.00 / +0.75 px at 12 px and +1.25 / +1.25 px at 14 px on 1.5; on 1.2 the ink overlaps by 2.75 to 3 px; on 1.0 by 5 to 5.75 px. A wrapped Vietnamese help in a 16 rem column stays three lines at every size, an English one two. Set aside: 1.2 (font.line-height.tight, the label's since label-option-line-height-tight) and 1.0 (font.line-height.compact, the Figma prototype's, whose helper is never wrapped): the ink of wrapped lines overlaps. No token change.",
+      "tokens": [
+        "checkbox.description.typography.*"
+      ]
+    },
+    {
       "id": "description-weight-regular",
       "date": "2026-12-09",
       "version": "0.14.1",
@@ -1135,6 +1147,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.14.2",
+      "date": "2026-12-09",
+      "note": "Decision description-line-height-normal (#147 step 6, point 6.3): the description keeps line height 1.5. No token change."
+    },
     {
       "version": "0.14.1",
       "date": "2026-12-09",

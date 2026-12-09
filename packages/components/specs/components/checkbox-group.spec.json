@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.16.1",
+  "version": "0.16.2",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1047,6 +1047,19 @@
   ],
   "decisions": [
     {
+      "id": "description-line-height-normal",
+      "date": "2026-12-09",
+      "version": "0.16.2",
+      "area": "typography",
+      "status": "active",
+      "text": "The option descriptions and the group's own description keep the normal line height (font.line-height.normal, 1.5) at every size, as the Checkbox's description (description-line-height-normal there, mirrored) and every description of the system.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 6, point 6.3), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2, 4x captures of a Vietnamese line of descenders (\"gặp ộ ỵ gjpq ự ợ\") above a line of stacked capitals (\"Ỗ Ể Ẫ Ấ Ở Ữ\"): the clear space between the ink of the two lines is +1.00 / +0.75 px at 12 px and +1.25 / +1.25 px at 14 px on 1.5; on 1.2 the ink overlaps by 2.75 to 3 px; on 1.0 by 5 to 5.75 px. A wrapped Vietnamese help in a 16 rem column stays three lines at every size, an English one two. Set aside: 1.2 (font.line-height.tight, the label's since label-option-line-height-tight) and 1.0 (font.line-height.compact, the Figma prototype's, whose helper is never wrapped): the ink of wrapped lines overlaps. No token change.",
+      "tokens": [
+        "checkbox-group.option-description.typography.*",
+        "checkbox-group.description.typography.*"
+      ]
+    },
+    {
       "id": "description-weight-regular",
       "date": "2026-12-09",
       "version": "0.16.1",
@@ -1436,6 +1449,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.16.2",
+      "date": "2026-12-09",
+      "note": "Decision description-line-height-normal (#147 step 6, point 6.3), mirrored: descriptions keep line height 1.5. No token change."
+    },
     {
       "version": "0.16.1",
       "date": "2026-12-09",
