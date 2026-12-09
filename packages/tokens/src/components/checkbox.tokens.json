@@ -73,9 +73,9 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Label text: the option's own size per control size (body.size.sm, md: 14 and 16 px), as the Checkbox group's option labels, the Radio group's and the Switch's; not the field labels' form.label.font-size (Forms rule anatomy: options are choices, not names; decision label-option-size).",
-        "small": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.sm}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.normal}", "letterSpacing": "{font.letter-spacing.normal}" } },
-        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.md}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.normal}", "letterSpacing": "{font.letter-spacing.normal}" } }
+        "$description": "Label text: the option's own size per control size (body.size.sm, md: 14 and 16 px), as the Checkbox group's option labels, the Radio group's and the Switch's; not the field labels' form.label.font-size (Forms rule anatomy: options are choices, not names; decision label-option-size). Regular, the tight line height (1.2, decision label-option-line-height-tight; a product whose labels stack marks on capitals, as Vietnamese, may set it back to font.line-height.normal) and the normal letter spacing.",
+        "small": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.sm}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } },
+        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.md}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } }
       }
     },
     "description": {
@@ -167,7 +167,7 @@
             "fontFamily": "{body.family}",
             "fontSize": "{body.size.sm}",
             "fontWeight": "{body.weight.regular}",
-            "lineHeight": "{font.line-height.normal}",
+            "lineHeight": "{font.line-height.tight}",
             "letterSpacing": "{font.letter-spacing.normal}"
           }
         },
@@ -176,7 +176,7 @@
             "fontFamily": "{body.family}",
             "fontSize": "{body.size.md}",
             "fontWeight": "{body.weight.regular}",
-            "lineHeight": "{font.line-height.normal}",
+            "lineHeight": "{font.line-height.tight}",
             "letterSpacing": "{font.letter-spacing.normal}"
           }
         }

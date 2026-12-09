@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.11.4",
+  "version": "0.12.0",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -769,12 +769,28 @@
   ],
   "decisions": [
     {
+      "id": "label-option-line-height-tight",
+      "date": "2026-12-09",
+      "version": "0.12.0",
+      "area": "typography",
+      "status": "active",
+      "text": "The label takes the tight line height, 1.2 (font.line-height.tight), at both sizes, the line height of the field label and of the group's legend: 16.8 px at small and 19.2 px at medium, a wrapped label 4.2 / 4.8 px tighter per line than at 1.5. The required mark follows the label (forms-mark-style). The box stays centred on the label's first line. The gap between a group's options is not decided here: it stays 4 px (container.gap.vertical, space.4) until point 8.1. Known limit: on a wrapped label, marks stacked on capitals (Vietnamese) touch the line above; a product whose labels need it may set the label's line height back to font.line-height.normal. The Figma prototype sets the label at 1.0 (100 %), the Button label's compact line height: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 5, point 5.3b, reopening 5.3 at the Driver's request: \"1.5 semble beaucoup au final\"). Asked as A, keep 1.5 with options 4 px apart (recommended); B, 1.2 with options 8 px apart, the same pitch; C, 1.2 with options 6 px apart. The team chose the tight line height and left the gap between options to a later point. Their words: \"on choisit l'option avec font.line-height.tight (même si ça peut dans des edge cases en Vietnamien avec majuscule + double accentuation poser quelques soucis, mais un produit avec ça pourra override le line-height spécifiquement)\". Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 at 2x, the same in both: a wrapped label's lines overlap their stacked marks by 2.2 / 2.3 px at 1.2 (2 / 2.5 px clear at 1.5); an English label on three lines measures 50.4 / 57.6 px (63 / 72 px at 1.5); the pitch between options is 20.8 / 23.6 px with today's 4 px gap (25 / 28 px before); a standalone Checkbox's row is 16.8 / 19.6 px (21 / 24 px before), the row height against WCAG 2.5.8 being step 15. With WCAG 1.4.12 text spacing, the box, placed from the line-height token, ends 2.1 / 2.4 px above the first line's centre: nothing is lost, so 1.4.12 is met, and a script-free alignment on 1lh is asked apart (point 5.3c). The Radio group and the Switch keep 1.5 until their own refinements (#132).",
+      "tokens": [
+        "checkbox.label.typography.*",
+        "checkbox.mark.typography.*"
+      ],
+      "supersedes": [
+        "label-option-line-height"
+      ]
+    },
+    {
       "id": "label-option-letter-spacing",
       "date": "2026-12-09",
       "version": "0.11.4",
       "area": "typography",
       "status": "active",
-      "text": "The label keeps the normal letter spacing, 0 (font.letter-spacing.normal), at both sizes, as the Checkbox group's option labels, the Radio group's option labels, the Switch's label, the field label and the legend: the Typography rule scales keeps letter spacing normal everywhere except the Button label, whose tight steps go with its medium weight and compact line height, and the box's label is regular running text at 1.5 (label-option-weight, label-option-line-height). The Figma prototype tracks the label at -0.28 px (-2 % of 14 px, the value of font.letter-spacing.tight.sm), as all its text: a departure recorded here, nothing is reported back.",
+      "text": "The label keeps the normal letter spacing, 0 (font.letter-spacing.normal), at both sizes, as the Checkbox group's option labels, the Radio group's option labels, the Switch's label, the field label and the legend: the Typography rule scales keeps letter spacing normal everywhere except the Button label, whose tight steps go with its medium weight and compact line height, and the box's label is regular text (label-option-weight). The Figma prototype tracks the label at -0.28 px (-2 % of 14 px, the value of font.letter-spacing.tight.sm), as all its text: a departure recorded here, nothing is reported back.",
       "rationale": "Decided by the team on 2026-12-09 (#147 step 5, point 5.4), asked as a proposal, Yes / No: Yes. Set aside: the Button label's tight steps on the box's label (-0.28 px at small, as the prototype, -0.48 px at medium; -2 % of 16 px, -0.32 px, has no token and would be an addition): the Button's tracking without its weight or line height, a second exception to the Typography rule scales, and a box's label apart from the Radio group, the Switch and the legend. Measured in Chromium, regular, on one line: \"Accept the terms and conditions\" 214.85 px at 14 px (206.17 px at -0.28) and 245.54 px at 16 px (230.66 px at -0.48). WCAG 1.4.12 text spacing overrides letter spacing whatever the token; the box's layout does not depend on it. No token change.",
       "tokens": [
         "checkbox.label.typography.*"
@@ -785,7 +801,7 @@
       "date": "2026-12-09",
       "version": "0.11.3",
       "area": "typography",
-      "status": "active",
+      "status": "superseded",
       "text": "The label keeps the running-text line height, 1.5 (font.line-height.normal), at both sizes, as the Checkbox group's option labels, the Radio group's option labels, the Switch's label and the option descriptions: a box's label wraps (a consent sentence, a long option), and 1.5 is the line height whose wrapped lines keep stacked marks apart. The box stays centred on the label's first line. The Figma prototype sets the label at 1.0 (100 %), the Typography foundation's compact line height, the Button label's only: a departure recorded here, nothing is reported back. The field label and the group's legend keep the tight 1.2 of single-line names.",
       "rationale": "Decided by the team on 2026-12-09 (#147 step 5, point 5.3): A, keep 1.5, as recommended, among: A (chosen); B, the tight 1.2 of the field label and the legend (rejected). Measured with Playwright, Inter loaded, in Chromium 159 and WebKit 27.2 at 2x, the same in both: with a first line \"gặp ộ ỵ gjpq\" and a second \"Ỗ Ể Ẫ Ấ Ở\", 1.5 leaves 2 px (14 px) and 2.5 px (16 px) clear between the lines, 1.2 overlaps their ink by 2.2 / 2.3 px (the marks touch the descenders) and 1.0 by 5 / 5.5 px; labels do not clip. With WCAG 1.4.12 text spacing (line height 1.5, letter spacing 0.12 em, word spacing 0.16 em) the box stays centred on the first line at 1.5, where at 1.2 it ended 2.1 / 2.4 px above that line's centre (nothing lost, but misaligned). B would have made rows 4.2 / 4.4 px shorter (16.8 / 19.6 px against 21 / 24 px); the row height against WCAG 2.5.8 is step 15. Set aside: the prototype's 1.0 (the Button label's compact line height; marks collide). No token change.",
       "tokens": [
@@ -1047,6 +1063,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.12.0",
+      "date": "2026-12-09",
+      "note": "Decision label-option-line-height-tight (#147 step 5, point 5.3b), superseding label-option-line-height: the label and the required mark take line height 1.2 (font.line-height.tight) instead of 1.5; the gap between a group's options waits for point 8.1."
+    },
     {
       "version": "0.11.4",
       "date": "2026-12-09",
