@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "forms",
   "name": "Forms",
-  "version": "0.66.0",
+  "version": "0.66.1",
   "status": "draft",
   "summary": "What a form control is, and how every form control is labelled, described, marked as required and validated, and how a form reports its errors, on every platform.",
   "description": "A form control is a component through which people enter or choose a value the product keeps, whether or not it sits in a form that is submitted. Each control is specified on its own page; this foundation says which components are form controls and holds what they share, so that a field behaves the same way next to its neighbours and on every platform: its anatomy (label, description, message), how a required field is marked, which severities exist and how they render, how messages are written, when a value is checked, how errors are announced and summarised, how fields are spaced and how the keyboard moves through a form; and the tokens every form control starts from, the Forms family (form.*).",
@@ -2092,6 +2092,15 @@
   ],
   "decisions": [
     {
+      "id": "forms-severity-icon-gap",
+      "date": "2026-12-09",
+      "version": "0.66.1",
+      "area": "layout",
+      "status": "active",
+      "text": "The severity icon in the message stays space.4 (4 px) before the text, in every form control (forms-severity-icon-size): with the glyph's own inset it reads as about 6 px, and 4 px is the Button's icon-to-label gap at medium and large.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 7, point 7.2), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike, 4x captures, at every size: the glyph sits about 1.9 px inside its 16 px box, so 4 px between the boxes leaves 6.5 px of clear space from the icon's ink to the text's (error, success) and 6.0 px (warning), what the Figma prototype shows; its 6 px would leave 8.5 / 8.0 px. Set aside: 6 px, the prototype's (a wider gap than the Button's icon gap, for the 8 form controls). No token change."
+    },
+    {
       "id": "forms-group-description-gaps",
       "date": "2026-12-09",
       "version": "0.66.0",
@@ -3217,6 +3226,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.66.1",
+      "date": "2026-12-09",
+      "note": "Decision forms-severity-icon-gap (#147 step 7, point 7.2): the message's severity icon keeps 4 px before the text. No token change."
+    },
     {
       "version": "0.66.0",
       "date": "2026-12-09",

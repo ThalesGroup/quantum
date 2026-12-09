@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.15.1",
+  "version": "0.15.2",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -784,6 +784,15 @@
   ],
   "decisions": [
     {
+      "id": "message-icon-gap-forms",
+      "date": "2026-12-09",
+      "version": "0.15.2",
+      "area": "layout",
+      "status": "active",
+      "text": "The severity icon keeps the Forms family's 4 px (space.4) before the message (Forms forms-severity-icon-gap). The Figma prototype spaces it 6 px: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 7, point 7.2), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike, 4x captures, at every size: the glyph sits about 1.9 px inside its 16 px box, so 4 px between the boxes leaves 6.5 px of clear space from the icon's ink to the text's (error, success) and 6.0 px (warning), what the Figma prototype shows; its 6 px would leave 8.5 / 8.0 px. Set aside: 6 px, the prototype's (a wider gap than the Button's icon gap, for the 8 form controls). No token change."
+    },
+    {
       "id": "message-size-forms",
       "date": "2026-12-09",
       "version": "0.15.1",
@@ -1190,6 +1199,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.15.2",
+      "date": "2026-12-09",
+      "note": "Decision message-icon-gap-forms (#147 step 7, point 7.2): the severity icon keeps 4 px before the message. No token change."
+    },
     {
       "version": "0.15.1",
       "date": "2026-12-09",
