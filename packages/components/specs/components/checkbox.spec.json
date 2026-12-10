@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.25.1",
+  "version": "0.25.2",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -1184,6 +1184,15 @@
   ],
   "decisions": [
     {
+      "id": "defaults",
+      "date": "2026-12-10",
+      "version": "0.25.2",
+      "area": "variant",
+      "status": "active",
+      "text": "A Checkbox that sets nothing is medium, neutral, unchecked, not required (markedFields optional), without description, severity (none) or disabled state, its severity icon at the start of the message: the defaults of the Forms family and of every sized component (default-size-medium). Two departures from the Figma prototype are recorded and kept: its set draws the small only (decision two-sizes-figma-small, then large-size), and it shows its helper text by default, which the repository leaves off. Nothing is reported back to Figma.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 20), asked as a proposal (Yes / No): \"Oui\". Every default of the Checkbox was compared with the Figma prototype's set and the siblings' (Text field, Radio group, Switch): only the size and the description depart, every other default matching the prototype or having no counterpart in it. Medium follows default-size-medium (the Text field's, Button's and Icon button's decision, all 21 sized specs defaulting to medium): a small default would put 16 px boxes next to 36 px fields and Buttons and break every consumer relying on the default. A description is content its author writes, so none is drawn by default, as the Text field, the Radio group and the Switch; the generated Figma set draws it off (Show description false) and takes medium as its default variant, the spec's default coming first on each axis. Set aside: small by default; the description shown by default (a placeholder text in every instance). No token, CSS, template, blueprint or screen change; nothing renders differently."
+    },
+    {
       "id": "select-all-composed",
       "date": "2026-12-10",
       "version": "0.25.1",
@@ -1891,6 +1900,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.25.2",
+      "date": "2026-12-10",
+      "note": "Decision defaults (#147 step 20): medium and no description by default kept, the Figma prototype's small set and visible helper text recorded as departures."
+    },
     {
       "version": "0.25.1",
       "date": "2026-12-10",
