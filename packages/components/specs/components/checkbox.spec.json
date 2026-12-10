@@ -815,6 +815,22 @@
   ],
   "decisions": [
     {
+      "id": "checked-border-family",
+      "date": "2026-12-10",
+      "version": "0.20.1",
+      "area": "color",
+      "status": "active",
+      "text": "A checked or indeterminate box keeps a 1 px border in the accent border of its intent's family (control.border-color.<intent>.checked, .indeterminate = global.border.accent.<intent>.default): neutral #313131 (light) / #CFCFCF (dark) on #1F1F1F / #E4E4E4, brand #1148A9 / #53D6F2 on #175DD6 / #9EE7FA, the pairing of the Button at the accent emphasis and of the checked Radio group and Switch.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 10, point 10b), asked as A (keep the family's accent border, recommended, today) or B (no visible border, color.transparent, the Figma prototype's plain fill): \"A, keep the border\". The Color foundation pairs each accent fill with the accent border of its family and every accent control of the system draws it (the Button's container.border-color.accent.<intent>.default, measured 1 px). Not a contrast requirement: once checked, the fill identifies the box (WCAG 1.4.11, met by both families); the border against the fill measures 1.26:1 / 1.22:1 (neutral) and 1.41:1 / 1.24:1 (brand), a soft edge. Nothing renders differently. Departs from the Figma prototype, which draws no stroke.",
+      "tokens": [
+        "checkbox.control.border-color.neutral.*",
+        "checkbox.control.border-color.brand.*"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
       "id": "empty-fill-forms-family",
       "date": "2026-12-10",
       "version": "0.20.1",
@@ -1322,6 +1338,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.20.1",
+      "date": "2026-12-10",
+      "note": "Decision checked-border-family (#147 step 10, point 10b): a checked box keeps the 1 px accent border of its intent's family, as the accent Button; nothing renders differently."
+    },
     {
       "version": "0.20.1",
       "date": "2026-12-10",
