@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.18.4",
+  "version": "0.19.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1047,6 +1047,15 @@
   ],
   "decisions": [
     {
+      "id": "description-gap-label",
+      "date": "2026-12-10",
+      "version": "0.19.0",
+      "area": "layout",
+      "status": "active",
+      "text": "A description sits 2 px (checkbox-group.option.row-gap → space.2) under its label's line at every size, the gap between a group's legend and its description: a box taller than the label's line (large) no longer pushes the help away from its label. The Figma prototype spaces its helper 6 px under its 20 px row: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.3), asked as A (keep 2 px under the box-and-label row, recommended) / B (2 px under the label at every size): B, \"B respecte mieux le concept de proximité. Ça évitera d'avoir des espaces trop importants entre les checkboxes d'un groupe\". The help was spaced from the taller of the box and the label: at large the 24 px box is taller than the label's 19 px line, so the help sat 4 px under the label instead of 2 (at medium, under half a pixel more). On the web the box now spans the description's row when there is one (grid-row: span 2, selected with :has), so the row gap is measured from the label's line; the box stays centred on the label's first line (box-first-line-web) and overlaps the help's row in its own column. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: 2 px from the label's line to the help at every size, with and without WCAG 1.4.12 text spacing; a one-line option with a help is 2 px shorter at large. Wrapped Vietnamese with stacked marks under the label's descenders touches at large, the limit 5.3b and 6b accepted, a product overriding the line height for that script. The Figma blueprint still spaces the description from its row (4 px at large) until step 22 redraws the rows. Set aside: the prototype's 6 px (the parts' gap, wider than the 4 px between options and the legend's 2 px, 6b.3) and 4 px (the gap between two options). The Radio group and the Switch, with the same layout, keep theirs until their refinements (#132)."
+    },
+    {
       "id": "description-start-label",
       "date": "2026-12-09",
       "version": "0.18.4",
@@ -1534,6 +1543,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.19.0",
+      "date": "2026-12-10",
+      "note": "Decision description-gap-label (#147 step 8, point 8.3): the description sits 2 px under the label at every size; on the web the box spans the description's row. Renders 2 px closer at large."
+    },
     {
       "version": "0.18.4",
       "date": "2026-12-09",

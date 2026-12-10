@@ -151,6 +151,12 @@
   opacity: 0;
 }
 
+/* A description sits the row gap under the label's line at every size: the box spans the description's row, so a box
+   taller than the label's line (large) does not push the help away from its label (decision description-gap-label). */
+.ds-checkbox:has(> .ds-checkbox__description) > .ds-checkbox__control {
+  grid-row: span 2;
+}
+
 .ds-checkbox__label {
   grid-column: 2;
   color: var(--_label-color);
