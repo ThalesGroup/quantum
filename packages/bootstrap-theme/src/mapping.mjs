@@ -642,6 +642,12 @@ export default {
       tokens: { '--bs-check-size': 'checkbox.control.size.large', '--bs-check-border-radius': 'checkbox.control.border-radius.large' },
     },
     {
+      id: 'check-focus', section: 'Checkbox', component: 'checkbox', title: 'Focus ring offset', tier: 'component',
+      selector: '.check:focus-visible',
+      why: 'Bootstrap declares --bs-focus-ring-offset: -1px on this rule, a ring over the box\'s border; Quantum draws it 2 px from the box, so it fits in the gap between two options (Checkbox decision focus-ring-offset, Focus rule choice-controls). The ring\'s width and color are the root focus ring.',
+      tokens: { '--bs-focus-ring-offset': 'checkbox.control.outline-offset.focus-visible' },
+    },
+    {
       id: 'check-error', section: 'Checkbox', component: 'checkbox', title: 'Error (.is-invalid)', tier: 'component',
       selector: '.check.is-invalid',
       tokens: { '--bs-check-border-color': 'checkbox.control.border-color.error', '--bs-check-bg': 'checkbox.control.background.error' },
