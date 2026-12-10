@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.27.1",
+  "version": "0.27.2",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1097,6 +1097,21 @@
   ],
   "decisions": [
     {
+      "id": "hover-fill-forms-family",
+      "date": "2026-12-10",
+      "version": "0.27.2",
+      "area": "color",
+      "status": "active",
+      "text": "On hover every empty box of the group takes the Forms family's tint, form.control.background.hover (global.bg.level.0.hover: #F7F7F7 light, #212121 dark), and keeps its rest border, as the Text field and the Checkbox (hover-fill-forms-family there, mirrored; Forms forms-choice-hover-fill). In error it keeps its error fill; a checked box is never repainted. The Figma prototype draws no hover: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 11, point 11.2): \"on veut le même comportement que pour Text Field au hover\". Asked A / B, A recommended: A, keep the family's tint (chosen); B, no tint (the rest fill on hover), the Figma prototype drawing no hover. Set aside: a tint following each surface level (a component does not know its level, no token carries it); a darker border on hover (the family keeps its rest border on hover, border-forms-family); a translucent tint (global.bg.subtle.neutral.default, declined in the Text field's fill-page-level). Measured on the resolved tokens (iOS and Android identical; levels 0 / 1 / 2 / 3 / sunken; truncated): the hover fill against the rest fill 1.05 light and 1.09 dark on every level; against the surface 1.05 / 1.00 / 1.05 / 1.00 / 1.00 light, 1.09 / 1.00 / 1.09 / 1.22 / 1.14 dark; the border (global.border.base.neutral.5) on the hover fill 3.12 light and 5.86 dark on every level, against the surface unchanged (3.30 / 3.12 / 3.30 / 3.12 / 3.12 light, 6.40 / 5.86 / 5.36 / 4.80 / 6.70 dark): WCAG 1.4.11 holds. Checked with the real pointer in Chromium 159 and WebKit 27.2: every empty box, small, medium, large, alone and in a group, goes from #FDFDFD to #F7F7F7 (light) and #191919 to #212121 (dark) exactly as the Text field beside it, its border unchanged; in error the box and the field both keep the error fill (#FEECEA / #2B0B08); a checked box is never repainted. No token change.",
+      "tokens": [
+        "checkbox-group.control.background.hover"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
       "id": "checked-border-family",
       "date": "2026-12-10",
       "version": "0.27.1",
@@ -1719,6 +1734,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.27.2",
+      "date": "2026-12-10",
+      "note": "Decision hover-fill-forms-family (#147 step 11, point 11.2): on hover every empty box takes the Forms family's tint, as the Text field. No token or rendering change."
+    },
     {
       "version": "0.27.1",
       "date": "2026-12-10",

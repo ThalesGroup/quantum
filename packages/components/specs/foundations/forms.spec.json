@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "forms",
   "name": "Forms",
-  "version": "0.69.2",
+  "version": "0.69.3",
   "status": "draft",
   "summary": "What a form control is, and how every form control is labelled, described, marked as required and validated, and how a form reports its errors, on every platform.",
   "description": "A form control is a component through which people enter or choose a value the product keeps, whether or not it sits in a form that is submitted. Each control is specified on its own page; this foundation says which components are form controls and holds what they share, so that a field behaves the same way next to its neighbours and on every platform: its anatomy (label, description, message), how a required field is marked, which severities exist and how they render, how messages are written, when a value is checked, how errors are announced and summarised, how fields are spaced and how the keyboard moves through a form; and the tokens every form control starts from, the Forms family (form.*).",
@@ -2098,6 +2098,21 @@
   ],
   "decisions": [
     {
+      "id": "forms-choice-hover-fill",
+      "date": "2026-12-10",
+      "version": "0.69.3",
+      "area": "color",
+      "status": "active",
+      "text": "A choice control's empty box behaves on hover as a field: it takes the family's tint, form.control.background.hover (the page level 0's hover step), and keeps its rest border; in a severity the severity fill holds (rule severity-fill); a selected box is not repainted. One hover rule for the text-entry fields and the choice controls (rule token-family, after forms-choice-empty-fill). The Checkbox and the Checkbox group record it (hover-fill-forms-family); the Radio group, which takes the tint already, and the Switch's off track confirm it in their own refinements (#132).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 11, point 11.2, on the Checkbox): \"on veut le même comportement que pour Text Field au hover\". Asked A / B, A recommended: A, keep the family's tint (chosen); B, no tint (the rest fill on hover), the Figma prototype drawing no hover. Set aside: a tint following each surface level (a component does not know its level, no token carries it); a darker border on hover (the family keeps its rest border on hover, border-forms-family); a translucent tint (global.bg.subtle.neutral.default, declined in the Text field's fill-page-level). Measured on the resolved tokens (iOS and Android identical; levels 0 / 1 / 2 / 3 / sunken; truncated): the hover fill against the rest fill 1.05 light and 1.09 dark on every level; against the surface 1.05 / 1.00 / 1.05 / 1.00 / 1.00 light, 1.09 / 1.00 / 1.09 / 1.22 / 1.14 dark; the border (global.border.base.neutral.5) on the hover fill 3.12 light and 5.86 dark on every level, against the surface unchanged (3.30 / 3.12 / 3.30 / 3.12 / 3.12 light, 6.40 / 5.86 / 5.36 / 4.80 / 6.70 dark): WCAG 1.4.11 holds. Checked with the real pointer in Chromium 159 and WebKit 27.2: every empty box, small, medium, large, alone and in a group, goes from #FDFDFD to #F7F7F7 (light) and #191919 to #212121 (dark) exactly as the Text field beside it, its border unchanged; in error the box and the field both keep the error fill (#FEECEA / #2B0B08); a checked box is never repainted. No token change.",
+      "tokens": [
+        "form.control.background.hover"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
       "id": "forms-choice-empty-fill",
       "date": "2026-12-10",
       "version": "0.69.2",
@@ -3286,6 +3301,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.69.3",
+      "date": "2026-12-10",
+      "note": "Decision forms-choice-hover-fill (#147 step 11, point 11.2): a choice control's empty box takes the family's hover tint and keeps its border, as a field. No token or rendering change."
+    },
     {
       "version": "0.69.2",
       "date": "2026-12-10",
