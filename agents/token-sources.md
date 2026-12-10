@@ -48,7 +48,8 @@ of any token shows in its path:
   so in its `$description`. Nothing else is added: no semantic layer of sizes, radii or text
   styles over the library's scales. The one exception is the Forms family's dimensions (its font
   sizes per control size and its part gap, `form.<part>.font-size.<size>`, `form.container.gap`),
-  approved by the team with decision `forms-token-family`; it covers that family only. A new
+  approved by the team with decision `forms-token-family`, and the rhythm of a group of choices
+  (`form.options.*`, decision `forms-option-gaps`); it covers that family only. A new
   addition is a decision to ask for, never a convenience.
 - **Component exports.** `raw_content/components/<id>-variants-raw.json` is the Figma export of
   a component set of the Figma library, made with figma-cli: its variant properties and their

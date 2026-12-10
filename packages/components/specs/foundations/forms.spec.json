@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "forms",
   "name": "Forms",
-  "version": "0.66.1",
+  "version": "0.67.0",
   "status": "draft",
   "summary": "What a form control is, and how every form control is labelled, described, marked as required and validated, and how a form reports its errors, on every platform.",
   "description": "A form control is a component through which people enter or choose a value the product keeps, whether or not it sits in a form that is submitted. Each control is specified on its own page; this foundation says which components are form controls and holds what they share, so that a field behaves the same way next to its neighbours and on every platform: its anatomy (label, description, message), how a required field is marked, which severities exist and how they render, how messages are written, when a value is checked, how errors are announced and summarised, how fields are spaced and how the keyboard moves through a form; and the tokens every form control starts from, the Forms family (form.*).",
@@ -21,6 +21,7 @@
     "form.mark.*",
     "form.asterisk.*",
     "form.container.*",
+    "form.options.*",
     "form.gap.*"
   ],
   "specimens": [
@@ -167,7 +168,7 @@
     {
       "id": "spacing",
       "name": "Spacing",
-      "text": "Two fields of a form stack form.gap.field (space.16, 16 px) apart, at every field size, from the bottom of a field's last part (its control, description or message) to the next field's label. A field here is any form control with its label, a Checkbox group or a Radio group included: a group of options is one control. The label then sits closer to its own control than to the field above it. Two groups of fields, sections of a form with their own title (such as a delivery address), stack form.gap.group (space.32, 32 px) apart, twice the field gap, from the bottom of a group's last field to the next group's title, and a group's title sits form.gap.title (space.12, 12 px) above its first field, closer to its fields than they are to each other, so it reads as theirs. A Checkbox group or a Radio group is not a group of fields: it takes the field gap. The space shows the grouping, and the structure carries it too (a fieldset and its legend on the web), never the space alone. The form's actions (its submit button and the buttons next to it) take the gap of what precedes them: form.gap.field after a form without groups, form.gap.group after a grouped form, with no token of their own, since they act on the whole form and not on its last group; the buttons stand space.8 (8 px) apart. The values hold on every platform: Windows, whose Forms page spaces input controls 24 px apart and groups of controls 48 px apart, keeps 16 and 32 px, recorded differences and not platform values. These gaps, with the label column's (form.gap.label-column, rule label-placement), are semantic tokens the design system adds (the Figma library has none for them), the same on every platform today; a platform may override them, none does. Inside a field, the label, the control, the description and the message are 6 px apart (form.container.gap, space.6, which each control's gap token aliases). A group takes the same 6 px from its legend to its options when there is no description and from its options to its message; its description sits 2 px under its legend, as a Checkbox's description under its label, the two read as one heading, and 4 px above the first option, the gap between two options (forms-group-description-gaps); its options stack 4 px apart (16 px in a row), closer than the parts around them, so the list reads as one unit. These are component values, the same on every platform: on iOS each option row is at least 44 pt tall and on Android 48 dp (Material sets it), both keeping 4 between rows; macOS keeps the web's values, its 20 pt minimum met; Windows' Spacing page gives 8 epx between a control and its header and 12 epx between a control and its label, a recorded difference a product may override."
+      "text": "Two fields of a form stack form.gap.field (space.16, 16 px) apart, at every field size, from the bottom of a field's last part (its control, description or message) to the next field's label. A field here is any form control with its label, a Checkbox group or a Radio group included: a group of options is one control. The label then sits closer to its own control than to the field above it. Two groups of fields, sections of a form with their own title (such as a delivery address), stack form.gap.group (space.32, 32 px) apart, twice the field gap, from the bottom of a group's last field to the next group's title, and a group's title sits form.gap.title (space.12, 12 px) above its first field, closer to its fields than they are to each other, so it reads as theirs. A Checkbox group or a Radio group is not a group of fields: it takes the field gap. The space shows the grouping, and the structure carries it too (a fieldset and its legend on the web), never the space alone. The form's actions (its submit button and the buttons next to it) take the gap of what precedes them: form.gap.field after a form without groups, form.gap.group after a grouped form, with no token of their own, since they act on the whole form and not on its last group; the buttons stand space.8 (8 px) apart. The values hold on every platform: Windows, whose Forms page spaces input controls 24 px apart and groups of controls 48 px apart, keeps 16 and 32 px, recorded differences and not platform values. These gaps, with the label column's (form.gap.label-column, rule label-placement), are semantic tokens the design system adds (the Figma library has none for them), the same on every platform today; a platform may override them, none does. Inside a field, the label, the control, the description and the message are 6 px apart (form.container.gap, space.6, which each control's gap token aliases). A group takes the same 6 px from its legend to its options when there is no description; its description sits 2 px under its legend, as a Checkbox's description under its label, the two read as one heading, and 4 px above the first option (forms-group-description-gaps). Its options and its message follow the rhythm of a group of choices, the Forms family's form.options.* (forms-option-gaps): options of labels alone stack 4 px apart (form.options.gap), every option 6 px apart as soon as one has a description (form.options.gap-described), 16 px side by side in a row (form.options.gap-inline) with a wrapped row's lines as close as a column's, and the message 8 px under the last option (form.options.message-gap), so the list reads as one unit and the message as the whole group's. The Checkbox group follows it; the Radio group joins in its refinement (#132). These values are the same on every platform: on iOS each option row is at least 44 pt tall and on Android 48 dp (Material sets it), both keeping 4 between rows; macOS keeps the web's values, its 20 pt minimum met; Windows' Spacing page gives 8 epx between a control and its header and 12 epx between a control and its label, a recorded difference a product may override."
     },
     {
       "id": "keyboard",
@@ -2092,6 +2093,21 @@
   ],
   "decisions": [
     {
+      "id": "forms-option-gaps",
+      "date": "2026-12-10",
+      "version": "0.67.0",
+      "area": "layout",
+      "status": "active",
+      "text": "A group of choices (a Checkbox group, a Radio group) follows one rhythm, four semantic additions owned by the Forms foundation: form.options.gap → {space.4} between options of labels alone in a column; form.options.gap-described → {space.6} between every option of a column as soon as one has a description, and between the lines of a wrapped row with descriptions; form.options.gap-inline → {space.16} between options side by side in a row, a wrapped row's lines taking form.options.gap; form.options.message-gap → {space.8} between the last option and the group's message. Replaces, for the options and the message, forms-part-gaps (options 4 px apart, 16 px in a row, the message 6 px under the options) and the matching words of forms-group-description-gaps; the legend's and the description's gaps do not change. The same on every platform; a platform may override them in its overlay, and none does.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.7; #132 G2), after the Checkbox group's points 8.4 (options-gap-described), 8.5 (message-gap-options) and 8.6 (row-wrap-gap). Asked as A (the values stay the Checkbox group's component tokens, Forms naming it a departure) / B (a Forms rule for every group of choices with four form.* additions, recommended): \"B, Forms rule\"; the choice is the approval these additions need, as no semantic token beyond the Figma library is added without asking. The rhythm belongs to a list of choices under a legend, not to checkboxes: a Radio group with descriptions runs together the same way, and one rule keeps every group of a form alike. The Checkbox group aliases the tokens now and renders as before; the Radio group keeps its values in #147 (Checkbox and Checkbox group only) and takes the rule in its refinement (#132). Measured in the review sheet with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike. Like form.gap.*, a semantic token reaches Figma and Penpot as a variable; the Figma library has none of them (the repository leads).",
+      "tokens": [
+        "form.options.gap",
+        "form.options.gap-described",
+        "form.options.gap-inline",
+        "form.options.message-gap"
+      ]
+    },
+    {
       "id": "forms-severity-icon-gap",
       "date": "2026-12-09",
       "version": "0.66.1",
@@ -3226,6 +3242,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.67.0",
+      "date": "2026-12-10",
+      "note": "Decision forms-option-gaps (#147 step 8, point 8.7): a group of choices spaces its options and its message with four new semantic tokens, form.options.gap, .gap-described, .gap-inline and .message-gap (space.4, 6, 16, 8). The rule spacing says so. The Checkbox group follows; the Radio group in #132."
+    },
     {
       "version": "0.66.1",
       "date": "2026-12-09",

@@ -332,15 +332,22 @@ get them as variables. They are the same on every platform today; the Tokens tab
 
 **Inside a field and a group, the parts are 6 px apart.** A field's label, control, description
 and message stack 6 px apart, so the label sits nearer to its own control than to anything else. A
-group takes the same 6 px from its legend to its options when it has no description, and from its
-options to its message. Its description sits 2 px under the legend, as a checkbox's description
-under its label, so the two read as one heading, and 4 px above the first option; its options stack
-4 px apart (16 px in a row), closer than the parts around them, so the list reads as one unit. The 6 px between a control's parts is a token of the
-Forms family ([Tokens every control starts from](#tokens-every-control-starts-from)), which each
-control's gap points to; a group's 2 px, 4 px and 16 px are its own tokens. At these values a small
-option is 21 px tall and 25 px from the next one, so the 24 px circles of the spacing exception
-clear each other
-([WCAG 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).
+group takes the same 6 px from its legend to its options when it has no description. Its description
+sits 2 px under the legend, as a checkbox's description under its label, so the two read as one
+heading, and 4 px above the first option.
+
+**A group of choices has its own rhythm.** Options that are labels alone stack 4 px apart, close
+enough to read as one list; as soon as one option has a description, every option of the list is
+6 px apart, so each help stays closer to its own label than to the next option. In a row, options
+stand 16 px apart, twice the gap between a box and its label, and a row that wraps puts its lines as
+close as a column's. The group's message sits 8 px under the last option, further than the options
+from each other, so it reads as the whole group's and not as the last option's. These are four
+tokens of the Forms family, `form.options.gap`, `form.options.gap-described`,
+`form.options.gap-inline` and `form.options.message-gap`, which a group's gaps point to; the 6 px
+between a control's parts is one too, `form.container.gap`
+([Tokens every control starts from](#tokens-every-control-starts-from)), while a group's 2 px and
+4 px around its description are its own. The Checkbox group follows this rhythm; the Radio group
+still spaces its options 4 px apart and its message 6 px under them until its refinement.
 
 ### iOS
 

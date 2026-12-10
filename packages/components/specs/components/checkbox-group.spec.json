@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.23.0",
+  "version": "0.23.1",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1047,6 +1047,15 @@
   ],
   "decisions": [
     {
+      "id": "options-gaps-forms",
+      "date": "2026-12-10",
+      "version": "0.23.1",
+      "area": "dimension",
+      "status": "active",
+      "text": "The group's options and message gaps alias the Forms family's: container.gap.vertical → form.options.gap, container.gap.vertical-described → form.options.gap-described, container.gap.horizontal → form.options.gap-inline, message.margin-block-start → form.options.message-gap. Same values (4, 6, 16, 8 px); nothing renders differently.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.7; #132 G2): \"B, Forms rule\", the rhythm of points 8.4 to 8.6 made the Forms rule for every group of choices (Forms decision forms-option-gaps). The legend's and the description's gaps stay the group's own tokens. The Radio group takes the same aliases in its refinement (#132)."
+    },
+    {
       "id": "row-wrap-gap",
       "date": "2026-12-10",
       "version": "0.23.0",
@@ -1579,6 +1588,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.23.1",
+      "date": "2026-12-10",
+      "note": "Decision options-gaps-forms (#147 step 8, point 8.7): the options and message gaps alias form.options.*. No rendering change."
+    },
     {
       "version": "0.23.0",
       "date": "2026-12-10",

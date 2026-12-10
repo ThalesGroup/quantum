@@ -71,7 +71,8 @@ test('a slot a blueprint does not draw has no Penpot token, unless a drawn token
   // #147 step 4: the mark's stroke of the Checkbox and the Checkbox group (control.mark-width) adds 2.
   // #147 point 2b: the large size of the Checkbox (size, radius, four typographies: 6) and the Checkbox group (size, radius, six typographies: 8) adds 14.
   // #147 point 6b.3: the gap between a group's legend and its description (description.margin-block-start) of the Checkbox group and the Radio group adds 2; the 4 px after the description is not drawn.
-  assert.equal(names.size, 1445);
+  // #147 point 8.7: the Checkbox group's drawn options gaps alias form.options.gap and form.options.gap-inline, which adds 2; the described gap and the message gap are not drawn.
+  assert.equal(names.size, 1447);
 });
 
 test('penpotTokens gives a number as text where Penpot\'s plugin API takes only text', () => {

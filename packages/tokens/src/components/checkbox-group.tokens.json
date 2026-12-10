@@ -11,13 +11,13 @@
         "$type": "dimension",
         "$description": "Between two options: closer in a column than the parts around them, so the list reads as one unit.",
         "vertical": {
-          "$value": "{space.4}"
+          "$value": "{form.options.gap}"
         },
         "horizontal": {
-          "$value": "{space.16}"
+          "$value": "{form.options.gap-inline}"
         },
         "vertical-described": {
-          "$value": "{space.6}",
+          "$value": "{form.options.gap-described}",
           "$description": "In a column, as soon as one option has a description: every option of the list 6 px apart, the gap of the group's parts, so each option reads as its label and its help, 2 px apart, against 6 px to the next (decision options-gap-described)."
         }
       }
@@ -119,7 +119,7 @@
     "message": {
       "margin-block-start": {
         "$type": "dimension",
-        "$value": "{space.8}",
+        "$value": "{form.options.message-gap}",
         "$description": "Between the last option and the group's message: 8 px, more than between two options (4 px, 6 px when described), so the message reads as the whole group's, not the last option's; the web takes back container.row-gap, the flex gap before it (decision message-gap-options)."
       },
       "color": {
