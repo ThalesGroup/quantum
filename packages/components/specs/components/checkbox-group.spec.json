@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1047,6 +1047,15 @@
   ],
   "decisions": [
     {
+      "id": "options-gap-described",
+      "date": "2026-12-10",
+      "version": "0.21.0",
+      "area": "layout",
+      "status": "active",
+      "text": "In a column, options of labels alone stay 4 px apart (container.gap.vertical → space.4) at every size; as soon as one option has a description, every option of the list is 6 px apart (container.gap.vertical-described → space.6, the gap of the group's parts). A row keeps container.gap.horizontal. The whole list takes the gap, never one option, so its rhythm stays even.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.4), in its own words: \"Si c'est juste le label 4px entre les options peu importe la taille / Si il y a au moins un message ou une description, ça devrait être 6\" (an option has no message of its own in the model: the rule reads descriptions; the group's message is point 8.5). Asked as A (4 px everywhere, today) / B (the team's rule, recommended): B. With 4 px a described list ran together: an option's help sat 2 px under its own label and only 4 px above the next option's box; with 6 px each option reads as its label and its help, three times closer inside than to the next, while a short list keeps the tight rhythm the team asked for in 8.3. Measured on the fixed layout (box-contained) with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: labels alone, boxes 5 / 4 / 4 px apart (small / medium / large); with descriptions, a help 6 px above the next box at every size, and under WCAG 1.4.12 text spacing; a list with one described option takes 6 px between every option. On the web the column selects itself with :has(.ds-checkbox-group__option-description); the Figma blueprint cannot switch a bound gap with the Show option descriptions property and draws 4 px (notDrawn, step 22). Set aside: 6 px for every list (short lists stay tight) and 6 px only after the described option (the rhythm would change halfway). The Checkbox has no options; the Radio group shares the gap and the descriptions and would follow in its refinement (#132)."
+    },
+    {
       "id": "box-contained",
       "date": "2026-12-10",
       "version": "0.20.0",
@@ -1552,6 +1561,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.21.0",
+      "date": "2026-12-10",
+      "note": "Decision options-gap-described (#147 step 8, point 8.4): a column of options with at least one description takes 6 px between options (new token container.gap.vertical-described); labels alone keep 4 px. Renders 2 px more per option in described lists."
+    },
     {
       "version": "0.20.0",
       "date": "2026-12-10",

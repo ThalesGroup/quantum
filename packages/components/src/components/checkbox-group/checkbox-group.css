@@ -134,6 +134,12 @@
   --_message-letter-spacing: var(--checkbox-group-message-typography-large-letter-spacing);
 }
 
+/* A column whose options have descriptions: every option of the list takes the parts' gap, so an option's help stays
+   closer to its label (2 px) than to the next option; a list of labels alone stays tight (decision options-gap-described). */
+.ds-checkbox-group:not([data-orientation="horizontal"]):has(.ds-checkbox-group__option-description) {
+  --_options-gap: var(--checkbox-group-container-gap-vertical-described);
+}
+
 .ds-checkbox-group[data-orientation="horizontal"] {
   --_options-gap: var(--checkbox-group-container-gap-horizontal);
 }

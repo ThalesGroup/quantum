@@ -15,6 +15,10 @@
         },
         "horizontal": {
           "$value": "{space.16}"
+        },
+        "vertical-described": {
+          "$value": "{space.6}",
+          "$description": "In a column, as soon as one option has a description: every option of the list 6 px apart, the gap of the group's parts, so each option reads as its label and its help, 2 px apart, against 6 px to the next (decision options-gap-described)."
         }
       }
     },
