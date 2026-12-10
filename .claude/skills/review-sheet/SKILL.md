@@ -81,6 +81,19 @@ What goes in it:
 - **Measurements in the page**, computed by a script from the rendered elements, never typed by
   hand: contrast under each element (fill over the surface, red under the WCAG minimum, disabled
   exempt), sizes and insets, offsets against a neighbour (a dashed line at a shared edge).
+- **Annotations**, when the measurements alone do not make the difference visible: a question about
+  gaps or positions where the options differ by a few pixels, several cases that must be told
+  apart (with and without a description, one size against another), or when the team says it
+  does not see the difference. Draw them on the renderings, computed from the elements like the
+  measurements: a colored band over each gap the question is about and one over the gap it is
+  compared with (the decided one), each with a tag giving its value in whole pixels, a legend
+  saying which color is which, and under each rendering a one-line verdict in the team's terms
+  ("closer than the options: glues to the first option"). Show the gap the question decides in
+  one color everywhere, the reference gap in another. Give each case its own titled row (a
+  case per row, the options as columns), so the cases that do not change read as identical.
+  Annotations are on by default, so the screenshot shows them, and a switch in the Compare panel
+  (beside Measurements) turns them off to see the plain rendering; its state goes in the URL
+  query like the other controls.
 - **Compare panel**, hidden until the Compare button or the C key opens it, so the page and its
   screenshot stay clean: views (Overview, the screenshot; options side by side; light next to
   dark; a wipe of one option over another), filters (modes, options, levels, variants), the
