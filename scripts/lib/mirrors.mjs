@@ -97,7 +97,8 @@ export const MIRRORS = [
     ],
     // The legend and the gaps between options place what a lone Checkbox lacks.
     // The description's margins place it between the legend and the options, which a lone Checkbox lacks.
-    own: ['legend.*', 'container.gap.*', 'description.margin-block-start', 'description.margin-block-end'],
+    // The message's top margin sets it apart from the last option, which a lone Checkbox does not have (#147 point 8.5).
+    own: ['legend.*', 'container.gap.*', 'description.margin-block-start', 'description.margin-block-end', 'message.margin-block-start'],
     // The mark follows what it ends: the legend in a group (form.label.font-size), the label on a Checkbox
     // (body.size). (The description, which differed at medium until #147 point 6.1, takes the Forms family's
     // sizes in both, decision description-family-size.)

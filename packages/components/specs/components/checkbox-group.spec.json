@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1047,6 +1047,15 @@
   ],
   "decisions": [
     {
+      "id": "message-gap-options",
+      "date": "2026-12-10",
+      "version": "0.22.0",
+      "area": "layout",
+      "status": "active",
+      "text": "The group's message sits 8 px (message.margin-block-start → space.8) under the last option, more than between two options (4 px, 6 px when described), so it reads as the whole group's, not the last option's. The legend keeps 6 px above the options (container.row-gap → form.container.gap). The Figma blueprint draws the message 6 px under the options (auto layout's one gap).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.5), answering its own reservation in 8.2 that under a last option with a help the message could read as that option's. Asked as A (keep 6 px, the Forms part gap) / B (8 px, recommended); after 8.4 made a described list 6 px apart, a third value, C 12 px, was added and recommended; the team chose B. A message 8 px under the options is twice the gap of a list of labels alone and 2 px more than a described list's, and stays half the 16 px between fields (form.gap.field); the message also starts under the boxes, not under the labels (description-start-label), and carries its icon, color and size. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: 8 px at every size, with or without a help on the last option, in a column and in a row, and under WCAG 1.4.12 text spacing. A new component token (an existing space token, no semantic addition); the web takes back the fieldset's flex gap (container.row-gap) before the message. Set aside: 16 px (the next field's gap) and moving the message (8.2). A group-only departure from the Forms part gap (forms-part-gaps): the Checkbox and the Text field keep 6 px, their message belonging to one control; whether every group takes it is point 8.7. The Radio group has the same message and would follow in its refinement (#132)."
+    },
+    {
       "id": "options-gap-described",
       "date": "2026-12-10",
       "version": "0.21.0",
@@ -1561,6 +1570,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.22.0",
+      "date": "2026-12-10",
+      "note": "Decision message-gap-options (#147 step 8, point 8.5): the group's message sits 8 px under the last option (new token message.margin-block-start). Renders 2 px lower."
+    },
     {
       "version": "0.21.0",
       "date": "2026-12-10",

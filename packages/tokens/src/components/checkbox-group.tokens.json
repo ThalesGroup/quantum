@@ -117,6 +117,11 @@
       }
     },
     "message": {
+      "margin-block-start": {
+        "$type": "dimension",
+        "$value": "{space.8}",
+        "$description": "Between the last option and the group's message: 8 px, more than between two options (4 px, 6 px when described), so the message reads as the whole group's, not the last option's; the web takes back container.row-gap, the flex gap before it (decision message-gap-options)."
+      },
       "color": {
         "$type": "color",
         "error": {

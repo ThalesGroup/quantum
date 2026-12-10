@@ -214,6 +214,9 @@
      message's first line (Forms decision forms-text-line-height-tight). */
   --_message-line: 1lh;
   margin: 0;
+  /* 8 px under the last option, more than between two options, so the message reads as the group's: the flex gap
+     before it (container.row-gap) is taken back (decision message-gap-options). */
+  margin-block-start: calc(var(--checkbox-group-message-margin-block-start) - var(--checkbox-group-container-row-gap));
   color: var(--checkbox-group-message-color-error);
   font-family: var(--_message-font-family);
   font-size: var(--_message-font-size);

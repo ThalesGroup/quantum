@@ -101,5 +101,8 @@ export const DESCRIPTION_END = { slot: 'description.margin-block-end', reason: '
 /** A component property cannot switch a bound gap: the set draws a column 4 px apart, descriptions shown or not. */
 export const OPTIONS_DESCRIBED = { slot: 'container.gap.vertical-described', reason: 'A Figma boolean property (Show option descriptions) cannot switch the gap bound to the options frame: the set draws a column with container.gap.vertical (4 px) whether the option descriptions show or not; on the web a column whose options have descriptions takes 6 px (decision options-gap-described).' };
 
+/** Auto layout spaces every child of the container by one gap: the message is drawn 6 px under the options. */
+export const MESSAGE_START = { slot: 'message.margin-block-start', reason: 'Figma auto layout separates the options and the message by the container\'s one gap, container.row-gap (6 px): the web\'s 8 px between the last option and the group\'s message (decision message-gap-options) is drawn as 6 px.' };
+
 const blueprint = group(checkboxControl);
-export default { ...blueprint, notDrawn: [...blueprint.notDrawn, OPTIONS_DESCRIBED] };
+export default { ...blueprint, notDrawn: [...blueprint.notDrawn, OPTIONS_DESCRIBED, MESSAGE_START] };
