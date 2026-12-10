@@ -47,6 +47,13 @@ By default the message starts with the severity icon, the Alert's `error` glyph 
 own words say the error. A checkbox group never draws the icon after its box, where its options follow it: a
 form set to `after-control` shows it in the message.
 
+## Intent
+
+The checked boxes are filled with the accent color of the group's `intent`, the Checkbox's: brand
+(the default) for a group the form wants seen first, neutral for a group among others, so the
+brand stays for the one control that should stand out. Every option of a group takes the same intent
+([Forms: choice controls take an accent](/foundations/forms#choice-controls-take-an-accent)).
+
 ## Required mark
 
 A form says once which of its fields carry a mark (**Marked fields**), the same for all its
@@ -71,7 +78,7 @@ them.
 | Default | Resting, unchecked. | An outlined, empty box. |
 | Hover | A pointer rests over a box or its label. Needs a pointing device: there is no hover on touch. | The empty box takes a light tint. A checked box does not change. |
 | Focus visible | Keyboard focus on a box. | The shared focus ring appears outside it. Pointer focus shows no ring. |
-| Checked | The option's `checked` property, or activation. | The box fills with the brand color and shows a check mark. |
+| Checked | The option's `checked` property, or activation. | The box fills with the accent color of the group's intent and shows a check mark. |
 | Error | The group's `severity` property set to error, after validation. | Every box border takes the error color, every unchecked box the subtle error fill (a checked box keeps its brand fill); the message is shown, in the error color. A group of choices has no warning or success. |
 | Disabled | The group's `disabled` property, or an option's. | Box, label and description drop to the shared disabled colors. |
 

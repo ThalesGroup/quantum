@@ -26,19 +26,35 @@
         "$type": "color",
         "default": { "$value": "{form.control.background.default}" },
         "hover": { "$value": "{form.control.background.hover}" },
-        "checked": { "$value": "{global.bg.accent.brand.default}" },
-        "indeterminate": { "$value": "{global.bg.accent.brand.default}" },
-        "checked-error": {
-          "$value": "{global.bg.accent.brand.default}",
-          "$description": "The fill of a checked box in error: its brand fill, the role of control.background.checked, inside its error border; the border and the message carry the error (decision checked-error-fill, Forms forms-choice-error-fill). A token for two states: it applies when the box is checked and in error, and wins over control.background.checked and control.background.error (packages/tokens/AGENTS.md, Which token applies)."
+        "brand": {
+          "$description": "The fill of a checked or indeterminate box with intent brand: the brand accent fill (decision intent-accent-family). A token without an intent (default, hover, error, disabled) holds for both intents.",
+          "checked": { "$value": "{global.bg.accent.brand.default}" },
+          "indeterminate": { "$value": "{global.bg.accent.brand.default}" },
+          "checked-error": {
+            "$value": "{global.bg.accent.brand.default}",
+            "$description": "The fill of a checked box in error: its brand fill, the role of control.background.brand.checked, inside its error border; the border and the message carry the error (decision checked-error-fill, Forms forms-choice-error-fill). A token for two states: it applies when the box is checked and in error, and wins over control.background.brand.checked and control.background.error (packages/tokens/AGENTS.md, Which token applies)."
+          },
+          "indeterminate-error": {
+            "$value": "{global.bg.accent.brand.default}",
+            "$description": "The fill of an indeterminate box in error: its brand fill, the role of control.background.brand.indeterminate, inside its error border (decision checked-error-fill, Forms forms-choice-error-fill). A token for two states: it applies when the box is indeterminate and in error, and wins over control.background.brand.indeterminate and control.background.error."
+          }
         },
-        "indeterminate-error": {
-          "$value": "{global.bg.accent.brand.default}",
-          "$description": "The fill of an indeterminate box in error: its brand fill, the role of control.background.indeterminate, inside its error border (decision checked-error-fill, Forms forms-choice-error-fill). A token for two states: it applies when the box is indeterminate and in error, and wins over control.background.indeterminate and control.background.error."
+        "neutral": {
+          "$description": "The fill of a checked or indeterminate box with intent neutral: the neutral accent fill (decision intent-accent-family). A token without an intent (default, hover, error, disabled) holds for both intents.",
+          "checked": { "$value": "{global.bg.accent.neutral.default}" },
+          "indeterminate": { "$value": "{global.bg.accent.neutral.default}" },
+          "checked-error": {
+            "$value": "{global.bg.accent.neutral.default}",
+            "$description": "The fill of a checked box in error: its neutral accent fill, the role of control.background.neutral.checked, inside its error border; the border and the message carry the error (decision checked-error-fill, Forms forms-choice-error-fill). A token for two states: it applies when the box is checked and in error, and wins over control.background.neutral.checked and control.background.error (packages/tokens/AGENTS.md, Which token applies)."
+          },
+          "indeterminate-error": {
+            "$value": "{global.bg.accent.neutral.default}",
+            "$description": "The fill of an indeterminate box in error: its neutral accent fill, the role of control.background.neutral.indeterminate, inside its error border (decision checked-error-fill, Forms forms-choice-error-fill). A token for two states: it applies when the box is indeterminate and in error, and wins over control.background.neutral.indeterminate and control.background.error."
+          }
         },
         "error": {
           "$value": "{form.control.background.error}",
-          "$description": "The fill of an unchecked box in error, inside its error border, at rest and on hover alike: the subtle error background, as a field in error (Forms foundation, decisions forms-severity-fill and forms-choice-error-fill); a checked or indeterminate box keeps its brand fill (control.background.checked-error, indeterminate-error). The border and the message carry the error, the tint is not the cue."
+          "$description": "The fill of an unchecked box in error, inside its error border, at rest and on hover alike: the subtle error background, as a field in error (Forms foundation, decisions forms-severity-fill and forms-choice-error-fill); a checked or indeterminate box keeps the fill of its intent (control.background.<intent>.checked-error, .indeterminate-error). The border and the message carry the error, the tint is not the cue."
         },
         "disabled": { "$value": "{global.bg.state.disabled.default}" }
       },
@@ -47,16 +63,28 @@
         "$description": "The border at rest and on hover is the Forms family's, form.control.border-color.default (global.border.base.neutral.5, the field family's border): the override of the accent neutral border ended in this control's refinement (decision border-forms-family). Hover keeps the rest border and tints the fill, as the Text field.",
         "default": { "$value": "{form.control.border-color.default}" },
         "hover": { "$value": "{form.control.border-color.default}" },
-        "checked": { "$value": "{global.border.accent.brand.default}" },
-        "indeterminate": { "$value": "{global.border.accent.brand.default}" },
+        "brand": {
+          "checked": { "$value": "{global.border.accent.brand.default}" },
+          "indeterminate": { "$value": "{global.border.accent.brand.default}" }
+        },
+        "neutral": {
+          "checked": { "$value": "{global.border.accent.neutral.default}" },
+          "indeterminate": { "$value": "{global.border.accent.neutral.default}" }
+        },
         "error": { "$value": "{form.control.border-color.error}" },
         "disabled": { "$value": "{global.border.state.disabled.default}" }
       },
       "color": {
         "$type": "color",
         "$description": "Color of the mark: the check when checked, the bar when indeterminate.",
-        "checked": { "$value": "{global.icon.on-accent.brand.default}" },
-        "indeterminate": { "$value": "{global.icon.on-accent.brand.default}" },
+        "brand": {
+          "checked": { "$value": "{global.icon.on-accent.brand.default}" },
+          "indeterminate": { "$value": "{global.icon.on-accent.brand.default}" }
+        },
+        "neutral": {
+          "checked": { "$value": "{global.icon.on-accent.neutral.primary}" },
+          "indeterminate": { "$value": "{global.icon.on-accent.neutral.primary}" }
+        },
         "disabled": { "$value": "{global.icon.state.disabled.default}" }
       },
       "outline-width": { "$type": "dimension", "focus-visible": { "$value": "{focus.ring.width}" } },

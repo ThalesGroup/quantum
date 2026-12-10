@@ -378,6 +378,18 @@ On macOS, Apple's minimum control size is 20 by 20 pt
 ([Apple HIG: accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)):
 an option row, 21 pt small and 24 pt medium, meets it, so the web's values apply as they are.
 
+## Choice controls take an accent
+
+A checked checkbox, a selected radio, a Switch that is on and the submit Button are filled with an
+accent color, and each of them takes its family from an `intent`, as the Button does: brand to draw
+the eye to the main path, neutral for a control among others
+([Color: families](/foundations/color#roles)). The family is a choice of the form, not of the
+component: a form can set every choice control neutral and keep brand for the one that should stand
+out, a single Switch or the submit Button. Both families meet the 3:1 a state needs on every surface
+level, in both modes ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast)).
+The Checkbox and the Checkbox group carry it (`intent`, brand by default); the Radio group and the
+Switch take it in their own refinements, and the Button has had it from the start.
+
 ## Required fields
 
 A required field tells people before they submit, in a way that does not rely on color, and
@@ -537,7 +549,7 @@ not the fill, identifies the control.
 
 **A choice control fills its empty boxes.** An unchecked checkbox or radio box in error takes the
 same subtle error fill inside its error border, at rest and on hover, so every control in error
-looks alike; a checked or indeterminate box keeps its brand fill, so checked still reads checked.
+looks alike; a checked or indeterminate box keeps the fill of its intent, so checked still reads checked.
 On a 16 to 24 px box the tint is barely seen (1.03 to 1.37:1 against the surface): the border and
 the message carry the error
 ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast),

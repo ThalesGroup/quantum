@@ -30,7 +30,7 @@ button.label.typography.md
 - `<property>` is a kebab-case CSS-like property name (`background`, `border-color`, `min-height`, `typography`).
 - `<option>` is an option value of an enum property (`primary`, `sm`); `<state>` a declared state id,
   or two joined by a hyphen in the spec's state order for a value that holds only when both do
-  (`checkbox.control.background.checked-error`).
+  (`checkbox.control.background.brand.checked-error`).
 - Which token applies to a configuration follows from the path alone: an option missing from
   the path matches any value, a state without a token falls back to `default`, a token naming two
   states wins over each of them alone when both hold, the token naming the most options wins. Rule and checks: `packages/tokens/AGENTS.md` "Which token applies".

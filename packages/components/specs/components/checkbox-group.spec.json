@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -183,6 +183,26 @@
       ]
     },
     {
+      "id": "intent",
+      "name": "Intent",
+      "type": "enum",
+      "default": "brand",
+      "description": "The accent family of the checked boxes, as the Button's intent at the accent emphasis, the same for every option. A form may set every choice control neutral and one brand to make it stand out (Forms rule choice-accent).",
+      "affects": [
+        "control"
+      ],
+      "options": [
+        {
+          "value": "brand",
+          "description": "The brand accent fill: a control that draws the eye, the main path of the form (default until #147 point 10.2)."
+        },
+        {
+          "value": "neutral",
+          "description": "The neutral accent fill: a control among others, so the brand stays for the one that stands out."
+        }
+      ]
+    },
+    {
       "id": "label",
       "name": "Legend",
       "type": "string",
@@ -341,7 +361,7 @@
       "parts": [
         "option"
       ],
-      "description": "A checked option (the entry's checked property): the box fills with the brand color and shows a check mark."
+      "description": "A checked option (the entry's checked property): the box fills with the accent color of its intent and shows a check mark."
     },
     {
       "id": "error",
@@ -457,7 +477,7 @@
         ]
       },
       {
-        "text": "Each box is what identifies its option and shows its state, so its border, its fill and its check mark contrast at least 3:1 with adjacent colors in every color mode: unchecked border 3.30:1 (light) and 6.40:1 (dark) on the default surface, at least 3.12:1 and 4.80:1 on every surface level and on the hover fill (the Forms family's border, decision border-forms-family); checked fill 5.77:1 and 12.76:1; the check mark on the fill 5.72:1 and 13.05:1; the error border (the accent functional border) 6.12:1 and 4.97:1, at least 5.79:1 and 3.73:1 on every surface level; the focus ring 5.77:1 and 12.76:1. Disabled is exempt.",
+        "text": "Each box is what identifies its option and shows its state, so its border, its fill and its check mark contrast at least 3:1 with adjacent colors in every color mode: unchecked border 3.30:1 (light) and 6.40:1 (dark) on the default surface, at least 3.12:1 and 4.80:1 on every surface level and on the hover fill (the Forms family's border, decision border-forms-family); checked fill 5.77:1 and 12.76:1 with intent brand, 16.20:1 and 13.82:1 with intent neutral, at least 5.45:1 / 9.58:1 and 15.32:1 / 10.38:1 on every surface level; the check mark on the fill 5.72:1 and 13.05:1 (brand), 16.20:1 and 13.82:1 (neutral); the error border (the accent functional border) 6.12:1 and 4.97:1, at least 5.79:1 and 3.73:1 on every surface level; the focus ring 5.77:1 and 12.76:1. Disabled is exempt.",
         "refs": [
           "wcag:1.4.11",
           "understanding-non-text-contrast-boundaries"
@@ -827,6 +847,35 @@
       }
     },
     {
+      "id": "vertical-medium-neutral",
+      "name": "Vertical, medium, neutral",
+      "props": {
+        "orientation": "vertical",
+        "size": "medium",
+        "label": "Notifications",
+        "name": "notifications",
+        "options": [
+          {
+            "label": "Email",
+            "value": "email",
+            "description": "A daily digest",
+            "checked": true
+          },
+          {
+            "label": "Push",
+            "value": "push",
+            "checked": true
+          },
+          {
+            "label": "Text message",
+            "value": "sms",
+            "description": "Carrier rates may apply"
+          }
+        ],
+        "intent": "neutral"
+      }
+    },
+    {
       "id": "horizontal-medium",
       "name": "Horizontal, medium",
       "props": {
@@ -1024,7 +1073,8 @@
         "orientation": "data-orientation",
         "size": "data-size",
         "disabled": "disabled",
-        "severity": "data-severity"
+        "severity": "data-severity",
+        "intent": "data-intent"
       },
       "stateAttribute": "data-state",
       "partSelectors": {
@@ -1046,6 +1096,18 @@
     "radio-group"
   ],
   "decisions": [
+    {
+      "id": "intent-accent-family",
+      "date": "2026-12-10",
+      "version": "0.26.0",
+      "area": "color",
+      "status": "active",
+      "text": "A checked box takes the accent fill of the group's intent, a new property, as the Checkbox (decision intent-accent-family there): brand (global.bg.accent.brand.default, mark global.icon.on-accent.brand.default, the fill until now) or neutral (global.bg.accent.neutral.default, mark global.icon.on-accent.neutral.primary). Tokens control.background.<intent>.checked and .checked-error, control.border-color.<intent>.checked (global.border.accent.<intent>.default) and control.color.<intent>.checked; the tokens without an intent hold for both. Default brand.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 10, point 10.1). Asked whether a checked box keeps the brand fill (A, recommended against) or takes the neutral accent fill the Figma prototype points to (B, recommended), the Driver answered with a rule: \"certains form controls devraient pouvoir être accent. Checkboxes : A pour accent brand, B pour accent neutral. Sans choisir tout de suite le rendu, c'est pareil pour radio button, toggle, et pour un bouton de submit. Subtilité, dans un même form, on pourrait avoir tous les form controls en accent neutral et peut-être un seul toggle (ou autre) en accent brand.\" Restated and confirmed (\"Oui\"): both fills are kept, as a property chosen per instance, named and valued as the Button's intent (accent emphasis only); a form may set every control neutral and one control brand to make it stand out (Forms forms-choice-accent-family). Measured on the resolved tokens (ratios truncated), the fill against the surface levels 0 / 1 / 2 / 3 / sunken: brand light 5.77 / 5.45 / 5.77 / 5.45 / 5.45, dark 12.76 / 11.68 / 10.70 / 9.58 / 13.37:1, the mark on it 5.72:1 (light) and 13.05:1 (dark); neutral light 16.20 / 15.32 / 16.20 / 15.32 / 15.32, dark 13.82 / 12.66 / 11.59 / 10.38 / 14.49:1, the mark on it 16.20:1 and 13.82:1; the same in Chromium 159 and WebKit 27.2 from the rendered colors. Both meet WCAG 1.4.11, which asks 3:1 for the visual information identifying a state, the check of a checkbox included (Understanding 1.4.11). Set aside: global.bg.accent.neutral.hover (#313131, the prototype's exact value, the hover step of the neutral accent fill, against the semantic-role rule); a subtle or translucent fill (the mark under 3:1, or far from the prototype); a new selected role (an addition, both fills pass). The default stays brand, today's rendering, until point 10.2 decides it; the checked border follows the fill's family until point 10b decides whether it stays. A departure from the Figma prototype only in that it offers brand too: its checkbox is neutral (#313131). The Radio group and the Switch take the same rule in their own refinements (#132).",
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
     {
       "id": "border-forms-family",
       "date": "2026-12-10",
@@ -1444,7 +1506,7 @@
       "text": "A checked box in error keeps its brand fill through a token for both states, control.background.checked-error (= global.bg.accent.brand.default, the role of the checked fill), inside its error border: a token path may name two states, joined by a hyphen in the spec's state order, and such a token applies when both hold and wins over the token of each state alone (packages/tokens/AGENTS.md, Which token applies). The path stays the only thing that says when a component token applies, so the token inspector, pnpm validate, the Specs export and the Figma and Penpot variants Severity=error, State=checked (4 variants) take the brand fill the web always drew; since error-fill they took control.background.error. No rendered value changes on the web.",
       "rationale": "Decided by the team on 2026-11-27 (#105 step 2b, point b3.1): \"A\", as recommended, a token for two states. Rejected: B, a precedence per slot declared in the spec's states (no token, but a reader of the tokens alone, such as Tokens Studio, the Style Dictionary outputs or a Specs reader without the sidecar, would still get the error fill); C, accept the inspector's simplification and give the Figma plan a hand-written rule. The state segment is one, checked-error, not two (checked.error): a DTCG token cannot also be a group, and checked already holds a value; the CSS variable is the same either way. Measured on the review sheet: the mark on the brand fill 5.72:1 in light mode and 13.06:1 in dark mode, on the error fill the Figma variants drew 1.11:1 and 1.01:1 (WCAG 1.4.11 asks 3:1).",
       "tokens": [
-        "checkbox-group.control.background.checked-error"
+        "checkbox-group.control.background.brand.checked-error"
       ],
       "refs": [
         "wcag:1.4.11"
@@ -1609,6 +1671,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.26.0",
+      "date": "2026-12-10",
+      "note": "Decision intent-accent-family (#147 step 10, point 10.1): new property intent, brand (default, the fill until now) or neutral (global.bg.accent.neutral.default, mark global.icon.on-accent.neutral.primary); the checked tokens move under control.<property>.<intent>. Nothing renders differently at the default."
+    },
     {
       "version": "0.25.0",
       "date": "2026-12-10",

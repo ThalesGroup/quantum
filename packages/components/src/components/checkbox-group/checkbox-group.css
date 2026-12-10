@@ -16,7 +16,12 @@
  */
 
 .ds-checkbox-group {
-  /* Defaults = orientation "vertical", size "medium", state "default". */
+  /* Defaults = orientation "vertical", size "medium", state "default", intent "brand". */
+  /* Intent "brand" (the default), every option: the checked fill, border and mark (decision intent-accent-family). */
+  --_checked-background: var(--checkbox-group-control-background-brand-checked);
+  --_checked-error-background: var(--checkbox-group-control-background-brand-checked-error);
+  --_checked-border-color: var(--checkbox-group-control-border-color-brand-checked);
+  --_checked-color: var(--checkbox-group-control-color-brand-checked);
   --_options-gap: var(--checkbox-group-container-gap-vertical);
   --_control-size: var(--checkbox-group-control-size-medium);
   --_control-radius: var(--checkbox-group-control-border-radius-medium);
@@ -268,6 +273,16 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/* ---- Intent -------------------------------------------------------------- */
+/* The accent family of the checked boxes, the same for every option (decision intent-accent-family); brand is the default above. */
+
+.ds-checkbox-group[data-intent="neutral"] {
+  --_checked-background: var(--checkbox-group-control-background-neutral-checked);
+  --_checked-error-background: var(--checkbox-group-control-background-neutral-checked-error);
+  --_checked-border-color: var(--checkbox-group-control-border-color-neutral-checked);
+  --_checked-color: var(--checkbox-group-control-color-neutral-checked);
+}
+
 /* ---- Option ------------------------------------------------------------- */
 
 .ds-checkbox-group__option {
@@ -275,7 +290,7 @@
   --_control-background-hover: var(--checkbox-group-control-background-hover);
   --_control-border-color: var(--checkbox-group-control-border-color-default);
   --_control-border-color-hover: var(--checkbox-group-control-border-color-hover);
-  --_control-color: var(--checkbox-group-control-color-checked);
+  --_control-color: var(--_checked-color);
   --_label-color: var(--checkbox-group-option-label-color-default);
   --_option-description-color: var(--checkbox-group-option-description-color-default);
 
@@ -374,7 +389,7 @@
 
 /* An unchecked box in error takes the subtle error fill inside its error border, at rest and on hover
    (decision error-fill; Forms forms-choice-error-fill). Before the checked rules, at low specificity,
-   so a checked box keeps its brand fill. */
+   so a checked box keeps the fill of its intent. */
 :where(.ds-checkbox-group[data-state="error"] .ds-checkbox-group__control, .ds-checkbox-group__option[data-state="error"] .ds-checkbox-group__control, .ds-checkbox-group[data-severity="error"] .ds-checkbox-group__control, .ds-checkbox-group__control[aria-invalid="true"]):not(:checked) {
   --_control-background: var(--checkbox-group-control-background-error);
   --_control-background-hover: var(--checkbox-group-control-background-error);
@@ -383,22 +398,22 @@
 
 :where(.ds-checkbox-group[data-state="checked"], .ds-checkbox-group__option[data-state="checked"]) .ds-checkbox-group__control,
 .ds-checkbox-group__control:checked {
-  --_control-background: var(--checkbox-group-control-background-checked);
-  --_control-border-color: var(--checkbox-group-control-border-color-checked);
-  --_control-color: var(--checkbox-group-control-color-checked);
+  --_control-background: var(--_checked-background);
+  --_control-border-color: var(--_checked-border-color);
+  --_control-color: var(--_checked-color);
 }
 :where(.ds-checkbox-group[data-state="checked"], .ds-checkbox-group__option[data-state="checked"]) .ds-checkbox-group__control::after,
 .ds-checkbox-group__control:checked::after {
   opacity: 1;
 }
 
-/* A checked box in error keeps its brand fill, through the token for both states (decision
+/* A checked box in error keeps the fill of its intent, through the token for both states (decision
    checked-error-fill), as the token rule says: after the checked rule, at its specificity, so a
    disabled one still wins. */
 :where(.ds-checkbox-group[data-state="error"], .ds-checkbox-group__option[data-state="error"], .ds-checkbox-group[data-severity="error"]) .ds-checkbox-group__control:checked,
 .ds-checkbox-group__control:where([aria-invalid="true"]):checked,
 :where(.ds-checkbox-group[data-severity="error"][data-state="checked"], .ds-checkbox-group[data-severity="error"] .ds-checkbox-group__option[data-state="checked"]) .ds-checkbox-group__control {
-  --_control-background: var(--checkbox-group-control-background-checked-error);
+  --_control-background: var(--_checked-error-background);
 }
 
 /* The error border reaches a checked box: the forced and the severity selectors are written at the specificity

@@ -22,7 +22,16 @@
   --_control-background-hover: var(--checkbox-control-background-hover);
   --_control-border-color: var(--checkbox-control-border-color-default);
   --_control-border-color-hover: var(--checkbox-control-border-color-hover);
-  --_control-color: var(--checkbox-control-color-checked);
+  /* Intent "brand" (the default): the checked and indeterminate fill, border and mark (decision intent-accent-family). */
+  --_checked-background: var(--checkbox-control-background-brand-checked);
+  --_checked-error-background: var(--checkbox-control-background-brand-checked-error);
+  --_checked-border-color: var(--checkbox-control-border-color-brand-checked);
+  --_checked-color: var(--checkbox-control-color-brand-checked);
+  --_indeterminate-background: var(--checkbox-control-background-brand-indeterminate);
+  --_indeterminate-error-background: var(--checkbox-control-background-brand-indeterminate-error);
+  --_indeterminate-border-color: var(--checkbox-control-border-color-brand-indeterminate);
+  --_indeterminate-color: var(--checkbox-control-color-brand-indeterminate);
+  --_control-color: var(--_checked-color);
   --_label-color: var(--checkbox-label-color-default);
   --_mark-color: var(--checkbox-mark-color-default);
   --_description-color: var(--checkbox-description-color-default);
@@ -112,6 +121,20 @@
   --_message-font-weight: var(--checkbox-message-typography-large-font-weight);
   --_message-line-height: var(--checkbox-message-typography-large-line-height);
   --_message-letter-spacing: var(--checkbox-message-typography-large-letter-spacing);
+}
+
+/* ---- Intent -------------------------------------------------------------- */
+/* The accent family of a checked or indeterminate box (decision intent-accent-family); brand is the default above. */
+
+.ds-checkbox[data-intent="neutral"] {
+  --_checked-background: var(--checkbox-control-background-neutral-checked);
+  --_checked-error-background: var(--checkbox-control-background-neutral-checked-error);
+  --_checked-border-color: var(--checkbox-control-border-color-neutral-checked);
+  --_checked-color: var(--checkbox-control-color-neutral-checked);
+  --_indeterminate-background: var(--checkbox-control-background-neutral-indeterminate);
+  --_indeterminate-error-background: var(--checkbox-control-background-neutral-indeterminate-error);
+  --_indeterminate-border-color: var(--checkbox-control-border-color-neutral-indeterminate);
+  --_indeterminate-color: var(--checkbox-control-color-neutral-indeterminate);
 }
 
 /* ---- Parts --------------------------------------------------------------- */
@@ -268,7 +291,7 @@
 
 /* An unchecked box in error takes the subtle error fill inside its error border, at rest and on hover
    (decision error-fill; Forms forms-choice-error-fill). Before the checked rules, at low specificity,
-   so a checked or indeterminate box keeps its brand fill. */
+   so a checked or indeterminate box keeps the fill of its intent. */
 :where(.ds-checkbox[data-state="error"] .ds-checkbox__control, .ds-checkbox[data-severity="error"] .ds-checkbox__control, .ds-checkbox__control[aria-invalid="true"]):not(:checked, :indeterminate) {
   --_control-background: var(--checkbox-control-background-error);
   --_control-background-hover: var(--checkbox-control-background-error);
@@ -277,29 +300,29 @@
 
 .ds-checkbox:where([data-state="checked"]) .ds-checkbox__control,
 .ds-checkbox__control:checked {
-  --_control-background: var(--checkbox-control-background-checked);
-  --_control-border-color: var(--checkbox-control-border-color-checked);
-  --_control-color: var(--checkbox-control-color-checked);
+  --_control-background: var(--_checked-background);
+  --_control-border-color: var(--_checked-border-color);
+  --_control-color: var(--_checked-color);
 }
 .ds-checkbox:where([data-state="checked"]) .ds-checkbox__control::after,
 .ds-checkbox__control:checked::after {
   opacity: 1;
 }
 
-/* A checked box in error keeps its brand fill, through the token for both states (decision
+/* A checked box in error keeps the fill of its intent, through the token for both states (decision
    checked-error-fill), as the token rule says: after the checked rule, at its specificity, so a
    disabled box still wins. The indeterminate one follows the indeterminate rule. */
 :where(.ds-checkbox[data-state="error"], .ds-checkbox[data-severity="error"]) .ds-checkbox__control:checked,
 .ds-checkbox__control:where([aria-invalid="true"]):checked,
 .ds-checkbox:where([data-state="checked"][data-severity="error"]) .ds-checkbox__control {
-  --_control-background: var(--checkbox-control-background-checked-error);
+  --_control-background: var(--_checked-error-background);
 }
 
 .ds-checkbox:where([data-state="indeterminate"]) .ds-checkbox__control,
 .ds-checkbox__control:indeterminate {
-  --_control-background: var(--checkbox-control-background-indeterminate);
-  --_control-border-color: var(--checkbox-control-border-color-indeterminate);
-  --_control-color: var(--checkbox-control-color-indeterminate);
+  --_control-background: var(--_indeterminate-background);
+  --_control-border-color: var(--_indeterminate-border-color);
+  --_control-color: var(--_indeterminate-color);
 }
 .ds-checkbox:where([data-state="indeterminate"]) .ds-checkbox__control::after,
 .ds-checkbox__control:indeterminate::after {
@@ -314,7 +337,7 @@
 :where(.ds-checkbox[data-state="error"], .ds-checkbox[data-severity="error"]) .ds-checkbox__control:indeterminate,
 .ds-checkbox__control:where([aria-invalid="true"]):indeterminate,
 .ds-checkbox:where([data-state="indeterminate"][data-severity="error"]) .ds-checkbox__control {
-  --_control-background: var(--checkbox-control-background-indeterminate-error);
+  --_control-background: var(--_indeterminate-error-background);
 }
 
 .ds-checkbox:where([data-state="error"], [data-severity="error"]) .ds-checkbox__control,

@@ -28,6 +28,7 @@ export function render(props = {}) {
     description = null,
     message = null,
     size = 'medium',
+    intent = 'brand',
     checked = false,
     disabled = false,
     severity = 'none',
@@ -54,7 +55,7 @@ export function render(props = {}) {
   const inputId = id ?? `ds-checkbox-${++count}`;
   const descriptionId = `${inputId}-description`;
   const messageId = `${inputId}-message`;
-  const rootAttrs = ['class="ds-checkbox"', `data-size="${escapeAttr(size)}"`];
+  const rootAttrs = ['class="ds-checkbox"', `data-size="${escapeAttr(size)}"`, `data-intent="${escapeAttr(intent)}"`];
   if (disabled) rootAttrs.push('data-disabled');
   if (severity && severity !== 'none') rootAttrs.push(`data-severity="${escapeAttr(severity)}"`);
   if (state && state !== 'default') rootAttrs.push(`data-state="${escapeAttr(state)}"`);

@@ -90,10 +90,14 @@ export const MIRRORS = [
     ],
     // A group has no indeterminate state: the mixed state belongs to a parent Checkbox above it.
     ignore: [
-      'control.background.indeterminate',
-      'control.background.indeterminate-error',
-      'control.border-color.indeterminate',
-      'control.color.indeterminate',
+      'control.background.brand.indeterminate',
+      'control.background.brand.indeterminate-error',
+      'control.background.neutral.indeterminate',
+      'control.background.neutral.indeterminate-error',
+      'control.border-color.brand.indeterminate',
+      'control.border-color.neutral.indeterminate',
+      'control.color.brand.indeterminate',
+      'control.color.neutral.indeterminate',
     ],
     // The legend and the gaps between options place what a lone Checkbox lacks.
     // The description's margins place it between the legend and the options, which a lone Checkbox lacks.

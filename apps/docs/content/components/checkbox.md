@@ -44,6 +44,22 @@ medium ones, large next to large ones. The box grows with the field's icons (16,
 the text follows the field's label, help and message at each size. The Radio group and the Switch
 have two sizes, small and medium, until their own refinement.
 
+## Intent
+
+A checked or indeterminate box is filled with an accent color, chosen with `intent`, as a Button's:
+
+| Intent | Use for |
+| --- | --- |
+| Brand | The control the form wants people to see first, or a checkbox alone that carries the main path (accepting the terms before the submit Button). The default. |
+| Neutral | A checkbox among others: lists of options, settings, filters, so the brand stays for what stands out. |
+
+Within one form, pick the intent once for its choice controls and keep brand for the one that should
+stand out, if any: every checkbox neutral and one Switch brand, say
+([Forms: choice controls take an accent](/foundations/forms#choice-controls-take-an-accent)). Both
+fills keep the box and its mark well above the 3:1 a state needs on every surface, in both modes
+([WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast)). The empty box, the
+error border and the disabled box are the same for both.
+
 ## Label and description
 
 The label names the option and is the accessible name of the control. Activating it toggles
@@ -86,7 +102,7 @@ form set to `after-control` shows it in the message.
 | Default | Resting, unchecked. | An outlined, empty box. |
 | Hover | A pointer rests over the box or the label. Needs a pointing device: there is no hover on touch. | The empty box takes a light tint. A checked box does not change. |
 | Focus visible | Keyboard focus on the box. | The shared focus ring appears outside the box. Pointer focus shows no ring. |
-| Checked | `checked` property. | The box fills with the brand color and shows a check mark. |
+| Checked | `checked` property. | The box fills with the accent color of its intent and shows a check mark. |
 | Indeterminate | Set by the application when the box stands for a group of options of which some are on. | The box fills and shows a bar instead of a check. Toggling it checks or unchecks the whole group. |
 | Error | `severity` property set to error, after validation. | The box border takes the error color and, while unchecked, the box the subtle error fill (checked or indeterminate, it keeps its brand fill); the message says the error in text. A single choice has no warning or success. |
 | Disabled | `disabled` property. | Box, label and description drop to the shared disabled colors, checked or not. |
