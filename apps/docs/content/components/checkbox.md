@@ -132,9 +132,10 @@ This section explains the decisions behind it.
   what the set is about before the first option
   ([WAI tutorial: Grouping controls](https://www.w3.org/WAI/tutorials/forms/grouping/)).
 - **The box is the boundary.** Unlike a button, a checkbox is identified by its box, so the box
-  border, its fill and its mark need 3:1 against the colors next to them, in both modes. That
-  is why the unchecked border is the dark accent neutral border rather than a light grey: it is
-  the lightest neutral border of the system that keeps 3:1 in dark mode
+  border, its fill and its mark need 3:1 against the colors next to them, in both modes: an
+  empty box has nothing else that shows it is there. The unchecked box takes the border of
+  every form field, the mid-grey base neutral border, which keeps 3:1 on every surface level in
+  both modes, and on the hover tint
   ([WCAG 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html#boundaries)).
   Label, description and message need 4.5:1 as text
   ([WCAG 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)).

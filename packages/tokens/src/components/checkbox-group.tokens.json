@@ -232,12 +232,12 @@
       },
       "border-color": {
         "$type": "color",
-        "$description": "The border at rest keeps global.border.accent.neutral.default, an override of the Forms family's default (form.control.border-color.default, the field family's base neutral border) until this control's own refinement (decision form-family-aliases).",
+        "$description": "The border at rest and on hover is the Forms family's, form.control.border-color.default (global.border.base.neutral.5, the field family's border): the override of the accent neutral border ended in this control's refinement (decision border-forms-family). Hover keeps the rest border and tints the fill, as the Text field.",
         "default": {
-          "$value": "{global.border.accent.neutral.default}"
+          "$value": "{form.control.border-color.default}"
         },
         "hover": {
-          "$value": "{global.border.accent.neutral.default}"
+          "$value": "{form.control.border-color.default}"
         },
         "checked": {
           "$value": "{global.border.accent.brand.default}"

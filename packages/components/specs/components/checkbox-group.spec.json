@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.24.0",
+  "version": "0.25.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -457,7 +457,7 @@
         ]
       },
       {
-        "text": "Each box is what identifies its option and shows its state, so its border, its fill and its check mark contrast at least 3:1 with adjacent colors in every color mode: unchecked border 12.78:1 (light) and 11.28:1 (dark) on the default surface; checked fill 5.77:1 and 12.76:1; the check mark on the fill 5.72:1 and 13.05:1; the error border (the accent functional border) 6.12:1 and 4.97:1, at least 5.79:1 and 3.73:1 on every surface level; the focus ring 5.77:1 and 12.76:1. Disabled is exempt.",
+        "text": "Each box is what identifies its option and shows its state, so its border, its fill and its check mark contrast at least 3:1 with adjacent colors in every color mode: unchecked border 3.30:1 (light) and 6.40:1 (dark) on the default surface, at least 3.12:1 and 4.80:1 on every surface level and on the hover fill (the Forms family's border, decision border-forms-family); checked fill 5.77:1 and 12.76:1; the check mark on the fill 5.72:1 and 13.05:1; the error border (the accent functional border) 6.12:1 and 4.97:1, at least 5.79:1 and 3.73:1 on every surface level; the focus ring 5.77:1 and 12.76:1. Disabled is exempt.",
         "refs": [
           "wcag:1.4.11",
           "understanding-non-text-contrast-boundaries"
@@ -1047,6 +1047,18 @@
   ],
   "decisions": [
     {
+      "id": "border-forms-family",
+      "date": "2026-12-10",
+      "version": "0.25.0",
+      "area": "color",
+      "status": "active",
+      "text": "Each option's box border at rest and on hover is the Forms family's, form.control.border-color.default (global.border.base.neutral.5: #8C8C8C in light mode, #9C9C9C in dark mode), the field family's border (Text field decision border-base-neutral-5): control.border-color.default and .hover alias it, and the override of the accent neutral border that form-family-aliases kept until this refinement ends. Hover keeps the rest border and tints the fill, as the Text field. The checked and indeterminate border, the error border and the disabled border are unchanged.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 9, #132 \"whether the Select, the Checkbox and the groups keep their border override at rest or take the family's border\"): \"B, la famille\", as recommended, among: A, keep global.border.accent.neutral.default (#313131 / #CFCFCF, the Figma prototype's value: 12.09:1 light and 8.47:1 dark at the lowest); B, the Forms family's border (chosen). B is the default of the family, the same border as the Text field, the Number field, the Textarea and the Search field next to the box in a form, and an empty box stands further apart from a checked one; it passes 3:1 everywhere, with the least margin in light mode on levels 1, 3 and sunken. Measured on the resolved tokens (ratios truncated), border against the surface levels 0 / 1 / 2 / 3 / sunken: light 3.30 / 3.12 / 3.30 / 3.12 / 3.12:1, dark 6.40 / 5.86 / 5.36 / 4.80 / 6.70:1, and against the hover fill 3.12:1 (light) and 5.86:1 (dark); the box's own fill is the page (level 0), so against the inside 3.30:1 and 6.40:1. The same in Chromium 159 and WebKit 27.2 from the rendered colors. WCAG 1.4.11 asks 3:1 against the adjacent colors, and the boundary is what identifies an empty box (Understanding 1.4.11, Boundaries: a boundary is required when there is no other visual way to identify the control). Set aside: global.border.accent.neutral.active (the pressed step of the accent border, against the semantic-role rule, as in #103 step 9); global.border.base.neutral.4 and lighter (under 3:1); a new role between the two (an addition nothing asks for). A departure from the Figma prototype, which draws #313131. The Radio group, the Switch and the Select keep the accent neutral border until their own refinements (#132).",
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
       "id": "description-options-gap",
       "date": "2026-12-10",
       "version": "0.24.0",
@@ -1597,6 +1609,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.25.0",
+      "date": "2026-12-10",
+      "note": "Decision border-forms-family (#147 step 9): the box's border at rest and on hover takes the Forms family's, form.control.border-color.default (global.border.base.neutral.5, #8C8C8C / #9C9C9C), the field family's border. Renders a lighter empty box."
+    },
     {
       "version": "0.24.0",
       "date": "2026-12-10",

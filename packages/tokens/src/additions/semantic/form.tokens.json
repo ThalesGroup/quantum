@@ -71,7 +71,7 @@
         }
       },
       "border-color": {
-        "$description": "The control's border, and its outline in a severity. At rest the base neutral border, the field family's; the Select, the Checkbox, the Checkbox group and the Radio group keep global.border.accent.neutral.default at rest until their own refinement. In a severity the accent functional border of the severity (rule statuses).",
+        "$description": "The control's border, and its outline in a severity. At rest the base neutral border, the field family's; the Checkbox and the Checkbox group take it too (their refinement, #147); the Select and the Radio group keep global.border.accent.neutral.default at rest until their own refinement. In a severity the accent functional border of the severity (rule statuses).",
         "default": {
           "$value": "{global.border.base.neutral.5}"
         },

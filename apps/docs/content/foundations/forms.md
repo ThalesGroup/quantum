@@ -1198,9 +1198,9 @@ the controls, not the parts inside one.
 
 **A control overrides the family where its case differs.** The family is a default, not a lock:
 a control keeps a value of its own when its use needs one, and that is a decision of its own
-refinement, recorded with it. Today the Select, the Checkbox, the Checkbox group and the Radio
-group keep their earlier, darker border at rest until they are refined, and the Checkbox keeps
-its larger medium description. What belongs to one control never comes from the family: its
+refinement, recorded with it. Today the Select and the Radio group keep their earlier, darker
+border at rest until they are refined; the Checkbox and the Checkbox group took the family's
+border in theirs. What belongs to one control never comes from the family: its
 disabled colors, its heights, paddings and radii, a box's checked colors, and the gaps a group
 puts between its options and under its legend.
 

@@ -641,7 +641,7 @@ Selection controls (root), on root; Sass `$root-tokens`.
 | `--bs-check-size` | `checkbox.control.size.medium` | `1.25rem` |  |
 | `--bs-check-border-radius` | `checkbox.control.border-radius.medium` | `0.25rem` |  |
 | `--bs-check-bg` | `checkbox.control.background.default` | `#FDFDFD` / `#191919` |  |
-| `--bs-check-border-color` | `checkbox.control.border-color.default` | `#313131` / `#CFCFCF` |  |
+| `--bs-check-border-color` | `checkbox.control.border-color.default` | `#8C8C8C` / `#9C9C9C` |  |
 | `--bs-check-checked-bg` | `checkbox.control.background.checked` | `#175DD6` / `#9EE7FA` |  |
 | `--bs-check-checked-border-color` | `checkbox.control.border-color.checked` | `#1148A9` / `#53D6F2` |  |
 | `--bs-check-indeterminate-bg` | `checkbox.control.background.indeterminate` | `#175DD6` / `#9EE7FA` |  |
