@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1047,6 +1047,15 @@
   ],
   "decisions": [
     {
+      "id": "row-wrap-gap",
+      "date": "2026-12-10",
+      "version": "0.23.0",
+      "area": "layout",
+      "status": "active",
+      "text": "In a row, options stay 16 px apart side by side (container.gap.horizontal → space.16); when the row wraps, its lines stand as close as a column's options: 4 px (container.gap.vertical), 6 px as soon as one option has a description (container.gap.vertical-described). No new token.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.6). Preparing it found that the options' flex gap was one value for both axes: a row that wrapped put its lines 16 px apart, the gap between two fields (form.gap.field), so a second line could read as another group. Asked as A (16 px both ways, today) / B (wrapped lines as a column, recommended): B. The wrapped lines read as one list with the rhythm of options-gap-described, and the group stays far tighter than the 16 px to the next field; side by side, 16 px keeps the next box twice as far as a label from its own box (8 px, box-label-gap). Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: side by side 16 px at every size; wrapped lines 4 px for labels alone, 6 px with descriptions, and under WCAG 1.4.12 text spacing; a row on one line renders as before. Set aside: 12 px side by side (1.5 times the box → label gap) and 24 px (a short row would spread). The Figma blueprint draws a row on one line (auto layout does not wrap): nothing to draw. The Radio group wraps the same way and would follow in its refinement (#132)."
+    },
+    {
       "id": "message-gap-options",
       "date": "2026-12-10",
       "version": "0.22.0",
@@ -1570,6 +1579,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.23.0",
+      "date": "2026-12-10",
+      "note": "Decision row-wrap-gap (#147 step 8, point 8.6): a wrapping row puts its lines 4 px apart (6 px with descriptions) instead of 16 px; side by side stays 16 px. Renders only rows that wrap."
+    },
     {
       "version": "0.22.0",
       "date": "2026-12-10",

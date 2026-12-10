@@ -200,6 +200,14 @@
 .ds-checkbox-group[data-orientation="horizontal"] .ds-checkbox-group__options {
   flex-direction: row;
   flex-wrap: wrap;
+  /* A row that wraps keeps its options 16 px apart side by side and puts its lines as close as a column's options
+     (4 px, 6 px once one has a description), so the lines read as one list, never as the next field's 16 px
+     (decision row-wrap-gap). */
+  row-gap: var(--checkbox-group-container-gap-vertical);
+}
+
+.ds-checkbox-group[data-orientation="horizontal"]:has(.ds-checkbox-group__option-description) .ds-checkbox-group__options {
+  row-gap: var(--checkbox-group-container-gap-vertical-described);
 }
 
 @property --_message-line {
