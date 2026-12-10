@@ -130,6 +130,24 @@ every option it is given, so a filler option costs their time.
 - Keeping today is an option only when it is defensible; when the question exists because today
   fails (contrast, target size), it is not.
 
+## Values the team reads
+
+The team decides in design values: tokens and whole pixels. A measured value with decimals
+(2.41 px, 19.2 px) is a consequence of a design value, not a design value: it confuses the
+reader, who cannot tell what to change. So, in the question, the tiles, the summary table, the
+reply, the pull request and the decision:
+
+- **Say values as the design gives them**: the token and its value (`space.2`, 2 px; a 1.2 px
+  stroke is `stroke-width.md`'s own value, not a decimal to round).
+- **Round what you measured** to the whole pixel, or to the half pixel only when the half
+  pixel is the point (a 1.5 px stroke rendered at 2x).
+- **Give the cause in design terms, never the decimal alone**: not "2.41 / 4.41 px under the
+  label", but "2 px, and 4 px at large: the 24 px box is taller than the label's 19 px line of
+  text, and the help is spaced from the taller of the two". A difference under 1 px is said to
+  be one ("under half a pixel at medium"), not given to two decimals.
+- **Keep the exact numbers for the proof**: the sheet's measurement lines, its "Measured"
+  paragraph and the hand-over notes carry them, for whoever checks.
+
 ## Asking the question
 
 One question per reply. After the answer, build the next question's sheet and ask it.
