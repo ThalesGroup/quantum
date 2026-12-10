@@ -131,10 +131,16 @@ The Specification tab lists the full accessibility contract, grouped into what h
 platform and what is specific to one. Each statement there links the source it comes from.
 This section explains the decisions behind it.
 
-- **Native control first.** Every platform has a native checkbox that exposes the role, the
-  name and the checked state to assistive technology; a custom view has to rebuild all of it
+- **The platform's own control first.** The web, Android, macOS and Windows have a checkbox
+  control that exposes the role, the name and the checked, unchecked or mixed state to assistive
+  technology; a custom view has to rebuild all of it. iOS and iPadOS have none: Apple gives the
+  checkbox style to macOS only, so there the Checkbox is the platform's toggle drawn as a box,
+  never a switch, which cannot show the mixed state
   ([WCAG 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html),
-  [APG Checkbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/)).
+  [APG Checkbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/),
+  [Apple HIG: Toggles, checkboxes](https://developer.apple.com/design/human-interface-guidelines/toggles#Checkboxes)).
+  The mixed state says that some but not all of the options it governs are on; each platform
+  exposes it its own way, listed below.
 - **A visible, associated label.** The label is the name of the control, and activating it
   toggles the box, which makes the target larger than the box alone. The association is
   programmatic, not just visual, so the name is announced with the state
@@ -203,6 +209,16 @@ This section explains the decisions behind it.
 
 ### iOS
 
+- iOS and iPadOS have no checkbox control: outside a list, Apple asks for a button that behaves
+  like a toggle, not a switch. Build the Checkbox as a toggle drawn as a box. In SwiftUI, a
+  `Toggle` with a toggle style that draws the box, exposed as a toggle, and
+  `Toggle(sources:isOn:)` for the mixed state; in UIKit, a control with the `toggleButton` trait
+  (on, off or mixed, iOS 17) and its state in `accessibilityValue`
+  ([Apple HIG: Toggles, iOS and iPadOS](https://developer.apple.com/design/human-interface-guidelines/toggles#iOS-iPadOS),
+  [SwiftUI: isToggle](https://developer.apple.com/documentation/swiftui/accessibilitytraits/istoggle),
+  [SwiftUI: Toggle(sources:isOn:)](https://developer.apple.com/documentation/swiftui/toggle/init%28sources:ison:label:%29),
+  [SwiftUI: accessibilityValue](https://developer.apple.com/documentation/swiftui/view/accessibilityvalue%28_:%29),
+  [UIKit: toggleButton](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/togglebutton)).
 - Full Keyboard Access reaches and activates the box: use the native toggle and test with it on. On iPadOS, add no
   keyboard navigation of your own to the control. Apple names no key for a toggle, so none is named here
   ([Apple HIG: Keyboards, best practices](https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices),
@@ -216,6 +232,14 @@ This section explains the decisions behind it.
 
 ### Android
 
+- The Checkbox is Compose's `Checkbox`; for the mixed state, `TriStateCheckbox` with
+  `ToggleableState.Indeterminate`, the row carrying `triStateToggleable` with the `Checkbox` role
+  and the box's `onClick` set to `null`. With Views, the node's checked state is
+  `CHECKED_STATE_PARTIAL`
+  ([Jetpack Compose: Checkbox](https://developer.android.com/develop/ui/compose/components/checkbox),
+  [TriStateCheckbox](https://developer.android.com/reference/kotlin/androidx/compose/material3/TriStateCheckbox.composable),
+  [ToggleableState](https://developer.android.com/reference/kotlin/androidx/compose/ui/state/ToggleableState),
+  [AccessibilityNodeInfo: CHECKED_STATE_PARTIAL](https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#CHECKED_STATE_PARTIAL)).
 - With a hardware keyboard, a D-pad or Switch Access, focus navigation reaches the box in a logical
   order: Tab and Shift+Tab move forward and back in appearance order, the arrow keys and the D-pad
   move in two dimensions. No activation key is named: Compose names Space and Enter for clickable
@@ -233,6 +257,20 @@ This section explains the decisions behind it.
 
 ### Desktop
 
+- On macOS the Checkbox is the native checkbox: SwiftUI's `Toggle` with the `checkbox` toggle
+  style, `Toggle(sources:isOn:)` for the mixed state, or AppKit's `NSButton` with
+  `allowsMixedState` and the `mixed` state
+  ([Apple HIG: Toggles, macOS](https://developer.apple.com/design/human-interface-guidelines/toggles#macOS),
+  [SwiftUI: checkbox toggle style](https://developer.apple.com/documentation/swiftui/togglestyle/checkbox),
+  [AppKit: allowsMixedState](https://developer.apple.com/documentation/appkit/nsbutton/allowsmixedstate),
+  [AppKit: mixed](https://developer.apple.com/documentation/appkit/nscontrol/statevalue/mixed)).
+- On Windows it is the WinUI `CheckBox`, with `IsThreeState` set and `IsChecked` null for the
+  mixed state, which UI Automation exposes as the CheckBox control type, its Toggle pattern in
+  `ToggleState_Indeterminate`. Microsoft keeps that state for some but not all sub-items, never
+  a third choice of its own
+  ([Windows: CheckBox](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/checkbox),
+  [WinUI: CheckBoxAutomationPeer](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.peers.checkboxautomationpeer),
+  [ToggleState](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.togglestate)).
 - On macOS, Full Keyboard Access lets people navigate to the box and toggle it with the keyboard
   alone; Tab and Shift-Tab move through the key view loop. Use the native control and keep the standard
   keyboard shortcuts ([Apple HIG: Keyboards, best practices](https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices),

@@ -98,8 +98,9 @@ The Specification tab lists the full accessibility contract, grouped into what h
 platform and what is specific to one. Each statement there links the source it comes from.
 This section explains the decisions behind it.
 
-- **Native checkboxes in a named group.** Each option exposes its role and checked state, and
-  the group exposes its legend first
+- **The platform's own checkboxes in a named group.** Each option exposes its role and checked
+  state, and the group exposes its legend first. iOS and iPadOS have no checkbox control: there
+  each option is the platform's toggle drawn as a box, never a switch (see the Checkbox)
   ([WCAG 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html),
   [APG Checkbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/),
   [WAI tutorial: Grouping controls](https://www.w3.org/WAI/tutorials/forms/grouping/)).
@@ -152,6 +153,12 @@ This section explains the decisions behind it.
 
 ### iOS
 
+- iOS and iPadOS have no checkbox control: each option is a toggle drawn as a box, a SwiftUI
+  `Toggle` with a toggle style that draws the box, or in UIKit a control with the `toggleButton`
+  trait and its state in `accessibilityValue`
+  ([Apple HIG: Toggles, iOS and iPadOS](https://developer.apple.com/design/human-interface-guidelines/toggles#iOS-iPadOS),
+  [SwiftUI: isToggle](https://developer.apple.com/documentation/swiftui/accessibilitytraits/istoggle),
+  [UIKit: toggleButton](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/togglebutton)).
 - Full Keyboard Access reaches and activates each option: use the native toggle and test with it on. On iPadOS, add no
   keyboard navigation of your own to the control. Apple names no key for a toggle, so none is named here
   ([Apple HIG: Keyboards, best practices](https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices),
@@ -165,6 +172,8 @@ This section explains the decisions behind it.
 
 ### Android
 
+- Each option is Compose's `Checkbox`, its row carrying `toggleable` with the `Checkbox` role
+  ([Jetpack Compose: Checkbox](https://developer.android.com/develop/ui/compose/components/checkbox)).
 - With a hardware keyboard, a D-pad or Switch Access, focus navigation reaches each option, one focus target each, in a logical
   order: Tab and Shift+Tab move forward and back in appearance order, the arrow keys and the D-pad
   move in two dimensions. No activation key is named: Compose names Space and Enter for clickable
@@ -180,6 +189,13 @@ This section explains the decisions behind it.
 
 ### Desktop
 
+- On macOS each option is the native checkbox, SwiftUI's `Toggle` with the `checkbox` toggle
+  style or AppKit's checkbox button; on Windows the WinUI `CheckBox`, exposed to UI Automation as
+  the CheckBox control type with the Toggle pattern
+  ([Apple HIG: Toggles, macOS](https://developer.apple.com/design/human-interface-guidelines/toggles#macOS),
+  [SwiftUI: checkbox toggle style](https://developer.apple.com/documentation/swiftui/togglestyle/checkbox),
+  [Windows: CheckBox](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/checkbox),
+  [WinUI: CheckBoxAutomationPeer](https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.peers.checkboxautomationpeer)).
 - On macOS, Full Keyboard Access lets people navigate to each option and toggle it with the keyboard
   alone; Tab and Shift-Tab move through the key view loop. Use the native control and keep the standard
   keyboard shortcuts ([Apple HIG: Keyboards, best practices](https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices),

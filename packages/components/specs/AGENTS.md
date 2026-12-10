@@ -184,7 +184,7 @@ trusted source for it in `a11y/sources.json`.
 
 Trusted publishers today: W3C WCAG 2.2 and WAI Understanding/Techniques, WAI-ARIA, APG,
 AccName, HTML-AAM, Core-AAM, ARIA in HTML, WAI tutorials, WHATWG HTML, MDN, RGAA, ETSI EN 301 549,
-Apple HIG, accessibility docs and UI framework references (UIKit, AppKit, SwiftUI), Android accessibility docs, Compose focus, keyboard and text input guides and the Compose quick guide on validating input, Material Design 3 foundations
+Apple HIG, accessibility docs and UI framework references (UIKit, AppKit, SwiftUI), Android accessibility docs, Compose focus, keyboard and text input guides, the Compose quick guide on validating input, the Compose checkbox guide and the tri-state checkbox API references, Material Design 3 foundations
 and component guidelines, Windows app controls guidance, Windows input guidance, Windows accessibility guidance, the WinUI automation reference and the UI Automation property identifiers,
 Orange accessibility guidelines. Material's component guidelines and the Windows pages were added
 on 2026-11-13 (Forms foundation, decision `forms-platform-sources`): they hold the only Android
@@ -198,3 +198,7 @@ say what a Windows control's accessible name must be. Android Developers' Compos
 name the keys of a text field and the IME actions on Android and Windows. Android Developers' quick guide
 Validate input as the user types (`develop/ui/compose/quick-guides/content/validate-input`, that page only) was added on
 2026-11-27 (decision `forms-summary-updates`): it is the Android page that says when a field's value is checked.
+Android Developers' Compose checkbox guide (`develop/ui/compose/components/checkbox`) and the API references of
+`TriStateCheckbox`, `ToggleableState`, the `foundation.selection` package and `AccessibilityNodeInfo` (those pages only)
+were added on 2026-12-10 (Checkbox decision `native-control-per-platform`, approved by the Driver): only they say
+how Android exposes a checkbox's mixed state.

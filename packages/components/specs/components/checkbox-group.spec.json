@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.30.0",
+  "version": "0.31.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -507,12 +507,13 @@
     ],
     "guidelines": [
       {
-        "text": "Expose the group, its name, each option's name and checked state through the platform's native checkboxes and grouping, so assistive technology receives them without extra work.",
+        "text": "Expose the group, its name, each option's name and checked state through the platform's own checkboxes and grouping, so assistive technology receives them without extra work; where the platform has no checkbox (iOS, iPadOS), through its toggles drawn as boxes. Each box and its label form one element.",
         "refs": [
           "wcag:4.1.2",
           "apg-checkbox",
           "apg-checkbox-roles",
-          "compose-interactive-elements"
+          "compose-interactive-elements",
+          "hig-toggles-ios"
         ]
       },
       {
@@ -724,6 +725,48 @@
         "refs": [
           "hig-keyboards-best-practices",
           "hig-accessibility-speech"
+        ],
+        "platforms": [
+          "desktop"
+        ]
+      },
+      {
+        "text": "iOS and iPadOS have no checkbox control (Apple gives the checkbox style to macOS only); each option is a button that behaves like a toggle, drawn as a box, never a switch. SwiftUI: a Toggle with a toggle style that draws the box; UIKit: a control with the toggleButton trait (iOS 17) and its state in accessibilityValue.",
+        "refs": [
+          "hig-toggles-ios",
+          "swiftui-istoggle",
+          "swiftui-accessibility-value",
+          "uikit-togglebutton"
+        ],
+        "platforms": [
+          "ios"
+        ]
+      },
+      {
+        "text": "On Android, each option is Compose's Checkbox, the row carrying toggleable with the Checkbox role.",
+        "refs": [
+          "compose-checkbox"
+        ],
+        "platforms": [
+          "android"
+        ]
+      },
+      {
+        "text": "On macOS, each option is the native checkbox: SwiftUI's Toggle with the checkbox toggle style, or AppKit's checkbox button.",
+        "refs": [
+          "hig-toggles-macos",
+          "swiftui-togglestyle-checkbox"
+        ],
+        "platforms": [
+          "desktop"
+        ]
+      },
+      {
+        "text": "On Windows, each option is the WinUI CheckBox, exposed to UI Automation as the CheckBox control type with the Toggle pattern.",
+        "refs": [
+          "winui-checkbox",
+          "uia-checkbox-control-type",
+          "uia-togglestate"
         ],
         "platforms": [
           "desktop"
@@ -985,6 +1028,56 @@
         "id": "windows-keyboard-space",
         "title": "Windows apps: keyboard interactions, Space key (invokes the focused control)",
         "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#space-key"
+      },
+      {
+        "id": "hig-toggles-ios",
+        "title": "Apple HIG: Toggles, iOS and iPadOS (the switch only in a list row; outside a list, a button that behaves like a toggle)",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/toggles#iOS-iPadOS"
+      },
+      {
+        "id": "hig-toggles-macos",
+        "title": "Apple HIG: Toggles, macOS (macOS supports the checkbox style)",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/toggles#macOS"
+      },
+      {
+        "id": "swiftui-istoggle",
+        "title": "SwiftUI: AccessibilityTraits.isToggle (iOS 17, macOS 14)",
+        "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/istoggle"
+      },
+      {
+        "id": "swiftui-accessibility-value",
+        "title": "SwiftUI: accessibilityValue(_:)",
+        "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:)"
+      },
+      {
+        "id": "uikit-togglebutton",
+        "title": "UIKit: UIAccessibilityTraits.toggleButton (on, off or mixed; iOS 17)",
+        "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/togglebutton"
+      },
+      {
+        "id": "swiftui-togglestyle-checkbox",
+        "title": "SwiftUI: ToggleStyle.checkbox (macOS)",
+        "url": "https://developer.apple.com/documentation/swiftui/togglestyle/checkbox"
+      },
+      {
+        "id": "compose-checkbox",
+        "title": "Jetpack Compose: Checkbox (TriStateCheckbox for the indeterminate state, parent and child checkboxes)",
+        "url": "https://developer.android.com/develop/ui/compose/components/checkbox"
+      },
+      {
+        "id": "winui-checkbox",
+        "title": "Windows apps: CheckBox (IsThreeState, the indeterminate state, a select-all parent)",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/checkbox"
+      },
+      {
+        "id": "uia-checkbox-control-type",
+        "title": "WinUI: CheckBoxAutomationPeer (the CheckBox control type, the Toggle pattern)",
+        "url": "https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.peers.checkboxautomationpeer"
+      },
+      {
+        "id": "uia-togglestate",
+        "title": "WinUI automation: ToggleState (Off, On, Indeterminate)",
+        "url": "https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.togglestate"
       }
     ]
   },
@@ -1276,6 +1369,24 @@
     "radio-group"
   ],
   "decisions": [
+    {
+      "id": "native-control-per-platform",
+      "date": "2026-12-10",
+      "version": "0.31.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "Each option is the platform's own checkbox where there is one, and a toggle drawn as a box where there is none (iOS, iPadOS: SwiftUI Toggle with a box toggle style, UIKit the toggleButton trait with accessibilityValue); Android Compose Checkbox with toggleable on the row; macOS the checkbox toggle style or AppKit checkbox; Windows the WinUI CheckBox, UI Automation's CheckBox control type with the Toggle pattern.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 17), asked as a proposal (Yes / No): « Oui ». The contract said every platform has a native checkbox; Apple's Toggles page gives the checkbox style to macOS only. Set aside: the platform's switch on iOS (that is the Switch component, and Apple keeps the checkbox for a hierarchy and a mixed state, which a switch cannot show). No source opened names the words VoiceOver or TalkBack speak for the mixed state: the contract states the exposed state only. Linux: no source, nothing stated.",
+      "refs": [
+        "wcag:4.1.2",
+        "hig-toggles-ios",
+        "hig-toggles-macos",
+        "uikit-togglebutton",
+        "compose-checkbox",
+        "winui-checkbox",
+        "uia-checkbox-control-type"
+      ]
+    },
     {
       "id": "keyboard-on-every-platform",
       "date": "2026-12-10",
@@ -2024,6 +2135,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.31.0",
+      "date": "2026-12-10",
+      "note": "Decision native-control-per-platform (#147 step 17): the universal guideline no longer says every platform has a native checkbox; iOS and iPadOS use a toggle drawn as a box; the control is named on every platform. iOS, Android and desktop guidelines and their references added."
+    },
     {
       "version": "0.30.0",
       "date": "2026-12-10",

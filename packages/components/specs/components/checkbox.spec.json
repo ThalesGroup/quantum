@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.23.0",
+  "version": "0.24.0",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -400,12 +400,13 @@
     ],
     "guidelines": [
       {
-        "text": "Expose the checkbox role, its name and its checked state through the platform's native checkbox control, so assistive technology receives them without extra work.",
+        "text": "Expose the checkbox's role, its name and its state (checked, unchecked or mixed) through the platform's own checkbox control, so assistive technology receives them without extra work; where the platform has no checkbox (iOS, iPadOS), through its toggle drawn as a box. The box and its label form one element.",
         "refs": [
           "wcag:4.1.2",
           "apg-checkbox",
           "apg-checkbox-roles",
-          "compose-interactive-elements"
+          "compose-interactive-elements",
+          "hig-toggles-ios"
         ]
       },
       {
@@ -620,6 +621,58 @@
         "refs": [
           "hig-keyboards-best-practices",
           "hig-accessibility-speech"
+        ],
+        "platforms": [
+          "desktop"
+        ]
+      },
+      {
+        "text": "iOS and iPadOS have no checkbox control (Apple gives the checkbox style to macOS only); the Checkbox is a button that behaves like a toggle, drawn as a box, never a switch. SwiftUI: a Toggle with a toggle style that draws the box, Toggle(sources:isOn:) for the mixed state; UIKit: a control with the toggleButton trait (on, off or mixed, iOS 17) and its state in accessibilityValue.",
+        "refs": [
+          "hig-toggles-ios",
+          "hig-toggles-checkboxes",
+          "swiftui-istoggle",
+          "swiftui-toggle-sources",
+          "swiftui-accessibility-value",
+          "uikit-togglebutton"
+        ],
+        "platforms": [
+          "ios"
+        ]
+      },
+      {
+        "text": "On Android, the Checkbox is Compose's Checkbox, or TriStateCheckbox with ToggleableState.Indeterminate for the mixed state; the row carries triStateToggleable with the Checkbox role and the box's onClick is null. With Views, the node's checked state is CHECKED_STATE_PARTIAL for the mixed state.",
+        "refs": [
+          "compose-checkbox",
+          "compose-tristatecheckbox",
+          "compose-toggleablestate",
+          "compose-tristatetoggleable",
+          "android-checked-state-partial"
+        ],
+        "platforms": [
+          "android"
+        ]
+      },
+      {
+        "text": "On macOS, the Checkbox is the native checkbox: SwiftUI's Toggle with the checkbox toggle style, Toggle(sources:isOn:) for the mixed state, or AppKit's NSButton with allowsMixedState and the mixed state value.",
+        "refs": [
+          "hig-toggles-macos",
+          "hig-toggles-checkboxes",
+          "swiftui-togglestyle-checkbox",
+          "swiftui-toggle-sources",
+          "appkit-allows-mixed-state",
+          "appkit-state-mixed"
+        ],
+        "platforms": [
+          "desktop"
+        ]
+      },
+      {
+        "text": "On Windows, the Checkbox is the WinUI CheckBox, with IsThreeState set and IsChecked null for the mixed state, exposed to UI Automation as the CheckBox control type with the Toggle pattern and ToggleState Indeterminate. The mixed state says that some but not all sub-items are on: never a third choice of its own.",
+        "refs": [
+          "winui-checkbox",
+          "uia-checkbox-control-type",
+          "uia-togglestate"
         ],
         "platforms": [
           "desktop"
@@ -861,6 +914,96 @@
         "id": "windows-keyboard-space",
         "title": "Windows apps: keyboard interactions, Space key (invokes the focused control)",
         "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#space-key"
+      },
+      {
+        "id": "hig-toggles-checkboxes",
+        "title": "Apple HIG: Toggles, checkboxes (on, off or mixed; the mixed state of a checkbox governing subordinate ones)",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/toggles#Checkboxes"
+      },
+      {
+        "id": "hig-toggles-ios",
+        "title": "Apple HIG: Toggles, iOS and iPadOS (the switch only in a list row; outside a list, a button that behaves like a toggle)",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/toggles#iOS-iPadOS"
+      },
+      {
+        "id": "hig-toggles-macos",
+        "title": "Apple HIG: Toggles, macOS (macOS supports the checkbox style)",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/toggles#macOS"
+      },
+      {
+        "id": "swiftui-istoggle",
+        "title": "SwiftUI: AccessibilityTraits.isToggle (iOS 17, macOS 14)",
+        "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/istoggle"
+      },
+      {
+        "id": "swiftui-toggle-sources",
+        "title": "SwiftUI: Toggle init(sources:isOn:label:) (on, mixed or off; iOS 16, macOS 13)",
+        "url": "https://developer.apple.com/documentation/swiftui/toggle/init(sources:ison:label:)"
+      },
+      {
+        "id": "swiftui-accessibility-value",
+        "title": "SwiftUI: accessibilityValue(_:)",
+        "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:)"
+      },
+      {
+        "id": "uikit-togglebutton",
+        "title": "UIKit: UIAccessibilityTraits.toggleButton (on, off or mixed; iOS 17)",
+        "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/togglebutton"
+      },
+      {
+        "id": "swiftui-togglestyle-checkbox",
+        "title": "SwiftUI: ToggleStyle.checkbox (macOS)",
+        "url": "https://developer.apple.com/documentation/swiftui/togglestyle/checkbox"
+      },
+      {
+        "id": "appkit-allows-mixed-state",
+        "title": "AppKit: NSButton allowsMixedState (on, off and mixed)",
+        "url": "https://developer.apple.com/documentation/appkit/nsbutton/allowsmixedstate"
+      },
+      {
+        "id": "appkit-state-mixed",
+        "title": "AppKit: NSControl.StateValue.mixed",
+        "url": "https://developer.apple.com/documentation/appkit/nscontrol/statevalue/mixed"
+      },
+      {
+        "id": "compose-checkbox",
+        "title": "Jetpack Compose: Checkbox (TriStateCheckbox for the indeterminate state, parent and child checkboxes)",
+        "url": "https://developer.android.com/develop/ui/compose/components/checkbox"
+      },
+      {
+        "id": "compose-tristatecheckbox",
+        "title": "Jetpack Compose Material 3: TriStateCheckbox",
+        "url": "https://developer.android.com/reference/kotlin/androidx/compose/material3/TriStateCheckbox.composable"
+      },
+      {
+        "id": "compose-toggleablestate",
+        "title": "Jetpack Compose: ToggleableState (On, Off, Indeterminate)",
+        "url": "https://developer.android.com/reference/kotlin/androidx/compose/ui/state/ToggleableState"
+      },
+      {
+        "id": "compose-tristatetoggleable",
+        "title": "Jetpack Compose: Modifier.triStateToggleable",
+        "url": "https://developer.android.com/reference/kotlin/androidx/compose/foundation/selection/package-summary#(androidx.compose.ui.Modifier).triStateToggleable(androidx.compose.ui.state.ToggleableState,kotlin.Boolean,androidx.compose.ui.semantics.Role,kotlin.Function0)"
+      },
+      {
+        "id": "android-checked-state-partial",
+        "title": "Android: AccessibilityNodeInfo CHECKED_STATE_PARTIAL (a partially checked node)",
+        "url": "https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo#CHECKED_STATE_PARTIAL"
+      },
+      {
+        "id": "winui-checkbox",
+        "title": "Windows apps: CheckBox (IsThreeState, the indeterminate state, a select-all parent)",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/checkbox"
+      },
+      {
+        "id": "uia-checkbox-control-type",
+        "title": "WinUI: CheckBoxAutomationPeer (the CheckBox control type, the Toggle pattern)",
+        "url": "https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.peers.checkboxautomationpeer"
+      },
+      {
+        "id": "uia-togglestate",
+        "title": "WinUI automation: ToggleState (Off, On, Indeterminate)",
+        "url": "https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.togglestate"
       }
     ]
   },
@@ -997,6 +1140,24 @@
     "radio-group"
   ],
   "decisions": [
+    {
+      "id": "native-control-per-platform",
+      "date": "2026-12-10",
+      "version": "0.24.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "The Checkbox is the platform's own checkbox where there is one, and a toggle drawn as a box where there is none; either way it exposes the role, the name and the checked, unchecked or mixed state, the box and its label as one element. iOS and iPadOS: no checkbox control (Apple gives the style to macOS only), so a button that behaves like a toggle, drawn as a box: SwiftUI Toggle with a box toggle style and Toggle(sources:isOn:) for the mixed state, UIKit the toggleButton trait (on, off or mixed) with accessibilityValue. Android: Compose Checkbox, TriStateCheckbox with ToggleableState.Indeterminate, triStateToggleable on the row with the Checkbox role; Views CHECKED_STATE_PARTIAL. macOS: Toggle with the checkbox style, or NSButton with allowsMixedState and the mixed state. Windows: WinUI CheckBox with IsThreeState and IsChecked null, UI Automation's CheckBox control type and ToggleState Indeterminate, the mixed state never a third choice.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 17), asked as a proposal (Yes / No): « Oui ». The contract said every platform has a native checkbox; Apple's Toggles page gives the checkbox style to macOS only. Set aside: the platform's switch on iOS (that is the Switch component, and Apple keeps the checkbox for a hierarchy and a mixed state, which a switch cannot show). No source opened names the words VoiceOver or TalkBack speak for the mixed state: the contract states the exposed state only. Linux: no source, nothing stated.",
+      "refs": [
+        "wcag:4.1.2",
+        "hig-toggles-ios",
+        "hig-toggles-macos",
+        "uikit-togglebutton",
+        "compose-checkbox",
+        "winui-checkbox",
+        "uia-checkbox-control-type"
+      ]
+    },
     {
       "id": "keyboard-on-every-platform",
       "date": "2026-12-10",
@@ -1644,6 +1805,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.24.0",
+      "date": "2026-12-10",
+      "note": "Decision native-control-per-platform (#147 step 17): the universal guideline no longer says every platform has a native checkbox; iOS and iPadOS use a toggle drawn as a box, and the mixed state is stated per platform (SwiftUI Toggle(sources:isOn:), UIKit toggleButton, Compose TriStateCheckbox, Views CHECKED_STATE_PARTIAL, AppKit allowsMixedState, WinUI IsThreeState and UI Automation ToggleState Indeterminate). iOS, Android and desktop guidelines and their references added."
+    },
     {
       "version": "0.23.0",
       "date": "2026-12-10",
