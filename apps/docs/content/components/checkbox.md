@@ -101,7 +101,7 @@ form set to `after-control` shows it in the message.
 | --- | --- | --- |
 | Default | Resting, unchecked. | An outlined, empty box. |
 | Hover | A pointer rests over the box or the label. Needs a pointing device: there is no hover on touch. | The empty box takes a light tint. A checked box does not change. |
-| Focus visible | Keyboard focus on the box. | The shared focus ring appears outside the box. Pointer focus shows no ring. |
+| Focus visible | Keyboard focus on the box. | The shared focus ring appears 2 px outside the box, so it fits between two options. Pointer focus shows no ring. |
 | Checked | `checked` property. | The box fills with the accent color of its intent and shows a check mark. |
 | Indeterminate | Set by the application when the box stands for a group of options of which some are on. | The box fills and shows a bar instead of a check. Toggling it checks or unchecks the whole group. |
 | Error | `severity` property set to error, after validation. | The box border takes the error color and, while unchecked, the box the subtle error fill (checked or indeterminate, it keeps the fill of its intent); the message says the error in text. A single choice has no warning or success. |

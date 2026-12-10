@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.27.5",
+  "version": "0.28.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1097,6 +1097,25 @@
   ],
   "decisions": [
     {
+      "id": "focus-ring-offset",
+      "date": "2026-12-10",
+      "version": "0.28.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "The focus ring stays the Focus foundation's width (focus.ring.width, 2.4 px) and color (color.focus.ring), on both intents, checked or not, and in error, but sits 2 px from the box (space.2, checkbox-group.control.outline-offset.focus-visible) instead of the foundation's 4 px, so it fits in the 4 px between two options, as the Checkbox does (Focus rule choice-controls). The Figma prototype draws a 1.2 px #497EDE ring ending 2 px from its 16 px box (drawn inside a 20 px rectangle, radius 3): a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 14). Asked as A (keep the foundation's 4 px) / B (1 px, space.1, recommended); the Driver asked for 2 px instead (C, chosen: « Mets l'anneau à 2 px de la case »). Set aside: the prototype's 1.2 px ring (declined for every component, focus-ring-strong); a wider gap between options (undoes point 8.4); a ring around the whole option (crosses the neighbours the same); a new focus offset token (space.2 carries 2 px). Measured with a real keyboard Tab (:focus-visible), Chromium 159 and WebKit 27.2 alike, light and dark, both intents, in a column, a wrapped row, in error and alone: the browsers draw the 2.4 px ring 2 px wide, so it ends 4 px from the box; between two options (4 px apart, point 8.4) it stops at the next and the previous box's edge at medium and large and 1 px before it at small, where the 4 px ring of the foundation crossed them by 2 px (1 px at small), painted under the box below and over the box above; the label stays 4 px clear (2 px before). The ring against the surface is unchanged, 5.45:1 light and 9.58:1 dark at the lowest (WCAG 1.4.11), with 2 px of surface between it and the box, so it still reads as a ring on a checked box of either intent (brand fill: the ring's own color; neutral fill: 2.80:1 light, 1.08:1 dark). WCAG 2.4.7 asks for a visible indicator, no thickness or offset; 2.4.11 is about author content hiding the focused component, not a ring meeting a neighbour; the 2.4 px ring keeps the 2 px perimeter of 2.4.13 (AAA), whose Understanding allows an offset without requiring one. The Radio group, whose options are 4 px apart too, follows in its refinement (#132).",
+      "tokens": [
+        "checkbox-group.control.outline-offset.focus-visible",
+        "checkbox-group.control.outline-width.focus-visible",
+        "checkbox-group.control.outline-color.focus-visible"
+      ],
+      "refs": [
+        "wcag:2.4.7",
+        "wcag:1.4.11",
+        "wcag:2.4.13"
+      ]
+    },
+    {
       "id": "disabled-text-dims",
       "date": "2026-12-10",
       "version": "0.27.5",
@@ -1787,6 +1806,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.28.0",
+      "date": "2026-12-10",
+      "note": "Decision focus-ring-offset (#147 step 14): the focus ring sits 2 px from the box (space.2) instead of 4 px, with the foundation's width and color, so it no longer crosses the neighbouring options' boxes."
+    },
     {
       "version": "0.27.5",
       "date": "2026-12-10",

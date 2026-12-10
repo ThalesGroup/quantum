@@ -88,7 +88,7 @@
         "disabled": { "$value": "{global.icon.state.disabled.default}" }
       },
       "outline-width": { "$type": "dimension", "focus-visible": { "$value": "{focus.ring.width}" } },
-      "outline-offset": { "$type": "dimension", "focus-visible": { "$value": "{focus.ring.offset}" } },
+      "outline-offset": { "$type": "dimension", "focus-visible": { "$value": "{space.2}", "$description": "2 px from the box, not the foundation's 4 px: the ring fits in the 4 px between two options (Focus rule choice-controls, decision focus-ring-offset)." } },
       "outline-color": { "$type": "color", "focus-visible": { "$value": "{color.focus.ring}" } },
       "transition": {
         "duration": { "$type": "duration", "$value": "{duration.fast}" },
