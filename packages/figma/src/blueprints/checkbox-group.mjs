@@ -1,14 +1,14 @@
 /**
  * Checkbox group (packages/components/src/components/checkbox-group/checkbox-group.css): a
- * vertical auto layout (the fieldset) stacking the `heading` (the legend with the description right
- * under it), the `options` and the message, separated by container.row-gap as the spec's layout
- * notes say. `options` (the
+ * vertical auto layout (the fieldset) stacking the `heading` (the legend with the description
+ * description.margin-block-start under it) and the `body`, container.row-gap apart, as the spec's layout notes say;
+ * the `body` stacks the `options` and the message, message.margin-block-start (8 px) apart. `options` (the
  * web's list) stacks three options vertically, or lines them up in the horizontal orientation,
  * separated by container.gap; the web wraps them when they do not fit, Figma's auto layout here
  * does not. The group hugs its content.
  *
- * Each option is the Checkbox's two rows (src/blueprints/checkbox.mjs): its box, label and
- * description. A forced state applies, as on the web, to the whole group when it is group-wide
+ * Each option is the Checkbox's layout (src/blueprints/checkbox.mjs): its box beside its label and description,
+ * the description 2 px under the label, the box centred on the label's first line. A forced state applies, as on the web, to the whole group when it is group-wide
  * (disabled) and to the first option only otherwise (hover, focus, checked): the others stay at
  * rest. The severity is the `Severity` axis, not a State value (the engine leaves out of State the
  * states an enum axis sets), so it reaches every option. The description and the options'
@@ -23,8 +23,9 @@ import { messageNode, withMark, SEVERITY_ICON_AXES, ASTERISK, MARKED_FIELDS } fr
 /** States that the web forces on the whole group; the others apply to one option. */
 const GROUP_WIDE = new Set(['disabled']);
 
-const option = (control) => (n) =>
+const option = (control, firstLine) => (n) =>
   optionRows({
+    firstLine,
     control,
     parts: { label: 'option-label', description: 'option-description' },
     gaps: { row: 'option.row-gap', column: 'option.column-gap' },
@@ -41,17 +42,23 @@ const option = (control) => (n) =>
     },
   });
 
-const options = (control, orientation, layout) => ({
+const options = (control, orientation, layout, firstLine) => ({
   type: 'frame',
   name: 'options',
   when: (v) => v.props.orientation === orientation,
   layout,
   bind: { gap: 'container.gap' },
-  children: [1, 2, 3].map(option(control)),
+  children: [1, 2, 3].map(option(control, firstLine)),
 });
 
-/** A group of options drawn with `control`: the Checkbox group's, and the Radio group's. */
-export const group = (control) => ({
+/**
+ * A group of options drawn with `control`: the Checkbox group's, and the Radio group's. `firstLine` gives each option
+ * the Checkbox's layout (the description 2 px under its label, the box centred on its first line and contained); the
+ * Radio group keeps its two rows until its refinement (#132). `messageGap` sets the options and the message in a
+ * `body` frame spaced by message.margin-block-start (the Checkbox group's 8 px, decision message-gap-options); without
+ * it the container's one gap separates them, the Radio group's.
+ */
+export const group = (control, { firstLine = false, messageGap = false } = {}) => ({
   fixed: MARKED_FIELDS,
   booleans: { Mark: true, 'Show description': false, 'Show option descriptions': false },
   root: {
@@ -87,9 +94,11 @@ export const group = (control) => ({
           },
         ],
       },
-      options(control, 'vertical', 'VERTICAL'),
-      options(control, 'horizontal', 'HORIZONTAL'),
-      messageNode({ fill: false }),
+      ...((body) => (messageGap ? [{ type: 'frame', name: 'body', layout: 'VERTICAL', bind: { gap: 'message.margin-block-start' }, children: body }] : body))([
+        options(control, 'vertical', 'VERTICAL', firstLine),
+        options(control, 'horizontal', 'HORIZONTAL', firstLine),
+        messageNode({ fill: false }),
+      ]),
     ],
   },
   notDrawn: [TRANSITION, SEVERITY_ICON_AXES, ASTERISK, DESCRIPTION_END],
@@ -101,11 +110,8 @@ export const DESCRIPTION_END = { slot: 'description.margin-block-end', reason: '
 /** A component property cannot switch a bound gap: the set draws a column 4 px apart, descriptions shown or not. */
 export const OPTIONS_DESCRIBED = { slot: 'container.gap.vertical-described', reason: 'A Figma boolean property (Show option descriptions) cannot switch the gap bound to the options frame: the set draws a column with container.gap.vertical (4 px) whether the option descriptions show or not; on the web a column whose options have descriptions takes 6 px (decision options-gap-described).' };
 
-/** Auto layout spaces every child of the container by one gap: the message is drawn 6 px under the options. */
-export const MESSAGE_START = { slot: 'message.margin-block-start', reason: 'Figma auto layout separates the options and the message by the container\'s one gap, container.row-gap (6 px): the web\'s 8 px between the last option and the group\'s message (decision message-gap-options) is drawn as 6 px.' };
-
 /** The pointer target is not drawn: Figma draws the row, the web reaches 24 px with a hit region around it. */
 export const OPTION_TARGET = { slot: 'option.min-height', reason: 'The pointer target is not drawn: the set draws each option\'s row at its own height, as the Checkbox does; on the web each option is at least 24 px minus the gap between options tall and its hit region, the label\'s ::after, reaches 24 px around the row (decision touch-target-hit-region), and on iOS and Android the hit region is the native row\'s.' };
 
-const blueprint = group(checkboxControl);
-export default { ...blueprint, notDrawn: [...blueprint.notDrawn, OPTIONS_DESCRIBED, MESSAGE_START, OPTION_TARGET] };
+const blueprint = group(checkboxControl, { firstLine: true, messageGap: true });
+export default { ...blueprint, notDrawn: [...blueprint.notDrawn, OPTIONS_DESCRIBED, OPTION_TARGET] };

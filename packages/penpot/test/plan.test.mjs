@@ -73,7 +73,8 @@ test('a slot a blueprint does not draw has no Penpot token, unless a drawn token
   // #147 point 6b.3: the gap between a group's legend and its description (description.margin-block-start) of the Checkbox group and the Radio group adds 2; the 4 px after the description is not drawn.
   // #147 point 8.7: the Checkbox group's drawn options gaps alias form.options.gap and form.options.gap-inline, which adds 2; the described gap and the message gap are not drawn.
   // #147 point 10.1: the neutral intent of the Checkbox (8 tokens) and the Checkbox group (4) adds 12.
-  assert.equal(names.size, 1459);
+  // #147 step 22: the Checkbox group draws its message gap (message.margin-block-start, referencing form.options.message-gap), which adds 2.
+  assert.equal(names.size, 1461);
 });
 
 test('penpotTokens gives a number as text where Penpot\'s plugin API takes only text', () => {

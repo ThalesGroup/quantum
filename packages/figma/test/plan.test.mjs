@@ -156,7 +156,8 @@ test('a slot a blueprint does not draw has no variable, unless a drawn token ali
   // #147 point 6b.3: the gap between a group's legend and its description (description.margin-block-start) of the Checkbox group and the Radio group adds 2; the 4 px after the description is not drawn.
   // #147 point 8.7: the Checkbox group's drawn options gaps alias form.options.gap and form.options.gap-inline, which adds 2; the described gap and the message gap are not drawn.
   // #147 point 10.1: the neutral intent of the Checkbox (checked and indeterminate fills, fills in error, borders, marks: 8) and the Checkbox group (4) adds 12.
-  assert.equal(plan.variables.variables.length, 2051);
+  // #147 step 22: the Checkbox group draws its message gap (message.margin-block-start, aliasing form.options.message-gap), which adds 2.
+  assert.equal(plan.variables.variables.length, 2053);
 });
 
 test('the Text field draws its outline flush, a severity at its own width at rest and at the focus width, its token for two states, when focused', () => {
@@ -282,10 +283,13 @@ test('State leaves out a state an enum axis sets: no variant names a severity tw
   // The group's message follows the Severity axis, and the severity reaches every option.
   const group = figmaComponent(loaded, specOf('checkbox-group'), BLUEPRINTS['checkbox-group']);
   const g = (severity, icon = 'message') => group.variants.find((v) => v.name === `Orientation=vertical, Size=medium, Intent=brand, Severity icon=${icon}, Severity=${severity}, State=default`).root;
-  assert.ok(g('error').children.some((c) => c.name === 'message'));
-  assert.ok(!g('none').children.some((c) => c.name === 'message'));
+  // The options and the message share the group's `body`, spaced by message.margin-block-start (#147 point 8.5).
+  const body = (root) => root.children.find((c) => c.name === 'body');
+  assert.equal(body(g('error')).bind.itemSpacing, 'checkbox-group/message/margin-block-start');
+  assert.ok(body(g('error')).children.some((c) => c.name === 'message'));
+  assert.ok(!body(g('none')).children.some((c) => c.name === 'message'));
   // The severity icon starts the message with severityIcon message, and is not drawn with none (#103 step 30).
-  const icon = (root) => root.children.find((c) => c.name === 'message').children.find((c) => c.name === 'severity-icon-line');
+  const icon = (root) => body(root).children.find((c) => c.name === 'message').children.find((c) => c.name === 'severity-icon-line');
   assert.equal(icon(g('error')).children[0].glyph, 'error');
   assert.equal(icon(g('error', 'none')), undefined);
 });
@@ -314,6 +318,31 @@ test('the Icon draws its current color as neutral on each surface', () => {
     assert.equal(current.fills, glyph(`Size=medium, Color=neutral, Surface=${surface}, State=default`).fills, surface);
   }
   assert.equal(glyph('Size=medium, Color=current, Surface=base, State=default').fills, 'icon/container/color/neutral');
+});
+
+test('the Checkbox sets its description 2 px under its label and centres its box on the label\'s first line', () => {
+  // #147 point 8.3 (description-gap-label), 5.3c (box-first-line-web), 8.4 (box-contained): the box beside a column of
+  // the label and the description, the shorter of the box and the label's line moved down by half their difference.
+  const find = (node, name) => (node.name === name ? node : (node.children ?? []).map((c) => find(c, name)).find(Boolean));
+  const cases = [['checkbox', 'Size=SIZE, Intent=neutral, Severity icon=message, Severity=none, State=default', 'container'],
+    ['checkbox-group', 'Orientation=vertical, Size=SIZE, Intent=neutral, Severity icon=message, Severity=none, State=default', 'option']];
+  for (const [id, name, gapPart] of cases) {
+    const plan = figmaComponent(loaded, specOf(id), BLUEPRINTS[id]);
+    // Box 16 / 20 / 24 px, the label's line 16.8 / 19.2 / 19.2 px (1.2).
+    for (const [size, control, text] of [['small', 0.4, 0], ['medium', 0, 0.4], ['large', 0, 2.4]]) {
+      const root = plan.variants.find((v) => v.name === name.replace('SIZE', size)).root;
+      assert.equal(find(root, 'control-column').set.paddingTop, control, `${id} ${size}`);
+      const column = find(root, 'text-column');
+      assert.equal(column.set.paddingTop, text, `${id} ${size}`);
+      assert.equal(column.bind.itemSpacing, `${id}/${gapPart}/row-gap`, id);
+      assert.deepEqual(column.children.map((c) => c.name), [id === 'checkbox' ? 'label-row' : 'option-label', id === 'checkbox' ? 'description' : 'option-description']);
+    }
+  }
+  // The Radio group, sharing the helpers, keeps its two rows until its refinement (#132).
+  const radio = figmaComponent(loaded, specOf('radio-group'), BLUEPRINTS['radio-group']);
+  const option = find(radio.variants[0].root, 'option');
+  assert.deepEqual(option.children.map((c) => c.name), ['row', 'description-row']);
+  assert.equal(find(radio.variants[0].root, 'body'), undefined);
 });
 
 test('a checked box in error binds the token for both states, the fill of its intent', () => {

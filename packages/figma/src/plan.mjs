@@ -212,7 +212,9 @@ export function figmaVariables(loaded, paths) {
  *   `derive` (key -> `[slot, factor]`: a value computed from a token, set without a variable; a
  *   typography slot gives its font size, so `['mark.typography', 0.25]` is a quarter of it, or with
  *   `'line'` third its line, font size x line height, so `['message.typography', 1, 'line']` is
- *   the height of one message line; a derived `width` or `height` is the node's fixed size),
+ *   the height of one message line; or `(m) => px`, combining tokens each measured by
+ *   `m(slot, factor?, measure?)`, as the Checkbox's top paddings that centre its box on the label's
+ *   first line; a derived `width` or `height` is the node's fixed size),
  *   `width` / `height` (`'HUG'`, `'FILL'` or px), `maxWidth` (px: a HUG node grows up to it, a
  *   text wrapping there) and `absolute` (`{ x, y }` in px or `'center'`).
  *   These layout keys (and `layout`, `align`, `arc`, `path`, `textDecoration`) may also
@@ -383,16 +385,22 @@ export function figmaComponent(loaded, spec, blueprint) {
       out.bind ??= {};
       for (const f of fields) out.bind[f] = binding(path);
     }
-    for (const [key, [slot, factor, measure = 'font-size']] of Object.entries(node.derive ?? {})) {
+    // One active token measured in px: a length, a typography's font size, or its line (font size times its line
+    // height, unitless or a length as it is); undefined when the slot has no active token.
+    const measureOf = (slot, factor = 1, measure = 'font-size') => {
       useSlot(slot);
       const path = active.get(slot);
-      if (!path) continue;
+      if (!path) return undefined;
       const value = resolved(path);
       const typo = value && typeof value === 'object' && 'fontSize' in value;
-      // A typography's line: its font size times its line height (unitless, or a length as it is).
       const line = () => (typeof value.lineHeight === 'number' ? px(value.fontSize) * value.lineHeight : px(value.lineHeight));
-      const base = !typo ? px(value) : measure === 'line' ? line() : px(value.fontSize);
-      const computed = +(base * factor).toFixed(3);
+      return (!typo ? px(value) : measure === 'line' ? line() : px(value.fontSize)) * factor;
+    };
+    for (const [key, rule] of Object.entries(node.derive ?? {})) {
+      // `[slot, factor, measure]`, or `(m) => px` combining several tokens measured by `m(slot, factor, measure)`.
+      const value = typeof rule === 'function' ? rule(measureOf) : measureOf(...rule);
+      if (value === undefined || Number.isNaN(value)) continue;
+      const computed = +value.toFixed(3);
       // A derived width or height is the node's fixed size, as a size in pixels is.
       if (key === 'width' || key === 'height') out[key] = computed;
       else {
