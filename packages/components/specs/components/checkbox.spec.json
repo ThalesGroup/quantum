@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.25.0",
+  "version": "0.25.1",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -1042,6 +1042,11 @@
         "id": "windows-text-scaling-wrap",
         "title": "Windows: text scaling, use text wrapping",
         "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/text-scaling#use-text-wrapping"
+      },
+      {
+        "id": "apg-checkbox-mixed",
+        "title": "APG: Checkbox example (mixed-state)",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/examples/checkbox-mixed/"
       }
     ]
   },
@@ -1178,6 +1183,28 @@
     "radio-group"
   ],
   "decisions": [
+    {
+      "id": "select-all-composed",
+      "date": "2026-12-10",
+      "version": "0.25.1",
+      "area": "anatomy",
+      "status": "active",
+      "text": "No parent \"select all\" option in the Checkbox group: a checkbox governing subordinate ones in the mixed state is composed by the product, a Checkbox above the group whose indeterminate state the application sets from the options and whose activation checks or unchecks them. Apple describes such a checkbox (alignment and indentation, mixed when the subordinate boxes differ) and the APG builds one inside the group's fieldset with aria-controls; neither the Figma prototype nor a request asks the group for it. Set aside: an optional parent option inside the group, its options indented under it (a property, an indent token, the group's indeterminate tokens, a mixed state computed by script, the blueprint and the themes).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 19, point 19.2), asked as A (keep: a Checkbox above the group, composed by the product, recommended) or B (add a parent option inside the group): \"A\". Sheet build/review/19-2-select-all.html.",
+      "refs": [
+        "hig-toggles-checkboxes",
+        "apg-checkbox-mixed"
+      ]
+    },
+    {
+      "id": "figma-variants-mapping",
+      "date": "2026-12-10",
+      "version": "0.25.1",
+      "area": "variant",
+      "status": "active",
+      "text": "The Figma prototype's variants map to the repository's model, which stays the reference: its selection axis (unchecked, checked, indeterminate) is the checked property plus the indeterminate state, set by the application through the platform's API; its state axis is the default state (enabled), focus-visible (focus: keyboard focus only, pointer focus shows no ring), the severity property (error) and the disabled property; its warning state does not exist on a choice (decision forms-severity); its helper boolean is the description text; the text it draws above every variant (12 px, medium, secondary) is the Checkbox group's legend, a lone Checkbox having none. The repository adds the hover state (pointer only), the indeterminate box in error (decision error-state-forms), the size and intent properties. Nothing is reported back to Figma.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 19, point 19.1), asked as a proposal (Yes / No): \"Oui, consigner\". A keep decision recording the departures of the Figma prototype's variants (selection and state axes, helper boolean, label above every variant, no hover, no indeterminate in error)."
+    },
     {
       "id": "grows-with-text-size",
       "date": "2026-12-10",
@@ -1864,6 +1891,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.25.1",
+      "date": "2026-12-10",
+      "note": "Decisions figma-variants-mapping and select-all-composed (#147 step 19): the Figma prototype's variants mapped to the repository's model, departures recorded; no parent \"select all\" option in the group, a Checkbox above it composed by the product. APG mixed-state example referenced."
+    },
     {
       "version": "0.25.0",
       "date": "2026-12-10",

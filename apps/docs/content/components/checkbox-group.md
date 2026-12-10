@@ -21,6 +21,12 @@ sub-heading named after it (Web, iOS, Android, Desktop); everything else holds e
   show, days of the week).
 - The options need a common name that one checkbox alone would not carry.
 
+The group has no option that checks or unchecks all the others. When people need one, place a
+Checkbox above the group: the application sets it indeterminate while only some options are
+checked, and activating it checks or unchecks them all
+([Apple HIG: Toggles, checkboxes](https://developer.apple.com/design/human-interface-guidelines/toggles#Checkboxes),
+[APG: Checkbox example (mixed-state)](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/examples/checkbox-mixed/)).
+
 ## When not to use
 
 - **Exactly one option.** Use a Radio group.
