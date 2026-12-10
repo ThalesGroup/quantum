@@ -495,7 +495,7 @@ Text disabled (ghost), on `.btn-text:disabled, .btn-text.disabled, .btn-text.btn
 | `--bs-control-fg` | `text-field.control.color.default` | `#0E0E0E` / `#CFCFCF` |  |
 | `--bs-control-bg` | `text-field.control.background.default` | `#FDFDFD` / `#191919` |  |
 | `--bs-control-border-width` | `text-field.control.border-width` | `0.6px` |  |
-| `--bs-control-border-color` | `text-field.control.border-color.default` | `#8C8C8C` / `#9C9C9C` | The base neutral 5 border: the field's border is lighter than the Quantum borders of the checkbox, radio and switch (accent neutral) until those are refined. |
+| `--bs-control-border-color` | `text-field.control.border-color.default` | `#8C8C8C` / `#9C9C9C` | The base neutral 5 border, the Forms family's, which the checkbox takes too (decision border-forms-family). Bootstrap's radio and switch read it as well, where the Quantum Radio group and Switch keep the accent neutral border (#132), so they are lighter than those. |
 | `--bs-control-border-radius` | `text-field.control.border-radius.medium` | `0.25rem` |  |
 | `--bs-control-box-shadow` | `none` (rule `effects.shadow`) | `none` | No shadow is drawn in Quantum: no inset shadow on fields. |
 | `--bs-control-transition-duration` | `text-field.control.transition.duration` | `150ms` |  |
@@ -580,7 +580,7 @@ Success (:user-valid), on `[data-bs-validate~=valid] .form-control:user-valid`; 
 | `--bs-control-fg` | `text-field.control.color.default` | `#0E0E0E` / `#CFCFCF` |  |
 | `--bs-control-bg` | `text-field.control.background.default` | `#FDFDFD` / `#191919` |  |
 | `--bs-control-border-width` | `text-field.control.border-width` | `0.6px` |  |
-| `--bs-control-border-color` | `text-field.control.border-color.default` | `#8C8C8C` / `#9C9C9C` | The base neutral 5 border: the field's border is lighter than the Quantum borders of the checkbox, radio and switch (accent neutral) until those are refined. |
+| `--bs-control-border-color` | `text-field.control.border-color.default` | `#8C8C8C` / `#9C9C9C` | The base neutral 5 border, the Forms family's, which the checkbox takes too (decision border-forms-family). Bootstrap's radio and switch read it as well, where the Quantum Radio group and Switch keep the accent neutral border (#132), so they are lighter than those. |
 | `--bs-control-border-radius` | `text-field.control.border-radius.medium` | `0.25rem` |  |
 
 Leading icon (.form-adorn), on `.form-adorn`; Sass: written after the @use. Bootstrap draws an icon inside a field with label.form-control.form-adorn > .form-adorn-icon + input.form-ghost: the Quantum leading icon (iconStart; the Search field's icon). .form-adorn has no size modifier, so it takes the medium values; the icon size reaches an SVG child only.
@@ -628,8 +628,8 @@ Selection controls (root), on root; Sass `$root-tokens`.
 
 | Bootstrap | ← Quantum | Light / dark | Why |
 | --- | --- | --- | --- |
-| `--bs-control-checked-bg` | `checkbox.control.background.brand.checked` | `#175DD6` / `#9EE7FA` |  |
-| `--bs-control-checked-border-color` | `checkbox.control.border-color.brand.checked` | `#1148A9` / `#53D6F2` |  |
+| `--bs-control-checked-bg` | `checkbox.control.background.brand.checked` | `#175DD6` / `#9EE7FA` | The brand accent fill, which Bootstrap's radio and switch read: the Quantum Radio group and Switch fill a checked control with the brand. A .check takes the neutral intent, the Checkbox's default (below). |
+| `--bs-control-checked-border-color` | `checkbox.control.border-color.brand.checked` | `#1148A9` / `#53D6F2` | The brand accent border around that fill, read by the radio and the switch. |
 | `--bs-control-disabled-bg` | `checkbox.control.background.disabled` | `#B5B5B51a` / `#7676764d` |  |
 | `--bs-control-transition-duration` | `checkbox.control.transition.duration` | `150ms` |  |
 | `--bs-control-transition-timing` | `checkbox.control.transition.easing` | `cubic-bezier(0.2, 0, 0, 1)` |  |
@@ -975,8 +975,8 @@ Error (:user-invalid), on `[data-bs-validate] .radio:user-invalid`; Sass: writte
 | Accordion (`accordion`) | Accordion (`.accordion`) | size: small = `.accordion-sm`, medium = default; states: expanded = `[open]`; parts: item = `.accordion-item (<details>)`, trigger = `.accordion-header (<summary>)`, indicator = `.accordion-icon`, panel = `.accordion-body` |
 | Avatar (`avatar`) | Avatar (`.avatar`) | size: small = `.avatar-xs`, medium = `.avatar-sm`, large = default; shape: circle = default, square = none; parts: image = `.avatar-img`, initials = `text inside .avatar`; Bootstrap only: `.avatar-lg`, `.avatar-xl`, `.avatar-status`, `.avatar-stack` |
 | Breadcrumb (`breadcrumb`) | Breadcrumb (`.breadcrumb`) | size: small = none, medium = default; parts: item = `.breadcrumb-item`, link = `.breadcrumb-link`, separator = `.breadcrumb-divider` |
-| Checkbox (`checkbox`) | Checks (`input.check`) | size: small = `.check-sm`, medium = default, large = `.check-lg`; states: checked = `:checked`, indeterminate = `:indeterminate`, error = `.is-invalid`, disabled = `:disabled` |
-| Checkbox group (`checkbox-group`) | Checks (`fieldset.form-group of input.check`) | orientation: vertical = default, horizontal = none; size: small = `.check-sm`, medium = default, large = `.check-lg` |
+| Checkbox (`checkbox`) | Checks (`input.check`) | size: small = `.check-sm`, medium = default, large = `.check-lg`; intent: neutral = default, brand = none; states: checked = `:checked`, indeterminate = `:indeterminate`, error = `.is-invalid`, disabled = `:disabled` |
+| Checkbox group (`checkbox-group`) | Checks (`fieldset.form-group of input.check`) | orientation: vertical = default, horizontal = none; size: small = `.check-sm`, medium = default, large = `.check-lg`; intent: neutral = default, brand = none |
 | Radio group (`radio-group`) | Radios (`fieldset.form-group of input.radio`) | orientation: vertical = default, horizontal = none; size: small = `.radio-sm`, medium = default; states: checked = `:checked`, error = `.is-invalid`, disabled = `:disabled` |
 | Switch (`switch`) | Switch (`.switch`) | size: small = `.switch-sm`, medium = default; states: checked = `:has(input:checked)`, disabled = `:has(input:disabled)` |
 | Slider (`slider`) | Range (`.form-range > .form-range-input`) | size: small = none, medium = default; states: disabled = `:disabled` |
@@ -1023,9 +1023,22 @@ them, and the theme restyles nothing directly.
 - **Icon button anatomy.** The glyph sizes (`icon-button.icon.size.*`, 16 / 20 / 24 / 24px) and
   the block padding around the glyph (`icon-button.container.padding.*`): `.btn-icon` is a square
   of the button's height with no padding, and the glyph is sized by the markup.
-- **Disabled selection controls.** A disabled checked checkbox, radio or switch keeps the brand
-  fill at Bootstrap's opacity (`.65`, the switch indicator `0.4`, hard-coded): Quantum's disabled
-  colors only reach the unchecked controls (`--bs-check-disabled-bg`, …).
+- **Disabled selection controls.** A disabled checked checkbox, radio or switch keeps its checked
+  fill (the neutral accent for the checkbox, the brand for the radio and the switch) at Bootstrap's
+  opacity (`.65`, the switch indicator `0.4`, hard-coded): Quantum's disabled fill reaches only
+  the unchecked controls (`--bs-check-disabled-bg`, …), where the Quantum Checkbox gives every
+  disabled box, checked or not, the shared disabled fill (decision `disabled-fill-shared`). The
+  disabled border (`checkbox.control.border-color.disabled`) has no variable: a disabled box keeps
+  its border at rest.
+- **Checkbox intent brand.** A `.check` takes the Quantum Checkbox's default intent, neutral
+  (`checkbox.control.background.neutral.checked`). Bootstrap's theme classes cannot carry the
+  brand intent: on a `.check`, `.theme-primary` also fills the unchecked box (Bootstrap reads
+  `--bs-theme-bg` at rest) and draws the border in the fill's color, not the accent border. The
+  mark of either intent takes Bootstrap's one contrast color, `--bs-primary-contrast` (the brand
+  on-accent text, `#FBFCFD` / `#09191D`, where the neutral mark is `#FDFDFD` / `#191919`).
+- **Checkbox hover.** Bootstrap's `.check` has no hover variable: the empty box keeps its fill
+  under the pointer, where the Quantum Checkbox takes the Forms family's hover tint
+  (`checkbox.control.background.hover`, decision `hover-fill-forms-family`).
 - **Checkbox and radio border width.** Bootstrap draws them with a `1px` border written in the
   rule itself, with no variable: Quantum's `stroke-width.md` border is not applied. (The checkbox
   radius is themed: Bootstrap reads `--check-border-radius` since 6.0.0-alpha.2.)

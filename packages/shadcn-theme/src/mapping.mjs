@@ -40,7 +40,7 @@ export const VARIABLES = {
   destructive: { token: 'global.text.on-base.functional.error.default', reason: 'shadcn\'s one error color: the text of FieldError, of an invalid Field, of the destructive Alert and menu item, the aria-invalid border and the destructive Button fill. Most of these are text, so it takes the error text role, the one Text field messages use (text-field.message.color.error), made to pass 4.5:1 on levels 0 to 3 in both modes (step 24 Q2). The fill is one step darker than the Button\'s accent error fill in light mode (README, Not themable).' },
   'destructive-foreground': { token: 'global.text.on-accent.functional.error.default', reason: 'No longer in shadcn\'s documented set and not read by the new-york-v4 components (they write text-white); kept for blocks and older components that read it.' },
   border: { token: 'card.container.border-color.level-1', reason: 'Component decision: the edge of the Quantum Card at level 1 (= global.border.level.edge.level.1). shadcn\'s --border is mostly card, popover and table edges; Quantum\'s Divider is darker (divider.container.color = global.border.base.neutral.4), which separators lose.' },
-  input: { token: 'text-field.control.border-color.default', reason: 'Component decision: the border of a Quantum text field (= global.border.base.neutral.5, #8C8C8C light / #9C9C9C dark, 3:1 or more on every surface). shadcn has no input-specific border variable: --input is also read by its checkbox, radio, select, switch and textarea, which Quantum draws with the accent neutral border (#313131 / #CFCFCF) until the complex controls are refined, so they are lighter than the Quantum ones. shadcn also fills with it: the off Switch track, and every field in dark at 30 % (dark:bg-input/30), a grey Quantum\'s fields do not have (README, Not themable).' },
+  input: { token: 'text-field.control.border-color.default', reason: 'Component decision: the border of a Quantum text field (= global.border.base.neutral.5, #8C8C8C light / #9C9C9C dark, 3:1 or more on every surface). shadcn has no input-specific border variable: --input is also read by its checkbox, radio, select, switch and textarea; the Quantum Checkbox and Textarea take this border too (Checkbox decision border-forms-family), while the Quantum Radio group, Select and Switch keep the accent neutral border (#313131 / #CFCFCF, #132), so shadcn\'s are lighter than those. shadcn also fills with it: the off Switch track, and every field in dark at 30 % (dark:bg-input/30), a grey Quantum\'s fields do not have (README, Not themable).' },
   ring: { token: 'color.focus.ring', reason: 'The Quantum focus ring color (shadcn draws it as a 3px ring at 50%, not Quantum\'s solid 2.4px ring with offset).' },
   'chart-1': { token: 'dataviz.role.brand.bg.accent.brand-1', reason: 'The Quantum brand data series, darkest first. The categorical alternative is dataviz.role.extended.wood.accent.extended-1..8.' },
   'chart-2': { token: 'dataviz.role.brand.bg.accent.brand-2' },
@@ -211,6 +211,8 @@ export const COMPONENTS = [
   {
     quantum: 'checkbox', shadcn: 'checkbox',
     configs: [
+      { set: { intent: 'brand' }, props: { component: 'Checkbox' }, note: 'shadcn fills a checked Checkbox with --primary, the brand accent.' },
+      { set: { intent: 'neutral' }, props: null, note: 'Quantum\'s default intent: shadcn has no neutral checkbox, --primary is the brand.' },
       { state: 'checked', props: { checked: true } },
       { state: 'indeterminate', props: { checked: 'indeterminate' } },
       { state: 'error', props: { 'aria-invalid': true } },
@@ -224,6 +226,8 @@ export const COMPONENTS = [
   {
     quantum: 'checkbox-group', shadcn: 'field',
     configs: [
+      { set: { intent: 'brand' }, props: { component: 'Field orientation="horizontal" + Checkbox' }, note: 'Each Checkbox is filled with --primary, the brand accent.' },
+      { set: { intent: 'neutral' }, props: null, note: 'Quantum\'s default intent: shadcn has no neutral checkbox, --primary is the brand.' },
       { part: 'container', props: { component: 'FieldSet' } },
       { part: 'legend', props: { component: 'FieldLegend' } },
       { part: 'option', props: { component: 'Field orientation="horizontal" + Checkbox' } },
