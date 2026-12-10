@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.31.0",
+  "version": "0.32.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -665,6 +665,24 @@
         ]
       },
       {
+        "text": "When people raise the text size, the box grows with its label as an icon next to its text, stays centred on the label's first line, and the legend, the option labels and descriptions, the description and the message wrap onto as many lines as they need, a word longer than the line breaking; nothing is truncated or clipped, so the text resizes up to 200 % without loss of content or functionality.",
+        "refs": [
+          "wcag:1.4.4",
+          "understanding-resize-text",
+          "hig-typography-dynamic-type",
+          "windows-text-scaling-wrap"
+        ]
+      },
+      {
+        "text": "Text and box sizes are px lengths: zoom enlarges the text and the box together, which meets Resize Text; a browser's text-only size setting does not change them.",
+        "refs": [
+          "wcag:1.4.4"
+        ],
+        "platforms": [
+          "web"
+        ]
+      },
+      {
         "text": "Color transitions of the boxes are removed when the user asks for reduced motion.",
         "refs": [
           "wcag:2.3.3",
@@ -1078,6 +1096,26 @@
         "id": "uia-togglestate",
         "title": "WinUI automation: ToggleState (Off, On, Indeterminate)",
         "url": "https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.togglestate"
+      },
+      {
+        "id": "understanding-resize-text",
+        "title": "Understanding 1.4.4 Resize Text: intent",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html#intent"
+      },
+      {
+        "id": "hig-typography-dynamic-type",
+        "title": "Apple HIG: Typography, supporting Dynamic Type",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/typography#Supporting-Dynamic-Type"
+      },
+      {
+        "id": "windows-text-scaling",
+        "title": "Windows: text scaling, UX guidance",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/text-scaling#ux-guidance"
+      },
+      {
+        "id": "windows-text-scaling-wrap",
+        "title": "Windows: text scaling, use text wrapping",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/text-scaling#use-text-wrapping"
       }
     ]
   },
@@ -1369,6 +1407,27 @@
     "radio-group"
   ],
   "decisions": [
+    {
+      "id": "grows-with-text-size",
+      "date": "2026-12-10",
+      "version": "0.32.0",
+      "area": "size",
+      "status": "active",
+      "text": "Each option grows with the text size on every platform that lets people raise it (Dynamic Type on iOS, the font size on Android, text scaling on Windows), by the Button's and the fields' rule (their decisions grows-with-text-size): the label grows with the text, and the box grows by the same factor, as an icon next to its text (Iconography decision icons-follow-text-size): its size, its corner radius and its mark, so it keeps its ratio to the label's line (0.95 / 1.04 / 1.25 at small / medium / large) at every text size and stays centred on the label's first line. The border width, the gaps and the platform's minimum target do not scale; the size tokens are the sizes at the default text size. The legend, the option labels and descriptions, the description and the message wrap onto as many lines as they need, a word longer than the line breaking rather than spilling out, and are never truncated (the fields' long-text-wraps). Where nothing scales the text (macOS), and on the web, where text and box are px lengths that zoom scales together, the box keeps its size. Measured in a 343 px column at 200 % text in Chromium 159 and WebKit 27.2: before, the box kept 16 / 20 / 24 px beside a 33.6 / 38.4 px line (0.48 to 0.63 of it), and an address in a label or a description spilled 41 to 169 px out of the column; after, the box is 32 / 40 / 48 px, centred, and nothing spills. A root font size of 200 % changes nothing on the web (every length is a px token). Set aside: a box sized in rem or em on the web; scaling the border, the gaps or the target.",
+      "tokens": [
+        "checkbox-group.control.size.*",
+        "checkbox-group.control.border-radius.*",
+        "checkbox-group.control.mark-width",
+        "checkbox-group.option-label.typography.*"
+      ],
+      "refs": [
+        "wcag:1.4.4",
+        "understanding-resize-text",
+        "hig-typography-dynamic-type",
+        "windows-text-scaling",
+        "windows-text-scaling-wrap"
+      ]
+    },
     {
       "id": "native-control-per-platform",
       "date": "2026-12-10",
@@ -2135,6 +2194,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.32.0",
+      "date": "2026-12-10",
+      "note": "Decision grows-with-text-size (#147 step 18): the box grows with its label as an icon next to its text (size, corner radius, mark), centred on the first line; border, gaps and target unchanged; every text wraps, a word longer than the line breaking (web: overflow-wrap: anywhere). Resize Text guidelines and their references added."
+    },
     {
       "version": "0.31.0",
       "date": "2026-12-10",

@@ -44,6 +44,15 @@ medium ones, large next to large ones. The box grows with the field's icons (16,
 the text follows the field's label, help and message at each size. The Radio group and the Switch
 have two sizes, small and medium, until their own refinement.
 
+When people raise the text size (Dynamic Type on iOS, the font size on Android, text scaling on
+Windows), the label grows and the box grows with it, as an icon next to its text: at twice the text
+size a medium box is 40 px beside a 38 px line, still centred on the first line. The border, the gaps
+and the minimum target stay as they are. The label, the description and the message wrap onto as many lines as they need, and a word
+longer than the line, such as an email address, breaks instead of spilling out
+([WCAG 1.4.4 Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text),
+[Apple HIG: Dynamic Type](https://developer.apple.com/design/human-interface-guidelines/typography#Supporting-Dynamic-Type)).
+On the web, text and box are px lengths that zoom enlarges together.
+
 ## Intent
 
 A checked or indeterminate box is filled with an accent color, chosen with `intent`, as a Button's:

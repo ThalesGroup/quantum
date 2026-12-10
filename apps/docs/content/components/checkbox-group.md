@@ -41,6 +41,15 @@ last option's. In a row, options stand 16 px apart side by side; when the row wr
 close as a column's options, so they still read as one list. The Radio group still spaces its options 4 px
 apart, its description 4 px above them, its message 6 px under them and its wrapped lines 16 px apart.
 
+When people raise the text size (Dynamic Type on iOS, the font size on Android, text scaling on
+Windows), the label grows and the box grows with it, as an icon next to its text: at twice the text
+size a medium box is 40 px beside a 38 px line, still centred on the first line. The border, the gaps
+and the minimum target stay as they are. The legend, the option labels and descriptions, the description and the message wrap onto as many lines as they need, and a word
+longer than the line, such as an email address, breaks instead of spilling out
+([WCAG 1.4.4 Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text),
+[Apple HIG: Dynamic Type](https://developer.apple.com/design/human-interface-guidelines/typography#Supporting-Dynamic-Type)).
+On the web, text and box are px lengths that zoom enlarges together.
+
 By default the message starts with the severity icon, the Alert's `error` glyph at 16 px, named
 "Error", in the message's color: `severityIcon`, a choice the form makes once for all its controls
 ([Forms foundation](/foundations/forms/guidelines)). With `none` there is no icon and the message's

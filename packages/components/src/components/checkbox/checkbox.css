@@ -190,6 +190,7 @@
 }
 
 .ds-checkbox__label {
+  overflow-wrap: anywhere; /* a word longer than the line breaks at large text sizes (decision grows-with-text-size) */
   grid-column: 2;
   color: var(--_label-color);
   font-family: var(--_label-font-family);
@@ -223,6 +224,7 @@
 }
 
 .ds-checkbox__description {
+  overflow-wrap: anywhere; /* a word longer than the line breaks at large text sizes (decision grows-with-text-size) */
   grid-column: 2;
   margin: 0;
   color: var(--_description-color);
@@ -242,6 +244,7 @@
 }
 
 .ds-checkbox__message {
+  overflow-wrap: anywhere; /* a word longer than the line breaks at large text sizes (decision grows-with-text-size) */
   /* The message's line as drawn, a user's line height (WCAG 1.4.12) included: 1lh resolved here, on the message,
      through a registered length, so the severity icon (its own line height being its size) is centred on the
      message's first line (Forms decision forms-text-line-height-tight). */
