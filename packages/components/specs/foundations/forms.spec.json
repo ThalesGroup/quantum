@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "forms",
   "name": "Forms",
-  "version": "0.69.5",
+  "version": "0.69.6",
   "status": "draft",
   "summary": "What a form control is, and how every form control is labelled, described, marked as required and validated, and how a form reports its errors, on every platform.",
   "description": "A form control is a component through which people enter or choose a value the product keeps, whether or not it sits in a form that is submitted. Each control is specified on its own page; this foundation says which components are form controls and holds what they share, so that a field behaves the same way next to its neighbours and on every platform: its anatomy (label, description, message), how a required field is marked, which severities exist and how they render, how messages are written, when a value is checked, how errors are announced and summarised, how fields are spaced and how the keyboard moves through a form; and the tokens every form control starts from, the Forms family (form.*).",
@@ -2098,6 +2098,22 @@
   ],
   "decisions": [
     {
+      "id": "forms-disabled-text",
+      "date": "2026-12-10",
+      "version": "0.69.6",
+      "area": "color",
+      "status": "active",
+      "text": "A disabled form control draws every text of its own in the disabled text color, global.text.state.disabled.default: its label or legend, its required mark or asterisk, its description, its options' labels and descriptions, its value and placeholder; only its message keeps its severity's color, since what it says about the value stays true while the control is disabled. The Text field, the Checkbox, the Checkbox group, the Radio group and the Switch already do so; the Checkbox and the Checkbox group record it (disabled-text-dims), the others confirm it in their own refinements (#132). It extends forms-mark-style and forms-asterisk-style (the mark and the asterisk dim as the label) to the whole control.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 13, on the Checkbox). Asked as a proposal, Yes / No: keep the description dimmed with the label (chosen, \"Oui\"). Set aside: the prototype's helper at its enabled color on a disabled box (the help would read stronger than the dimmed name; no other control does it, and the prototype's own text input and radio dim theirs); global.text.on-base.neutral.tertiary (not a disabled role, and the disabled text's #9C9C9C in dark mode); a dimmed message (it says what is wrong with the value, which stays true while the control is disabled; the Text field keeps it). Measured on the resolved tokens (iOS and Android identical; levels 0 / 1 / 2 / 3 / sunken; truncated), Chromium 159 and WebKit 27.2 rendering the same: global.text.state.disabled.default 3.30 / 3.12 / 3.30 / 3.12 / 3.12 light, 3.79 / 3.60 / 3.39 / 3.14 / 3.89 dark; the prototype's helper (global.text.on-base.neutral.secondary) 12.78 / 12.09 / 12.78 / 12.09 / 12.09 light, 8.86 / 8.11 / 7.43 / 6.65 / 9.28 dark; the error message on a disabled box (form.message.color.error) 6.12 / 5.79 / 6.12 / 5.79 / 5.79 light, 7.06 / 6.47 / 5.92 / 5.30 / 7.40 dark. Text and non-text parts of an inactive user interface component have no contrast requirement (WCAG 1.4.3, Incidental; WCAG 1.4.11, except for inactive components). No token change.",
+      "tokens": [
+        "global.text.state.disabled.default"
+      ],
+      "refs": [
+        "wcag:1.4.3",
+        "wcag:1.4.11"
+      ]
+    },
+    {
       "id": "forms-choice-error-intent",
       "date": "2026-12-10",
       "version": "0.69.5",
@@ -3333,6 +3349,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.69.6",
+      "date": "2026-12-10",
+      "note": "Decision forms-disabled-text (#147 step 13): a disabled control dims all its text, its description included, and keeps its message's color. No token or rendering change."
+    },
     {
       "version": "0.69.5",
       "date": "2026-12-10",

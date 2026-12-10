@@ -80,7 +80,7 @@ them.
 | Focus visible | Keyboard focus on a box. | The shared focus ring appears outside it. Pointer focus shows no ring. |
 | Checked | The option's `checked` property, or activation. | The box fills with the accent color of the group's intent and shows a check mark. |
 | Error | The group's `severity` property set to error, after validation. | Every box border takes the error color, every unchecked box the subtle error fill (a checked box keeps the fill of its intent); the message is shown, in the error color. A group of choices has no warning or success. |
-| Disabled | The group's `disabled` property, or an option's. | Box, label and description drop to the shared disabled colors. |
+| Disabled | The group's `disabled` property, or an option's. | Box, label and description drop to the shared disabled colors, and the legend and the group's description with a disabled group; a message keeps its color. |
 
 ## Content
 

@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.27.4",
+  "version": "0.27.5",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1097,6 +1097,26 @@
   ],
   "decisions": [
     {
+      "id": "disabled-text-dims",
+      "date": "2026-12-10",
+      "version": "0.27.5",
+      "area": "color",
+      "status": "active",
+      "text": "A disabled group draws its legend, its required mark and its description, and a disabled option its label and its description, in the disabled text color, global.text.state.disabled.default (#8C8C8C light, #9C9C9C dark), the boxes and their marks in the disabled roles, as the Checkbox (disabled-text-dims). The group's message, if it shows one, keeps its severity's color (Forms forms-disabled-text).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 13). Asked as a proposal, Yes / No: keep the description dimmed with the label (chosen, \"Oui\"). Set aside: the prototype's helper at its enabled color on a disabled box (the help would read stronger than the dimmed name; no other control does it, and the prototype's own text input and radio dim theirs); global.text.on-base.neutral.tertiary (not a disabled role, and the disabled text's #9C9C9C in dark mode); a dimmed message (it says what is wrong with the value, which stays true while the control is disabled; the Text field keeps it). Measured on the resolved tokens (iOS and Android identical; levels 0 / 1 / 2 / 3 / sunken; truncated), Chromium 159 and WebKit 27.2 rendering the same: global.text.state.disabled.default 3.30 / 3.12 / 3.30 / 3.12 / 3.12 light, 3.79 / 3.60 / 3.39 / 3.14 / 3.89 dark; the prototype's helper (global.text.on-base.neutral.secondary) 12.78 / 12.09 / 12.78 / 12.09 / 12.09 light, 8.86 / 8.11 / 7.43 / 6.65 / 9.28 dark; the error message on a disabled box (form.message.color.error) 6.12 / 5.79 / 6.12 / 5.79 / 5.79 light, 7.06 / 6.47 / 5.92 / 5.30 / 7.40 dark. Text and non-text parts of an inactive user interface component have no contrast requirement (WCAG 1.4.3, Incidental; WCAG 1.4.11, except for inactive components). No token change.",
+      "tokens": [
+        "checkbox-group.legend.color.disabled",
+        "checkbox-group.mark.color.disabled",
+        "checkbox-group.description.color.disabled",
+        "checkbox-group.option-label.color.disabled",
+        "checkbox-group.option-description.color.disabled"
+      ],
+      "refs": [
+        "wcag:1.4.3",
+        "wcag:1.4.11"
+      ]
+    },
+    {
       "id": "error-state-forms",
       "date": "2026-12-10",
       "version": "0.27.4",
@@ -1767,6 +1787,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.27.5",
+      "date": "2026-12-10",
+      "note": "Decision disabled-text-dims (#147 step 13): a disabled group or option dims its description with its label, as the Checkbox; the message keeps its color. No token or rendering change."
+    },
     {
       "version": "0.27.4",
       "date": "2026-12-10",

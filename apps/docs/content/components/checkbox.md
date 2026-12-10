@@ -105,7 +105,7 @@ form set to `after-control` shows it in the message.
 | Checked | `checked` property. | The box fills with the accent color of its intent and shows a check mark. |
 | Indeterminate | Set by the application when the box stands for a group of options of which some are on. | The box fills and shows a bar instead of a check. Toggling it checks or unchecks the whole group. |
 | Error | `severity` property set to error, after validation. | The box border takes the error color and, while unchecked, the box the subtle error fill (checked or indeterminate, it keeps the fill of its intent); the message says the error in text. A single choice has no warning or success. |
-| Disabled | `disabled` property. | Box, label and description drop to the shared disabled colors, checked or not. |
+| Disabled | `disabled` property. | Box, label, required mark and description drop to the shared disabled colors, checked or not; a message keeps its color. |
 
 A checkbox cannot be in two states at once from the tokens' point of view: a checked box keeps
 its checked colors on hover, and a disabled box keeps its disabled colors whether it is

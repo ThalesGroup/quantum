@@ -115,6 +115,13 @@ A field stacks four parts, top to bottom:
 A group of checkboxes or radios has the same parts around its options, with a legend as its
 label, and the message after the options.
 
+**A disabled control dims all its text but the message.** Its label (or legend), required mark,
+description, options and value take the disabled text color together, so the whole control reads
+unavailable and its name stays the strongest line; the message keeps its severity's color, since
+what it says about the value is still true. An inactive control has no contrast requirement
+([Understanding 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html),
+[Understanding 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)).
+
 **Every control sets its name, help and message at the same sizes**, one per control size, so a
 Select or a Radio group under a Text field does not look smaller. The label (or the legend) and
 the message share a size and a medium weight, so the fix reads as easily as the name; the
