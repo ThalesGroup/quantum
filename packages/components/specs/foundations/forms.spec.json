@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "forms",
   "name": "Forms",
-  "version": "0.69.4",
+  "version": "0.69.5",
   "status": "draft",
   "summary": "What a form control is, and how every form control is labelled, described, marked as required and validated, and how a form reports its errors, on every platform.",
   "description": "A form control is a component through which people enter or choose a value the product keeps, whether or not it sits in a form that is submitted. Each control is specified on its own page; this foundation says which components are form controls and holds what they share, so that a field behaves the same way next to its neighbours and on every platform: its anatomy (label, description, message), how a required field is marked, which severities exist and how they render, how messages are written, when a value is checked, how errors are announced and summarised, how fields are spaced and how the keyboard moves through a form; and the tokens every form control starts from, the Forms family (form.*).",
@@ -133,7 +133,7 @@
     {
       "id": "severity-fill",
       "name": "Severity in the fill",
-      "text": "The severity is also shown in the control's fill, a solid color, never translucent: the subtle functional background of the severity, form.control.background.<severity> (global.bg.subtle.functional.<severity>.default; error, warning, success), at rest and on hover alike (the field family as the reference rendering). A hover tint does not apply in a severity: the error hover step (global.bg.subtle.functional.error.hover) would bring the placeholder under 4.5:1 in light mode (4.33:1, WCAG 1.4.3), and every severity behaves the same. The value and the placeholder keep their colors on the fill. Every border passes against its fill: error 5.45:1 (light) and 5.14:1 (dark), warning 5.86:1 and 8.27:1, success 7.17:1 and 6.16:1. The choice controls (Checkbox, Checkbox group, Radio group) follow it in their empty boxes: an unchecked box in error takes the subtle error fill inside its error border, at rest and on hover; a checked or indeterminate box keeps its brand fill, so checked still reads checked (forms-choice-error-fill)."
+      "text": "The severity is also shown in the control's fill, a solid color, never translucent: the subtle functional background of the severity, form.control.background.<severity> (global.bg.subtle.functional.<severity>.default; error, warning, success), at rest and on hover alike (the field family as the reference rendering). A hover tint does not apply in a severity: the error hover step (global.bg.subtle.functional.error.hover) would bring the placeholder under 4.5:1 in light mode (4.33:1, WCAG 1.4.3), and every severity behaves the same. The value and the placeholder keep their colors on the fill. Every border passes against its fill: error 5.45:1 (light) and 5.14:1 (dark), warning 5.86:1 and 8.27:1, success 7.17:1 and 6.16:1. The choice controls (Checkbox, Checkbox group, Radio group) follow it in their empty boxes: an unchecked box in error takes the subtle error fill inside its error border, at rest and on hover; a checked or indeterminate box keeps the fill of its intent (neutral or brand, rule choice-accent), so checked still reads checked (forms-choice-error-fill, forms-choice-error-intent)."
     },
     {
       "id": "severity-icon",
@@ -2098,6 +2098,23 @@
   ],
   "decisions": [
     {
+      "id": "forms-choice-error-intent",
+      "date": "2026-12-10",
+      "version": "0.69.5",
+      "area": "color",
+      "status": "active",
+      "text": "A choice control in error keeps forms-choice-error-fill, read with the intent (rule choice-accent): a checked or indeterminate box keeps the fill of its intent, neutral or brand, where forms-choice-error-fill said brand, the only one then; an empty box keeps the subtle error fill, the severity icon the on-base error red (forms-severity-icon-color). The Checkbox and the Checkbox group record it (error-state-forms); the Radio group confirms it in its refinement (#132).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 12, on the Checkbox). Asked as a proposal, Yes / No: Yes (\"Yes, keep the Forms rules\"). Set aside: the prototype's empty box without fill (option A of forms-choice-error-fill, declined on 2026-11-26); its icon global.bg.accent.functional.error.default, a fill role (2.80:1 on dark level 3); a checked box turning red (option C there: 2.80:1 on dark level 3, and a checked box must still read checked); the prototype's warning state (a single choice has no warning or success, decision forms-severity). Measured on the resolved tokens (iOS and Android identical; levels 0 / 1 / 2 / 3 / sunken; truncated), Chromium 159 and WebKit 27.2 rendering the same: the error border against the surface 6.12 / 5.79 / 6.12 / 5.79 / 5.79 light, 4.97 / 4.55 / 4.16 / 3.73 / 5.20 dark, on the subtle error fill 5.45 light and 5.14 dark; the error fill against the surface 1.12 / 1.06 / 1.12 / 1.06 / 1.06 light, 1.03 / 1.12 / 1.23 / 1.37 / 1.01 dark (decoration, not the cue); a checked or indeterminate box against the surface, neutral 16.20 / 15.32 / 16.20 / 15.32 / 15.32 light, 13.82 / 12.66 / 11.59 / 10.38 / 14.49 dark, brand 5.77 / 5.45 / 5.77 / 5.45 / 5.45 light, 12.76 / 11.68 / 10.70 / 9.58 / 13.37 dark, its mark 16.20 / 13.82 (neutral) and 5.72 / 13.05 (brand); the error border against that fill 2.64 / 2.78 (neutral) and 1.06 / 2.56 (brand), not the boundary WCAG 1.4.11 measures (the fill against the surface is) and the prototype's own red on #313131 is 2.80; the icon and the message 6.12 / 5.79 / 6.12 / 5.79 / 5.79 light, 7.06 / 6.47 / 5.92 / 5.30 / 7.40 dark, where the prototype's #DF2821 reads 4.62 / 4.37 light and 3.73 / 3.42 / 3.13 / 2.80 / 3.91 dark, under 3:1 on dark level 3. The error is said in text by the message (WCAG 1.4.1, 3.3.1). No token change; the rule severity-fill now says the intent's fill.",
+      "tokens": [
+        "global.bg.subtle.functional.error.default",
+        "global.icon.on-base.functional.error.default"
+      ],
+      "refs": [
+        "wcag:1.4.11",
+        "wcag:1.4.1"
+      ]
+    },
+    {
       "id": "forms-choice-disabled-fill",
       "date": "2026-12-10",
       "version": "0.69.4",
@@ -3316,6 +3333,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.69.5",
+      "date": "2026-12-10",
+      "note": "Decision forms-choice-error-intent (#147 step 12): a checked choice box in error keeps the fill of its intent; rule severity-fill reworded. No token or rendering change."
+    },
     {
       "version": "0.69.4",
       "date": "2026-12-10",

@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.27.3",
+  "version": "0.27.4",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1097,6 +1097,24 @@
   ],
   "decisions": [
     {
+      "id": "error-state-forms",
+      "date": "2026-12-10",
+      "version": "0.27.4",
+      "area": "color",
+      "status": "active",
+      "text": "In error every box of the group keeps the Forms rules, as the Checkbox (error-state-forms there, mirrored): an empty box takes the subtle error fill inside the error border, at rest and on hover; a checked box keeps the fill of its intent inside the error border; the severity icon and the message take the on-base error red. Departures from the Figma prototype, recorded here, nothing reported back: no fill in an empty box in error, a #DF2821 icon (a fill role).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 12). Asked as a proposal, Yes / No: Yes (\"Yes, keep the Forms rules\"). Set aside: the prototype's empty box without fill (option A of forms-choice-error-fill, declined on 2026-11-26); its icon global.bg.accent.functional.error.default, a fill role (2.80:1 on dark level 3); a checked box turning red (option C there: 2.80:1 on dark level 3, and a checked box must still read checked); the prototype's warning state (a single choice has no warning or success, decision forms-severity). Measured on the resolved tokens (iOS and Android identical; levels 0 / 1 / 2 / 3 / sunken; truncated), Chromium 159 and WebKit 27.2 rendering the same: the error border against the surface 6.12 / 5.79 / 6.12 / 5.79 / 5.79 light, 4.97 / 4.55 / 4.16 / 3.73 / 5.20 dark, on the subtle error fill 5.45 light and 5.14 dark; the error fill against the surface 1.12 / 1.06 / 1.12 / 1.06 / 1.06 light, 1.03 / 1.12 / 1.23 / 1.37 / 1.01 dark (decoration, not the cue); a checked or indeterminate box against the surface, neutral 16.20 / 15.32 / 16.20 / 15.32 / 15.32 light, 13.82 / 12.66 / 11.59 / 10.38 / 14.49 dark, brand 5.77 / 5.45 / 5.77 / 5.45 / 5.45 light, 12.76 / 11.68 / 10.70 / 9.58 / 13.37 dark, its mark 16.20 / 13.82 (neutral) and 5.72 / 13.05 (brand); the error border against that fill 2.64 / 2.78 (neutral) and 1.06 / 2.56 (brand), not the boundary WCAG 1.4.11 measures (the fill against the surface is) and the prototype's own red on #313131 is 2.80; the icon and the message 6.12 / 5.79 / 6.12 / 5.79 / 5.79 light, 7.06 / 6.47 / 5.92 / 5.30 / 7.40 dark, where the prototype's #DF2821 reads 4.62 / 4.37 light and 3.73 / 3.42 / 3.13 / 2.80 / 3.91 dark, under 3:1 on dark level 3. The error is said in text by the message (WCAG 1.4.1, 3.3.1). No token change.",
+      "tokens": [
+        "checkbox-group.control.background.error",
+        "checkbox-group.control.border-color.error",
+        "checkbox-group.severity-icon.color.error"
+      ],
+      "refs": [
+        "wcag:1.4.11",
+        "wcag:1.4.1"
+      ]
+    },
+    {
       "id": "disabled-fill-shared",
       "date": "2026-12-10",
       "version": "0.27.3",
@@ -1749,6 +1767,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.27.4",
+      "date": "2026-12-10",
+      "note": "Decision error-state-forms (#147 step 12): the box in error keeps the Forms rules, the indeterminate box confirmed; departures from the Figma prototype recorded. No token or rendering change."
+    },
     {
       "version": "0.27.3",
       "date": "2026-12-10",
