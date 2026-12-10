@@ -184,6 +184,20 @@ platform and in every mode.
 
 Newest first. Each entry: date, component, what was off, what changed in the process.
 
+- **2026-12-10, Checkbox, close.** Five lessons from the run (24 steps over two days):
+  - Preparing the independent steps in parallel sessions, while the team decided another
+    step, sped the run up a lot. `stepwise-pr` §3 now says how.
+  - Sessions waiting for their turn were not woken, and lost time. Every session that pushes
+    now tells the next one (`stepwise-pr` §3, "Record").
+  - One sheet mixed a simulated hover (`data-state="hover"`) with the real one, and the team
+    misread it. A sheet that simulates a state now always has a "Live" variant (`review-sheet`,
+    "What a sheet shows").
+  - A box ticked in the description was later lost when the description was rewritten (10b). The
+    rewrite is now checked against the box list (`stepwise-pr` §3, "Record").
+  - Adding trusted sources blocked a step halfway. The sources a step will cite are now checked
+    against `packages/components/specs/a11y/sources.json` while the step is prepared
+    (`stepwise-pr` §3, "Resume").
+
 - **2026-12-09, Checkbox, step 2.** The step's sheet said the closing Figma issue would record
   that the prototype's single size is the small. The team decided that nothing goes back to the
   Figma prototypes or the Figma library any more, token issues included: the repository is the

@@ -75,7 +75,10 @@ What goes in it:
   one line in the context.
 - **Variants:** the stack inside each cell, rendered with the component's own template
   (`render({ …, state })`): the states (`default`, `hover`, `active`, `disabled`), the sizes when
-  the question is about dimensions, the placements.
+  the question is about dimensions, the placements. A state the sheet simulates (`state: 'hover'`,
+  `data-state`) always comes with a **Live** variant: the same option at rest, which the reader's
+  pointer, keyboard or click drives for real. Label the two clearly ("simulated", "live"), and
+  never put a simulated state where the reader would try the real one.
 - **Surfaces and modes:** levels 0 to 3, light and dark, set by the shell (`data-theme` and the
   level's background on each cell). A checkerboard that reveals translucency goes in the cell.
 - **Measurements in the page**, computed by a script from the rendered elements, never typed by

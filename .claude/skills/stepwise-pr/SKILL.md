@@ -78,7 +78,13 @@ Issues opened along the way.
 
 1. **Resume.** In a new session, read only what the step needs: the pull request description,
    `git -C <worktree> log --oneline origin/<base>..`, the files the step touches. Check the
-   worktree preview is up (skill `worktree-preview`) and give its URL.
+   worktree preview is up (skill `worktree-preview`) and give its URL. Check that every
+   source the step will cite has its URL prefix in `packages/components/specs/a11y/sources.json`.
+   When one is missing, add it to the plan while preparing (`agents/accessibility.md`), never
+   halfway through applying the step.
+   Steps that touch other files and do not depend on an open answer can be prepared in
+   parallel, one session each, while the team decides the current step. A prepared step leaves
+   its sheet and its hand-over note, and changes nothing in the branch until its turn.
 2. **Show.** Build a review sheet per question (skill `review-sheet`): before, after (each
    option), the reference, on the surfaces and in the modes where it matters, plus the real
    site pages and screens where the change shows.
@@ -103,13 +109,17 @@ Issues opened along the way.
    - Rewrite the description (status line, tick the box with the outcome, "What changes",
      "Departures", "How to review"): `gh pr edit <n> --repo ThalesGroup/quantum --body-file <file>`.
      Write the body file from `gh pr view <n> --json body -q .body`, never from memory.
+     Before you send it, check that every box ticked in the fetched body is still ticked in the
+     new one (`grep -c '^- \[x\]'` on both files).
    - Post one comment for the step with the question asked, what was decided and its status
      (decision id, commit, versions), and one screenshot: the sheet rebuilt with the chosen
      option marked (skill `review-sheet`, "Recording the decision"). That screenshot still shows
      the recommendation, so the decision can be reviewed later without the chat and no "before"
      screenshot of the sheet is posted:
      `gh pr comment <n> --repo ThalesGroup/quantum --body-file step-N.md --attach './sheet.png#Step N review sheet, <option> chosen'`.
-   - Push.
+   - Push, then tell the session waiting for this push (the next step's session or the
+     orchestrator) that the branch moved, with the commit. A waiting session is not woken by a
+     push.
 8. **Report** in the chat: what was decided, the commit, contrast ratios, and the exact line to
    start the next step in a new session:
    `Continue step N+1 from https://github.com/ThalesGroup/quantum/pull/<n>`.
