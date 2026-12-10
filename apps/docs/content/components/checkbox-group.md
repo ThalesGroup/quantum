@@ -49,9 +49,9 @@ form set to `after-control` shows it in the message.
 
 ## Intent
 
-The checked boxes are filled with the accent color of the group's `intent`, the Checkbox's: brand
-(the default) for a group the form wants seen first, neutral for a group among others, so the
-brand stays for the one control that should stand out. Every option of a group takes the same intent
+The checked boxes are filled with the accent color of the group's `intent`, the Checkbox's: neutral
+(the default) for a group among others, brand set on purpose for a group the form wants seen first,
+so the brand stays for the one control that should stand out. Every option of a group takes the same intent
 ([Forms: choice controls take an accent](/foundations/forms#choice-controls-take-an-accent)).
 
 ## Required mark

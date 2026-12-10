@@ -50,8 +50,8 @@ A checked or indeterminate box is filled with an accent color, chosen with `inte
 
 | Intent | Use for |
 | --- | --- |
-| Brand | The control the form wants people to see first, or a checkbox alone that carries the main path (accepting the terms before the submit Button). The default. |
-| Neutral | A checkbox among others: lists of options, settings, filters, so the brand stays for what stands out. |
+| Neutral | A checkbox among others: lists of options, settings, filters, table rows, so the brand stays for what stands out. The default, as for the Button. |
+| Brand | Set on purpose on the control the form wants people to see first, or a checkbox alone that carries the main path (accepting the terms before the submit Button). |
 
 Within one form, pick the intent once for its choice controls and keep brand for the one that should
 stand out, if any: every checkbox neutral and one Switch brand, say

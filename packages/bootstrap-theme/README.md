@@ -642,10 +642,10 @@ Selection controls (root), on root; Sass `$root-tokens`.
 | `--bs-check-border-radius` | `checkbox.control.border-radius.medium` | `0.25rem` |  |
 | `--bs-check-bg` | `checkbox.control.background.default` | `#FDFDFD` / `#191919` |  |
 | `--bs-check-border-color` | `checkbox.control.border-color.default` | `#8C8C8C` / `#9C9C9C` |  |
-| `--bs-check-checked-bg` | `checkbox.control.background.brand.checked` | `#175DD6` / `#9EE7FA` |  |
-| `--bs-check-checked-border-color` | `checkbox.control.border-color.brand.checked` | `#1148A9` / `#53D6F2` |  |
-| `--bs-check-indeterminate-bg` | `checkbox.control.background.brand.indeterminate` | `#175DD6` / `#9EE7FA` |  |
-| `--bs-check-indeterminate-border-color` | `checkbox.control.border-color.brand.indeterminate` | `#1148A9` / `#53D6F2` |  |
+| `--bs-check-checked-bg` | `checkbox.control.background.neutral.checked` | `#1F1F1F` / `#E4E4E4` |  |
+| `--bs-check-checked-border-color` | `checkbox.control.border-color.neutral.checked` | `#313131` / `#CFCFCF` |  |
+| `--bs-check-indeterminate-bg` | `checkbox.control.background.neutral.indeterminate` | `#1F1F1F` / `#E4E4E4` |  |
+| `--bs-check-indeterminate-border-color` | `checkbox.control.border-color.neutral.indeterminate` | `#313131` / `#CFCFCF` |  |
 | `--bs-check-disabled-bg` | `checkbox.control.background.disabled` | `#B5B5B51a` / `#7676764d` |  |
 
 .check-sm (small), on `.check-sm`; Sass: written after the @use.

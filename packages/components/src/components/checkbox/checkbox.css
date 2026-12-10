@@ -22,15 +22,15 @@
   --_control-background-hover: var(--checkbox-control-background-hover);
   --_control-border-color: var(--checkbox-control-border-color-default);
   --_control-border-color-hover: var(--checkbox-control-border-color-hover);
-  /* Intent "brand" (the default): the checked and indeterminate fill, border and mark (decision intent-accent-family). */
-  --_checked-background: var(--checkbox-control-background-brand-checked);
-  --_checked-error-background: var(--checkbox-control-background-brand-checked-error);
-  --_checked-border-color: var(--checkbox-control-border-color-brand-checked);
-  --_checked-color: var(--checkbox-control-color-brand-checked);
-  --_indeterminate-background: var(--checkbox-control-background-brand-indeterminate);
-  --_indeterminate-error-background: var(--checkbox-control-background-brand-indeterminate-error);
-  --_indeterminate-border-color: var(--checkbox-control-border-color-brand-indeterminate);
-  --_indeterminate-color: var(--checkbox-control-color-brand-indeterminate);
+  /* Intent "neutral" (the default): the checked and indeterminate fill, border and mark (decisions intent-accent-family, intent-default-neutral). */
+  --_checked-background: var(--checkbox-control-background-neutral-checked);
+  --_checked-error-background: var(--checkbox-control-background-neutral-checked-error);
+  --_checked-border-color: var(--checkbox-control-border-color-neutral-checked);
+  --_checked-color: var(--checkbox-control-color-neutral-checked);
+  --_indeterminate-background: var(--checkbox-control-background-neutral-indeterminate);
+  --_indeterminate-error-background: var(--checkbox-control-background-neutral-indeterminate-error);
+  --_indeterminate-border-color: var(--checkbox-control-border-color-neutral-indeterminate);
+  --_indeterminate-color: var(--checkbox-control-color-neutral-indeterminate);
   --_control-color: var(--_checked-color);
   --_label-color: var(--checkbox-label-color-default);
   --_mark-color: var(--checkbox-mark-color-default);
@@ -124,17 +124,17 @@
 }
 
 /* ---- Intent -------------------------------------------------------------- */
-/* The accent family of a checked or indeterminate box (decision intent-accent-family); brand is the default above. */
+/* The accent family of a checked or indeterminate box (decisions intent-accent-family, intent-default-neutral); neutral is the default above. */
 
-.ds-checkbox[data-intent="neutral"] {
-  --_checked-background: var(--checkbox-control-background-neutral-checked);
-  --_checked-error-background: var(--checkbox-control-background-neutral-checked-error);
-  --_checked-border-color: var(--checkbox-control-border-color-neutral-checked);
-  --_checked-color: var(--checkbox-control-color-neutral-checked);
-  --_indeterminate-background: var(--checkbox-control-background-neutral-indeterminate);
-  --_indeterminate-error-background: var(--checkbox-control-background-neutral-indeterminate-error);
-  --_indeterminate-border-color: var(--checkbox-control-border-color-neutral-indeterminate);
-  --_indeterminate-color: var(--checkbox-control-color-neutral-indeterminate);
+.ds-checkbox[data-intent="brand"] {
+  --_checked-background: var(--checkbox-control-background-brand-checked);
+  --_checked-error-background: var(--checkbox-control-background-brand-checked-error);
+  --_checked-border-color: var(--checkbox-control-border-color-brand-checked);
+  --_checked-color: var(--checkbox-control-color-brand-checked);
+  --_indeterminate-background: var(--checkbox-control-background-brand-indeterminate);
+  --_indeterminate-error-background: var(--checkbox-control-background-brand-indeterminate-error);
+  --_indeterminate-border-color: var(--checkbox-control-border-color-brand-indeterminate);
+  --_indeterminate-color: var(--checkbox-control-color-brand-indeterminate);
 }
 
 /* ---- Parts --------------------------------------------------------------- */

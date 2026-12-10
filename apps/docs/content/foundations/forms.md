@@ -387,7 +387,7 @@ the eye to the main path, neutral for a control among others
 component: a form can set every choice control neutral and keep brand for the one that should stand
 out, a single Switch or the submit Button. Both families meet the 3:1 a state needs on every surface
 level, in both modes ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast)).
-The Checkbox and the Checkbox group carry it (`intent`, brand by default); the Radio group and the
+The Checkbox and the Checkbox group carry it (`intent`, neutral by default as the Button's); the Radio group and the
 Switch take it in their own refinements, and the Button has had it from the start.
 
 ## Required fields

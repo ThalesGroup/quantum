@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "forms",
   "name": "Forms",
-  "version": "0.69.0",
+  "version": "0.69.1",
   "status": "draft",
   "summary": "What a form control is, and how every form control is labelled, described, marked as required and validated, and how a form reports its errors, on every platform.",
   "description": "A form control is a component through which people enter or choose a value the product keeps, whether or not it sits in a form that is submitted. Each control is specified on its own page; this foundation says which components are form controls and holds what they share, so that a field behaves the same way next to its neighbours and on every platform: its anatomy (label, description, message), how a required field is marked, which severities exist and how they render, how messages are written, when a value is checked, how errors are announced and summarised, how fields are spaced and how the keyboard moves through a form; and the tokens every form control starts from, the Forms family (form.*).",
@@ -118,7 +118,7 @@
     {
       "id": "choice-accent",
       "name": "Choice controls take an accent",
-      "text": "A checked checkbox, a selected radio, a Switch that is on and the submit Button are filled with an accent color whose family is an intent, as the Button's: brand to draw the eye to the main path, neutral for a control among others. The family is the form's choice, not the component's: a form can set every choice control neutral and keep brand for the one that should stand out. Both families meet 3:1 against every surface level in both modes (WCAG 1.4.11). The Checkbox and the Checkbox group carry it as intent (decision intent-accent-family); the Radio group and the Switch take it in their own refinements; the Button has it."
+      "text": "A checked checkbox, a selected radio, a Switch that is on and the submit Button are filled with an accent color whose family is an intent, as the Button's: brand to draw the eye to the main path, neutral for a control among others. The family is the form's choice, not the component's: a form can set every choice control neutral and keep brand for the one that should stand out. Both families meet 3:1 against every surface level in both modes (WCAG 1.4.11). The Checkbox and the Checkbox group carry it as intent, neutral by default as the Button's, brand set on purpose (decisions intent-accent-family, intent-default-neutral); the Radio group and the Switch take it in their own refinements; the Button has it."
     },
     {
       "id": "required",
@@ -3271,6 +3271,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.69.1",
+      "date": "2026-12-10",
+      "note": "Rule choice-accent: the Checkbox and the Checkbox group are neutral by default (their decision intent-default-neutral, #147 point 10.2), brand set on purpose."
+    },
     {
       "version": "0.69.0",
       "date": "2026-12-10",

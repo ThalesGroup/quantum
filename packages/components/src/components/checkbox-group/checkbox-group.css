@@ -16,12 +16,12 @@
  */
 
 .ds-checkbox-group {
-  /* Defaults = orientation "vertical", size "medium", state "default", intent "brand". */
-  /* Intent "brand" (the default), every option: the checked fill, border and mark (decision intent-accent-family). */
-  --_checked-background: var(--checkbox-group-control-background-brand-checked);
-  --_checked-error-background: var(--checkbox-group-control-background-brand-checked-error);
-  --_checked-border-color: var(--checkbox-group-control-border-color-brand-checked);
-  --_checked-color: var(--checkbox-group-control-color-brand-checked);
+  /* Defaults = orientation "vertical", size "medium", state "default", intent "neutral". */
+  /* Intent "neutral" (the default), every option: the checked fill, border and mark (decisions intent-accent-family, intent-default-neutral). */
+  --_checked-background: var(--checkbox-group-control-background-neutral-checked);
+  --_checked-error-background: var(--checkbox-group-control-background-neutral-checked-error);
+  --_checked-border-color: var(--checkbox-group-control-border-color-neutral-checked);
+  --_checked-color: var(--checkbox-group-control-color-neutral-checked);
   --_options-gap: var(--checkbox-group-container-gap-vertical);
   --_control-size: var(--checkbox-group-control-size-medium);
   --_control-radius: var(--checkbox-group-control-border-radius-medium);
@@ -274,13 +274,13 @@
 }
 
 /* ---- Intent -------------------------------------------------------------- */
-/* The accent family of the checked boxes, the same for every option (decision intent-accent-family); brand is the default above. */
+/* The accent family of the checked boxes, the same for every option (decisions intent-accent-family, intent-default-neutral); neutral is the default above. */
 
-.ds-checkbox-group[data-intent="neutral"] {
-  --_checked-background: var(--checkbox-group-control-background-neutral-checked);
-  --_checked-error-background: var(--checkbox-group-control-background-neutral-checked-error);
-  --_checked-border-color: var(--checkbox-group-control-border-color-neutral-checked);
-  --_checked-color: var(--checkbox-group-control-color-neutral-checked);
+.ds-checkbox-group[data-intent="brand"] {
+  --_checked-background: var(--checkbox-group-control-background-brand-checked);
+  --_checked-error-background: var(--checkbox-group-control-background-brand-checked-error);
+  --_checked-border-color: var(--checkbox-group-control-border-color-brand-checked);
+  --_checked-color: var(--checkbox-group-control-color-brand-checked);
 }
 
 /* ---- Option ------------------------------------------------------------- */

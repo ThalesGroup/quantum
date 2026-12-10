@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.26.0",
+  "version": "0.27.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -186,7 +186,7 @@
       "id": "intent",
       "name": "Intent",
       "type": "enum",
-      "default": "brand",
+      "default": "neutral",
       "description": "The accent family of the checked boxes, as the Button's intent at the accent emphasis, the same for every option. A form may set every choice control neutral and one brand to make it stand out (Forms rule choice-accent).",
       "affects": [
         "control"
@@ -194,11 +194,11 @@
       "options": [
         {
           "value": "brand",
-          "description": "The brand accent fill: a control that draws the eye, the main path of the form (default until #147 point 10.2)."
+          "description": "The brand accent fill: set on purpose on the control that should stand out, the main path of the form (a checkbox that accepts the terms before the submit Button)."
         },
         {
           "value": "neutral",
-          "description": "The neutral accent fill: a control among others, so the brand stays for the one that stands out."
+          "description": "The neutral accent fill, the default: a control among others, so the brand stays for the one that stands out, as the Button's intent."
         }
       ]
     },
@@ -847,8 +847,8 @@
       }
     },
     {
-      "id": "vertical-medium-neutral",
-      "name": "Vertical, medium, neutral",
+      "id": "vertical-medium-brand",
+      "name": "Vertical, medium, brand",
       "props": {
         "orientation": "vertical",
         "size": "medium",
@@ -872,7 +872,7 @@
             "description": "Carrier rates may apply"
           }
         ],
-        "intent": "neutral"
+        "intent": "brand"
       }
     },
     {
@@ -1096,6 +1096,23 @@
     "radio-group"
   ],
   "decisions": [
+    {
+      "id": "intent-default-neutral",
+      "date": "2026-12-10",
+      "version": "0.27.0",
+      "area": "color",
+      "status": "active",
+      "text": "A Checkbox group that sets no intent is neutral: intent defaults to neutral, its checked boxes filled with global.bg.accent.neutral.default and their mark in global.icon.on-accent.neutral.primary; brand is set on purpose on the control that should stand out, as the Button's intent defaults to neutral. Overrides the brand fill of selection-control-colors.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 10, point 10.2), asked as A (brand stays the default, nothing renders differently) or B (neutral by default, recommended): \"B, neutral\". Rule choice-accent keeps brand for the one control that stands out, so most checkboxes are one among others (lists, settings, table rows) and the default is the common case, brand the exception set on purpose, as the Button's intent (default neutral) and the family of the Figma prototype's checkbox. Neutral meets WCAG 1.4.11 on every surface level in both modes: at the lowest 15.32:1 (light) and 10.38:1 (dark), the mark 16.20:1 and 13.82:1. Renders differently: the two screens with a checkbox (Subscription preferences, the Dashboard's row selection), which set no intent. The Radio group and the Switch stay brand until their own refinements (#132). Set aside: no default (every instance setting one), unlike every other enum of the system.",
+      "tokens": [
+        "checkbox-group.control.background.neutral.*",
+        "checkbox-group.control.border-color.neutral.*",
+        "checkbox-group.control.color.neutral.*"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
     {
       "id": "intent-accent-family",
       "date": "2026-12-10",
@@ -1671,6 +1688,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.27.0",
+      "date": "2026-12-10",
+      "note": "Decision intent-default-neutral (#147 step 10, point 10.2): intent defaults to neutral, so a Checkbox group that sets no intent fills its checked boxes with global.bg.accent.neutral.default (#1F1F1F light, #E4E4E4 dark); brand is set on purpose. Example vertical-medium-neutral becomes vertical-medium-brand. Bootstrap's .check maps the neutral tokens."
+    },
     {
       "version": "0.26.0",
       "date": "2026-12-10",
