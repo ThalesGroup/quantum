@@ -104,5 +104,8 @@ export const OPTIONS_DESCRIBED = { slot: 'container.gap.vertical-described', rea
 /** Auto layout spaces every child of the container by one gap: the message is drawn 6 px under the options. */
 export const MESSAGE_START = { slot: 'message.margin-block-start', reason: 'Figma auto layout separates the options and the message by the container\'s one gap, container.row-gap (6 px): the web\'s 8 px between the last option and the group\'s message (decision message-gap-options) is drawn as 6 px.' };
 
+/** The pointer target is not drawn: Figma draws the row, the web reaches 24 px with a hit region around it. */
+export const OPTION_TARGET = { slot: 'option.min-height', reason: 'The pointer target is not drawn: the set draws each option\'s row at its own height, as the Checkbox does; on the web each option is at least 24 px minus the gap between options tall and its hit region, the label\'s ::after, reaches 24 px around the row (decision touch-target-hit-region), and on iOS and Android the hit region is the native row\'s.' };
+
 const blueprint = group(checkboxControl);
-export default { ...blueprint, notDrawn: [...blueprint.notDrawn, OPTIONS_DESCRIBED, MESSAGE_START] };
+export default { ...blueprint, notDrawn: [...blueprint.notDrawn, OPTIONS_DESCRIBED, MESSAGE_START, OPTION_TARGET] };

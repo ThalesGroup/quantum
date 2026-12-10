@@ -117,7 +117,9 @@ This section explains the decisions behind it.
   ([WCAG 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html#boundaries),
   [WCAG 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html),
   [WCAG 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)).
-- **Focus, target size and motion** follow the Checkbox
+- **Focus, target size and motion** follow the Checkbox: each option is one target, its hit
+  region at least 24 px tall, and each option at least 20 px tall with 4 px between options, so
+  small options stand 24 px apart and two regions never overlap
   ([WCAG 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html),
   [WCAG 2.4.13 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html),
   [WCAG 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html),
@@ -149,26 +151,28 @@ This section explains the decisions behind it.
 
 ### iOS
 
-- Each option (box and label) must reach the 44 by 44 pt hit region; the state is never shown
-  by color alone. Options 4 pt apart cannot share the room between them, so each option row is
-  at least 44 pt tall, the box and its label centred in it, 4 pt from the next
+- Each option keeps its drawn row and its hit region, the whole option, reaches the 44 by 44 pt
+  default control size, centred on the row; the state is never shown by color alone. Each option
+  is at least 40 pt tall with 4 pt between options, so two hit regions meet in the middle of the
+  gap and never overlap: options stand 44 pt apart
   ([Apple HIG: Toggles, best practices](https://developer.apple.com/design/human-interface-guidelines/toggles#Best-practices),
   [Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
 
 ### Android
 
-- Lift the toggle to the row with the `toggleable` modifier and the `Checkbox` role; Material's
-  Checkbox enforces the 48 dp target, so each option row is at least 48 dp tall, 4 dp from the
-  next
+- Lift the toggle to each option's row with the `toggleable` modifier and the `Checkbox` role;
+  Compose extends the row's touch target outside its bounds to 48 dp, and each option is at least
+  44 dp tall with 4 dp between options, so the touch areas meet and never overlap
   ([Jetpack Compose: interactive elements](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#interactive-elements),
   [Jetpack Compose: minimum touch target sizes](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#minimum-target-sizes),
   [Android accessibility: use large, simple controls](https://developer.android.com/guide/topics/ui/accessibility/apps#large-controls)).
 
 ### Desktop
 
-- On macOS, an option row (21 pt small, 24 pt medium) meets Apple's 20 by 20 pt minimum control
-  size, so the options keep their 4 pt
-  ([Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
+- On macOS each option's hit region reaches Apple's 20 by 20 pt minimum control size, so the
+  options keep their 4 pt ([Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
+- On Windows with touch each option's hit region reaches Microsoft's 7.5 mm touch target, 40 by
+  40 epx, the same way ([Windows: guidelines for touch targets](https://learn.microsoft.com/en-us/windows/apps/develop/input/guidelines-for-targeting)).
 
 ## Related
 

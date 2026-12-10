@@ -4,7 +4,8 @@
     "container": {
       "column-gap": { "$type": "dimension", "$value": "{space.8}", "$description": "Between the control and the label column." },
       "row-gap": { "$type": "dimension", "$value": "{space.2}", "$description": "Between the label and its description." },
-      "gap": { "$type": "dimension", "$value": "{form.container.gap}", "$description": "Before the message, after the description or, without one, the label: the Forms family's part gap (form.container.gap, 6 px; rule spacing, decision forms-part-gaps)." }
+      "gap": { "$type": "dimension", "$value": "{form.container.gap}", "$description": "Before the message, after the description or, without one, the label: the Forms family's part gap (form.container.gap, 6 px; rule spacing, decision forms-part-gaps)." },
+      "min-height": { "$type": "dimension", "$value": "{space.24}", "$description": "The minimum height of the pointer target on the web (WCAG 2.5.8, 24 x 24 CSS px): the Checkbox's hit region, the label's ::after, reaches it centred on the row, over the space around it, which the layout keeps clear of other targets; the drawn row keeps its height (decision touch-target-hit-region). iOS (44 pt) and Android (48 dp) reach their own minimum the same way, in their guidelines." }
     },
     "control": {
       "$description": "The box: a native checkbox drawn by the component. The mark (check or bar) is drawn in its color token.",

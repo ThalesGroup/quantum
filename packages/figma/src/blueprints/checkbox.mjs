@@ -113,6 +113,9 @@ export const optionRows = ({ control, parts, gaps, texts, extra = {}, marked = f
 
 export const TRANSITION = { slot: 'control.transition', reason: 'Figma variables have no duration or easing.' };
 
+/** The pointer target is not drawn: Figma draws the row, the web reaches 24 px with a hit region around it. */
+export const TARGET = { slot: 'container.min-height', reason: 'The pointer target is not drawn: the component draws its row at its own height (17 / 20 / 24 px); on the web its hit region, the label\'s ::after, reaches 24 px around the row (decision touch-target-hit-region), and on iOS and Android the hit region is the native row\'s.' };
+
 export default {
   fixed: MARKED_FIELDS,
   booleans: { Mark: true, 'Show description': false },
@@ -149,5 +152,5 @@ export default {
       },
     ],
   },
-  notDrawn: [TRANSITION, SEVERITY_ICON_AXES, ASTERISK],
+  notDrawn: [TRANSITION, SEVERITY_ICON_AXES, ASTERISK, TARGET],
 };

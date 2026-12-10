@@ -69,6 +69,9 @@
   font-size: var(--_label-font-size);
   line-height: var(--_label-line-height);
   padding-block-start: max(0px, (var(--_control-size) - 1lh) / 2);
+  /* The label's ::after, the hit region, is positioned on the root and painted under the box and the text. */
+  position: relative;
+  isolation: isolate;
 }
 
 /* ---- Size ---------------------------------------------------------------- */
@@ -195,6 +198,18 @@
   line-height: var(--_label-line-height);
   letter-spacing: var(--_label-letter-spacing);
   cursor: pointer;
+}
+
+/* The target: the label's ::after covers the whole Checkbox, the box, the 8 px between box and label, the label and the
+   side of the description, and reaches 24 px (WCAG 2.5.8) centred on the row, over the space around it; a click on it is
+   a click on the label, so it toggles the box with no script (decision touch-target-hit-region). Under the box and the
+   text (z-index -1 in the root's own stacking context): the box keeps its hover, the description its text selection. */
+.ds-checkbox__label::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block: min(0px, (100% - var(--checkbox-container-min-height)) / 2);
 }
 
 /* The required mark, inside the label after a word space (markedFields; decision mark-part, Forms forms-mark-style). */

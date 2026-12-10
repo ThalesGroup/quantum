@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "forms",
   "name": "Forms",
-  "version": "0.69.6",
+  "version": "0.70.0",
   "status": "draft",
   "summary": "What a form control is, and how every form control is labelled, described, marked as required and validated, and how a form reports its errors, on every platform.",
   "description": "A form control is a component through which people enter or choose a value the product keeps, whether or not it sits in a form that is submitted. Each control is specified on its own page; this foundation says which components are form controls and holds what they share, so that a field behaves the same way next to its neighbours and on every platform: its anatomy (label, description, message), how a required field is marked, which severities exist and how they render, how messages are written, when a value is checked, how errors are announced and summarised, how fields are spaced and how the keyboard moves through a form; and the tokens every form control starts from, the Forms family (form.*).",
@@ -1245,7 +1245,7 @@
         "tier": "presentation"
       },
       {
-        "text": "On iOS, each option of a checkbox or radio group reaches Apple's 44 x 44 pt hit region as a row at least 44 pt tall, 4 pt from the next; the other gaps of a field and a group stay as on the web.",
+        "text": "On iOS, each option of a checkbox or radio group keeps its drawn row and reaches Apple's 44 x 44 pt with a hit region centred on it, as a field's: each option is at least 44 pt minus the gap between options tall, so two regions meet in the middle of the gap, 44 pt from one option to the next; the other gaps of a field and a group stay as on the web.",
         "platforms": [
           "ios"
         ],
@@ -1254,7 +1254,7 @@
         ]
       },
       {
-        "text": "On Android, Material's Checkbox and RadioButton set a 48 dp minimum themselves when they can receive actions: each option row is at least 48 dp tall, 4 dp from the next; the other gaps stay as on the web.",
+        "text": "On Android, a checkbox or radio group lifts each option's selection to its row, whose touch target Compose extends to 48 dp outside its bounds: each option is at least 48 dp minus the gap between options tall, so the touch areas meet and never overlap; the other gaps stay as on the web.",
         "platforms": [
           "android"
         ],
@@ -2097,6 +2097,20 @@
     }
   ],
   "decisions": [
+    {
+      "id": "forms-choice-target-hit-region",
+      "date": "2026-12-10",
+      "version": "0.70.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "A choice control reaches the platform's target the way a field does (touch-target-hit-region): the whole option, box, gap and label, is one target whose hit region reaches 24 CSS px on the web, 44 pt on iOS and 48 dp on Android, centred on the drawn row, which keeps its size; in a group each option is at least that minimum less the gap between options tall, so two hit regions meet in the middle of the gap and never overlap. It replaces the rows at least 44 pt / 48 dp tall with 4 between them that this foundation stated for the options of a group on iOS and Android.",
+      "rationale": "Decided by the team on 2026-12-10 with the Checkbox and the Checkbox group (#147 step 15, point 15.1, A: their decision touch-target-hit-region gives the measurements, the sources and the options). The Radio group still states the former rows and takes this rule in its refinement (#132).",
+      "refs": [
+        "wcag:2.5.8",
+        "hig-accessibility-mobility",
+        "compose-target-sizes"
+      ]
+    },
     {
       "id": "forms-disabled-text",
       "date": "2026-12-10",
@@ -3349,6 +3363,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.70.0",
+      "date": "2026-12-10",
+      "note": "Decision forms-choice-target-hit-region (#147 step 15, point 15.1): a choice control's options reach the platform's target with a hit region around the drawn row, as a field's, each option at least the minimum less the options' gap tall; the iOS and Android guidelines on group options rewritten. No token change."
+    },
     {
       "version": "0.69.6",
       "date": "2026-12-10",

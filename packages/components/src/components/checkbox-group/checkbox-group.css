@@ -149,6 +149,15 @@
   --_options-gap: var(--checkbox-group-container-gap-horizontal);
 }
 
+/* The gap between two options in a column or between two wrapped lines of a row, which two hit regions share
+   (decision touch-target-hit-region). */
+.ds-checkbox-group {
+  --_options-block-gap: var(--checkbox-group-container-gap-vertical);
+}
+.ds-checkbox-group:has(.ds-checkbox-group__option-description) {
+  --_options-block-gap: var(--checkbox-group-container-gap-vertical-described);
+}
+
 /* ---- Group parts --------------------------------------------------------- */
 
 .ds-checkbox-group__legend {
@@ -307,6 +316,13 @@
   font-size: var(--_label-font-size);
   line-height: var(--_label-line-height);
   padding-block-start: max(0px, (var(--_control-size) - 1lh) / 2);
+  /* The target: each option is at least 24 px (WCAG 2.5.8) minus the gap between options tall, its box and label
+     centred, so the hit regions of two options meet in the middle of the gap and never overlap (decision
+     touch-target-hit-region). The label's ::after, the hit region, is positioned on the option. */
+  min-block-size: calc(var(--checkbox-group-option-min-height) - var(--_options-block-gap));
+  align-content: center;
+  position: relative;
+  isolation: isolate;
 }
 
 .ds-checkbox-group__control {
@@ -363,6 +379,17 @@
   line-height: var(--_label-line-height);
   letter-spacing: var(--_label-letter-spacing);
   cursor: pointer;
+}
+
+/* The label's ::after covers the whole option, the box, the 8 px between box and label, the label and the side of its
+   description, and reaches 24 px centred on the row; a click on it is a click on the label, so it toggles the box with
+   no script. Under the box and the text: the box keeps its hover, the description its text selection. */
+.ds-checkbox-group__option-label::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block: min(0px, (100% - var(--checkbox-group-option-min-height)) / 2);
 }
 
 .ds-checkbox-group__option-description {

@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.28.0",
+  "version": "0.29.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -500,7 +500,7 @@
         ]
       },
       {
-        "text": "A box alone is 16 or 20 CSS pixels, under the 24 pixel minimum; its label is part of the target and brings the option above it, and the spacing exception applies when options are 24 pixels apart: medium options are 24 pixels tall, 28 pixels from one to the next, and small ones 21 pixels tall, 25 pixels apart, so their 24 pixel circles clear each other by 1 pixel.",
+        "text": "Each option is one target: the box, the 8 px between box and label, the label and the side of its description toggle it, and the target is at least 24 CSS pixels tall, centred on the row. Each option is at least 24 pixels minus the gap between options tall (20 pixels with 4, 18 with 6), so in a list two hit regions meet in the middle of the gap and never overlap: small and medium options are 24 pixels from one to the next, large ones 28, which meets the minimum by size, without the spacing exception. On the web the label's ::after carries it: a click on it is a click on the label, with no script.",
         "refs": [
           "wcag:2.5.8"
         ]
@@ -548,7 +548,7 @@
         ]
       },
       {
-        "text": "Apple recommends a hit region of at least 44 x 44 pt; each option (box and label) must reach it on iOS. Options 4 pt apart cannot share the space between them as a field's hit region does, so each option row is at least 44 pt tall, its box and label centred in it, with 4 pt between rows; the legend, the description and the message keep their 0 and 6 pt and grow with Dynamic Type. Avoid relying solely on different colors to communicate the state.",
+        "text": "Apple's default control size on iOS is 44 x 44 pt: each option keeps its drawn row and its hit region, the whole option, is at least 44 pt tall, centred on the row; each option is at least 44 pt minus the gap between options tall (40 pt with 4 pt), so two hit regions meet in the middle of the gap and never overlap, options 44 pt from one to the next (decision touch-target-hit-region). The legend, the description and the message keep their gaps and grow with Dynamic Type. Avoid relying solely on different colors to communicate the state.",
         "refs": [
           "hig-toggles-best-practices",
           "hig-accessibility-mobility"
@@ -558,7 +558,7 @@
         ]
       },
       {
-        "text": "Android recommends a touch target of at least 48 x 48 dp; Material's Checkbox sets that minimum itself when it can receive actions, so each option row is at least 48 dp tall, 4 dp apart. Lift the selection to the row with the toggleable modifier and the Checkbox role, so label and radio form one element whose state is announced.",
+        "text": "Android recommends a touch target of at least 48 x 48 dp: lift the selection to each option's row with the toggleable modifier and the Checkbox role (the box's own onCheckedChange set to null), so the label and the box form one element whose state is announced; Compose extends the row's touch target outside its bounds to 48 dp, and each option is at least 48 dp minus the gap between options tall (44 dp with 4 dp), so the touch areas meet and never overlap, as Compose asks.",
         "refs": [
           "android-large-controls",
           "compose-target-sizes",
@@ -570,12 +570,13 @@
         ]
       },
       {
-        "text": "On macOS, Apple's minimum control size is 20 x 20 pt (28 x 28 pt by default): an option row, 21 pt small and 24 pt medium, meets the minimum, so the options keep the default spacing, 4 pt apart.",
+        "text": "On macOS, Apple's minimum control size is 20 x 20 pt (28 x 28 pt by default): each option's hit region reaches 20 pt, a small option (17 pt drawn) at least 16 pt tall with 4 pt between options, so the options keep their spacing. On Windows, Microsoft sets touch targets at 7.5 mm (40 x 40 epx at a 1.0x scale): with touch, each option's hit region reaches 40 epx the same way, each option at least 36 epx tall with 4 epx between options.",
         "platforms": [
           "desktop"
         ],
         "refs": [
-          "hig-accessibility-mobility"
+          "hig-accessibility-mobility",
+          "windows-touch-targeting"
         ]
       },
       {
@@ -805,6 +806,11 @@
         "id": "uia-name-property",
         "title": "UI Automation: automation element property identifiers (UIA_NamePropertyId: the Name is the label text on screen)",
         "url": "https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-automation-element-propids"
+      },
+      {
+        "id": "windows-touch-targeting",
+        "title": "Windows: guidelines for touch targets (a 7.5 mm touch target, 40 x 40 epx at a 1.0x scale)",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/guidelines-for-targeting"
       }
     ]
   },
@@ -1096,6 +1102,25 @@
     "radio-group"
   ],
   "decisions": [
+    {
+      "id": "touch-target-hit-region",
+      "date": "2026-12-10",
+      "version": "0.29.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "Each option is one target on every platform, the Checkbox's rule (decision touch-target-hit-region in both, the fields' reading): the box, the 8 px between box and label, the label and the side of its description toggle it, the drawn row keeps its size, and its hit region reaches the platform's minimum, centred on the row: 24 CSS px on the web (WCAG 2.5.8, checkbox-group.option.min-height = space.24), 44 pt on iOS, 48 dp on Android, 20 pt on macOS, 40 epx on Windows with touch. Each option is at least that minimum less the gap between options tall, its box and label centred, so in a column, and between the wrapped lines of a row, two hit regions meet in the middle of the gap and never overlap: on the web small options are 24 px apart (21 before), medium 24 and large 28 (unchanged); on iOS options are 44 pt apart, on Android 48 dp; an option with a description, already as tall, keeps its height. This replaces the former iOS and Android rule, option rows at least 44 pt / 48 dp tall with 4 between them. On the web the label's ::after carries the region, under the box and the text, with no script.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 15, point 15.1), A as recommended, among: A, the fields' reading, a hit region around the drawn row (chosen); B, the group's former reading, each row at least the platform's minimum tall with the options' gap between rows (on the web, options 28 px from one to the next at every size, a lone Checkbox 24 px tall; on iOS 48 pt, on Android 52 dp; every row taller than what it draws). Keeping today was not an option: since the label went to line height 1.2 (point 5.3b) and the box is contained (8.4) a row is 17 / 20 / 24 px tall (small / medium / large); the box and the label were two targets with 8 px of dead space between them; a column of small options put the boxes, and the full-width labels, 21 px apart, so their 24 px circles overlapped by 3 px and WCAG 2.5.8 failed (medium options touched, large ones passed by size); and the Checkbox and its group stated two rules. Set aside: the Button's first reading, a region reserved all around the drawn row (it moves the label away from the box on mobile; the fields rejected it); platform row heights as tokens (a semantic addition); fixing the small size alone (the question was the rule). Measured with real pointer hit tests (elementFromPoint every 0.25 px through the box, the 8 px between box and label and the label; Playwright, Inter loaded, Chromium 159 and WebKit 27.2, 1440 and 390 px wide, the same within the 1 px sampling step): today the 8 px between box and label toggled nothing; with the hit region the whole option toggles, at least 24 px tall at every size, a lone Checkbox 24 px over the space around it; in a column the options are 24 / 24 / 28 px apart (small +3 px, medium and large unchanged), an option with a description keeps its height (its region covers it, 33 / 36 / 40 px). Sources opened: WCAG 2.5.8 and its Understanding (the spacing exception's 24 px circle; a target is the region that accepts a pointer action); Apple HIG Accessibility, Mobility (iOS and iPadOS default control size 44 x 44 pt, minimum 28 x 28; macOS 28 x 28, minimum 20 x 20; \"Consider spacing between controls as important as size\"); Android accessibility, large simple controls (48 x 48 dp); Compose minimum touch target sizes (a selection control lifted to its row with toggleable; Compose expands a small clickable's touch target outside its bounds and asks for a large enough minimum size so touch areas never overlap); Windows guidelines for touch targets (7.5 mm, 40 x 40 epx). The Radio group and the Switch take the same rule in their refinements (#132).",
+      "tokens": [
+        "checkbox-group.option.min-height"
+      ],
+      "refs": [
+        "wcag:2.5.8",
+        "hig-accessibility-mobility",
+        "android-large-controls",
+        "compose-target-sizes",
+        "windows-touch-targeting"
+      ]
+    },
     {
       "id": "focus-ring-offset",
       "date": "2026-12-10",
@@ -1806,6 +1831,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.29.0",
+      "date": "2026-12-10",
+      "note": "Decision touch-target-hit-region (#147 step 15, point 15.1): each option is one target, its hit region at least 24 px tall on the web (new checkbox-group.option.min-height = space.24, the label's ::after; each option at least 24 px minus the options' gap tall), 44 pt on iOS, 48 dp on Android, 20 pt on macOS, 40 epx on Windows with touch. Small options are now 24 px apart (21 before), so WCAG 2.5.8 is met by size; medium and large unchanged. The web, iOS, Android and desktop guidelines rewritten (the Android one no longer says \"label and radio\")."
+    },
     {
       "version": "0.28.0",
       "date": "2026-12-10",

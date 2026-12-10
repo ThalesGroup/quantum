@@ -359,16 +359,20 @@ under them until its refinement.
 
 ### iOS
 
-Each option of a checkbox or radio group reaches Apple's 44 by 44 pt hit region as a row at least
-44 pt tall, 4 pt from the next: options so close cannot share the room between them as a field's
-hit region does ([Apple HIG: accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
+Each option of a checkbox or radio group keeps its drawn row and reaches Apple's 44 by 44 pt with
+a hit region centred on it, as a field's: each option is at least 44 pt minus the gap between
+options tall, so two regions meet in the middle of the gap, 44 pt from one option to the next
+([Apple HIG: accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
 The other gaps stay as on the web and grow with Dynamic Type.
 
 ### Android
 
-Material's Checkbox and RadioButton set a 48 dp minimum themselves when they can receive actions
+A group lifts each option's selection to its row, whose touch target Compose extends to 48 dp
+outside its bounds
 ([Compose: minimum target sizes](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#minimum-target-sizes)):
-each option row is at least 48 dp tall, 4 dp from the next. The other gaps stay as on the web.
+each option is at least 48 dp minus the gap between options tall, so the touch areas meet and
+never overlap. The other gaps stay as on the web. The Radio group still states rows at least
+44 pt / 48 dp tall until its refinement.
 
 ### Desktop
 

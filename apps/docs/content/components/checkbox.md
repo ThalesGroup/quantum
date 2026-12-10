@@ -162,9 +162,13 @@ This section explains the decisions behind it.
 - **Visible focus.** Keyboard focus shows the shared ring outside the box; pointer focus shows
   none ([WCAG 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html),
   [WCAG 2.4.13 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)).
-- **Target size.** The box alone (16 or 20 px) is under the 24 px minimum; the label is part of
-  the target and brings the row above it. Keep 24 px between the rows of a list
+- **Target size.** The whole Checkbox is one target: the box, the space between the box and the
+  label, the label and the side of its description. The drawn row stays 17, 20 or 24 px tall;
+  its hit region reaches 24 px around it, as a field's does, and the layout keeps that space
+  clear of other targets
   ([WCAG 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).
+  On the web the label's `::after` draws that region, so a click on it is a click on the label,
+  with no script.
 - **Keyboard.** Space toggles the box; Tab moves to and from it
   ([WCAG 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html),
   [APG keyboard interaction](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/#keyboardinteraction)).
@@ -198,19 +202,29 @@ This section explains the decisions behind it.
 ### iOS
 
 - Apple's guidance on toggles asks to identify clearly what the control affects and never to
-  rely on color alone for the state; the row must reach the 44 by 44 pt hit region
-  ([Apple HIG: Toggles, best practices](https://developer.apple.com/design/human-interface-guidelines/toggles#Best-practices),
-  [Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
+  rely on color alone for the state
+  ([Apple HIG: Toggles, best practices](https://developer.apple.com/design/human-interface-guidelines/toggles#Best-practices)).
+- The Checkbox keeps its drawn row and its hit region reaches Apple's 44 by 44 pt default control
+  size, centred on the row, over the space around it, which the layout keeps clear of other
+  controls ([Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
 
 ### Android
 
 - Lift the toggle to the row with the `toggleable` modifier and the `Checkbox` role, so the
-  label and the box form one element whose state is announced; Material's Checkbox enforces the
-  48 dp target when it can receive actions
+  label and the box form one element whose state is announced; Compose extends that row's touch
+  target outside its bounds to 48 dp, and the layout keeps it clear of other targets so touch
+  areas never overlap
   ([Jetpack Compose: interactive elements](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#interactive-elements),
   [Jetpack Compose: minimum touch target sizes](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#minimum-target-sizes),
   [Jetpack Compose: state description](https://developer.android.com/develop/ui/compose/accessibility/semantics#state-description),
   [Android accessibility: use large, simple controls](https://developer.android.com/guide/topics/ui/accessibility/apps#large-controls)).
+
+### Desktop
+
+- On macOS the row's hit region reaches Apple's 20 by 20 pt minimum control size: it grows to
+  20 pt at small and is the row itself at medium and large ([Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
+- On Windows with touch it reaches Microsoft's 7.5 mm touch target, 40 by 40 epx, the same way
+  ([Windows: guidelines for touch targets](https://learn.microsoft.com/en-us/windows/apps/develop/input/guidelines-for-targeting)).
 
 ## Related
 
