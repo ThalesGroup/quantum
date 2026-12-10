@@ -5,7 +5,7 @@
       "row-gap": {
         "$type": "dimension",
         "$value": "{form.container.gap}",
-        "$description": "Between the legend and the options when no description follows (the legend's bottom margin), and between the options and the message. A description sits 2 px under its legend and 4 px above the options (description.margin-block-start, description.margin-block-end; Forms decision forms-group-description-gaps)."
+        "$description": "Between the legend and the options when no description follows (the legend's bottom margin). A description sits 2 px under its legend and 6 px above the options (description.margin-block-start, description.margin-block-end; Forms decisions forms-group-description-gaps and forms-group-heading-gap); the message sits message.margin-block-start under the options."
       },
       "gap": {
         "$type": "dimension",

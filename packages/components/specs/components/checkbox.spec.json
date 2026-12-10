@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.25.2",
+  "version": "0.25.3",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -36,7 +36,7 @@
       "role": "indicator",
       "required": false,
       "parent": "label",
-      "description": "The required mark of the Forms rule, at the end of the label after a word space: \"(optional)\" on a checkbox that is not required when the form marks optional checkboxs, \"(required)\" on a required checkbox when it marks required checkboxs (markedFields), nothing otherwise. The label's size, regular, the description's color (Forms decision forms-mark-style). On the web \"(required)\" is hidden from assistive technology, the required attribute saying it, and \"(optional)\" is part of the name."
+      "description": "The required mark of the Forms rule, at the end of the label after a word space: \"(optional)\" on a checkbox that is not required when the form marks optional checkboxes, \"(required)\" on a required checkbox when it marks required checkboxes (markedFields), nothing otherwise. The label's size, regular, the description's color (Forms decision forms-mark-style). On the web \"(required)\" is hidden from assistive technology, the required attribute saying it, and \"(optional)\" is part of the name."
     },
     {
       "id": "asterisk",
@@ -269,7 +269,7 @@
       "trigger": "property",
       "property": "severity",
       "value": "error",
-      "description": "Severity error: the box border takes the error color and, while the box is unchecked, the subtle error fill (a checked or indeterminate box keeps its brand fill); the message says the error in text."
+      "description": "Severity error: the box border takes the error color and, while the box is unchecked, the subtle error fill (a checked or indeterminate box keeps the fill of its intent); the message says the error in text."
     },
     {
       "id": "disabled",
@@ -446,7 +446,7 @@
         ]
       },
       {
-        "text": "Label, description and message contrast at least 4.5:1 with the surface in every color mode and enabled state: 19.03:1 and 12.78:1 in light mode, 11.28:1 and 8.86:1 in dark mode on the default surface; the error message 6.12:1 (light) and 7.06:1 (dark), at least 5.82:1 and 5.31:1 on every surface level. Disabled text is inactive and exempt.",
+        "text": "Label, description and message contrast at least 4.5:1 with the surface in every color mode and enabled state: 19.03:1 and 12.78:1 in light mode, 11.28:1 and 8.86:1 in dark mode on the default surface; the error message 6.12:1 (light) and 7.06:1 (dark), at least 5.79:1 and 5.30:1 on every surface level. Disabled text is inactive and exempt.",
         "refs": [
           "wcag:1.4.3"
         ]
@@ -586,7 +586,7 @@
         ]
       },
       {
-        "text": "The severity icon is named after the severity (\"Error\") and is part of the description: at the start of the message it is inside the message, which aria-describedby references. It is never the only cue: the message says what is wrong. The icon reaches 3:1 on every surface level (at the lowest: error 5.81:1 (light) and 5.30:1 (dark)).",
+        "text": "The severity icon is named after the severity (\"Error\") and is part of the description: at the start of the message it is inside the message, which aria-describedby references. It is never the only cue: the message says what is wrong. The icon reaches 3:1 on every surface level (at the lowest: error 5.79:1 (light) and 5.30:1 (dark)).",
         "refs": [
           "accname-description",
           "wcag:1.1.1",
@@ -1900,6 +1900,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.25.3",
+      "date": "2026-12-10",
+      "note": "Fix, no decision changed (#147 step 21): \"checkboxes\" in the mark part; the Error state says a checked or indeterminate box keeps the fill of its intent, not its brand fill; the contrast guidelines give the error message 5.79:1 (light) and 5.30:1 (dark) and the severity icon 5.79:1 (light) at the lowest, as measured (were 5.82, 5.31 and 5.81). Docs: the Windows asterisk line under Desktop; the Radio group and the Switch have two sizes \"today\", not \"until their own refinement\"."
+    },
     {
       "version": "0.25.2",
       "date": "2026-12-10",

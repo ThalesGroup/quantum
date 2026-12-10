@@ -92,7 +92,7 @@ them.
 | --- | --- | --- |
 | Default | Resting, unchecked. | An outlined, empty box. |
 | Hover | A pointer rests over a box or its label. Needs a pointing device: there is no hover on touch. | The empty box takes a light tint. A checked box does not change. |
-| Focus visible | Keyboard focus on a box. | The shared focus ring appears 2 px outside it, inside the 4 px between two options. Pointer focus shows no ring. |
+| Focus visible | Keyboard focus on a box. | The shared focus ring appears 2 px outside it, inside the gap between two options. Pointer focus shows no ring. |
 | Checked | The option's `checked` property, or activation. | The box fills with the accent color of the group's intent and shows a check mark. |
 | Error | The group's `severity` property set to error, after validation. | Every box border takes the error color, every unchecked box the subtle error fill (a checked box keeps the fill of its intent); the message is shown, in the error color. A group of choices has no warning or success. |
 | Disabled | The group's `disabled` property, or an option's. | Box, label and description drop to the shared disabled colors, and the legend and the group's description with a disabled group; a message keeps its color. |
@@ -135,8 +135,8 @@ This section explains the decisions behind it.
   [WCAG 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html),
   [WCAG 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)).
 - **Focus, target size and motion** follow the Checkbox: each option is one target, its hit
-  region at least 24 px tall, and each option at least 20 px tall with 4 px between options, so
-  small options stand 24 px apart and two regions never overlap
+  region at least 24 px tall, and each option at least 20 px tall with 4 px between options (18 px
+  with 6), so small options stand 24 px apart and two regions never overlap
   ([WCAG 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html),
   [WCAG 2.4.13 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html),
   [WCAG 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html),
@@ -226,6 +226,9 @@ This section explains the decisions behind it.
   options keep their 4 pt ([Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
 - On Windows with touch each option's hit region reaches Microsoft's 7.5 mm touch target, 40 by
   40 epx, the same way ([Windows: guidelines for touch targets](https://learn.microsoft.com/en-us/windows/apps/develop/input/guidelines-for-targeting)).
+- On Windows the asterisk of a required group stays in its UI Automation Name, the legend as
+  shown ("Notify me by*")
+  ([UI Automation: Name property](https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-automation-element-propids)).
 
 ## Related
 

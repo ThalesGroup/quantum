@@ -42,7 +42,7 @@ are tokens (Tokens tab). Never mix sizes within one list.
 Take the size of the fields and Buttons around the checkbox: small next to small ones, medium next to
 medium ones, large next to large ones. The box grows with the field's icons (16, 20 and 24 px) and
 the text follows the field's label, help and message at each size. The Radio group and the Switch
-have two sizes, small and medium, until their own refinement.
+have two sizes today, small and medium.
 
 When people raise the text size (Dynamic Type on iOS, the font size on Android, text scaling on
 Windows), the label grows and the box grows with it, as an icon next to its text: at twice the text
@@ -294,6 +294,9 @@ This section explains the decisions behind it.
   20 pt at small and is the row itself at medium and large ([Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
 - On Windows with touch it reaches Microsoft's 7.5 mm touch target, 40 by 40 epx, the same way
   ([Windows: guidelines for touch targets](https://learn.microsoft.com/en-us/windows/apps/develop/input/guidelines-for-targeting)).
+- On Windows the asterisk of a required checkbox stays in its UI Automation Name, the label as
+  shown ("I accept the terms*")
+  ([UI Automation: Name property](https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-automation-element-propids)).
 
 ## Related
 

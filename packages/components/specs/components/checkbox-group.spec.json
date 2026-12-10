@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.32.2",
+  "version": "0.32.3",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -371,7 +371,7 @@
       "parts": [
         "option"
       ],
-      "description": "Severity error on the group: every box border takes the error color, every unchecked box the subtle error fill (a checked box keeps its brand fill), and the message is shown."
+      "description": "Severity error on the group: every box border takes the error color, every unchecked box the subtle error fill (a checked box keeps the fill of its intent), and the message is shown."
     },
     {
       "id": "disabled",
@@ -390,8 +390,8 @@
     "wrap": false,
     "sizing": "fill",
     "notes": [
-      "The legend comes first, the description right under it (no gap: the two read as one heading), then the options and the message, separated by container.row-gap; on the web the legend's bottom margin carries that gap when no description follows, since a rendered legend sits outside its fieldset's flow.",
-      "Options stack vertically, or flow on one line and wrap in the horizontal orientation, separated by container.gap for the orientation.",
+      "The legend comes first, the description 2 px under it (description.margin-block-start: the two read as one heading), then the options, container.row-gap (6 px) under the heading with or without its description (description.margin-block-end), then the message, message.margin-block-start (8 px) under the last option; on the web the legend's bottom margin carries the heading's gap when no description follows, since a rendered legend sits outside its fieldset's flow.",
+      "Options stack vertically, container.gap.vertical (4 px) apart, container.gap.vertical-described (6 px) as soon as one option has a description; in the horizontal orientation they flow on one line, container.gap.horizontal (16 px) apart, and a wrapped line stands from the next as a column's options.",
       "Within an option, the box sits before the label, centered on its first line; the option's description sits under its label."
     ]
   },
@@ -546,7 +546,7 @@
         ]
       },
       {
-        "text": "Legend, option labels and descriptions contrast at least 4.5:1 with the surface in every color mode and enabled state: 19.03:1 (primary text) and 12.78:1 (descriptions) in light mode, 11.28:1 and 8.86:1 in dark mode on the default surface; the error message 6.12:1 (light) and 7.06:1 (dark). Disabled text is inactive and exempt.",
+        "text": "Legend, option labels and descriptions contrast at least 4.5:1 with the surface in every color mode and enabled state: 19.03:1 (primary text) and 12.78:1 (descriptions) in light mode, 11.28:1 and 8.86:1 in dark mode on the default surface; the error message 6.12:1 (light) and 7.06:1 (dark), at least 5.79:1 and 5.30:1 on every surface level. Disabled text is inactive and exempt.",
         "refs": [
           "wcag:1.4.3"
         ]
@@ -690,7 +690,7 @@
         ]
       },
       {
-        "text": "The severity icon is named after the severity (\"Error\") and is part of the description: at the start of the group's message it is inside the message, which every option's aria-describedby references. It is never the only cue: the message says what is wrong. The icon reaches 3:1 on every surface level (at the lowest: error 5.81:1 (light) and 5.30:1 (dark)).",
+        "text": "The severity icon is named after the severity (\"Error\") and is part of the description: at the start of the group's message it is inside the message, which every option's aria-describedby references. It is never the only cue: the message says what is wrong. The icon reaches 3:1 on every surface level (at the lowest: error 5.79:1 (light) and 5.30:1 (dark)).",
         "refs": [
           "accname-description",
           "wcag:1.1.1",
@@ -2235,6 +2235,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.32.3",
+      "date": "2026-12-10",
+      "note": "Fix, no decision changed (#147 step 21): the Error state says a checked box keeps the fill of its intent, not its brand fill; the layout notes give the heading, options and message gaps decided in steps 6b, 8.4 to 8.8 (2 px under the legend, 6 px above the options, 4 / 6 / 16 px between options, wrapped lines as a column, 8 px to the message), stale since 6b.3; the text contrast guideline gives the error message 5.79:1 and 5.30:1 at the lowest, the severity icon 5.79:1 (light), as measured (was 5.81). Token checkbox-group.container.row-gap's description no longer says it spaces the message. Docs: the focus ring sits in the gap between options, an option is 18 px tall with 6 px between options, the Windows asterisk line under Desktop."
+    },
     {
       "version": "0.32.2",
       "date": "2026-12-10",
