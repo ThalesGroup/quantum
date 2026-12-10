@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.27.2",
+  "version": "0.27.3",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1097,6 +1097,21 @@
   ],
   "decisions": [
     {
+      "id": "disabled-fill-shared",
+      "date": "2026-12-10",
+      "version": "0.27.3",
+      "area": "color",
+      "status": "active",
+      "text": "A disabled box of the group, empty or checked, takes the shared disabled fill, global.bg.state.disabled.default (#B5B5B5 at 10 % light, #767676 at 30 % dark), inside the disabled border, as the Checkbox (disabled-fill-shared there, mirrored) and the disabled Text field (Forms forms-choice-disabled-fill). The Figma prototype fills only a checked disabled box: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 11, point 11.3). Asked A / B, A recommended: A, keep the shared disabled fill on an empty and a checked box alike (chosen, \"A, shared fill\"); B, the rest fill (form.control.background.default) on an empty disabled box and the disabled fill only when checked or indeterminate, the Figma prototype's logic, which needed a new component token. Set aside: no fill at all on an empty disabled box (point 11.1 decided an empty box shows the page level 0) and a change of global.bg.state.disabled.default itself (a Color question for every disabled control of the system). Measured on the resolved tokens (iOS and Android identical; levels 0 / 1 / 2 / 3 / sunken; truncated), Chromium 159 and WebKit 27.2 rendering the same: the disabled fill against the surface 1.06 / 1.05 / 1.06 / 1.05 / 1.05 light, 1.43 / 1.42 / 1.40 / 1.37 / 1.42 dark; the disabled border against the surface 1.29 / 1.27 / 1.29 / 1.27 / 1.27 light, 1.28 / 1.21 / 1.14 / 1.06 / 1.31 dark, against the disabled fill 1.26 / 1.24 light and 1.01 to 1.17 dark: in dark mode the fill is what keeps a disabled box visible. Disabled controls are exempt from WCAG 1.4.11 (inactive user interface components). No token change.",
+      "tokens": [
+        "checkbox-group.control.background.disabled"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
       "id": "hover-fill-forms-family",
       "date": "2026-12-10",
       "version": "0.27.2",
@@ -1734,6 +1749,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.27.3",
+      "date": "2026-12-10",
+      "note": "Decision disabled-fill-shared (#147 step 11, point 11.3): a disabled box, empty or checked, keeps the shared disabled fill, as the Text field. No token or rendering change."
+    },
     {
       "version": "0.27.2",
       "date": "2026-12-10",

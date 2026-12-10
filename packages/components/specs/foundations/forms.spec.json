@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "forms",
   "name": "Forms",
-  "version": "0.69.3",
+  "version": "0.69.4",
   "status": "draft",
   "summary": "What a form control is, and how every form control is labelled, described, marked as required and validated, and how a form reports its errors, on every platform.",
   "description": "A form control is a component through which people enter or choose a value the product keeps, whether or not it sits in a form that is submitted. Each control is specified on its own page; this foundation says which components are form controls and holds what they share, so that a field behaves the same way next to its neighbours and on every platform: its anatomy (label, description, message), how a required field is marked, which severities exist and how they render, how messages are written, when a value is checked, how errors are announced and summarised, how fields are spaced and how the keyboard moves through a form; and the tokens every form control starts from, the Forms family (form.*).",
@@ -2098,6 +2098,21 @@
   ],
   "decisions": [
     {
+      "id": "forms-choice-disabled-fill",
+      "date": "2026-12-10",
+      "version": "0.69.4",
+      "area": "color",
+      "status": "active",
+      "text": "A disabled choice control's box, empty or selected, takes the shared disabled fill, global.bg.state.disabled.default, as a disabled field: one disabled look for the text-entry fields and the choice controls (after forms-choice-empty-fill and forms-choice-hover-fill). An empty and a selected disabled box differ by the mark. The Checkbox and the Checkbox group record it (disabled-fill-shared); the Radio group and the Switch, which read the same token today, confirm it in their own refinements (#132).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 11, point 11.3, on the Checkbox). Asked A / B, A recommended: A, keep the shared disabled fill on an empty and a checked box alike (chosen, \"A, shared fill\"); B, the rest fill (form.control.background.default) on an empty disabled box and the disabled fill only when checked or indeterminate, the Figma prototype's logic, which needed a new component token. Set aside: no fill at all on an empty disabled box (point 11.1 decided an empty box shows the page level 0) and a change of global.bg.state.disabled.default itself (a Color question for every disabled control of the system). Measured on the resolved tokens (iOS and Android identical; levels 0 / 1 / 2 / 3 / sunken; truncated), Chromium 159 and WebKit 27.2 rendering the same: the disabled fill against the surface 1.06 / 1.05 / 1.06 / 1.05 / 1.05 light, 1.43 / 1.42 / 1.40 / 1.37 / 1.42 dark; the disabled border against the surface 1.29 / 1.27 / 1.29 / 1.27 / 1.27 light, 1.28 / 1.21 / 1.14 / 1.06 / 1.31 dark, against the disabled fill 1.26 / 1.24 light and 1.01 to 1.17 dark: in dark mode the fill is what keeps a disabled box visible. Disabled controls are exempt from WCAG 1.4.11 (inactive user interface components). No token change.",
+      "tokens": [
+        "global.bg.state.disabled.default"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
       "id": "forms-choice-hover-fill",
       "date": "2026-12-10",
       "version": "0.69.3",
@@ -3301,6 +3316,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.69.4",
+      "date": "2026-12-10",
+      "note": "Decision forms-choice-disabled-fill (#147 step 11, point 11.3): a disabled choice control's box keeps the shared disabled fill, empty or selected, as a field. No token or rendering change."
+    },
     {
       "version": "0.69.3",
       "date": "2026-12-10",
