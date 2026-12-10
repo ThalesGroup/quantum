@@ -32,14 +32,14 @@ sub-heading named after it (Web, iOS, Android, Desktop); everything else holds e
 Orientation is the Radio group's: vertical by default, horizontal for two or three short options.
 The sizes are the Checkbox's: small (16 px boxes), medium (20 px boxes, the default) or large
 (24 px boxes, next to large fields; the Radio group has no large yet). The description sits 2 px under
-the legend and 4 px above the options, and the legend 6 px above the options when there is no description
+the legend, and the heading, the legend with or without its description, 6 px above the options
 ([Forms: spacing](/foundations/forms#spacing)). In a column, options that are labels alone stand 4 px
 apart, close enough to read as one list; as soon as one option has a description, every option is 6 px
 apart, so each help stays closer to its own label than to the next option. The message sits 8 px under the
 last option, further than the options from each other, so it reads as the whole group's and not as the
 last option's. In a row, options stand 16 px apart side by side; when the row wraps, its lines are as
 close as a column's options, so they still read as one list. The Radio group still spaces its options 4 px
-apart, its message 6 px under them and its wrapped lines 16 px apart.
+apart, its description 4 px above them, its message 6 px under them and its wrapped lines 16 px apart.
 
 By default the message starts with the severity icon, the Alert's `error` glyph at 16 px, named
 "Error", in the message's color: `severityIcon`, a choice the form makes once for all its controls

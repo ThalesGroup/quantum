@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.23.1",
+  "version": "0.24.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1047,6 +1047,15 @@
   ],
   "decisions": [
     {
+      "id": "description-options-gap",
+      "date": "2026-12-10",
+      "version": "0.24.0",
+      "area": "layout",
+      "status": "active",
+      "text": "The group's description stands 6 px (description.margin-block-end → form.container.gap) above the first option, as the legend does when there is no description: the heading stands as far from its options in every case (Forms decision forms-group-heading-gap).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.8): \"For 8.8 it's C, 6px always\", asked as A (keep 4 px) / B (4 px, 6 px when the options are described, recommended) / C (6 px always). Since 8.4 a described list is 6 px apart, so 4 px glued the description to the first option; with C the heading gap is one value whether or not there is a description. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: 6 px at every size, in a column and in a row. Renders 2 px lower in every group with a description (the complex form screen's add-ons). The Figma blueprint already draws 6 px. The Radio group keeps 4 px until its refinement (#132)."
+    },
+    {
       "id": "options-gaps-forms",
       "date": "2026-12-10",
       "version": "0.23.1",
@@ -1588,6 +1597,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.24.0",
+      "date": "2026-12-10",
+      "note": "Decision description-options-gap (#147 step 8, point 8.8): the description stands 6 px above the options (description.margin-block-end → form.container.gap). Renders 2 px lower in groups with a description."
+    },
     {
       "version": "0.23.1",
       "date": "2026-12-10",

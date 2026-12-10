@@ -332,9 +332,10 @@ get them as variables. They are the same on every platform today; the Tokens tab
 
 **Inside a field and a group, the parts are 6 px apart.** A field's label, control, description
 and message stack 6 px apart, so the label sits nearer to its own control than to anything else. A
-group takes the same 6 px from its legend to its options when it has no description. Its description
-sits 2 px under the legend, as a checkbox's description under its label, so the two read as one
-heading, and 4 px above the first option.
+group takes the same 6 px from its heading to its options: from its legend, or from its
+description when it has one. The description sits 2 px under the legend, as a checkbox's
+description under its label, so the two read as one heading, and the heading stands as far from
+the options whether or not it has a description.
 
 **A group of choices has its own rhythm.** Options that are labels alone stack 4 px apart, close
 enough to read as one list; as soon as one option has a description, every option of the list is
@@ -345,9 +346,9 @@ from each other, so it reads as the whole group's and not as the last option's. 
 tokens of the Forms family, `form.options.gap`, `form.options.gap-described`,
 `form.options.gap-inline` and `form.options.message-gap`, which a group's gaps point to; the 6 px
 between a control's parts is one too, `form.container.gap`
-([Tokens every control starts from](#tokens-every-control-starts-from)), while a group's 2 px and
-4 px around its description are its own. The Checkbox group follows this rhythm; the Radio group
-still spaces its options 4 px apart and its message 6 px under them until its refinement.
+([Tokens every control starts from](#tokens-every-control-starts-from)), while a group's 2 px under its legend is its own. The Checkbox group follows this rhythm; the Radio
+group still spaces its options 4 px apart, its description 4 px above them and its message 6 px
+under them until its refinement.
 
 ### iOS
 

@@ -112,8 +112,8 @@
       },
       "margin-block-end": {
         "$type": "dimension",
-        "$value": "{space.4}",
-        "$description": "Between the description and the first option: 4 px, the gap between two options, closer than the 6 px between the other parts (Forms decision forms-group-description-gaps)."
+        "$value": "{form.container.gap}",
+        "$description": "Between the description and the first option: the part gap, 6 px, as between a legend alone and the options, so the heading stands as far from its options whether or not it has a description (Forms decision forms-group-heading-gap)."
       }
     },
     "message": {
