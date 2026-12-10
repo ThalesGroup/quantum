@@ -169,9 +169,11 @@ This section explains the decisions behind it.
   ([WCAG 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).
   On the web the label's `::after` draws that region, so a click on it is a click on the label,
   with no script.
-- **Keyboard.** Space toggles the box; Tab moves to and from it
-  ([WCAG 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html),
-  [APG keyboard interaction](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/#keyboardinteraction)).
+- **Keyboard on every platform.** People reach and toggle the box from a keyboard, physical or
+  assistive, on every platform: the native checkbox provides it, so the keys are the platform's
+  ([WCAG 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html), [EN 301 549, 11.2.1.1.1](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf#page=70) for native software). On the web, Tab moves to and from the box and Space toggles it
+  ([APG keyboard interaction](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/#keyboardinteraction)); the other platforms' keys are listed below,
+  from each platform's own documentation.
 - **Motion.** The color transition is dropped when people ask their system for less motion
   ([WCAG 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html),
   a AAA criterion adopted as extra quality).
@@ -201,6 +203,10 @@ This section explains the decisions behind it.
 
 ### iOS
 
+- Full Keyboard Access reaches and activates the box: use the native toggle and test with it on. On iPadOS, add no
+  keyboard navigation of your own to the control. Apple names no key for a toggle, so none is named here
+  ([Apple HIG: Keyboards, best practices](https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices),
+  [Apple HIG: Accessibility, speech](https://developer.apple.com/design/human-interface-guidelines/accessibility#Speech)).
 - Apple's guidance on toggles asks to identify clearly what the control affects and never to
   rely on color alone for the state
   ([Apple HIG: Toggles, best practices](https://developer.apple.com/design/human-interface-guidelines/toggles#Best-practices)).
@@ -210,6 +216,12 @@ This section explains the decisions behind it.
 
 ### Android
 
+- With a hardware keyboard, a D-pad or Switch Access, focus navigation reaches the box in a logical
+  order: Tab and Shift+Tab move forward and back in appearance order, the arrow keys and the D-pad
+  move in two dimensions. No activation key is named: Compose names Space and Enter for clickable
+  elements only ([Orange: Android keyboard navigation](https://a11y-guidelines.orange.com/en/mobile/android/development/focus-navigation/#keyboard-navigation-order),
+  [Jetpack Compose: focus traversal order](https://developer.android.com/develop/ui/compose/touch-input/focus/change-focus-traversal-order#one-dimensional-focus-traversal),
+  [two-dimensional traversal](https://developer.android.com/develop/ui/compose/touch-input/focus/change-focus-traversal-order#two-dimensional-focus-traversal)).
 - Lift the toggle to the row with the `toggleable` modifier and the `Checkbox` role, so the
   label and the box form one element whose state is announced; Compose extends that row's touch
   target outside its bounds to 48 dp, and the layout keeps it clear of other targets so touch
@@ -221,6 +233,16 @@ This section explains the decisions behind it.
 
 ### Desktop
 
+- On macOS, Full Keyboard Access lets people navigate to the box and toggle it with the keyboard
+  alone; Tab and Shift-Tab move through the key view loop. Use the native control and keep the standard
+  keyboard shortcuts ([Apple HIG: Keyboards, best practices](https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices),
+  [Apple HIG: standard keyboard shortcuts](https://developer.apple.com/design/human-interface-guidelines/keyboards#Standard-keyboard-shortcuts),
+  [AppKit: nextKeyView](https://developer.apple.com/documentation/appkit/nsview/nextkeyview)).
+- On Windows, Tab follows the tab order, the order the controls are added, and skips a disabled box;
+  Shift+Tab goes back; Space toggles the focused box, as it invokes any focused control
+  ([Windows: keyboard accessibility](https://learn.microsoft.com/en-us/windows/apps/design/accessibility/keyboard-accessibility#keyboard-navigation-among-ui-elements),
+  [Windows: keyboard interactions, navigation](https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#navigation),
+  [Space key](https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#space-key)).
 - On macOS the row's hit region reaches Apple's 20 by 20 pt minimum control size: it grows to
   20 pt at small and is the row itself at medium and large ([Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
 - On Windows with touch it reaches Microsoft's 7.5 mm touch target, 40 by 40 epx, the same way

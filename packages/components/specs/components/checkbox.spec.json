@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -323,6 +323,79 @@
         "platforms": [
           "web"
         ]
+      },
+      {
+        "key": "Tab",
+        "action": "On Android, moves focus forward in appearance order to the next focus target.",
+        "refs": [
+          "compose-focus-traversal"
+        ],
+        "platforms": [
+          "android"
+        ]
+      },
+      {
+        "key": "Shift+Tab",
+        "action": "On Android, moves focus backward in appearance order.",
+        "refs": [
+          "compose-focus-traversal"
+        ],
+        "platforms": [
+          "android"
+        ]
+      },
+      {
+        "key": "Arrow keys, D-pad",
+        "action": "On Android, move focus two-dimensionally to the nearest focus target in that direction.",
+        "refs": [
+          "compose-focus-traversal-2d"
+        ],
+        "platforms": [
+          "android"
+        ]
+      },
+      {
+        "key": "Tab, Shift-Tab",
+        "action": "On macOS, with Full Keyboard Access, move focus to the next or the previous view of the key view loop.",
+        "refs": [
+          "hig-keyboards-best-practices",
+          "hig-keyboards-shortcuts",
+          "appkit-next-key-view"
+        ],
+        "platforms": [
+          "desktop"
+        ]
+      },
+      {
+        "key": "Tab",
+        "action": "On Windows, moves focus in the tab order, the order the controls are added; a disabled check box is skipped.",
+        "refs": [
+          "windows-keyboard-accessibility",
+          "windows-keyboard-tab-stops"
+        ],
+        "platforms": [
+          "desktop"
+        ]
+      },
+      {
+        "key": "Shift+Tab",
+        "action": "On Windows, moves focus in reverse tab order.",
+        "refs": [
+          "windows-keyboard-navigation"
+        ],
+        "platforms": [
+          "desktop"
+        ]
+      },
+      {
+        "key": "Space",
+        "action": "On Windows, checks or unchecks the box: Space invokes the focused control, like a tap or a click.",
+        "refs": [
+          "windows-keyboard-space"
+        ],
+        "platforms": [
+          "desktop"
+        ]
       }
     ],
     "guidelines": [
@@ -455,6 +528,16 @@
         ]
       },
       {
+        "text": "Use the native toggle so Full Keyboard Access reaches and activates the checkbox, and test the app with Full Keyboard Access on. On iPadOS, do not add keyboard navigation of your own to the control: Full Keyboard Access activates controls. No key is named: Apple's documentation names none for a toggle.",
+        "refs": [
+          "hig-keyboards-best-practices",
+          "hig-accessibility-speech"
+        ],
+        "platforms": [
+          "ios"
+        ]
+      },
+      {
         "text": "Android recommends a touch target of at least 48 x 48 dp, and the Checkbox reaches it without growing: lift the toggle to the row with the toggleable modifier and the Checkbox role (the box's own onCheckedChange set to null), so the label and the box form one element whose state is announced; Compose extends that row's touch target outside its bounds to 48 dp, and the layout keeps it clear of other targets, so touch areas never overlap.",
         "refs": [
           "android-large-controls",
@@ -514,9 +597,29 @@
         ]
       },
       {
+        "text": "With a hardware keyboard, a D-pad or Switch Access, focus navigation reaches the checkbox and highlights it, in a logical order, and focus can always move away from it. No activation key is named: Compose names Space and Enter for clickable elements only.",
+        "refs": [
+          "orange-android-focus-access",
+          "orange-android-focus-order"
+        ],
+        "platforms": [
+          "android"
+        ]
+      },
+      {
         "text": "On Windows, the asterisk stays in the Checkbox's UI Automation Name: the Name is the label as shown (\"I accept the terms*\").",
         "refs": [
           "uia-name-property"
+        ],
+        "platforms": [
+          "desktop"
+        ]
+      },
+      {
+        "text": "On macOS, Full Keyboard Access lets people navigate to the checkbox and toggle it with the keyboard alone: use the native control and keep the standard keyboard shortcuts.",
+        "refs": [
+          "hig-keyboards-best-practices",
+          "hig-accessibility-speech"
         ],
         "platforms": [
           "desktop"
@@ -693,6 +796,71 @@
         "id": "windows-touch-targeting",
         "title": "Windows: guidelines for touch targets (a 7.5 mm touch target, 40 x 40 epx at a 1.0x scale)",
         "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/guidelines-for-targeting"
+      },
+      {
+        "id": "en-301-549-keyboard",
+        "title": "EN 301 549 V3.2.1, 11.2.1.1.1 Keyboard (open functionality): WCAG 2.1.1 for non-web software",
+        "url": "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf#page=70"
+      },
+      {
+        "id": "hig-keyboards-best-practices",
+        "title": "Apple HIG: Keyboards, best practices (Full Keyboard Access; no keyboard navigation of one's own for controls on iPadOS)",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices"
+      },
+      {
+        "id": "hig-keyboards-shortcuts",
+        "title": "Apple HIG: Keyboards, standard keyboard shortcuts (Shift-Tab: navigate through controls)",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/keyboards#Standard-keyboard-shortcuts"
+      },
+      {
+        "id": "hig-accessibility-speech",
+        "title": "Apple HIG: Accessibility, speech (keyboard alone, Full Keyboard Access)",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility#Speech"
+      },
+      {
+        "id": "appkit-next-key-view",
+        "title": "AppKit: NSView nextKeyView (the key view loop)",
+        "url": "https://developer.apple.com/documentation/appkit/nsview/nextkeyview"
+      },
+      {
+        "id": "orange-android-focus-access",
+        "title": "Orange accessibility guidelines, Android: access to interactive elements (keyboard navigation)",
+        "url": "https://a11y-guidelines.orange.com/en/mobile/android/development/focus-navigation/#access-to-interactive-elements"
+      },
+      {
+        "id": "orange-android-focus-order",
+        "title": "Orange accessibility guidelines, Android: keyboard navigation order",
+        "url": "https://a11y-guidelines.orange.com/en/mobile/android/development/focus-navigation/#keyboard-navigation-order"
+      },
+      {
+        "id": "compose-focus-traversal",
+        "title": "Jetpack Compose: focus traversal order, one-dimensional (Tab, Shift+Tab)",
+        "url": "https://developer.android.com/develop/ui/compose/touch-input/focus/change-focus-traversal-order#one-dimensional-focus-traversal"
+      },
+      {
+        "id": "compose-focus-traversal-2d",
+        "title": "Jetpack Compose: focus traversal order, two-dimensional (arrow keys, D-pad)",
+        "url": "https://developer.android.com/develop/ui/compose/touch-input/focus/change-focus-traversal-order#two-dimensional-focus-traversal"
+      },
+      {
+        "id": "windows-keyboard-accessibility",
+        "title": "Windows apps: keyboard accessibility, navigation among UI elements (tab order)",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/design/accessibility/keyboard-accessibility#keyboard-navigation-among-ui-elements"
+      },
+      {
+        "id": "windows-keyboard-tab-stops",
+        "title": "Windows apps: keyboard interactions, tab stops (a Checkbox is its own tab stop)",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#tab-stops"
+      },
+      {
+        "id": "windows-keyboard-navigation",
+        "title": "Windows apps: keyboard interactions, navigation (Shift+Tab)",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#navigation"
+      },
+      {
+        "id": "windows-keyboard-space",
+        "title": "Windows apps: keyboard interactions, Space key (invokes the focused control)",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#space-key"
       }
     ]
   },
@@ -829,6 +997,24 @@
     "radio-group"
   ],
   "decisions": [
+    {
+      "id": "keyboard-on-every-platform",
+      "date": "2026-12-10",
+      "version": "0.23.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "Being reached and toggled from a keyboard is a requirement on every platform (WCAG 2.1.1 on the web, EN 301 549 11.2.1.1.1 for native software), met, as on the Button and the Text field, through the platform's native checkbox and its keyboard services; the keys are named wherever the platform's own documentation names them. Web: Tab and Space (APG). iOS and iPadOS: Full Keyboard Access, no key named and no keyboard navigation of one's own on iPadOS. Android: Tab and Shift+Tab in appearance order, the arrow keys and the D-pad two-dimensionally; no activation key named (Compose names Space and Enter for clickable elements only). macOS: Full Keyboard Access, Tab and Shift-Tab through the key view loop. Windows: Tab and Shift+Tab in the tab order, Space toggles the focused box.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 16, #102), asked as a proposal (Yes / No): « Oui ». The keyboard requirement holds everywhere; the contract stated it for the web only. Set aside, no source naming them: Space or Enter on Android, Enter on Windows (the check box is not among the controls Enter activates), a key on iOS.",
+      "refs": [
+        "wcag:2.1.1",
+        "en-301-549-keyboard",
+        "apg-checkbox-keyboard",
+        "hig-keyboards-best-practices",
+        "compose-focus-traversal",
+        "windows-keyboard-tab-stops",
+        "windows-keyboard-space"
+      ]
+    },
     {
       "id": "touch-target-hit-region",
       "date": "2026-12-10",
@@ -1458,6 +1644,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.23.0",
+      "date": "2026-12-10",
+      "note": "Decision keyboard-on-every-platform (#147 step 16, #102): the keys are stated on every platform whose own documentation names them. Android: Tab, Shift+Tab, the arrow keys and the D-pad; macOS: Tab and Shift-Tab with Full Keyboard Access; Windows: Tab, Shift+Tab, Space. iOS, Android and desktop guidelines added; the web keys are unchanged."
+    },
     {
       "version": "0.22.0",
       "date": "2026-12-10",

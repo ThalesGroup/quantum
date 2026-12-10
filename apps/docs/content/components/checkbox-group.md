@@ -103,10 +103,11 @@ This section explains the decisions behind it.
   ([WCAG 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html),
   [APG Checkbox pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/),
   [WAI tutorial: Grouping controls](https://www.w3.org/WAI/tutorials/forms/grouping/)).
-- **Every box is a tab stop.** Unlike radios, checkboxes are independent: Tab visits each one,
-  and Space toggles it
-  ([WCAG 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html),
-  [APG keyboard interaction](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/#keyboardinteraction)).
+- **Every box is a tab stop, on every platform.** Unlike radios, checkboxes are independent: on
+  every platform that names a key, each option is its own stop, and the native checkboxes provide
+  it, so the keys are the platform's ([WCAG 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html), [EN 301 549, 11.2.1.1.1](https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf#page=70) for native software). On the web, Tab visits each one
+  and Space toggles it ([APG keyboard interaction](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/#keyboardinteraction)); the other platforms' keys are listed below, from each
+  platform's own documentation.
 - **Labels, descriptions and errors** work as in the Radio group: the visible legend and labels
   are the names, descriptions and the message are read as descriptions
   ([WCAG 3.3.2 Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions.html),
@@ -151,6 +152,10 @@ This section explains the decisions behind it.
 
 ### iOS
 
+- Full Keyboard Access reaches and activates each option: use the native toggle and test with it on. On iPadOS, add no
+  keyboard navigation of your own to the control. Apple names no key for a toggle, so none is named here
+  ([Apple HIG: Keyboards, best practices](https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices),
+  [Apple HIG: Accessibility, speech](https://developer.apple.com/design/human-interface-guidelines/accessibility#Speech)).
 - Each option keeps its drawn row and its hit region, the whole option, reaches the 44 by 44 pt
   default control size, centred on the row; the state is never shown by color alone. Each option
   is at least 40 pt tall with 4 pt between options, so two hit regions meet in the middle of the
@@ -160,6 +165,12 @@ This section explains the decisions behind it.
 
 ### Android
 
+- With a hardware keyboard, a D-pad or Switch Access, focus navigation reaches each option, one focus target each, in a logical
+  order: Tab and Shift+Tab move forward and back in appearance order, the arrow keys and the D-pad
+  move in two dimensions. No activation key is named: Compose names Space and Enter for clickable
+  elements only ([Orange: Android keyboard navigation](https://a11y-guidelines.orange.com/en/mobile/android/development/focus-navigation/#keyboard-navigation-order),
+  [Jetpack Compose: focus traversal order](https://developer.android.com/develop/ui/compose/touch-input/focus/change-focus-traversal-order#one-dimensional-focus-traversal),
+  [two-dimensional traversal](https://developer.android.com/develop/ui/compose/touch-input/focus/change-focus-traversal-order#two-dimensional-focus-traversal)).
 - Lift the toggle to each option's row with the `toggleable` modifier and the `Checkbox` role;
   Compose extends the row's touch target outside its bounds to 48 dp, and each option is at least
   44 dp tall with 4 dp between options, so the touch areas meet and never overlap
@@ -169,6 +180,17 @@ This section explains the decisions behind it.
 
 ### Desktop
 
+- On macOS, Full Keyboard Access lets people navigate to each option and toggle it with the keyboard
+  alone; Tab and Shift-Tab move through the key view loop. Use the native control and keep the standard
+  keyboard shortcuts ([Apple HIG: Keyboards, best practices](https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices),
+  [Apple HIG: standard keyboard shortcuts](https://developer.apple.com/design/human-interface-guidelines/keyboards#Standard-keyboard-shortcuts),
+  [AppKit: nextKeyView](https://developer.apple.com/documentation/appkit/nsview/nextkeyview)).
+- On Windows, Tab visits each check box in the tab order and skips a disabled one: a single tab
+  stop is for radio buttons, not check boxes; Shift+Tab goes back; Space toggles the focused option
+  ([Windows: keyboard interactions, tab stops](https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#tab-stops),
+  [single tab stop](https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#assign-single-tab-stop-to-familiar-ui-patterns),
+  [navigation](https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#navigation),
+  [Space key](https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#space-key)).
 - On macOS each option's hit region reaches Apple's 20 by 20 pt minimum control size, so the
   options keep their 4 pt ([Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
 - On Windows with touch each option's hit region reaches Microsoft's 7.5 mm touch target, 40 by
