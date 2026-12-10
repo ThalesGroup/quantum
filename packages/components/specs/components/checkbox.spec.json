@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.15.3",
+  "version": "0.15.4",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -784,6 +784,15 @@
   ],
   "decisions": [
     {
+      "id": "description-start-label",
+      "date": "2026-12-09",
+      "version": "0.15.4",
+      "area": "layout",
+      "status": "active",
+      "text": "The description and the message start in the label's column, aligned with the label, at every size (web: grid-column 2). The Figma prototype starts its helper and its message under the box: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 8, point 8.2), asked as A (keep under the label, recommended) / B (under the box, as the prototype): A. The Figma prototype stacks its row (box and label) and its helper in one vertical frame, so its helper and its message start under the box (x 0, the label at x 28). Kept in the label's column, the label, its help and its message read as one block of text with one start edge, and the boxes keep a column of their own: in a group every box lines up down the list and no help runs under a box, as in the Radio group and the Switch; the Forms rule anatomy already aligns the Checkbox's message with its label. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: the description and the message start 24 / 28 / 32 px from the box's start edge (small / medium / large), left to right and right to left; under the box they would gain 24 / 28 / 32 px of line, saving a line only now and then in a 16 rem column (the Vietnamese help at large, the English help under WCAG 1.4.12 text spacing at small and medium). Set aside: the description and the message at different edges. The team noted, for point 8.4, that a group's message, 6 px under the last option's description, can read as that option's rather than the group's: the rhythm of the gaps around it is asked there. No token change."
+    },
+    {
       "id": "box-label-gap",
       "date": "2026-12-09",
       "version": "0.15.3",
@@ -1208,6 +1217,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.15.4",
+      "date": "2026-12-09",
+      "note": "Decision description-start-label (#147 step 8, point 8.2): the description (and the Checkbox's message) start under the label. No token change."
+    },
     {
       "version": "0.15.3",
       "date": "2026-12-09",
