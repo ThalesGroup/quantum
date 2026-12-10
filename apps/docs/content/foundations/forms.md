@@ -1182,8 +1182,9 @@ which field comes last.
 form control shares are tokens of their own, `form.*`, which this foundation owns: the control's
 fill at rest, on hover, read-only and in each severity, its border, its value and its placeholder;
 the label, the description, the message and the severity icon; the required mark and the
-asterisk; the label's, description's and message's sizes per control size; and the space between a
-control's parts. Each control's own tokens point to them, so a decision taken for every form,
+asterisk; the label's, description's and message's sizes per control size; the space between a
+control's parts; and the gaps of a group of choices between its options and above its message
+([Spacing](#spacing)). Each control's own tokens point to them, so a decision taken for every form,
 such as the error fill or the message's size, is one token to change, and a new form control gets
 the form's look by pointing its tokens to the family before it decides anything of its own. Each
 family token stands for a role of the color, typography or spacing scales, so it has that role's
@@ -1201,8 +1202,8 @@ a control keeps a value of its own when its use needs one, and that is a decisio
 refinement, recorded with it. Today the Select and the Radio group keep their earlier, darker
 border at rest until they are refined; the Checkbox and the Checkbox group took the family's
 border in theirs. What belongs to one control never comes from the family: its
-disabled colors, its heights, paddings and radii, a box's checked colors, and the gaps a group
-puts between its options and under its legend.
+disabled colors, its heights, paddings and radii, a box's checked colors, and the 2 px a group
+puts between its legend and its description.
 
 **The family includes sizes, by exception.** The design system otherwise adds no layer of sizes
 over the Figma library's scales: a component picks scale steps in its own tokens. Forms is the
