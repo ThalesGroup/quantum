@@ -54,6 +54,12 @@
   row-gap: var(--checkbox-container-row-gap);
   align-items: start;
   vertical-align: middle;
+  /* The root contains its whole box: a box taller than the label's line (large) is centred on that line by moving up,
+     so the root takes the label's line and makes room above it, and the box never reaches into the space around the
+     Checkbox (decision box-contained). 0 when the line is as tall as the box or taller (WCAG 1.4.12). */
+  font-size: var(--_label-font-size);
+  line-height: var(--_label-line-height);
+  padding-block-start: max(0px, (var(--_control-size) - 1lh) / 2);
 }
 
 /* ---- Size ---------------------------------------------------------------- */
