@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "forms",
   "name": "Forms",
-  "version": "0.69.1",
+  "version": "0.69.2",
   "status": "draft",
   "summary": "What a form control is, and how every form control is labelled, described, marked as required and validated, and how a form reports its errors, on every platform.",
   "description": "A form control is a component through which people enter or choose a value the product keeps, whether or not it sits in a form that is submitted. Each control is specified on its own page; this foundation says which components are form controls and holds what they share, so that a field behaves the same way next to its neighbours and on every platform: its anatomy (label, description, message), how a required field is marked, which severities exist and how they render, how messages are written, when a value is checked, how errors are announced and summarised, how fields are spaced and how the keyboard moves through a form; and the tokens every form control starts from, the Forms family (form.*).",
@@ -2098,6 +2098,21 @@
   ],
   "decisions": [
     {
+      "id": "forms-choice-empty-fill",
+      "date": "2026-12-10",
+      "version": "0.69.2",
+      "area": "color",
+      "status": "active",
+      "text": "A choice control's empty box takes the family's fill like every form control, form.control.background.default (the page's level 0), not the surface it sits on: one fill rule for the text-entry fields and the choice controls (rule token-family; the Text field's fill-page-level). The fill does not identify the box, its border does (3:1 against the surface and the fill, WCAG 1.4.11). The Checkbox and the Checkbox group record it (empty-fill-forms-family); the Radio group and the Switch's off track, which read level 0 today, confirm it in their own refinements (#132).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 11, point 11.1, on the Checkbox). Asked A / B, A recommended: A, keep the family's fill (chosen, \"A, keep the family fill\"); B, no fill (color.transparent), the Figma prototype's, an override of the family by the choice controls. Set aside: the level 1 fill the prototype gives its Text field (declined family-wide in the Text field's fill-page-level: it equals the surface on levels 1 and 3) and a translucent neutral fill (declined in the same decision; a box needs no tint, its border identifies it). Measured on the resolved tokens (iOS and Android trees identical; levels 0 / 1 / 2 / 3 / sunken; truncated), with Chromium 159 and WebKit 27.2 rendering the same: the fill against the surface 1.00 / 1.05 / 1.00 / 1.05 / 1.05 light and 1.00 / 1.09 / 1.19 / 1.33 / 1.04 dark (it does not identify the box: its border does); the border (global.border.base.neutral.5, decision border-forms-family) against the surface 3.30 / 3.12 / 3.30 / 3.12 / 3.12 light and 6.40 / 5.86 / 5.36 / 4.80 / 6.70 dark, and against the inside of the box 3.30 light and 6.40 dark on every level, so WCAG 1.4.11 holds on both sides of the boundary (with no fill it would hold too: the border against the surface on both sides). Bootstrap fills its own check with the page background too (--check-bg: var(--bg-body), Bootstrap 6.0.0-alpha.2 scss/forms/_check.scss). No token change.",
+      "tokens": [
+        "form.control.background.default"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
       "id": "forms-choice-accent-family",
       "date": "2026-12-10",
       "version": "0.69.0",
@@ -3271,6 +3286,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.69.2",
+      "date": "2026-12-10",
+      "note": "Decision forms-choice-empty-fill (#147 step 11, point 11.1): a choice control's empty box keeps the family's fill, the page level 0, as the fields. No token or rendering change."
+    },
     {
       "version": "0.69.1",
       "date": "2026-12-10",

@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.20.0",
+  "version": "0.20.1",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -815,6 +815,21 @@
   ],
   "decisions": [
     {
+      "id": "empty-fill-forms-family",
+      "date": "2026-12-10",
+      "version": "0.20.1",
+      "area": "color",
+      "status": "active",
+      "text": "The empty box keeps the Forms family's fill, form.control.background.default (global.bg.level.0.default, the page's level 0: #FDFDFD light, #191919 dark), on every surface: the inside of the box is the same color wherever it sits, and a Checkbox next to a Text field on a card has the same fill as the field's box (Forms forms-choice-empty-fill). The Figma prototype draws no fill (the surface shows through): a departure recorded here, nothing is reported back. The hover tint (point 11.2) and the disabled fill (11.3) are decided apart.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 11, point 11.1). Asked A / B, A recommended: A, keep the family's fill (chosen, \"A, keep the family fill\"); B, no fill (color.transparent), the Figma prototype's, an override of the family by the choice controls. Set aside: the level 1 fill the prototype gives its Text field (declined family-wide in the Text field's fill-page-level: it equals the surface on levels 1 and 3) and a translucent neutral fill (declined in the same decision; a box needs no tint, its border identifies it). Measured on the resolved tokens (iOS and Android trees identical; levels 0 / 1 / 2 / 3 / sunken; truncated), with Chromium 159 and WebKit 27.2 rendering the same: the fill against the surface 1.00 / 1.05 / 1.00 / 1.05 / 1.05 light and 1.00 / 1.09 / 1.19 / 1.33 / 1.04 dark (it does not identify the box: its border does); the border (global.border.base.neutral.5, decision border-forms-family) against the surface 3.30 / 3.12 / 3.30 / 3.12 / 3.12 light and 6.40 / 5.86 / 5.36 / 4.80 / 6.70 dark, and against the inside of the box 3.30 light and 6.40 dark on every level, so WCAG 1.4.11 holds on both sides of the boundary (with no fill it would hold too: the border against the surface on both sides). No token change.",
+      "tokens": [
+        "checkbox.control.background.default"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
       "id": "intent-default-neutral",
       "date": "2026-12-10",
       "version": "0.20.0",
@@ -1307,6 +1322,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.20.1",
+      "date": "2026-12-10",
+      "note": "Decision empty-fill-forms-family (#147 step 11, point 11.1): the empty box keeps the Forms family's fill, the page level 0, where the Figma prototype draws none. No token or rendering change."
+    },
     {
       "version": "0.20.0",
       "date": "2026-12-10",
