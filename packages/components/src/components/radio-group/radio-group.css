@@ -16,6 +16,7 @@
  */
 
 .ds-radio-group {
+  text-align: start; /* the texts start at the component's edge, whatever the container aligns */
   /* Defaults = orientation "vertical", size "medium", state "default". */
   --_options-gap: var(--radio-group-container-gap-vertical);
   --_control-size: var(--radio-group-control-size-medium);

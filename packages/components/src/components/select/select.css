@@ -16,6 +16,7 @@
  */
 
 .ds-select {
+  text-align: start; /* the texts start at the component's edge, whatever the container aligns */
   /* Defaults = size "medium", state "default". */
   --_control-background: var(--select-control-background-default);
   --_control-border-color: var(--select-control-border-color-default);

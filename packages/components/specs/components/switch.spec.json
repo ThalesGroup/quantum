@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "switch",
   "name": "Switch",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "status": "draft",
   "role": "switch",
   "summary": "Turns a setting on or off, with immediate effect.",
@@ -582,6 +582,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.2.1",
+      "date": "2026-12-11",
+      "note": "Fix, no decision changed (#147): on the web, the texts start at the component's edge whatever the container aligns (text-align: start); they took a centred container's alignment."
+    },
     {
       "version": "0.2.0",
       "date": "2026-12-09",

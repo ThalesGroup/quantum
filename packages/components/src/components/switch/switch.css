@@ -14,6 +14,7 @@
  */
 
 .ds-switch {
+  text-align: start; /* the texts start at the component's edge, whatever the container aligns */
   /* Defaults = size "medium", state "default". */
   --_track-width: var(--switch-control-width-medium);
   --_track-height: var(--switch-control-height-medium);

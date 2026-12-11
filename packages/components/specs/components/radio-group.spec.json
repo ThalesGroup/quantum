@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -1213,6 +1213,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.10.1",
+      "date": "2026-12-11",
+      "note": "Fix, no decision changed (#147): on the web, the texts start at the component's edge whatever the container aligns (text-align: start); they took a centred container's alignment."
+    },
     {
       "version": "0.10.0",
       "date": "2026-12-09",
