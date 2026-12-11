@@ -130,6 +130,15 @@ platform and in every mode.
   and template when missing, `packages/figma/AGENTS.md`), every slot bound or listed in
   `notDrawn` (a `notDrawn` slot exports no Figma variable and no Penpot token), open design tool
   issues touching it (`gh issue list --label figma`).
+- **Figma variable scopes** (`semanticScopes`, `COMPONENT_SCOPES` and `COMPONENT_PART_SCOPES` in
+  `packages/figma/src/plan.mjs`): a scope too narrow for a field the blueprint binds fails
+  `pnpm test`, so what is left to challenge is a scope **too wide**. For the component's own
+  variables and the semantic ones they alias, list the fields each scope offers it for against the
+  fields a designer would really apply it to, and narrow what only adds noise to the pickers (an
+  icon color offered for frame fills, a size for font sizes once icons are vectors). The scopes were
+  set by rule before any refinement (#148 step 6) and the team adopted them without a row-by-row
+  review (#150): every component refined since then, the ones drawn before the team reviewed them
+  included, re-evaluates them once. A narrowed scope must still pass the test.
 - **Framework themes** (`packages/*-theme/src/mapping.mjs`): the equivalence or the reason for
   none, and whether a decision of the run gives the framework something to map. What the
   framework's own theming API cannot carry goes to the theme README's "Not themable" list, with
@@ -183,6 +192,11 @@ platform and in every mode.
 ## Lessons learned
 
 Newest first. Each entry: date, component, what was off, what changed in the process.
+
+- **2026-12-11, Figma export (#148 step 6).** Semantic variables got scopes from a word of their
+  path, and a test now fails on any scope too narrow for a bound field. The team asked that every
+  refinement re-evaluates the scopes for the opposite case, too wide: the checklist item "Figma
+  variable scopes".
 
 - **2026-12-10, Checkbox, close.** Five lessons from the run (24 steps over two days):
   - Preparing the independent steps in parallel sessions, while the team decided another
