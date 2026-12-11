@@ -9,14 +9,16 @@
  * with the design system: it reads the token CSS of packages/tokens/dist/, so run `pnpm
  * tokens:build` first, as `pnpm figma:export` and `pnpm build` do) and plan.json (the plan, to
  * read). In the Figma desktop app: Plugins > Development > Import plugin from manifest…, pick
- * packages/figma/dist/manifest.json, then run "Quantum components" in a design file. Not
+ * packages/figma/dist/manifest.json, then run "Quantum components" in a design file: "Variables and
+ * components" draws the components on the variables they bind, "Variables only" creates every
+ * token's variable and draws nothing. Not
  * committed (dist/ is ignored): `pnpm build` and `pnpm figma:export` write it again.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadAll } from '../../scripts/lib/dtcg.mjs';
-import { MANIFEST, pluginPlan } from './src/plan.mjs';
+import { MANIFEST, pluginPlan, withEveryVariable } from './src/plan.mjs';
 import { BLUEPRINTS } from './src/blueprints/index.mjs';
 import { renderUi, UI_COMPONENTS } from './src/ui/ui.mjs';
 import { PATHS, FILES, artifacts } from '../../scripts/lib/paths.mjs';
@@ -42,7 +44,7 @@ function main() {
   wanted.forEach(add);
   const loaded = loadAll(path.join(ROOT, PATHS.tokens));
   const specs = [...drawn].map((id) => JSON.parse(fs.readFileSync(path.join(ROOT, artifacts(id).spec), 'utf8')));
-  const plan = pluginPlan(loaded, specs, BLUEPRINTS);
+  const plan = withEveryVariable(loaded, pluginPlan(loaded, specs, BLUEPRINTS));
   const plugin = fs.readFileSync(path.join(ROOT, PATHS.figma, 'src/plugin.js'), 'utf8');
   const read = (file) => {
     const full = path.join(ROOT, file);
@@ -71,7 +73,7 @@ function main() {
 
   const rel = path.relative(ROOT, OUT);
   for (const c of plan.components) console.log(`${c.name} ${c.version}: ${c.variants.length} variants${c.uncovered.length ? ` (not drawn, not listed: ${c.uncovered.join(', ')})` : ''}`);
-  console.log(`${plan.variables.variables.length} variables in ${plan.variables.collections.map((c) => c.name).join(', ')}`);
+  console.log(`${plan.reached.length} variables for the components, ${plan.variables.variables.length} with "Variables only", in ${plan.variables.collections.map((c) => c.name).join(', ')}`);
   if (plan.variables.skipped.length) console.log(`${plan.variables.skipped.length} tokens left out: Figma has no variable type for them (durations, easings)`);
   console.log(`Wrote ${rel}/. In Figma: Plugins > Development > Import plugin from manifest… > ${rel}/manifest.json`);
 }

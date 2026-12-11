@@ -11,6 +11,9 @@
  *    (delete it to draw it again), so the instances of a file never lose their main component;
  *    the components drawn after it still use it for their instances.
  *
+ * The "Variables only" command (figma.command `variables`) does step 1 alone, for every token, and
+ * draws nothing; "Variables and components" creates only the variables the components bind.
+ *
  * The window (`__html__`, src/ui/ui.mjs) follows the run: the plugin posts a message per step and
  * yields every few variants so that it repaints; it stays open on the summary until closed.
  *
@@ -548,14 +551,36 @@ async function drawComponent(plan, progress) {
 
 // ---------------------------------------------------------------------------
 
+/**
+ * The variables a command creates: every token's ("Variables only"), or those the components bind
+ * (`PLAN.reached`; a plan without it binds all of its variables).
+ */
+function variablesFor(command) {
+  var all = PLAN.variables;
+  if (command === 'variables' || !PLAN.reached) return all;
+  var keep = {};
+  PLAN.reached.forEach(function (name) { keep[name] = true; });
+  var list = all.variables.filter(function (v) { return keep[v.name]; });
+  var used = {};
+  list.forEach(function (v) { used[v.collection] = true; });
+  return { collections: all.collections.filter(function (c) { return used[c.key]; }), variables: list, skipped: all.skipped };
+}
+
 async function main() {
   figma.showUI(__html__, { width: 380, height: 560, themeColors: true, title: 'Quantum components' });
+  var variablesOnly = figma.command === 'variables';
   var total = PLAN.components.reduce(function (n, c) { return n + c.variants.length; }, 0);
-  var vars = PLAN.variables;
+  var vars = variablesFor(figma.command);
+  var detail = vars.variables.length + ' in ' + vars.collections.length + ' collections';
+  if (variablesOnly) post({ type: 'command', command: 'variables', detail: detail });
   post({ type: 'variables', status: 'running' });
   await tick();
   variables = await syncVariables(vars);
-  post({ type: 'variables', status: 'done', detail: vars.variables.length + ' in ' + vars.collections.length + ' collections' });
+  post({ type: 'variables', status: 'done', detail: detail });
+  if (variablesOnly) {
+    end(plural(vars.variables.length, 'variable') + ' in ' + plural(vars.collections.length, 'collection') + ', no component drawn.' + (warnings.length ? ' ' + plural(warnings.length, 'warning') + ', see the console.' : ''));
+    return;
+  }
   try {
     await figma.loadFontAsync(FALLBACK_FONT);
   } catch (e) {

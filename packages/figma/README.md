@@ -8,7 +8,8 @@
 The Quantum components in Figma: a Figma plugin that draws every component of the design system
 as a Figma component set bound to Figma variables recreated from
 [`@quantum-ds/tokens`](../tokens), following the specifications of
-[`@quantum-ds/components`](../components).
+[`@quantum-ds/components`](../components). It is also the way to get the tokens into Figma as
+variables without the components: `@quantum-ds/tokens` has no file for Figma's own import.
 
 ## Usage
 
@@ -18,11 +19,12 @@ pnpm add @quantum-ds/figma@alpha
 
 Then, in the Figma desktop app: **Plugins > Development > Import plugin from manifest…**, pick
 `node_modules/@quantum-ds/figma/dist/manifest.json`, open a design file and run **Quantum
-components**. Its window, built with the design system, shows the progress of the run (the
+components** > **Variables and components**, or **Variables only** to create every token's
+variable without drawing anything. Its window, built with the design system, shows the progress of the run (the
 variables, then each component, with its status) and the warnings at the end; close it when it
-is done. It creates or updates three variable collections (`Quantum / Raw`, `Quantum / Semantic`
-with a Light and a Dark mode, `Quantum / Components`) and draws each component on its own page.
-A component set that already exists is kept: delete it to draw it again.
+is done. Both commands create or update three variable collections (`Quantum / Raw`, `Quantum / Semantic`
+with a Light and a Dark mode, `Quantum / Components`) and **Variables and components** draws each component on its own page, creating only the
+variables the components bind. A component set that already exists is kept: delete it to draw it again.
 
 The package ships the plugin only: `dist/manifest.json`, `dist/code.js` (the plugin, with every
 component and variable it draws) and `dist/ui.html` (its window).
