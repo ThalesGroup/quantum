@@ -3,7 +3,8 @@
  * of packages/figma/src/plugin.js draws (`pnpm figma:export`). Pure, zero-dependency.
  *
  * Variables mirror the token tiers, one collection each (COLLECTIONS): raw (hidden from
- * publishing, no scope), semantic (one mode per token mode, light then dark) and component. Each
+ * publishing, no scope), semantic (one mode per token mode, light then dark; scoped by semanticScopes)
+ * and component (scoped by COMPONENT_SCOPES). Each
  * token becomes one variable named after its path (`button/container/gap/medium`), a typography
  * token one variable per member (`…/typography/medium/font-size`), as in the CSS; aliases stay
  * variable aliases, so the chain component -> semantic -> raw survives in Figma. A variable's web
@@ -71,6 +72,38 @@ const COMPONENT_SCOPES = {
   // with no scope. The icon font's axes have no variable (#103 step 23, Q4: blueprints list them in `notDrawn`).
   'line-height': [],
 };
+
+/**
+ * Semantic variable -> its scopes, from a word of its path (#148 step 6; table in the step comment,
+ * checked by a designer in an issue). Valid scopes per type:
+ * https://developers.figma.com/docs/plugins/api/VariableScope/. First match wins.
+ */
+export function semanticScopes(segments, type) {
+  const has = (...words) => segments.some((s) => words.includes(s));
+  const name = segments.join('/');
+  if (type === 'STRING') return ['FONT_FAMILY'];
+  if (type === 'COLOR') {
+    if (segments[0] === 'effect') return ['EFFECT_COLOR'];
+    if (segments[0] === 'brand-identity') return ['SHAPE_FILL'];
+    if (name === 'color/transparent') return ['ALL_FILLS', 'STROKE_COLOR'];
+    if (has('icon', 'severity-icon', 'marker', 'pointer')) return ['SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR'];
+    if (has('border', 'border-color', 'axis', 'grid', 'baseline', 'separator') || name === 'color/focus/ring') return ['STROKE_COLOR'];
+    if (has('text', 'color', 'placeholder-color', 'mark') && !has('bg', 'background')) return ['TEXT_FILL'];
+    if (segments.some((s) => s.startsWith('on-'))) return ['TEXT_FILL', 'SHAPE_FILL'];
+    return ['FRAME_FILL', 'SHAPE_FILL'];
+  }
+  if (segments[0] === 'space' || has('gap', 'gap-described', 'gap-inline', 'message-gap') || name === 'focus/ring/offset') return ['GAP'];
+  if (segments[0] === 'size') return ['WIDTH_HEIGHT'];
+  if (segments[0] === 'corner-radius') return ['CORNER_RADIUS'];
+  if (segments[0] === 'stroke-width' || name === 'focus/ring/width') return ['STROKE_FLOAT'];
+  if (segments[0] === 'opacity') return ['OPACITY'];
+  if (segments[0] === 'blur' || segments[0] === 'drop-shadow') return ['EFFECT_FLOAT'];
+  if (has('size', 'font-size')) return ['FONT_SIZE'];
+  if (has('weight')) return ['FONT_WEIGHT'];
+  if (has('letter-spacing')) return ['LETTER_SPACING'];
+  // A unitless line height has no Figma field (Figma reads pixels); the icon font's axes have none either.
+  return [];
+}
 
 /** Figma variable name of a token path (or of its segments). */
 export const variableName = (pathOrSegments) => (Array.isArray(pathOrSegments) ? pathOrSegments : pathOrSegments.split('.')).join('/');
@@ -157,7 +190,7 @@ export function figmaVariables(loaded, paths) {
       collection: tier,
       type,
       values: {},
-      scopes: tier === 'raw' ? [] : tier === 'component' ? COMPONENT_SCOPES[member ? TYPOGRAPHY_MEMBERS[member].segment : token.segments[2]] ?? ['ALL_SCOPES'] : ['ALL_SCOPES'],
+      scopes: tier === 'raw' ? [] : tier === 'component' ? COMPONENT_SCOPES[member ? TYPOGRAPHY_MEMBERS[member].segment : token.segments[2]] ?? ['ALL_SCOPES'] : semanticScopes(segments, type),
       codeSyntax: { WEB: `var(${cssVarName(segments)})` },
       description: token.description ?? '',
       hidden: tier === 'raw',

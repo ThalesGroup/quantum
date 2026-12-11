@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { loadAll, indexTiers, tierFromTrees, modeFromTrees, cssDeclarations } from '../../../scripts/lib/dtcg.mjs';
 import { checkSiteCss } from '../../../scripts/lib/site-check.mjs';
 import { renderUi } from '../src/ui/ui.mjs';
-import { figmaVariables, figmaComponent, pluginPlan, withEveryVariable, MANIFEST, rgba, px, variableName } from '../src/plan.mjs';
+import { figmaVariables, figmaComponent, pluginPlan, withEveryVariable, semanticScopes, MANIFEST, rgba, px, variableName } from '../src/plan.mjs';
 import { BLUEPRINTS } from '../src/blueprints/index.mjs';
 import { PATHS, artifacts } from '../../../scripts/lib/paths.mjs';
 
@@ -121,6 +121,25 @@ test('the Button plan binds, in each variant, the tokens the web reads', () => {
   for (const name of plan.variables.variables.map((v) => v.name)) assert.doesNotMatch(name, /[.{}$]/, name);
   // The transition is not drawn: no variable, not even a skipped one (#103 step 23, Q4).
   assert.deepEqual(plan.variables.skipped, []);
+});
+
+test('semantic variables are scoped from a word of their path, never ALL_SCOPES (#148 step 6)', () => {
+  const every = figmaVariables(loaded, [...loaded.byPath.keys()]).variables.filter((v) => v.collection === 'semantic');
+  for (const v of every) assert.ok(!v.scopes.includes('ALL_SCOPES'), v.name);
+  const scopes = new Map(every.map((v) => [v.name, v.scopes]));
+  assert.deepEqual(scopes.get('global/bg/accent/brand/default'), ['FRAME_FILL', 'SHAPE_FILL']);
+  assert.deepEqual(scopes.get('global/border/accent/brand/default'), ['STROKE_COLOR']);
+  assert.deepEqual(scopes.get('global/text/on-base/neutral/primary'), ['TEXT_FILL']);
+  assert.deepEqual(scopes.get('global/icon/on-accent/brand/default'), ['SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR']);
+  assert.deepEqual(scopes.get('space/4'), ['GAP']);
+  assert.deepEqual(scopes.get('size/4'), ['WIDTH_HEIGHT']);
+  assert.deepEqual(scopes.get('corner-radius/md'), ['CORNER_RADIUS']);
+  assert.deepEqual(scopes.get('stroke-width/sm'), ['STROKE_FLOAT']);
+  assert.deepEqual(scopes.get('body/size/md'), ['FONT_SIZE']);
+  assert.deepEqual(scopes.get('body/family'), ['FONT_FAMILY']);
+  assert.deepEqual(scopes.get('effect/shadow/1'), ['EFFECT_COLOR']);
+  assert.deepEqual(scopes.get('font/line-height/normal'), []);
+  assert.deepEqual(semanticScopes(['form', 'mark', 'color', 'default'], 'COLOR'), ['TEXT_FILL']);
 });
 
 test('the fields\' placeholder colors are text fills, their start paddings and margins gaps', () => {
