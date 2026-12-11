@@ -141,7 +141,9 @@ platform and in every mode.
   icon color offered for frame fills, a size for font sizes once icons are vectors). The scopes were
   set by rule before any refinement (#148 step 6) and the team adopted them without a row-by-row
   review (#150): every component refined since then, the ones drawn before the team reviewed them
-  included, re-evaluates them once. A narrowed scope must still pass the test.
+  included, re-evaluates them once. A narrowed scope must still pass the test. Scopes widened only
+  for a token or drawing problem wait for its fix: sizes on `space` (#151), lines drawn as filled
+  frames (#152), parts on a role that does not fit (#153).
 - **Framework themes** (`packages/*-theme/src/mapping.mjs`): the equivalence or the reason for
   none, and whether a decision of the run gives the framework something to map. What the
   framework's own theming API cannot carry goes to the theme README's "Not themable" list, with

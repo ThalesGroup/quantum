@@ -86,21 +86,21 @@ export function semanticScopes(segments, type) {
     if (segments[0] === 'effect') return ['EFFECT_COLOR'];
     if (segments[0] === 'brand-identity') return ['SHAPE_FILL'];
     if (name === 'color/transparent') return ['ALL_FILLS', 'STROKE_COLOR'];
-    // Icons: glyphs (text), vectors (filled or stroked), a switch's thumb (a frame).
+    // Icons: glyphs (text), vectors (filled or stroked), a switch's thumb (a frame: #153).
     if (has('icon', 'severity-icon', 'marker', 'pointer')) return ['SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR', 'FRAME_FILL'];
-    if (has('border', 'border-color', 'axis', 'grid', 'baseline', 'separator') || name === 'color/focus/ring') return ['STROKE_COLOR', 'FRAME_FILL']; // a line can be a filled frame (divider)
+    if (has('border', 'border-color', 'axis', 'grid', 'baseline', 'separator') || name === 'color/focus/ring') return ['STROKE_COLOR', 'FRAME_FILL']; // a line drawn as a filled frame (divider, #152)
     if (has('text', 'color', 'placeholder-color', 'mark') && !has('bg', 'background')) return ['TEXT_FILL'];
     if (segments.some((s) => s.startsWith('on-'))) return ['TEXT_FILL', 'SHAPE_FILL'];
-    // Surfaces, also as strokes: a spinner's track, a slider thumb's outline.
+    // Surfaces, also as strokes: a spinner's track, a slider thumb's outline (#153).
     return ['FRAME_FILL', 'SHAPE_FILL', 'STROKE_COLOR'];
   }
-  // The space scale is also the scale of the controls' sizes (min-height 36 is space/36).
+  // Sizes alias the space scale today (min-height 36 is space/36): WIDTH_HEIGHT goes once #151 is fixed.
   if (segments[0] === 'space') return ['GAP', 'WIDTH_HEIGHT'];
   if (has('gap', 'gap-described', 'gap-inline', 'message-gap') || name === 'focus/ring/offset') return ['GAP'];
-  // Sizes, also an icon glyph's font size and line height.
+  // Sizes, also an icon glyph's font size and line height (until #148 step 1c draws vectors).
   if (segments[0] === 'size') return ['WIDTH_HEIGHT', 'FONT_SIZE', 'LINE_HEIGHT'];
   if (segments[0] === 'corner-radius') return ['CORNER_RADIUS'];
-  // A stroke width, also the height of a line drawn as a frame (divider).
+  // A stroke width, also the height of a line drawn as a frame (divider, #152).
   if (segments[0] === 'stroke-width') return ['STROKE_FLOAT', 'WIDTH_HEIGHT'];
   if (name === 'focus/ring/width') return ['STROKE_FLOAT'];
   if (segments[0] === 'opacity') return ['OPACITY'];
@@ -121,10 +121,10 @@ const COMPONENT_PART_SCOPES = {
   // A field's text, a checkbox's mark (a stroke) and a radio's dot (a shape).
   'control/color': ['TEXT_FILL', 'SHAPE_FILL', 'STROKE_COLOR'],
   'ring/color': ['STROKE_COLOR'],
-  // A glyph (breadcrumb, icon) or a line drawn as a filled frame (dropdown, divider).
+  // A glyph (breadcrumb, icon) or a line drawn as a filled frame (dropdown, divider: #152).
   'separator/color': ['TEXT_FILL', 'FRAME_FILL'],
   'container/color': ['TEXT_FILL', 'FRAME_FILL'],
-  // The divider's line is a frame as tall as the border width.
+  // The divider's line is a frame as tall as the border width (#152).
   'divider/container/border-width': ['STROKE_FLOAT', 'WIDTH_HEIGHT'],
 };
 
