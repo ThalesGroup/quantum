@@ -34,7 +34,15 @@ button.label.typography.md
 - Which token applies to a configuration follows from the path alone: an option missing from
   the path matches any value, a state without a token falls back to `default`, a token naming two
   states wins over each of them alone when both hold, the token naming the most options wins. Rule and checks: `packages/tokens/AGENTS.md` "Which token applies".
-- Values **alias semantic tokens only**. Never a raw token, never a literal.
+- Values **alias semantic tokens**, by the meaning of the role, never by a matching value. Never a
+  raw token.
+- **When no semantic role fits** (a height the size scale lacks, a thumb with no background role),
+  do not decide alone, and never borrow another group because it has the value (a `space` token is
+  spacing only, never a size; an icon role is never a background). Ask the team, who decide
+  together whether a semantic group is missing (a new semantic token, asked first,
+  `agents/token-sources.md`) or a close group fits the need. When no semantic token is relevant,
+  the team may decide on a component token holding a literal value, without alias: its
+  `$description` cites `decision <id>` of the spec's `decisions[]`, which `pnpm validate` requires.
 - The generated CSS variable is the path joined with `-`: `--button-container-background-primary-hover`.
   Typography composites expand to `-font-family`, `-font-size`, `-font-weight`, `-line-height`, `-letter-spacing`.
 

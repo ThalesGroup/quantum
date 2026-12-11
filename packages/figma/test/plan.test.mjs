@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { loadAll, indexTiers, tierFromTrees, modeFromTrees, cssDeclarations } from '../../../scripts/lib/dtcg.mjs';
 import { checkSiteCss } from '../../../scripts/lib/site-check.mjs';
 import { renderUi } from '../src/ui/ui.mjs';
-import { figmaVariables, figmaComponent, pluginPlan, rgba, px, variableName } from '../src/plan.mjs';
+import { figmaVariables, figmaComponent, pluginPlan, withEveryVariable, semanticScopes, MANIFEST, rgba, px, variableName } from '../src/plan.mjs';
 import { BLUEPRINTS } from '../src/blueprints/index.mjs';
 import { PATHS, artifacts } from '../../../scripts/lib/paths.mjs';
 
@@ -121,6 +121,71 @@ test('the Button plan binds, in each variant, the tokens the web reads', () => {
   for (const name of plan.variables.variables.map((v) => v.name)) assert.doesNotMatch(name, /[.{}$]/, name);
   // The transition is not drawn: no variable, not even a skipped one (#103 step 23, Q4).
   assert.deepEqual(plan.variables.skipped, []);
+});
+
+test('semantic variables are scoped from a word of their path, never ALL_SCOPES (#148 step 6)', () => {
+  const every = figmaVariables(loaded, [...loaded.byPath.keys()]).variables.filter((v) => v.collection === 'semantic');
+  for (const v of every) assert.ok(!v.scopes.includes('ALL_SCOPES'), v.name);
+  const scopes = new Map(every.map((v) => [v.name, v.scopes]));
+  assert.deepEqual(scopes.get('global/bg/accent/brand/default'), ['FRAME_FILL', 'SHAPE_FILL', 'STROKE_COLOR']);
+  assert.deepEqual(scopes.get('global/border/accent/brand/default'), ['STROKE_COLOR', 'FRAME_FILL']);
+  assert.deepEqual(scopes.get('global/text/on-base/neutral/primary'), ['TEXT_FILL']);
+  assert.deepEqual(scopes.get('global/icon/on-accent/brand/default'), ['SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR', 'FRAME_FILL']);
+  assert.deepEqual(scopes.get('space/4'), ['GAP', 'WIDTH_HEIGHT']);
+  assert.deepEqual(scopes.get('size/4'), ['WIDTH_HEIGHT', 'FONT_SIZE', 'LINE_HEIGHT']);
+  assert.deepEqual(scopes.get('corner-radius/md'), ['CORNER_RADIUS']);
+  assert.deepEqual(scopes.get('stroke-width/sm'), ['STROKE_FLOAT', 'WIDTH_HEIGHT']);
+  assert.deepEqual(scopes.get('body/size/md'), ['FONT_SIZE']);
+  assert.deepEqual(scopes.get('body/family'), ['FONT_FAMILY']);
+  assert.deepEqual(scopes.get('effect/shadow/1'), ['EFFECT_COLOR']);
+  assert.deepEqual(scopes.get('font/line-height/normal'), []);
+  assert.deepEqual(semanticScopes(['form', 'mark', 'color', 'default'], 'COLOR'), ['TEXT_FILL']);
+});
+
+/** The scope a bound field needs: a fill by the kind of node it is on, every other field by its name. */
+function fieldScope(nodeType, field) {
+  if (field === 'fills') return { text: 'TEXT_FILL', icon: 'TEXT_FILL', frame: 'FRAME_FILL', ellipse: 'SHAPE_FILL', vector: 'SHAPE_FILL' }[nodeType] ?? 'SHAPE_FILL';
+  if (field === 'strokes' || field === 'stroke') return 'STROKE_COLOR';
+  if (/^stroke.*Weight$/.test(field)) return 'STROKE_FLOAT';
+  if (field.startsWith('padding') || field === 'itemSpacing') return 'GAP';
+  if (field.endsWith('Radius')) return 'CORNER_RADIUS';
+  if (['width', 'height', 'minWidth', 'minHeight', 'maxWidth', 'maxHeight'].includes(field)) return 'WIDTH_HEIGHT';
+  return { fontFamily: 'FONT_FAMILY', fontSize: 'FONT_SIZE', fontWeight: 'FONT_WEIGHT', letterSpacing: 'LETTER_SPACING', lineHeight: 'LINE_HEIGHT', opacity: 'OPACITY' }[field] ?? null;
+}
+
+test('every field a blueprint binds is in the scopes of its variable and of the semantic variables it aliases (#148 step 6)', () => {
+  const plan = pluginPlan(loaded, Object.keys(BLUEPRINTS).map(specOf), BLUEPRINTS);
+  const every = new Map(figmaVariables(loaded, [...loaded.byPath.keys()]).variables.map((v) => [v.name, v]));
+  const allows = (scopes, need) => scopes.includes('ALL_SCOPES') || scopes.includes(need) || (scopes.includes('ALL_FILLS') && need.endsWith('_FILL'));
+  /** The semantic variables a variable reaches through its aliases, in every mode. */
+  const semantic = (name) => {
+    const v = every.get(name);
+    if (v.collection === 'semantic') return [name];
+    return Object.values(v.values).flatMap((value) => (value && value.alias ? semantic(value.alias) : []));
+  };
+  const problems = new Set();
+  const check = (component, nodeType, field, name) => {
+    if (typeof name !== 'string' || !every.has(name)) return;
+    const need = fieldScope(nodeType, field);
+    if (!need) return;
+    for (const target of [name, ...semantic(name)]) {
+      if (!allows(every.get(target).scopes, need)) problems.add(`${component}: ${field} on a ${nodeType} binds ${name}, but ${target} is not scoped for ${need} (${every.get(target).scopes.join(', ') || 'no scope'})`);
+    }
+  };
+  const walk = (component, node, nodeType) => {
+    if (Array.isArray(node)) return node.forEach((n) => walk(component, n, nodeType));
+    if (!node || typeof node !== 'object') return;
+    const type = node.type ?? nodeType;
+    for (const [key, value] of Object.entries(node)) {
+      if (typeof value === 'string') check(component, type, key, value);
+      else if (['bind', 'typography', 'focusRing'].includes(key) && value && typeof value === 'object') {
+        for (const [field, name] of Object.entries(value)) check(component, type, field, name);
+        if (key === 'focusRing') walk(component, value, type);
+      } else walk(component, value, type);
+    }
+  };
+  for (const c of plan.components) for (const v of c.variants) walk(c.id, v.root);
+  assert.deepEqual([...problems].sort(), []);
 });
 
 test('the fields\' placeholder colors are text fills, their start paddings and margins gaps', () => {
@@ -575,8 +640,9 @@ function fakeFigma({ fonts }) {
   return { figma, collections, variables, page };
 }
 
-function runPlugin(fake, ids = ['button']) {
-  const plan = pluginPlan(loaded, ids.map(specOf), BLUEPRINTS);
+function runPlugin(fake, ids = ['button'], { command = '', every = false } = {}) {
+  const plan = every ? withEveryVariable(loaded, pluginPlan(loaded, ids.map(specOf), BLUEPRINTS)) : pluginPlan(loaded, ids.map(specOf), BLUEPRINTS);
+  fake.figma.command = command;
   const source = fs.readFileSync(path.join(ROOT, PATHS.figma, 'src/plugin.js'), 'utf8');
   const logs = [];
   const closed = new Promise((resolve) => { fake.figma.closePlugin = resolve; });
@@ -689,6 +755,34 @@ test('the plugin reports its progress to its window, then waits for Close', asyn
   assert.deepEqual([button.at(-1).status, button.at(-1).drawn, button.at(-1).total], ['done', plan.components[0].variants.length, plan.components[0].variants.length]);
   assert.equal(messages.at(-1).type, 'finished');
   assert.deepEqual(messages.at(-1).warnings, []);
+});
+
+test('"Variables only" creates every token\'s variable and draws nothing (#148 step 1b)', async () => {
+  assert.deepEqual(MANIFEST.menu.map((m) => m.command), ['components', 'variables']);
+  const fake = fakeFigma({ fonts: FONTS });
+  const { message, logs, plan } = await runPlugin(fake, ['button'], { command: 'variables', every: true });
+  assert.deepEqual(logs, []);
+  assert.equal(fake.figma.root.children.find((p) => p.name === 'Button'), undefined);
+  assert.equal(fake.variables.length, plan.variables.variables.length);
+  assert.ok(plan.variables.variables.length > plan.reached.length);
+  // Tokens no drawn slot reads are there too (the components' command leaves them out).
+  const names = new Set(fake.variables.map((v) => v.name));
+  for (const name of ['space/2', 'text-field/asterisk/color/default']) assert.ok(names.has(name), name);
+  assert.deepEqual(fake.collections.map((c) => [c.name, c.modes.map((m) => m.name)]), [
+    ['Quantum / Raw', ['Value']],
+    ['Quantum / Semantic', ['Light', 'Dark']],
+    ['Quantum / Components', ['Value']],
+  ]);
+  assert.equal(message, `Quantum: ${plan.variables.variables.length} variables in 3 collections, no component drawn.`);
+  assert.equal(fake.figma.messages.find((m) => m.type === 'command').command, 'variables');
+});
+
+test('"Variables and components" creates only the variables its components bind', async () => {
+  const fake = fakeFigma({ fonts: FONTS });
+  const { message, plan } = await runPlugin(fake, ['button'], { command: 'components', every: true });
+  assert.equal(fake.variables.length, plan.reached.length);
+  assert.deepEqual(new Set(fake.variables.map((v) => v.name)), new Set(plan.reached));
+  assert.match(message, new RegExp(`, ${plan.reached.length} variables\\.$`));
 });
 
 test('a component that cannot be drawn fails alone; the others are drawn', async () => {

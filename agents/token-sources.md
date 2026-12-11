@@ -99,13 +99,17 @@ been added, removed or changed; `--write` would undo that evolution, so it is no
 Figma development plugin of `@quantum-ds/figma` into `packages/figma/dist/` (not committed; `pnpm
 build` builds it too; run it again after any change to a spec or a token). In the Figma desktop
 app, **Plugins > Development > Import plugin from manifest…** with
-`packages/figma/dist/manifest.json`, then run **Quantum components** in a design file: its window
+`packages/figma/dist/manifest.json`, then run **Quantum components** > **Variables and
+components** in a design file (**Variables only** creates every token's variable and draws
+nothing: the one way to get the tokens into Figma, `@quantum-ds/tokens` has no Figma format,
+#148 step 1b): its window
 (built with the design system) shows the progress of each component and the warnings, and stays
 open until closed. The package's own rules are in `packages/figma/AGENTS.md`.
 Without ids it draws every component; with ids, those and the components their instances use.
 
 - **Variables.** One collection per token tier: `Quantum / Raw` (hidden from publishing, no
-  scope), `Quantum / Semantic` (a `Light` and a `Dark` mode, from the token modes; a second mode
+  scope), `Quantum / Semantic` (scoped from a word of each path, `semanticScopes`, so that the pickers
+  offer a text color for text and a gap for a gap; a `Light` and a `Dark` mode, from the token modes; a second mode
   needs a paid Figma plan) and `Quantum / Components`, holding only the tokens the drawn
   components reach: a slot a blueprint lists in `notDrawn` has no variable, unless a drawn token
   aliases it (#103 step 23, Q4; the library holds what its components draw, as they draw the web

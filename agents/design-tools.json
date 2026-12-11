@@ -5,8 +5,7 @@
       "name": "Figma",
       "label": "figma",
       "exports": [
-        "@quantum-ds/tokens dist/figma/: variables to import (style-dictionary.config.mjs, format quantum/figma)",
-        "@quantum-ds/figma: the plugin drawing the components (packages/figma/, manifest api 1.0.0, documentAccess dynamic-page)"
+        "@quantum-ds/figma: the plugin creating the variables and drawing the components, the one way into Figma (packages/figma/, manifest api 1.0.0, documentAccess dynamic-page)"
       ],
       "reliesOn": [
         "Variables: collections, modes (one per collection on the Starter plan, formerly Free), scopes, web code syntax, aliases between collections, hiddenFromPublishing",
@@ -18,7 +17,7 @@
         "Auto layout (sizing, alignment, baseline) with inside strokes included in layout, as the web's border-box; focus rings as absolutely positioned frames with an outside stroke; the layout version a new frame gets (updated auto layout since July 2026)",
         "Font loading by family and style (the icon font, Material Symbols Outlined, is not among Figma's fonts); no variable binds a font's variation axes",
         "The plugin window (figma.showUI, theme colors, networkAccess)",
-        "Figma's own variable import of dist/figma/: DTCG JSON, one file per mode, color objects, number, fontFamily and string values, aliases written without $type"
+        "Plugin menu commands (manifest menu, figma.command): variables and components, or variables only"
       ],
       "sources": [
         {

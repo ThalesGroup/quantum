@@ -7,7 +7,7 @@
  *   dist/tokens-es6.js, dist/tokens-es6.d.ts       one named export per token (+ -<mode> files)
  *   dist/variables-css.js                          the CSS custom property name of every token (CommonJS)
  *   dist/resources.xml, dist/resources-<mode>.xml  Android resources (android platform overlay)
- *   dist/figma/, dist/tokens_studio/               one file per top-level group, plus tokens.json
+ *   dist/tokens_studio/                            one file per top-level group, plus tokens.json
  *   dist/penpot/tokens.json                        Penpot token sets and themes (one theme per mode)
  *   dist/dtcg/                                     the DTCG sources and a resolver (quantum.resolver.json)
  *
@@ -278,7 +278,7 @@ StyleDictionary.registerFormat({
 });
 
 // ---------------------------------------------------------------------------
-// Formats: design tools (Figma, Tokens Studio, Penpot)
+// Formats: design tools (Tokens Studio, Penpot)
 // ---------------------------------------------------------------------------
 
 /**
@@ -319,25 +319,6 @@ function designToolToken(token, index, tool) {
   const original = token.original.$value;
   const alias = aliasOf(original);
   const v = token.$value;
-  if (tool === 'figma') {
-    if (alias) return type === 'duration' ? null : { $value: original };
-    switch (type) {
-      case 'color': return { $type: 'color', $value: original };
-      case 'dimension': return { $type: 'number', $value: px(v) };
-      case 'fontWeight':
-      case 'number': return { $type: 'number', $value: v };
-      case 'fontFamily': return { $type: 'fontFamily', $value: original };
-      case 'cubicBezier': return { $type: 'string', $value: scalar(type, v) };
-      case 'typography':
-        return Object.fromEntries(TYPOGRAPHY_MEMBERS.filter((m) => original[m] !== undefined).map((m) => {
-          if (aliasOf(original[m])) return [m, { $value: original[m] }];
-          if (memberType[m] === 'dimension') return [m, { $type: 'number', $value: px(original[m]) }];
-          if (memberType[m] === 'fontFamily') return [m, { $type: 'fontFamily', $value: original[m] }];
-          return [m, { $type: 'number', $value: original[m] }];
-        }));
-      default: return null;
-    }
-  }
   const penpot = tool === 'penpot';
   const toolType = designToolType(token.path, type, { penpot });
   if (!toolType) return null;
@@ -394,10 +375,6 @@ function designToolTree(dictionary, tool, only = () => true) {
 
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
-StyleDictionary.registerFormat({
-  name: 'quantum/figma',
-  format: ({ dictionary }) => json(designToolTree(dictionary, 'figma')),
-});
 
 StyleDictionary.registerFormat({
   name: 'quantum/tokens-studio',
@@ -483,8 +460,6 @@ function designToolFiles(mode, groupsOfMode) {
   const s = suffix(mode);
   const perGroup = (dir, format) => groupsOfMode.map((g) => ({ destination: `${dir}/${g}${s}.tokens.json`, format, filter: (t) => t.path[0] === g }));
   return [
-    ...perGroup('figma', 'quantum/figma'),
-    { destination: `figma/tokens${s}.json`, format: 'quantum/figma' },
     ...perGroup('tokens_studio', 'quantum/tokens-studio'),
     { destination: `tokens_studio/tokens${s}.json`, format: 'quantum/tokens-studio', options: { single: true } },
   ];

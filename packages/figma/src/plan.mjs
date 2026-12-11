@@ -3,11 +3,13 @@
  * of packages/figma/src/plugin.js draws (`pnpm figma:export`). Pure, zero-dependency.
  *
  * Variables mirror the token tiers, one collection each (COLLECTIONS): raw (hidden from
- * publishing, no scope), semantic (one mode per token mode, light then dark) and component. Each
+ * publishing, no scope), semantic (one mode per token mode, light then dark; scoped by semanticScopes)
+ * and component (scoped by COMPONENT_SCOPES). Each
  * token becomes one variable named after its path (`button/container/gap/medium`), a typography
  * token one variable per member (`…/typography/medium/font-size`), as in the CSS; aliases stay
  * variable aliases, so the chain component -> semantic -> raw survives in Figma. A variable's web
- * code syntax is the token's CSS custom property. Only the tokens a component reaches are exported.
+ * code syntax is the token's CSS custom property. A component plan holds only the tokens it reaches;
+ * the plugin also carries every token's variable for its "Variables only" command (withEveryVariable).
  *
  * A component is drawn from its blueprint (packages/figma/src/blueprints/<id>.mjs, format below),
  * expanded over every configuration of its spec with the active-token rule of scripts/lib/token-map.mjs:
@@ -70,6 +72,68 @@ const COMPONENT_SCOPES = {
   // with no scope. The icon font's axes have no variable (#103 step 23, Q4: blueprints list them in `notDrawn`).
   'line-height': [],
 };
+
+/**
+ * Semantic variable -> its scopes, from a word of its path (#148 step 6; table in the step comment,
+ * checked by a designer in an issue). Valid scopes per type:
+ * https://developers.figma.com/docs/plugins/api/VariableScope/. First match wins.
+ */
+export function semanticScopes(segments, type) {
+  const has = (...words) => segments.some((s) => words.includes(s));
+  const name = segments.join('/');
+  if (type === 'STRING') return ['FONT_FAMILY'];
+  if (type === 'COLOR') {
+    if (segments[0] === 'effect') return ['EFFECT_COLOR'];
+    if (segments[0] === 'brand-identity') return ['SHAPE_FILL'];
+    if (name === 'color/transparent') return ['ALL_FILLS', 'STROKE_COLOR'];
+    // Icons: glyphs (text), vectors (filled or stroked), a switch's thumb (a frame: #153).
+    if (has('icon', 'severity-icon', 'marker', 'pointer')) return ['SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR', 'FRAME_FILL'];
+    if (has('border', 'border-color', 'axis', 'grid', 'baseline', 'separator') || name === 'color/focus/ring') return ['STROKE_COLOR', 'FRAME_FILL']; // a line drawn as a filled frame (divider, #152)
+    if (has('text', 'color', 'placeholder-color', 'mark') && !has('bg', 'background')) return ['TEXT_FILL'];
+    if (segments.some((s) => s.startsWith('on-'))) return ['TEXT_FILL', 'SHAPE_FILL'];
+    // Surfaces, also as strokes: a spinner's track, a slider thumb's outline (#153).
+    return ['FRAME_FILL', 'SHAPE_FILL', 'STROKE_COLOR'];
+  }
+  // Sizes alias the space scale today (min-height 36 is space/36): WIDTH_HEIGHT goes once #151 is fixed.
+  if (segments[0] === 'space') return ['GAP', 'WIDTH_HEIGHT'];
+  if (has('gap', 'gap-described', 'gap-inline', 'message-gap') || name === 'focus/ring/offset') return ['GAP'];
+  // Sizes, also an icon glyph's font size and line height (until #148 step 1c draws vectors).
+  if (segments[0] === 'size') return ['WIDTH_HEIGHT', 'FONT_SIZE', 'LINE_HEIGHT'];
+  if (segments[0] === 'corner-radius') return ['CORNER_RADIUS'];
+  // A stroke width, also the height of a line drawn as a frame (divider, #152).
+  if (segments[0] === 'stroke-width') return ['STROKE_FLOAT', 'WIDTH_HEIGHT'];
+  if (name === 'focus/ring/width') return ['STROKE_FLOAT'];
+  if (segments[0] === 'opacity') return ['OPACITY'];
+  if (segments[0] === 'blur' || segments[0] === 'drop-shadow') return ['EFFECT_FLOAT'];
+  if (has('size', 'font-size')) return ['FONT_SIZE'];
+  if (has('weight')) return ['FONT_WEIGHT'];
+  if (has('letter-spacing')) return ['LETTER_SPACING'];
+  // A unitless line height has no Figma field (Figma reads pixels); the icon font's axes have none either.
+  return [];
+}
+
+/**
+ * Narrower keys first: `<component>/<part>/<property>`, then `<part>/<property>`, before the property
+ * alone (COMPONENT_SCOPES), where a part draws its property on another field (#148 step 6: the
+ * scopes cover every field a blueprint binds, checked by test/plan.test.mjs).
+ */
+const COMPONENT_PART_SCOPES = {
+  // A field's text, a checkbox's mark (a stroke) and a radio's dot (a shape).
+  'control/color': ['TEXT_FILL', 'SHAPE_FILL', 'STROKE_COLOR'],
+  'ring/color': ['STROKE_COLOR'],
+  // A glyph (breadcrumb, icon) or a line drawn as a filled frame (dropdown, divider: #152).
+  'separator/color': ['TEXT_FILL', 'FRAME_FILL'],
+  'container/color': ['TEXT_FILL', 'FRAME_FILL'],
+  // The divider's line is a frame as tall as the border width (#152).
+  'divider/container/border-width': ['STROKE_FLOAT', 'WIDTH_HEIGHT'],
+};
+
+/** Scopes of a component variable (its token segments, or a typography member's). */
+function componentScopes(segments, member) {
+  if (member) return COMPONENT_SCOPES[TYPOGRAPHY_MEMBERS[member].segment] ?? ['ALL_SCOPES'];
+  const [component, part, property] = segments;
+  return COMPONENT_PART_SCOPES[`${component}/${part}/${property}`] ?? COMPONENT_PART_SCOPES[`${part}/${property}`] ?? COMPONENT_SCOPES[property] ?? ['ALL_SCOPES'];
+}
 
 /** Figma variable name of a token path (or of its segments). */
 export const variableName = (pathOrSegments) => (Array.isArray(pathOrSegments) ? pathOrSegments : pathOrSegments.split('.')).join('/');
@@ -156,7 +220,7 @@ export function figmaVariables(loaded, paths) {
       collection: tier,
       type,
       values: {},
-      scopes: tier === 'raw' ? [] : tier === 'component' ? COMPONENT_SCOPES[member ? TYPOGRAPHY_MEMBERS[member].segment : token.segments[2]] ?? ['ALL_SCOPES'] : ['ALL_SCOPES'],
+      scopes: tier === 'raw' ? [] : tier === 'component' ? componentScopes(token.segments, member) : semanticScopes(segments, type),
       codeSyntax: { WEB: `var(${cssVarName(segments)})` },
       description: token.description ?? '',
       hidden: tier === 'raw',
@@ -509,12 +573,27 @@ export const MANIFEST = {
   ui: 'ui.html',
   editorType: ['figma'],
   documentAccess: 'dynamic-page',
+  // Two commands (figma.command): the variables and the components, or every variable alone, for a
+  // file that uses the tokens without the components (#148 step 1b: the plugin is the one way in).
+  menu: [
+    { name: 'Variables and components', command: 'components' },
+    { name: 'Variables only', command: 'variables' },
+  ],
   // The window loads the webfonts the font-family tokens name (packages/components/src/fonts.css).
   networkAccess: {
     allowedDomains: ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'],
     reasoning: 'The plugin window is built with the design system and loads the webfonts its tokens name (Inter, Material Symbols) from Google Fonts.',
   },
 };
+
+/**
+ * A plugin plan whose variables are every token's, for the "Variables only" command; `reached`
+ * names the variables its components bind, the ones the "Variables and components" command creates.
+ */
+export function withEveryVariable(loaded, plan) {
+  const every = figmaVariables(loaded, [...loaded.byPath.keys()]);
+  return { ...plan, variables: every, reached: plan.variables.variables.map((v) => v.name) };
+}
 
 /**
  * The plan of the plugin: every component (after the components its instances use), and the
