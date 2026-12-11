@@ -86,16 +86,23 @@ export function semanticScopes(segments, type) {
     if (segments[0] === 'effect') return ['EFFECT_COLOR'];
     if (segments[0] === 'brand-identity') return ['SHAPE_FILL'];
     if (name === 'color/transparent') return ['ALL_FILLS', 'STROKE_COLOR'];
-    if (has('icon', 'severity-icon', 'marker', 'pointer')) return ['SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR'];
-    if (has('border', 'border-color', 'axis', 'grid', 'baseline', 'separator') || name === 'color/focus/ring') return ['STROKE_COLOR'];
+    // Icons: glyphs (text), vectors (filled or stroked), a switch's thumb (a frame).
+    if (has('icon', 'severity-icon', 'marker', 'pointer')) return ['SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR', 'FRAME_FILL'];
+    if (has('border', 'border-color', 'axis', 'grid', 'baseline', 'separator') || name === 'color/focus/ring') return ['STROKE_COLOR', 'FRAME_FILL']; // a line can be a filled frame (divider)
     if (has('text', 'color', 'placeholder-color', 'mark') && !has('bg', 'background')) return ['TEXT_FILL'];
     if (segments.some((s) => s.startsWith('on-'))) return ['TEXT_FILL', 'SHAPE_FILL'];
-    return ['FRAME_FILL', 'SHAPE_FILL'];
+    // Surfaces, also as strokes: a spinner's track, a slider thumb's outline.
+    return ['FRAME_FILL', 'SHAPE_FILL', 'STROKE_COLOR'];
   }
-  if (segments[0] === 'space' || has('gap', 'gap-described', 'gap-inline', 'message-gap') || name === 'focus/ring/offset') return ['GAP'];
-  if (segments[0] === 'size') return ['WIDTH_HEIGHT'];
+  // The space scale is also the scale of the controls' sizes (min-height 36 is space/36).
+  if (segments[0] === 'space') return ['GAP', 'WIDTH_HEIGHT'];
+  if (has('gap', 'gap-described', 'gap-inline', 'message-gap') || name === 'focus/ring/offset') return ['GAP'];
+  // Sizes, also an icon glyph's font size and line height.
+  if (segments[0] === 'size') return ['WIDTH_HEIGHT', 'FONT_SIZE', 'LINE_HEIGHT'];
   if (segments[0] === 'corner-radius') return ['CORNER_RADIUS'];
-  if (segments[0] === 'stroke-width' || name === 'focus/ring/width') return ['STROKE_FLOAT'];
+  // A stroke width, also the height of a line drawn as a frame (divider).
+  if (segments[0] === 'stroke-width') return ['STROKE_FLOAT', 'WIDTH_HEIGHT'];
+  if (name === 'focus/ring/width') return ['STROKE_FLOAT'];
   if (segments[0] === 'opacity') return ['OPACITY'];
   if (segments[0] === 'blur' || segments[0] === 'drop-shadow') return ['EFFECT_FLOAT'];
   if (has('size', 'font-size')) return ['FONT_SIZE'];
@@ -103,6 +110,29 @@ export function semanticScopes(segments, type) {
   if (has('letter-spacing')) return ['LETTER_SPACING'];
   // A unitless line height has no Figma field (Figma reads pixels); the icon font's axes have none either.
   return [];
+}
+
+/**
+ * Narrower keys first: `<component>/<part>/<property>`, then `<part>/<property>`, before the property
+ * alone (COMPONENT_SCOPES), where a part draws its property on another field (#148 step 6: the
+ * scopes cover every field a blueprint binds, checked by test/plan.test.mjs).
+ */
+const COMPONENT_PART_SCOPES = {
+  // A field's text, a checkbox's mark (a stroke) and a radio's dot (a shape).
+  'control/color': ['TEXT_FILL', 'SHAPE_FILL', 'STROKE_COLOR'],
+  'ring/color': ['STROKE_COLOR'],
+  // A glyph (breadcrumb, icon) or a line drawn as a filled frame (dropdown, divider).
+  'separator/color': ['TEXT_FILL', 'FRAME_FILL'],
+  'container/color': ['TEXT_FILL', 'FRAME_FILL'],
+  // The divider's line is a frame as tall as the border width.
+  'divider/container/border-width': ['STROKE_FLOAT', 'WIDTH_HEIGHT'],
+};
+
+/** Scopes of a component variable (its token segments, or a typography member's). */
+function componentScopes(segments, member) {
+  if (member) return COMPONENT_SCOPES[TYPOGRAPHY_MEMBERS[member].segment] ?? ['ALL_SCOPES'];
+  const [component, part, property] = segments;
+  return COMPONENT_PART_SCOPES[`${component}/${part}/${property}`] ?? COMPONENT_PART_SCOPES[`${part}/${property}`] ?? COMPONENT_SCOPES[property] ?? ['ALL_SCOPES'];
 }
 
 /** Figma variable name of a token path (or of its segments). */
@@ -190,7 +220,7 @@ export function figmaVariables(loaded, paths) {
       collection: tier,
       type,
       values: {},
-      scopes: tier === 'raw' ? [] : tier === 'component' ? COMPONENT_SCOPES[member ? TYPOGRAPHY_MEMBERS[member].segment : token.segments[2]] ?? ['ALL_SCOPES'] : semanticScopes(segments, type),
+      scopes: tier === 'raw' ? [] : tier === 'component' ? componentScopes(token.segments, member) : semanticScopes(segments, type),
       codeSyntax: { WEB: `var(${cssVarName(segments)})` },
       description: token.description ?? '',
       hidden: tier === 'raw',

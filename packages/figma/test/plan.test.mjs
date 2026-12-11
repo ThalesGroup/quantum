@@ -127,19 +127,65 @@ test('semantic variables are scoped from a word of their path, never ALL_SCOPES 
   const every = figmaVariables(loaded, [...loaded.byPath.keys()]).variables.filter((v) => v.collection === 'semantic');
   for (const v of every) assert.ok(!v.scopes.includes('ALL_SCOPES'), v.name);
   const scopes = new Map(every.map((v) => [v.name, v.scopes]));
-  assert.deepEqual(scopes.get('global/bg/accent/brand/default'), ['FRAME_FILL', 'SHAPE_FILL']);
-  assert.deepEqual(scopes.get('global/border/accent/brand/default'), ['STROKE_COLOR']);
+  assert.deepEqual(scopes.get('global/bg/accent/brand/default'), ['FRAME_FILL', 'SHAPE_FILL', 'STROKE_COLOR']);
+  assert.deepEqual(scopes.get('global/border/accent/brand/default'), ['STROKE_COLOR', 'FRAME_FILL']);
   assert.deepEqual(scopes.get('global/text/on-base/neutral/primary'), ['TEXT_FILL']);
-  assert.deepEqual(scopes.get('global/icon/on-accent/brand/default'), ['SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR']);
-  assert.deepEqual(scopes.get('space/4'), ['GAP']);
-  assert.deepEqual(scopes.get('size/4'), ['WIDTH_HEIGHT']);
+  assert.deepEqual(scopes.get('global/icon/on-accent/brand/default'), ['SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR', 'FRAME_FILL']);
+  assert.deepEqual(scopes.get('space/4'), ['GAP', 'WIDTH_HEIGHT']);
+  assert.deepEqual(scopes.get('size/4'), ['WIDTH_HEIGHT', 'FONT_SIZE', 'LINE_HEIGHT']);
   assert.deepEqual(scopes.get('corner-radius/md'), ['CORNER_RADIUS']);
-  assert.deepEqual(scopes.get('stroke-width/sm'), ['STROKE_FLOAT']);
+  assert.deepEqual(scopes.get('stroke-width/sm'), ['STROKE_FLOAT', 'WIDTH_HEIGHT']);
   assert.deepEqual(scopes.get('body/size/md'), ['FONT_SIZE']);
   assert.deepEqual(scopes.get('body/family'), ['FONT_FAMILY']);
   assert.deepEqual(scopes.get('effect/shadow/1'), ['EFFECT_COLOR']);
   assert.deepEqual(scopes.get('font/line-height/normal'), []);
   assert.deepEqual(semanticScopes(['form', 'mark', 'color', 'default'], 'COLOR'), ['TEXT_FILL']);
+});
+
+/** The scope a bound field needs: a fill by the kind of node it is on, every other field by its name. */
+function fieldScope(nodeType, field) {
+  if (field === 'fills') return { text: 'TEXT_FILL', icon: 'TEXT_FILL', frame: 'FRAME_FILL', ellipse: 'SHAPE_FILL', vector: 'SHAPE_FILL' }[nodeType] ?? 'SHAPE_FILL';
+  if (field === 'strokes' || field === 'stroke') return 'STROKE_COLOR';
+  if (/^stroke.*Weight$/.test(field)) return 'STROKE_FLOAT';
+  if (field.startsWith('padding') || field === 'itemSpacing') return 'GAP';
+  if (field.endsWith('Radius')) return 'CORNER_RADIUS';
+  if (['width', 'height', 'minWidth', 'minHeight', 'maxWidth', 'maxHeight'].includes(field)) return 'WIDTH_HEIGHT';
+  return { fontFamily: 'FONT_FAMILY', fontSize: 'FONT_SIZE', fontWeight: 'FONT_WEIGHT', letterSpacing: 'LETTER_SPACING', lineHeight: 'LINE_HEIGHT', opacity: 'OPACITY' }[field] ?? null;
+}
+
+test('every field a blueprint binds is in the scopes of its variable and of the semantic variables it aliases (#148 step 6)', () => {
+  const plan = pluginPlan(loaded, Object.keys(BLUEPRINTS).map(specOf), BLUEPRINTS);
+  const every = new Map(figmaVariables(loaded, [...loaded.byPath.keys()]).variables.map((v) => [v.name, v]));
+  const allows = (scopes, need) => scopes.includes('ALL_SCOPES') || scopes.includes(need) || (scopes.includes('ALL_FILLS') && need.endsWith('_FILL'));
+  /** The semantic variables a variable reaches through its aliases, in every mode. */
+  const semantic = (name) => {
+    const v = every.get(name);
+    if (v.collection === 'semantic') return [name];
+    return Object.values(v.values).flatMap((value) => (value && value.alias ? semantic(value.alias) : []));
+  };
+  const problems = new Set();
+  const check = (component, nodeType, field, name) => {
+    if (typeof name !== 'string' || !every.has(name)) return;
+    const need = fieldScope(nodeType, field);
+    if (!need) return;
+    for (const target of [name, ...semantic(name)]) {
+      if (!allows(every.get(target).scopes, need)) problems.add(`${component}: ${field} on a ${nodeType} binds ${name}, but ${target} is not scoped for ${need} (${every.get(target).scopes.join(', ') || 'no scope'})`);
+    }
+  };
+  const walk = (component, node, nodeType) => {
+    if (Array.isArray(node)) return node.forEach((n) => walk(component, n, nodeType));
+    if (!node || typeof node !== 'object') return;
+    const type = node.type ?? nodeType;
+    for (const [key, value] of Object.entries(node)) {
+      if (typeof value === 'string') check(component, type, key, value);
+      else if (['bind', 'typography', 'focusRing'].includes(key) && value && typeof value === 'object') {
+        for (const [field, name] of Object.entries(value)) check(component, type, field, name);
+        if (key === 'focusRing') walk(component, value, type);
+      } else walk(component, value, type);
+    }
+  };
+  for (const c of plan.components) for (const v of c.variants) walk(c.id, v.root);
+  assert.deepEqual([...problems].sort(), []);
 });
 
 test('the fields\' placeholder colors are text fills, their start paddings and margins gaps', () => {
