@@ -16,6 +16,7 @@
 
 .ds-textarea {
   /* Defaults = size "medium", state "default". */
+  text-align: start; /* the texts start at the field's edge, whatever the container aligns */
   --_control-background: var(--textarea-control-background-default);
   --_control-background-hover: var(--textarea-control-background-hover);
   --_control-border-color: var(--textarea-control-border-color-default);
@@ -137,7 +138,7 @@
 /* ---- Parts --------------------------------------------------------------- */
 
 .ds-textarea__label {
-  overflow-wrap: anywhere; /* a word longer than the line breaks at large text sizes (decision long-text-wraps) */
+  overflow-wrap: break-word; /* a word longer than the line breaks at large text sizes (decision long-text-wraps), without shrinking the text to one letter in a container sized to its content */
   color: var(--_label-color);
   font-family: var(--_label-font-family);
   font-size: var(--_label-font-size);
@@ -185,7 +186,7 @@
 }
 
 .ds-textarea__description {
-  overflow-wrap: anywhere; /* a word longer than the line breaks at large text sizes (decision long-text-wraps) */
+  overflow-wrap: break-word; /* a word longer than the line breaks at large text sizes (decision long-text-wraps), without shrinking the text to one letter in a container sized to its content */
   margin: 0;
   color: var(--_description-color);
   font-family: var(--_description-font-family);
@@ -206,7 +207,7 @@
      through a registered length, so the severity icon (its own line height being its size) is centred on the
      message's first line (Forms decision forms-text-line-height-tight). */
   --_message-line: 1lh;
-  overflow-wrap: anywhere; /* a word longer than the line breaks at large text sizes (decision long-text-wraps) */
+  overflow-wrap: break-word; /* a word longer than the line breaks at large text sizes (decision long-text-wraps), without shrinking the text to one letter in a container sized to its content */
   margin: 0;
   color: var(--_message-color);
   font-family: var(--_message-font-family);

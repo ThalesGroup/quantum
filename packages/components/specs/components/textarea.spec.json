@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "textarea",
   "name": "Textarea",
-  "version": "0.29.0",
+  "version": "0.29.1",
   "status": "draft",
   "role": "textarea",
   "summary": "Lets people enter or edit several lines of text.",
@@ -671,7 +671,7 @@
         ]
       },
       {
-        "text": "Set overflow-wrap: anywhere on the label, the description and the message: a word longer than the line breaks instead of spilling past the field.",
+        "text": "Set overflow-wrap: break-word on the label, the description and the message: a word longer than the line breaks instead of spilling past the field, and the text never shrinks narrower than its longest word in a container sized to its content, as overflow-wrap: anywhere would let it.",
         "refs": [
           "mdn-overflow-wrap"
         ],
@@ -2036,6 +2036,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.29.1",
+      "date": "2026-12-11",
+      "note": "Fix, no decision changed (#147): on the web, a word longer than the line breaks with overflow-wrap: break-word instead of anywhere, which shrank the texts, and the field with them, to one letter in a container sized to its content; the texts start at the field's edge whatever the container aligns (text-align: start)."
+    },
     {
       "version": "0.29.0",
       "date": "2026-12-09",
