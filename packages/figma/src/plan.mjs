@@ -7,7 +7,8 @@
  * token becomes one variable named after its path (`button/container/gap/medium`), a typography
  * token one variable per member (`…/typography/medium/font-size`), as in the CSS; aliases stay
  * variable aliases, so the chain component -> semantic -> raw survives in Figma. A variable's web
- * code syntax is the token's CSS custom property. Only the tokens a component reaches are exported.
+ * code syntax is the token's CSS custom property. A component plan holds only the tokens it reaches;
+ * the plugin also carries every token's variable for its "Variables only" command (withEveryVariable).
  *
  * A component is drawn from its blueprint (packages/figma/src/blueprints/<id>.mjs, format below),
  * expanded over every configuration of its spec with the active-token rule of scripts/lib/token-map.mjs:
@@ -509,12 +510,27 @@ export const MANIFEST = {
   ui: 'ui.html',
   editorType: ['figma'],
   documentAccess: 'dynamic-page',
+  // Two commands (figma.command): the variables and the components, or every variable alone, for a
+  // file that uses the tokens without the components (#148 step 1b: the plugin is the one way in).
+  menu: [
+    { name: 'Variables and components', command: 'components' },
+    { name: 'Variables only', command: 'variables' },
+  ],
   // The window loads the webfonts the font-family tokens name (packages/components/src/fonts.css).
   networkAccess: {
     allowedDomains: ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'],
     reasoning: 'The plugin window is built with the design system and loads the webfonts its tokens name (Inter, Material Symbols) from Google Fonts.',
   },
 };
+
+/**
+ * A plugin plan whose variables are every token's, for the "Variables only" command; `reached`
+ * names the variables its components bind, the ones the "Variables and components" command creates.
+ */
+export function withEveryVariable(loaded, plan) {
+  const every = figmaVariables(loaded, [...loaded.byPath.keys()]);
+  return { ...plan, variables: every, reached: plan.variables.variables.map((v) => v.name) };
+}
 
 /**
  * The plan of the plugin: every component (after the components its instances use), and the

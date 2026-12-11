@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { loadAll, indexTiers, tierFromTrees, modeFromTrees, cssDeclarations } from '../../../scripts/lib/dtcg.mjs';
 import { checkSiteCss } from '../../../scripts/lib/site-check.mjs';
 import { renderUi } from '../src/ui/ui.mjs';
-import { figmaVariables, figmaComponent, pluginPlan, rgba, px, variableName } from '../src/plan.mjs';
+import { figmaVariables, figmaComponent, pluginPlan, withEveryVariable, MANIFEST, rgba, px, variableName } from '../src/plan.mjs';
 import { BLUEPRINTS } from '../src/blueprints/index.mjs';
 import { PATHS, artifacts } from '../../../scripts/lib/paths.mjs';
 
@@ -575,8 +575,9 @@ function fakeFigma({ fonts }) {
   return { figma, collections, variables, page };
 }
 
-function runPlugin(fake, ids = ['button']) {
-  const plan = pluginPlan(loaded, ids.map(specOf), BLUEPRINTS);
+function runPlugin(fake, ids = ['button'], { command = '', every = false } = {}) {
+  const plan = every ? withEveryVariable(loaded, pluginPlan(loaded, ids.map(specOf), BLUEPRINTS)) : pluginPlan(loaded, ids.map(specOf), BLUEPRINTS);
+  fake.figma.command = command;
   const source = fs.readFileSync(path.join(ROOT, PATHS.figma, 'src/plugin.js'), 'utf8');
   const logs = [];
   const closed = new Promise((resolve) => { fake.figma.closePlugin = resolve; });
@@ -689,6 +690,34 @@ test('the plugin reports its progress to its window, then waits for Close', asyn
   assert.deepEqual([button.at(-1).status, button.at(-1).drawn, button.at(-1).total], ['done', plan.components[0].variants.length, plan.components[0].variants.length]);
   assert.equal(messages.at(-1).type, 'finished');
   assert.deepEqual(messages.at(-1).warnings, []);
+});
+
+test('"Variables only" creates every token\'s variable and draws nothing (#148 step 1b)', async () => {
+  assert.deepEqual(MANIFEST.menu.map((m) => m.command), ['components', 'variables']);
+  const fake = fakeFigma({ fonts: FONTS });
+  const { message, logs, plan } = await runPlugin(fake, ['button'], { command: 'variables', every: true });
+  assert.deepEqual(logs, []);
+  assert.equal(fake.figma.root.children.find((p) => p.name === 'Button'), undefined);
+  assert.equal(fake.variables.length, plan.variables.variables.length);
+  assert.ok(plan.variables.variables.length > plan.reached.length);
+  // Tokens no drawn slot reads are there too (the components' command leaves them out).
+  const names = new Set(fake.variables.map((v) => v.name));
+  for (const name of ['space/2', 'text-field/asterisk/color/default']) assert.ok(names.has(name), name);
+  assert.deepEqual(fake.collections.map((c) => [c.name, c.modes.map((m) => m.name)]), [
+    ['Quantum / Raw', ['Value']],
+    ['Quantum / Semantic', ['Light', 'Dark']],
+    ['Quantum / Components', ['Value']],
+  ]);
+  assert.equal(message, `Quantum: ${plan.variables.variables.length} variables in 3 collections, no component drawn.`);
+  assert.equal(fake.figma.messages.find((m) => m.type === 'command').command, 'variables');
+});
+
+test('"Variables and components" creates only the variables its components bind', async () => {
+  const fake = fakeFigma({ fonts: FONTS });
+  const { message, plan } = await runPlugin(fake, ['button'], { command: 'components', every: true });
+  assert.equal(fake.variables.length, plan.reached.length);
+  assert.deepEqual(new Set(fake.variables.map((v) => v.name)), new Set(plan.reached));
+  assert.match(message, new RegExp(`, ${plan.reached.length} variables\\.$`));
 });
 
 test('a component that cannot be drawn fails alone; the others are drawn', async () => {

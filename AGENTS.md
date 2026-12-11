@@ -58,7 +58,7 @@ The same decisions hold on every **platform** (`web`, `ios`, `android`, `desktop
 `packages/tokens/src/platforms/<id>/` and `packages/tokens/src/modes/<id>/`. The outputs
 under `packages/tokens/dist/` (built, not committed) come from `pnpm tokens:build`: the CSS the
 repository reads, the platform trees and the syntax theme (`scripts/build-tokens.mjs`), and the
-published CSS, Sass, JavaScript, Android, Figma, Penpot and Tokens Studio formats (Style Dictionary,
+published CSS, Sass, JavaScript, Android, Penpot and Tokens Studio formats (Style Dictionary,
 `packages/tokens/style-dictionary.config.mjs`). Details:
 [agents/model.md](agents/model.md).
 

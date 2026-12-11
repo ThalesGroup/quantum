@@ -60,7 +60,12 @@ let drawnBefore = 0;
 window.onmessage = (event) => {
   const msg = event.data && event.data.pluginMessage;
   if (!msg) return;
-  if (msg.type === 'variables') {
+  if (msg.type === 'command' && msg.command === 'variables') {
+    // "Variables only": no component row, the summary and the count of every variable.
+    for (const el of document.querySelectorAll('.qf-row:not([data-key="variables"])')) el.hidden = true;
+    summary.textContent = `Every variable, ${msg.detail}`;
+    setStatus('variables', 'waiting', msg.detail);
+  } else if (msg.type === 'variables') {
     setStatus('variables', msg.status, msg.detail, msg.status === 'running' ? 'Creating' : 'Done');
     if (msg.status === 'running') setProgress('Creating the variables…', null);
   } else if (msg.type === 'component') {
