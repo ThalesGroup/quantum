@@ -349,14 +349,15 @@ td.site-cite a { margin-inline-end: 0.75em; }
 
 /* State matrix */
 .site-matrix-wrap { overflow-x: auto; border: var(--stroke-width-sm) solid var(--global-border-level-edge-level-0); border-radius: var(--corner-radius-sm); }
-.site-matrix { border-collapse: collapse; width: 100%; }
+/* The table takes the width of what it shows (scrolling in its wrapper) instead of squeezing a rendering to its longest word; each cell is capped so long texts still wrap. */
+.site-matrix { border-collapse: collapse; width: max-content; min-width: 100%; }
 .site-matrix th, .site-matrix td { border-bottom: var(--stroke-width-sm) solid var(--global-border-level-on-level-0); border-left: var(--stroke-width-sm) solid var(--global-border-level-on-level-0); padding: 0.85rem 1rem; text-align: center; vertical-align: middle; }
 .site-matrix tr > :first-child { border-left: 0; }
 .site-matrix tbody tr:last-child > * { border-bottom: 0; }
 .site-matrix thead th { font-family: var(--mono-family); font-size: var(--mono-size-xs); font-weight: var(--mono-weight-regular); color: var(--global-text-on-base-neutral-tertiary); background: var(--global-bg-level-1-default); }
 .site-matrix tbody th { text-align: left; background: var(--global-bg-level-1-default); font-weight: var(--body-weight-medium); }
 .site-matrix td { background: var(--global-bg-level-0-default); }
-.site-matrix__cell { display: flex; justify-content: center; }
+.site-matrix__cell { display: flex; justify-content: center; max-inline-size: 15rem; margin-inline: auto; }
 
 /* Playground */
 /* The side panels (props, token inspector) take the height of the row without setting it (contain: size) and scroll inside it:
