@@ -328,6 +328,14 @@ for (const { spec, where } of specs) {
         // A segment that matches an option of NO property but looks like a variant is suspicious only if states/options exist with similar names; keep permissive.
       }
     }
+    // A literal value (no alias) is allowed only when no semantic token fits and the team decided it:
+    // its $description cites "decision <id>" of the spec's log (agents/conventions.md, #148 step 6).
+    const decisionIds = new Set((spec.decisions ?? []).map((d) => d.id));
+    for (const t of tokens) {
+      if (t.references.length) continue;
+      const cited = [...(t.description ?? '').matchAll(/decision ([a-z0-9-]+)/gi)].map((m) => m[1]);
+      if (!cited.some((d) => decisionIds.has(d))) error(rel(tokenFile), `${t.path}: a literal value needs a team decision (no semantic token fits): alias a semantic token, or cite "decision <id>" of the spec's decisions in its $description (agents/conventions.md)`);
+    }
     // A part that is another component (and the parts inside it) is styled by that component's tokens.
     const inSubcomponent = (id) => { for (let p = spec.anatomy.find((x) => x.id === id); p; p = spec.anatomy.find((x) => x.id === p.parent)) if (p.component) return true; return false; };
     for (const p of partIds) if (!usedParts.has(p) && !inSubcomponent(p)) warn(rel(tokenFile), `part "${p}" has no tokens (fine if it only inherits, e.g. icons using currentColor)`);

@@ -102,7 +102,10 @@ platform and in every mode.
 - **Component tokens.** For every token: the semantic token it aliases, whether that token's
   role fits the part (an `icon` role for a glyph, `on-base` for a glyph on a level), tokens that
   nothing reads, values hard-coded in the CSS that should be tokens, tokens the CSS reads that
-  are not in the spec. Resolved values and aliases:
+  are not in the spec. A token that borrows another group for its value (a size or a height on
+  `space`, a background on an `icon` role, a border color on a `bg` role) is a finding: when no
+  semantic role fits, the team decides between a new semantic token, a close group, or a literal
+  component token citing the decision (`agents/conventions.md`); never decide it alone. Resolved values and aliases:
   `packages/tokens/dist/platforms/ios/light.tokens.json` (each alias in the token's
   `$extensions` entry, keyed by `EXT` in `scripts/lib/dtcg.mjs`).
 - **Colors and contrast** of every fill, stroke and label in every state, on every surface level
@@ -197,6 +200,9 @@ Newest first. Each entry: date, component, what was off, what changed in the pro
   path, and a test now fails on any scope too narrow for a bound field. The team asked that every
   refinement re-evaluates the scopes for the opposite case, too wide: the checklist item "Figma
   variable scopes".
+  The widened scopes also showed tokens borrowing a group for its value (55 sizes on `space`,
+  thumbs on `icon` roles): the "Component tokens" item now names that case, and the rule for a
+  missing semantic role is in `agents/conventions.md` (decided with the team, never alone).
 
 - **2026-12-10, Checkbox, close.** Five lessons from the run (24 steps over two days):
   - Preparing the independent steps in parallel sessions, while the team decided another
