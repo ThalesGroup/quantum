@@ -80,7 +80,9 @@ window.onmessage = (event) => {
       setProgress(`${msg.name}: ${STATUS[msg.status][0].toLowerCase()}`, drawnBefore, total);
     }
   } else if (msg.type === 'finished') {
-    setProgress(msg.error ? 'Stopped' : 'Done', total, total || 1);
+    // "Variables only" draws no variant (total 0): a finished run still fills the bar.
+    const max = total || 1;
+    setProgress(msg.error ? 'Stopped' : 'Done', msg.error && !total ? 0 : max, max);
     summary.textContent = msg.summary;
     if (msg.warnings.length) {
       warnings.hidden = false;
