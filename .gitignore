@@ -17,3 +17,6 @@ apps/docs/.astro/
 
 # Local Figma export (private library): never committed
 /raw_content/
+
+# Archives (test builds of the plugins are shared as zips, never committed)
+*.zip
