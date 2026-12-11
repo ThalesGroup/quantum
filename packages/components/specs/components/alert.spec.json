@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "alert",
   "name": "Alert",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "status": "draft",
   "role": "alert",
   "summary": "A brief, important message that draws attention without interrupting the task.",
@@ -400,6 +400,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.2.3",
+      "date": "2026-12-11",
+      "note": "Fix, no decision changed (#147): on the web, the texts start at the component's edge whatever the container aligns (text-align: start); they took a centred container's alignment."
+    },
     {
       "version": "0.2.2",
       "date": "2026-11-25",

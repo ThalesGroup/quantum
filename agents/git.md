@@ -34,8 +34,9 @@ The repository is the GitHub repository
   issue URL. A finding that is related to the current work and should be fixed right away (a
   foundation that contradicts the decision just made, a semantic value the work shows failing)
   is not out of scope: fix it in the same pull request, as a step of its own when the pull
-  request has steps, and open no issue for it. Only what the pull request cannot fix (the
-  Figma library itself, another package's release) or what the team sets aside becomes an issue.
+  request has steps, and open no issue for it. Only what the pull request cannot fix (another
+  package's release) or what the team sets aside becomes an issue; no issue asks the Figma
+  prototype or the Figma library to change (`agents/token-sources.md`).
 - **Labels.** On every issue and every pull request, pick every label that fits from the
   repository's existing set (`gh label list --repo ThalesGroup/quantum`):
   - **Kind.** A pull request takes the label of its commit type (`feat`, `fix`, `docs`, `ci`,
@@ -49,8 +50,8 @@ The repository is the GitHub repository
     same label as the commit type, there is no `documentation` label). Scripts and workflows take
     no area label: the kind says it (`build`, `ci`).
   - **Design tool**, every one the change or the issue concerns: `figma` (what goes to Figma:
-    the Figma token format, `@quantum-ds/figma` in `packages/figma/`, and the changes asked of
-    the Figma library; not what the repository reads from it: work on the library's export,
+    the Figma token format, `@quantum-ds/figma` in `packages/figma/`, a check in the real tool;
+    not what the repository reads from it: work on the library's export,
     such as recreating tokens from it, takes no `figma`), `penpot` (the
     Penpot token format, its import, and `@quantum-ds/penpot` in `packages/penpot/`),
     `tokens-studio` (the Tokens Studio token format). A change to `packages/figma/` takes `figma`,

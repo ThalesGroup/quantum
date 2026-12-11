@@ -2,7 +2,7 @@
   "$description": "Component tokens for Radio group. Path grammar: radio-group.<part>.<property>[.<orientation>|.<size>][.<state>]: colors vary by state only, the gap between options by orientation, control dimensions and type by size. Parts, options and states must exist in packages/components/specs/components/radio-group.spec.json. Values alias semantic tokens only (Figma library mapped colors and scales, and the additions).",
   "radio-group": {
     "container": {
-      "row-gap": { "$type": "dimension", "$value": "{form.container.gap}", "$description": "Between the legend and the options when no description follows (the legend's bottom margin), and between the description, the options and the message. A description sits right under its legend (0), the two read as one heading." },
+      "row-gap": { "$type": "dimension", "$value": "{form.container.gap}", "$description": "Between the legend and the options when no description follows (the legend's bottom margin), and between the options and the message. A description sits 2 px under its legend and 4 px above the options (description.margin-block-start, description.margin-block-end; Forms decision forms-group-description-gaps)." },
       "gap": {
         "$type": "dimension",
         "$description": "Between two options: closer in a column than the parts around them, so the list reads as one unit.",
@@ -24,6 +24,8 @@
       }
     },
     "description": {
+      "margin-block-start": { "$type": "dimension", "$value": "{space.2}", "$description": "Between the legend and its description: 2 px, as a Checkbox's label and its description, the two reading as one heading (Forms decision forms-group-description-gaps)." },
+      "margin-block-end": { "$type": "dimension", "$value": "{space.4}", "$description": "Between the description and the first option: 4 px, the gap between two options, closer than the 6 px between the other parts (Forms decision forms-group-description-gaps)." },
       "color": {
         "$type": "color",
         "default": { "$value": "{form.description.color.default}" },
@@ -31,9 +33,9 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Description text: the Forms family's description sizes per control size, smaller than the label (form.description.font-size: body.size.xs, xs), regular weight, the normal line height and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
-        "small": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.description.font-size.small}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.normal}", "letterSpacing": "{font.letter-spacing.normal}" } },
-        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.description.font-size.medium}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.normal}", "letterSpacing": "{font.letter-spacing.normal}" } }
+        "$description": "Description text: the Forms family's description sizes per control size, smaller than the label (form.description.font-size: body.size.xs, xs), regular weight, the tight line height, the label's (Forms decision forms-text-line-height-tight), and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
+        "small": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.description.font-size.small}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } },
+        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.description.font-size.medium}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } }
       }
     },
     "message": {
@@ -45,9 +47,9 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Message text: the Forms family's message sizes per control size, the label's (form.message.font-size: body.size.sm, md), larger than the description, so the message that says what to fix reads as easily as the field; medium weight, the normal line height and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
-        "small": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.message.font-size.small}", "fontWeight": "{body.weight.medium}", "lineHeight": "{font.line-height.normal}", "letterSpacing": "{font.letter-spacing.normal}" } },
-        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.message.font-size.medium}", "fontWeight": "{body.weight.medium}", "lineHeight": "{font.line-height.normal}", "letterSpacing": "{font.letter-spacing.normal}" } }
+        "$description": "Message text: the Forms family's message sizes per control size, the label's (form.message.font-size: body.size.sm, md), larger than the description, so the message that says what to fix reads as easily as the field; medium weight, the tight line height, the label's (Forms decision forms-text-line-height-tight), and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
+        "small": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.message.font-size.small}", "fontWeight": "{body.weight.medium}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } },
+        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.message.font-size.medium}", "fontWeight": "{body.weight.medium}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } }
       }
     },
     "option": {
@@ -121,8 +123,8 @@
       },
       "typography": {
         "$type": "typography",
-        "small": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.xs}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.normal}", "letterSpacing": "{font.letter-spacing.normal}" } },
-        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.sm}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.normal}", "letterSpacing": "{font.letter-spacing.normal}" } }
+        "small": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.xs}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } },
+        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.sm}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } }
       }
     },
     "severity-icon": {

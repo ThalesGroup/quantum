@@ -10,6 +10,7 @@
  */
 
 .ds-alert {
+  text-align: start; /* the texts start at the component's edge, whatever the container aligns */
   box-sizing: border-box;
   display: flex;
   align-items: flex-start;

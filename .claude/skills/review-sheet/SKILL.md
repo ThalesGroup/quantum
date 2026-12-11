@@ -18,7 +18,10 @@ and a role each), then write `build/review/session.json` in the worktree (shape:
 [reference/session.example.json](reference/session.example.json)): the pull request and issue
 numbers and titles, the component, the steps of the pull request description in order, the ones
 already decided, and the people (`name` from `gh api users/<login> -q .name`; `login: null` for
-someone without an account, drawn with initials). Update `done` after each decided step.
+someone without an account, drawn with initials), each with the `email` they commit with
+(`git log --all --format='%an <%ae>' | sort -u`, or ask). Update `done` after each decided step.
+Every participant other than the person who commits co-signs each step's commit
+(`stepwise-pr` §3 "Commit").
 
 ## Where things live
 
@@ -66,16 +69,34 @@ What goes in it:
 
 - **Options:** the reference (a replica drawn from the export's raw values, when there is one;
   `darkNote` when it has no dark values), `today` when it differs from every option, then one
-  option each (`A. Keep today`, `B. …`). Options are review-only CSS in the sheet that override
-  the component's private `--_*` properties; never edit the component to show an option.
+  option each (`A. Keep today`, `B. …`), only the real ones (see "How many options"). Options are
+  review-only CSS in the sheet that override the component's private `--_*` properties; never
+  edit the component to show an option. A set-aside option gets no tile, no rendering and no row:
+  one line in the context.
 - **Variants:** the stack inside each cell, rendered with the component's own template
   (`render({ …, state })`): the states (`default`, `hover`, `active`, `disabled`), the sizes when
-  the question is about dimensions, the placements.
+  the question is about dimensions, the placements. A state the sheet simulates (`state: 'hover'`,
+  `data-state`) always comes with a **Live** variant: the same option at rest, which the reader's
+  pointer, keyboard or click drives for real. Label the two clearly ("simulated", "live"), and
+  never put a simulated state where the reader would try the real one.
 - **Surfaces and modes:** levels 0 to 3, light and dark, set by the shell (`data-theme` and the
   level's background on each cell). A checkerboard that reveals translucency goes in the cell.
 - **Measurements in the page**, computed by a script from the rendered elements, never typed by
   hand: contrast under each element (fill over the surface, red under the WCAG minimum, disabled
   exempt), sizes and insets, offsets against a neighbour (a dashed line at a shared edge).
+- **Annotations**, when the measurements alone do not make the difference visible: a question about
+  gaps or positions where the options differ by a few pixels, several cases that must be told
+  apart (with and without a description, one size against another), or when the team says it
+  does not see the difference. Draw them on the renderings, computed from the elements like the
+  measurements: a colored band over each gap the question is about and one over the gap it is
+  compared with (the decided one), each with a tag giving its value in whole pixels, a legend
+  saying which color is which, and under each rendering a one-line verdict in the team's terms
+  ("closer than the options: glues to the first option"). Show the gap the question decides in
+  one color everywhere, the reference gap in another. Give each case its own titled row (a
+  case per row, the options as columns), so the cases that do not change read as identical.
+  Annotations are on by default, so the screenshot shows them, and a switch in the Compare panel
+  (beside Measurements) turns them off to see the plain rendering; its state goes in the URL
+  query like the other controls.
 - **Compare panel**, hidden until the Compare button or the C key opens it, so the page and its
   screenshot stay clean: views (Overview, the screenshot; options side by side; light next to
   dark; a wipe of one option over another), filters (modes, options, levels, variants), the
@@ -104,6 +125,44 @@ the step to `done` in `build/review/session.json`, rebuild the sheet and take it
 again: that screenshot, with the decision marked and the recommendation still visible, is the
 only screenshot of the sheet posted in the step comment (skill `stepwise-pr`, "Record"); the
 sheet as it was asked is not posted again.
+
+## How many options
+
+As many as someone could reasonably choose, never padded to reach two or three. The team reads
+every option it is given, so a filler option costs their time.
+
+- **An option is real** when a reasonable person could pick it: it meets the ground rules
+  (accessibility, existing tokens or an addition worth asking), and its cost buys something the
+  others do not. An option that reaches the same end state as another with more work and less
+  safety, or that is there only to be rejected, is not real.
+- **One real option:** still a step, asked as a proposal: **Yes / No** (Oui / Non in French), with the
+  reason. "No" lets the team say what they want instead. The sheet has a single option tile
+  (the proposal, recommended) next to the reference and today.
+- **Two or more:** the usual A / B (/ C), with a recommendation.
+- **Set aside:** an option the plan, the brief or the audit named but that is not real is
+  mentioned in one line ("Set aside: X, because Y"), with no analysis, no tile, no row. Options
+  listed in the pull request's plan or in a session brief are candidates, not obligations: drop
+  the ones that are not real and say so in that line.
+- Keeping today is an option only when it is defensible; when the question exists because today
+  fails (contrast, target size), it is not.
+
+## Values the team reads
+
+The team decides in design values: tokens and whole pixels. A measured value with decimals
+(2.41 px, 19.2 px) is a consequence of a design value, not a design value: it confuses the
+reader, who cannot tell what to change. So, in the question, the tiles, the summary table, the
+reply, the pull request and the decision:
+
+- **Say values as the design gives them**: the token and its value (`space.2`, 2 px; a 1.2 px
+  stroke is `stroke-width.md`'s own value, not a decimal to round).
+- **Round what you measured** to the whole pixel, or to the half pixel only when the half
+  pixel is the point (a 1.5 px stroke rendered at 2x).
+- **Give the cause in design terms, never the decimal alone**: not "2.41 / 4.41 px under the
+  label", but "2 px, and 4 px at large: the 24 px box is taller than the label's 19 px line of
+  text, and the help is spaced from the taller of the two". A difference under 1 px is said to
+  be one ("under half a pixel at medium"), not given to two decimals.
+- **Keep the exact numbers for the proof**: the sheet's measurement lines, its "Measured"
+  paragraph and the hand-over notes carry them, for whoever checks.
 
 ## Asking the question
 
@@ -134,6 +193,20 @@ questions).
 - **The component today:** <url> (which tab, which table).
 
 **A or B?**
+```
+
+With one real option:
+
+```markdown
+## Step 1: the Checkbox group mirrors the Checkbox
+
+**Proposal.** What changes, which tokens, what stays out, why it is the only real option.
+
+**Set aside:** X (same result, more work, no check); Y (the two drift apart from step 3).
+
+**Where to check:** the sheet URL, the sections that show the proposal.
+
+**Yes or no?**
 ```
 
 - Give a recommendation and say why; the team decides.

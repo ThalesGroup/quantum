@@ -151,7 +151,13 @@ test('a slot a blueprint does not draw has no variable, unless a drawn token ali
   // Step 30: the severity icon of the Select (11 variables) and of the Checkbox and the groups (5 each) adds 26.
   // Step 31: the required mark of the Select (17 variables) and of the Checkbox and the groups (12 each) adds 53; the asterisk is not drawn.
   // Step 32: the focus width in a severity (control.outline-width.focus-visible-<severity>) of the four fields adds 12.
-  assert.equal(plan.variables.variables.length, 1979);
+  // #147 step 4: the mark's stroke of the Checkbox and the Checkbox group (control.mark-width) adds 2.
+  // #147 point 2b: the large size of the Checkbox (size, radius, four typographies: 22) and the Checkbox group (size, radius, six typographies: 32) adds 54.
+  // #147 point 6b.3: the gap between a group's legend and its description (description.margin-block-start) of the Checkbox group and the Radio group adds 2; the 4 px after the description is not drawn.
+  // #147 point 8.7: the Checkbox group's drawn options gaps alias form.options.gap and form.options.gap-inline, which adds 2; the described gap and the message gap are not drawn.
+  // #147 point 10.1: the neutral intent of the Checkbox (checked and indeterminate fills, fills in error, borders, marks: 8) and the Checkbox group (4) adds 12.
+  // #147 step 22: the Checkbox group draws its message gap (message.margin-block-start, aliasing form.options.message-gap), which adds 2.
+  assert.equal(plan.variables.variables.length, 2053);
 });
 
 test('the Text field draws its outline flush, a severity at its own width at rest and at the focus width, its token for two states, when focused', () => {
@@ -221,10 +227,11 @@ test('the fields draw the message and the severity icon of the severity property
 });
 
 test('the fields center the message\'s icon on its first line: a frame as tall as the line, computed from message.typography', () => {
-  // Small 14 px x 1.5 = 21, medium and large 16 px x 1.5 = 24: the web's calc(font-size * line-height).
+  // Small 14 px x 1.2 = 16.8, medium and large 16 px x 1.2 = 19.2 (Forms forms-text-line-height-tight, #147 step 6b): the
+  // line as the tokens draw it, the web reading the line as drawn (1lh on the message).
   for (const id of ['text-field', 'number-field', 'textarea']) {
     const plan = figmaComponent(loaded, specOf(id), BLUEPRINTS[id]);
-    for (const [size, height] of [['small', 21], ['medium', 24], ['large', 24]]) {
+    for (const [size, height] of [['small', 16.8], ['medium', 19.2], ['large', 19.2]]) {
       const root = plan.variants.find((v) => v.name.startsWith(`Size=${size}, Severity icon=message, Severity=error,`) && v.name.endsWith('State=default')).root;
       const line = findNode(root.children.find((c) => c.name === 'message'), 'severity-icon-line');
       assert.equal(line.height, height, `${id} ${size}`);
@@ -268,18 +275,21 @@ test('State leaves out a state an enum axis sets: no variant names a severity tw
       assert.ok(axes.get(property.name).includes(String(s.value)), `${id}: ${property.name} draws ${s.value}`);
     }
   }
-  const counts = { 'text-field': 720, 'number-field': 720, textarea: 360, select: 144, checkbox: 48, 'checkbox-group': 80, 'radio-group': 80, 'search-field': 288 };
+  const counts = { 'text-field': 720, 'number-field': 720, textarea: 360, select: 144, checkbox: 144, 'checkbox-group': 240, 'radio-group': 80, 'search-field': 288 };
   for (const [id, count] of Object.entries(counts)) assert.equal(figmaComponent(loaded, specOf(id), BLUEPRINTS[id]).variants.length, count, id);
   const plan = figmaComponent(loaded, specOf('text-field'), BLUEPRINTS['text-field']);
   assert.deepEqual(plan.properties.find((p) => p.name === 'State').values, ['default', 'hover', 'focus-visible', 'readonly', 'disabled']);
   assert.equal(new Set(plan.variants.map((v) => JSON.stringify(v.root))).size, 552);
   // The group's message follows the Severity axis, and the severity reaches every option.
   const group = figmaComponent(loaded, specOf('checkbox-group'), BLUEPRINTS['checkbox-group']);
-  const g = (severity, icon = 'message') => group.variants.find((v) => v.name === `Orientation=vertical, Size=medium, Severity icon=${icon}, Severity=${severity}, State=default`).root;
-  assert.ok(g('error').children.some((c) => c.name === 'message'));
-  assert.ok(!g('none').children.some((c) => c.name === 'message'));
+  const g = (severity, icon = 'message') => group.variants.find((v) => v.name === `Orientation=vertical, Size=medium, Intent=brand, Severity icon=${icon}, Severity=${severity}, State=default`).root;
+  // The options and the message share the group's `body`, spaced by message.margin-block-start (#147 point 8.5).
+  const body = (root) => root.children.find((c) => c.name === 'body');
+  assert.equal(body(g('error')).bind.itemSpacing, 'checkbox-group/message/margin-block-start');
+  assert.ok(body(g('error')).children.some((c) => c.name === 'message'));
+  assert.ok(!body(g('none')).children.some((c) => c.name === 'message'));
   // The severity icon starts the message with severityIcon message, and is not drawn with none (#103 step 30).
-  const icon = (root) => root.children.find((c) => c.name === 'message').children.find((c) => c.name === 'severity-icon-line');
+  const icon = (root) => body(root).children.find((c) => c.name === 'message').children.find((c) => c.name === 'severity-icon-line');
   assert.equal(icon(g('error')).children[0].glyph, 'error');
   assert.equal(icon(g('error', 'none')), undefined);
 });
@@ -310,20 +320,50 @@ test('the Icon draws its current color as neutral on each surface', () => {
   assert.equal(glyph('Size=medium, Color=current, Surface=base, State=default').fills, 'icon/container/color/neutral');
 });
 
-test('a checked box in error binds the token for both states, its brand fill', () => {
+test('the Checkbox sets its description 2 px under its label and centres its box on the label\'s first line', () => {
+  // #147 point 8.3 (description-gap-label), 5.3c (box-first-line-web), 8.4 (box-contained): the box beside a column of
+  // the label and the description, the shorter of the box and the label's line moved down by half their difference.
+  const find = (node, name) => (node.name === name ? node : (node.children ?? []).map((c) => find(c, name)).find(Boolean));
+  const cases = [['checkbox', 'Size=SIZE, Intent=neutral, Severity icon=message, Severity=none, State=default', 'container'],
+    ['checkbox-group', 'Orientation=vertical, Size=SIZE, Intent=neutral, Severity icon=message, Severity=none, State=default', 'option']];
+  for (const [id, name, gapPart] of cases) {
+    const plan = figmaComponent(loaded, specOf(id), BLUEPRINTS[id]);
+    // Box 16 / 20 / 24 px, the label's line 16.8 / 19.2 / 19.2 px (1.2).
+    for (const [size, control, text] of [['small', 0.4, 0], ['medium', 0, 0.4], ['large', 0, 2.4]]) {
+      const root = plan.variants.find((v) => v.name === name.replace('SIZE', size)).root;
+      assert.equal(find(root, 'control-column').set.paddingTop, control, `${id} ${size}`);
+      const column = find(root, 'text-column');
+      assert.equal(column.set.paddingTop, text, `${id} ${size}`);
+      assert.equal(column.bind.itemSpacing, `${id}/${gapPart}/row-gap`, id);
+      assert.deepEqual(column.children.map((c) => c.name), [id === 'checkbox' ? 'label-row' : 'option-label', id === 'checkbox' ? 'description' : 'option-description']);
+    }
+  }
+  // The Radio group, sharing the helpers, keeps its two rows until its refinement (#132).
+  const radio = figmaComponent(loaded, specOf('radio-group'), BLUEPRINTS['radio-group']);
+  const option = find(radio.variants[0].root, 'option');
+  assert.deepEqual(option.children.map((c) => c.name), ['row', 'description-row']);
+  assert.equal(find(radio.variants[0].root, 'body'), undefined);
+});
+
+test('a checked box in error binds the token for both states, the fill of its intent', () => {
   const find = (node, f) => (f(node) ? node : (node.children ?? []).map((c) => find(c, f)).find(Boolean));
   const fillOf = (v) => find(v.root, (n) => typeof n.fills === 'string' && n.fills.includes('/control/background/')).fills;
   for (const id of ['checkbox', 'checkbox-group', 'radio-group']) {
     const plan = figmaComponent(loaded, specOf(id), BLUEPRINTS[id]);
-    const inError = plan.variants.filter((v) => /Severity=error/.test(v.name));
-    const checked = inError.filter((v) => /State=checked/.test(v.name));
-    // Two placements of the severity icon (message, none) since #103 step 30.
-    assert.equal(checked.length, id === 'checkbox' ? 4 : 8, id);
-    for (const v of checked) assert.equal(fillOf(v), `${id}/control/background/checked-error`, v.name);
-    for (const v of inError.filter((v) => /State=indeterminate/.test(v.name))) assert.equal(fillOf(v), `${id}/control/background/indeterminate-error`, v.name);
-    // An empty box in error keeps the error fill; the brand value is the checked fill's.
-    assert.equal(fillOf(inError.find((v) => /State=default/.test(v.name))), `${id}/control/background/error`, id);
-    assert.deepEqual(plan.values[`${id}/control/background/checked-error`], plan.values[`${id}/control/background/checked`], id);
+    // The Checkbox and its group fill a checked box with the accent of their intent (#147 point 10.1); the Radio group has no intent yet.
+    const intents = id === 'radio-group' ? [null] : ['brand', 'neutral'];
+    for (const intent of intents) {
+      const at = (path) => `${id}/control/background/${intent ? `${intent}/` : ''}${path}`;
+      const inError = plan.variants.filter((v) => /Severity=error/.test(v.name) && (!intent || v.name.includes(`Intent=${intent}`)));
+      const checked = inError.filter((v) => /State=checked/.test(v.name));
+      // Two placements of the severity icon (message, none) since #103 step 30; three sizes on the Checkbox and its group since #147 point 2b.
+      assert.equal(checked.length, id === 'checkbox' ? 6 : id === 'checkbox-group' ? 12 : 8, `${id} ${intent}`);
+      for (const v of checked) assert.equal(fillOf(v), at('checked-error'), v.name);
+      for (const v of inError.filter((v) => /State=indeterminate/.test(v.name))) assert.equal(fillOf(v), at('indeterminate-error'), v.name);
+      // An empty box in error keeps the error fill, whatever the intent; the value in error is the checked fill's.
+      assert.equal(fillOf(inError.find((v) => /State=default/.test(v.name))), `${id}/control/background/error`, id);
+      assert.deepEqual(plan.values[at('checked-error')], plan.values[at('checked')], `${id} ${intent}`);
+    }
   }
 });
 

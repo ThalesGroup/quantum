@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.9.0",
+  "version": "0.32.4",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -175,6 +175,30 @@
         {
           "value": "medium",
           "description": "Default."
+        },
+        {
+          "value": "large",
+          "description": "Large forms, next to large fields and Buttons: a sign-in form, a search page."
+        }
+      ]
+    },
+    {
+      "id": "intent",
+      "name": "Intent",
+      "type": "enum",
+      "default": "neutral",
+      "description": "The accent family of the checked boxes, as the Button's intent at the accent emphasis, the same for every option. A form may set every choice control neutral and one brand to make it stand out (Forms rule choice-accent).",
+      "affects": [
+        "control"
+      ],
+      "options": [
+        {
+          "value": "brand",
+          "description": "The brand accent fill: set on purpose on the control that should stand out, the main path of the form (a checkbox that accepts the terms before the submit Button)."
+        },
+        {
+          "value": "neutral",
+          "description": "The neutral accent fill, the default: a control among others, so the brand stays for the one that stands out, as the Button's intent."
         }
       ]
     },
@@ -337,7 +361,7 @@
       "parts": [
         "option"
       ],
-      "description": "A checked option (the entry's checked property): the box fills with the brand color and shows a check mark."
+      "description": "A checked option (the entry's checked property): the box fills with the accent color of its intent and shows a check mark."
     },
     {
       "id": "error",
@@ -347,7 +371,7 @@
       "parts": [
         "option"
       ],
-      "description": "Severity error on the group: every box border takes the error color, every unchecked box the subtle error fill (a checked box keeps its brand fill), and the message is shown."
+      "description": "Severity error on the group: every box border takes the error color, every unchecked box the subtle error fill (a checked box keeps the fill of its intent), and the message is shown."
     },
     {
       "id": "disabled",
@@ -366,8 +390,8 @@
     "wrap": false,
     "sizing": "fill",
     "notes": [
-      "The legend comes first, the description right under it (no gap: the two read as one heading), then the options and the message, separated by container.row-gap; on the web the legend's bottom margin carries that gap when no description follows, since a rendered legend sits outside its fieldset's flow.",
-      "Options stack vertically, or flow on one line and wrap in the horizontal orientation, separated by container.gap for the orientation.",
+      "The legend comes first, the description 2 px under it (description.margin-block-start: the two read as one heading), then the options, container.row-gap (6 px) under the heading with or without its description (description.margin-block-end), then the message, message.margin-block-start (8 px) under the last option; on the web the legend's bottom margin carries the heading's gap when no description follows, since a rendered legend sits outside its fieldset's flow.",
+      "Options stack vertically, container.gap.vertical (4 px) apart, container.gap.vertical-described (6 px) as soon as one option has a description; in the horizontal orientation they flow on one line, container.gap.horizontal (16 px) apart, and a wrapped line stands from the next as a column's options.",
       "Within an option, the box sits before the label, centered on its first line; the option's description sits under its label."
     ]
   },
@@ -405,16 +429,91 @@
         "platforms": [
           "web"
         ]
+      },
+      {
+        "key": "Tab",
+        "action": "On Android, moves focus forward in appearance order to the next focus target, each enabled option in turn: every check box is a focus target, unlike radio buttons.",
+        "refs": [
+          "compose-focus-traversal"
+        ],
+        "platforms": [
+          "android"
+        ]
+      },
+      {
+        "key": "Shift+Tab",
+        "action": "On Android, moves focus backward in appearance order.",
+        "refs": [
+          "compose-focus-traversal"
+        ],
+        "platforms": [
+          "android"
+        ]
+      },
+      {
+        "key": "Arrow keys, D-pad",
+        "action": "On Android, move focus two-dimensionally to the nearest focus target in that direction.",
+        "refs": [
+          "compose-focus-traversal-2d"
+        ],
+        "platforms": [
+          "android"
+        ]
+      },
+      {
+        "key": "Tab, Shift-Tab",
+        "action": "On macOS, with Full Keyboard Access, move focus to the next or the previous view of the key view loop, each option one view.",
+        "refs": [
+          "hig-keyboards-best-practices",
+          "hig-keyboards-shortcuts",
+          "appkit-next-key-view"
+        ],
+        "platforms": [
+          "desktop"
+        ]
+      },
+      {
+        "key": "Tab",
+        "action": "On Windows, moves focus in the tab order, the order the controls are added: each check box is its own tab stop (a single tab stop is for radio buttons); a disabled one is skipped.",
+        "refs": [
+          "windows-keyboard-accessibility",
+          "windows-keyboard-tab-stops",
+          "windows-single-tab-stop"
+        ],
+        "platforms": [
+          "desktop"
+        ]
+      },
+      {
+        "key": "Shift+Tab",
+        "action": "On Windows, moves focus in reverse tab order.",
+        "refs": [
+          "windows-keyboard-navigation"
+        ],
+        "platforms": [
+          "desktop"
+        ]
+      },
+      {
+        "key": "Space",
+        "action": "On Windows, checks or unchecks the focused option: Space invokes the focused control, like a tap or a click.",
+        "refs": [
+          "windows-keyboard-space"
+        ],
+        "platforms": [
+          "desktop"
+        ]
       }
     ],
     "guidelines": [
       {
-        "text": "Expose the group, its name, each option's name and checked state through the platform's native checkboxes and grouping, so assistive technology receives them without extra work.",
+        "text": "Expose the group, its name, each option's name and checked state through the platform's own checkboxes and grouping, so assistive technology receives them without extra work; where the platform has no checkbox (iOS, iPadOS), through its toggles drawn as boxes. Each box and its label form one element.",
         "refs": [
           "wcag:4.1.2",
           "apg-checkbox",
           "apg-checkbox-roles",
-          "compose-interactive-elements"
+          "compose-interactive-elements",
+          "hig-toggles-ios"
         ]
       },
       {
@@ -447,13 +546,13 @@
         ]
       },
       {
-        "text": "Legend, option labels and descriptions contrast at least 4.5:1 with the surface in every color mode and enabled state: 19.03:1 (primary text) and 12.78:1 (descriptions) in light mode, 11.28:1 and 8.86:1 in dark mode on the default surface; the error message 6.12:1 (light) and 7.06:1 (dark). Disabled text is inactive and exempt.",
+        "text": "Legend, option labels and descriptions contrast at least 4.5:1 with the surface in every color mode and enabled state: 19.03:1 (primary text) and 12.78:1 (descriptions) in light mode, 11.28:1 and 8.86:1 in dark mode on the default surface; the error message 6.12:1 (light) and 7.06:1 (dark), at least 5.79:1 and 5.30:1 on every surface level. Disabled text is inactive and exempt.",
         "refs": [
           "wcag:1.4.3"
         ]
       },
       {
-        "text": "Each box is what identifies its option and shows its state, so its border, its fill and its check mark contrast at least 3:1 with adjacent colors in every color mode: unchecked border 12.78:1 (light) and 11.28:1 (dark) on the default surface; checked fill 5.77:1 and 12.76:1; the check mark on the fill 5.72:1 and 13.05:1; the error border (the accent functional border) 6.12:1 and 4.97:1, at least 5.79:1 and 3.73:1 on every surface level; the focus ring 5.77:1 and 12.76:1. Disabled is exempt.",
+        "text": "Each box is what identifies its option and shows its state, so its border, its fill and its check mark contrast at least 3:1 with adjacent colors in every color mode: unchecked border 3.30:1 (light) and 6.40:1 (dark) on the default surface, at least 3.12:1 and 4.80:1 on every surface level and on the hover fill (the Forms family's border, decision border-forms-family); checked fill 5.77:1 and 12.76:1 with intent brand, 16.20:1 and 13.82:1 with intent neutral, at least 5.45:1 / 9.58:1 and 15.32:1 / 10.38:1 on every surface level; the check mark on the fill 5.72:1 and 13.05:1 (brand), 16.20:1 and 13.82:1 (neutral); the error border (the accent functional border) 6.12:1 and 4.97:1, at least 5.79:1 and 3.73:1 on every surface level; the focus ring 5.77:1 and 12.76:1. Disabled is exempt.",
         "refs": [
           "wcag:1.4.11",
           "understanding-non-text-contrast-boundaries"
@@ -476,7 +575,7 @@
         ]
       },
       {
-        "text": "A box alone is 16 or 20 CSS pixels, under the 24 pixel minimum; its label is part of the target and brings the option above it, and the spacing exception applies when options are 24 pixels apart: medium options are 24 pixels tall, 28 pixels from one to the next, and small ones 21 pixels tall, 25 pixels apart, so their 24 pixel circles clear each other by 1 pixel.",
+        "text": "Each option is one target: the box, the 8 px between box and label, the label and the side of its description toggle it, and the target is at least 24 CSS pixels tall, centred on the row. Each option is at least 24 pixels minus the gap between options tall (20 pixels with 4, 18 with 6), so in a list two hit regions meet in the middle of the gap and never overlap: small and medium options are 24 pixels from one to the next, large ones 28, which meets the minimum by size, without the spacing exception. On the web the label's ::after carries it: a click on it is a click on the label, with no script.",
         "refs": [
           "wcag:2.5.8"
         ]
@@ -524,7 +623,7 @@
         ]
       },
       {
-        "text": "Apple recommends a hit region of at least 44 x 44 pt; each option (box and label) must reach it on iOS. Options 4 pt apart cannot share the space between them as a field's hit region does, so each option row is at least 44 pt tall, its box and label centred in it, with 4 pt between rows; the legend, the description and the message keep their 0 and 6 pt and grow with Dynamic Type. Avoid relying solely on different colors to communicate the state.",
+        "text": "Apple's default control size on iOS is 44 x 44 pt: each option keeps its drawn row and its hit region, the whole option, is at least 44 pt tall, centred on the row; each option is at least 44 pt minus the gap between options tall (40 pt with 4 pt), so two hit regions meet in the middle of the gap and never overlap, options 44 pt from one to the next (decision touch-target-hit-region). The legend, the description and the message keep their gaps and grow with Dynamic Type. Avoid relying solely on different colors to communicate the state.",
         "refs": [
           "hig-toggles-best-practices",
           "hig-accessibility-mobility"
@@ -534,7 +633,17 @@
         ]
       },
       {
-        "text": "Android recommends a touch target of at least 48 x 48 dp; Material's Checkbox sets that minimum itself when it can receive actions, so each option row is at least 48 dp tall, 4 dp apart. Lift the selection to the row with the toggleable modifier and the Checkbox role, so label and radio form one element whose state is announced.",
+        "text": "Use the native toggle so Full Keyboard Access reaches and activates each option, and test the app with Full Keyboard Access on. On iPadOS, do not add keyboard navigation of your own to the control: Full Keyboard Access activates controls. No key is named: Apple's documentation names none for a toggle.",
+        "refs": [
+          "hig-keyboards-best-practices",
+          "hig-accessibility-speech"
+        ],
+        "platforms": [
+          "ios"
+        ]
+      },
+      {
+        "text": "Android recommends a touch target of at least 48 x 48 dp: lift the selection to each option's row with the toggleable modifier and the Checkbox role (the box's own onCheckedChange set to null), so the label and the box form one element whose state is announced; Compose extends the row's touch target outside its bounds to 48 dp, and each option is at least 48 dp minus the gap between options tall (44 dp with 4 dp), so the touch areas meet and never overlap, as Compose asks.",
         "refs": [
           "android-large-controls",
           "compose-target-sizes",
@@ -546,12 +655,31 @@
         ]
       },
       {
-        "text": "On macOS, Apple's minimum control size is 20 x 20 pt (28 x 28 pt by default): an option row, 21 pt small and 24 pt medium, meets the minimum, so the options keep the default spacing, 4 pt apart.",
+        "text": "On macOS, Apple's minimum control size is 20 x 20 pt (28 x 28 pt by default): each option's hit region reaches 20 pt, a small option (17 pt drawn) at least 16 pt tall with 4 pt between options, so the options keep their spacing. On Windows, Microsoft sets touch targets at 7.5 mm (40 x 40 epx at a 1.0x scale): with touch, each option's hit region reaches 40 epx the same way, each option at least 36 epx tall with 4 epx between options.",
         "platforms": [
           "desktop"
         ],
         "refs": [
-          "hig-accessibility-mobility"
+          "hig-accessibility-mobility",
+          "windows-touch-targeting"
+        ]
+      },
+      {
+        "text": "When people raise the text size, the box grows with its label as an icon next to its text, stays centred on the label's first line, and the legend, the option labels and descriptions, the description and the message wrap onto as many lines as they need, a word longer than the line breaking; nothing is truncated or clipped, so the text resizes up to 200 % without loss of content or functionality.",
+        "refs": [
+          "wcag:1.4.4",
+          "understanding-resize-text",
+          "hig-typography-dynamic-type",
+          "windows-text-scaling-wrap"
+        ]
+      },
+      {
+        "text": "Text and box sizes are px lengths: zoom enlarges the text and the box together, which meets Resize Text; a browser's text-only size setting does not change them.",
+        "refs": [
+          "wcag:1.4.4"
+        ],
+        "platforms": [
+          "web"
         ]
       },
       {
@@ -562,7 +690,7 @@
         ]
       },
       {
-        "text": "The severity icon is named after the severity (\"Error\") and is part of the description: at the start of the group's message it is inside the message, which every option's aria-describedby references. It is never the only cue: the message says what is wrong. The icon reaches 3:1 on every surface level (at the lowest: error 5.81:1 (light) and 5.30:1 (dark)).",
+        "text": "The severity icon is named after the severity (\"Error\") and is part of the description: at the start of the group's message it is inside the message, which every option's aria-describedby references. It is never the only cue: the message says what is wrong. The icon reaches 3:1 on every surface level (at the lowest: error 5.79:1 (light) and 5.30:1 (dark)).",
         "refs": [
           "accname-description",
           "wcag:1.1.1",
@@ -592,9 +720,71 @@
         ]
       },
       {
+        "text": "With a hardware keyboard, a D-pad or Switch Access, focus navigation reaches each option and highlights it, in a logical order, and focus can always move away from it. No activation key is named: Compose names Space and Enter for clickable elements only.",
+        "refs": [
+          "orange-android-focus-access",
+          "orange-android-focus-order"
+        ],
+        "platforms": [
+          "android"
+        ]
+      },
+      {
         "text": "On Windows, the asterisk stays in the Checkbox group's UI Automation Name: the Name is the legend as shown (\"Notify me by*\").",
         "refs": [
           "uia-name-property"
+        ],
+        "platforms": [
+          "desktop"
+        ]
+      },
+      {
+        "text": "On macOS, Full Keyboard Access lets people navigate to each option and toggle it with the keyboard alone: use the native control and keep the standard keyboard shortcuts.",
+        "refs": [
+          "hig-keyboards-best-practices",
+          "hig-accessibility-speech"
+        ],
+        "platforms": [
+          "desktop"
+        ]
+      },
+      {
+        "text": "iOS and iPadOS have no checkbox control (Apple gives the checkbox style to macOS only); each option is a button that behaves like a toggle, drawn as a box, never a switch. SwiftUI: a Toggle with a toggle style that draws the box; UIKit: a control with the toggleButton trait (iOS 17) and its state in accessibilityValue.",
+        "refs": [
+          "hig-toggles-ios",
+          "swiftui-istoggle",
+          "swiftui-accessibility-value",
+          "uikit-togglebutton"
+        ],
+        "platforms": [
+          "ios"
+        ]
+      },
+      {
+        "text": "On Android, each option is Compose's Checkbox, the row carrying toggleable with the Checkbox role.",
+        "refs": [
+          "compose-checkbox"
+        ],
+        "platforms": [
+          "android"
+        ]
+      },
+      {
+        "text": "On macOS, each option is the native checkbox: SwiftUI's Toggle with the checkbox toggle style, or AppKit's checkbox button.",
+        "refs": [
+          "hig-toggles-macos",
+          "swiftui-togglestyle-checkbox"
+        ],
+        "platforms": [
+          "desktop"
+        ]
+      },
+      {
+        "text": "On Windows, each option is the WinUI CheckBox, exposed to UI Automation as the CheckBox control type with the Toggle pattern.",
+        "refs": [
+          "winui-checkbox",
+          "uia-checkbox-control-type",
+          "uia-togglestate"
         ],
         "platforms": [
           "desktop"
@@ -781,6 +971,161 @@
         "id": "uia-name-property",
         "title": "UI Automation: automation element property identifiers (UIA_NamePropertyId: the Name is the label text on screen)",
         "url": "https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-automation-element-propids"
+      },
+      {
+        "id": "windows-touch-targeting",
+        "title": "Windows: guidelines for touch targets (a 7.5 mm touch target, 40 x 40 epx at a 1.0x scale)",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/guidelines-for-targeting"
+      },
+      {
+        "id": "en-301-549-keyboard",
+        "title": "EN 301 549 V3.2.1, 11.2.1.1.1 Keyboard (open functionality): WCAG 2.1.1 for non-web software",
+        "url": "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf#page=70"
+      },
+      {
+        "id": "hig-keyboards-best-practices",
+        "title": "Apple HIG: Keyboards, best practices (Full Keyboard Access; no keyboard navigation of one's own for controls on iPadOS)",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices"
+      },
+      {
+        "id": "hig-keyboards-shortcuts",
+        "title": "Apple HIG: Keyboards, standard keyboard shortcuts (Shift-Tab: navigate through controls)",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/keyboards#Standard-keyboard-shortcuts"
+      },
+      {
+        "id": "hig-accessibility-speech",
+        "title": "Apple HIG: Accessibility, speech (keyboard alone, Full Keyboard Access)",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility#Speech"
+      },
+      {
+        "id": "appkit-next-key-view",
+        "title": "AppKit: NSView nextKeyView (the key view loop)",
+        "url": "https://developer.apple.com/documentation/appkit/nsview/nextkeyview"
+      },
+      {
+        "id": "orange-android-focus-access",
+        "title": "Orange accessibility guidelines, Android: access to interactive elements (keyboard navigation)",
+        "url": "https://a11y-guidelines.orange.com/en/mobile/android/development/focus-navigation/#access-to-interactive-elements"
+      },
+      {
+        "id": "orange-android-focus-order",
+        "title": "Orange accessibility guidelines, Android: keyboard navigation order",
+        "url": "https://a11y-guidelines.orange.com/en/mobile/android/development/focus-navigation/#keyboard-navigation-order"
+      },
+      {
+        "id": "compose-focus-traversal",
+        "title": "Jetpack Compose: focus traversal order, one-dimensional (Tab, Shift+Tab)",
+        "url": "https://developer.android.com/develop/ui/compose/touch-input/focus/change-focus-traversal-order#one-dimensional-focus-traversal"
+      },
+      {
+        "id": "compose-focus-traversal-2d",
+        "title": "Jetpack Compose: focus traversal order, two-dimensional (arrow keys, D-pad)",
+        "url": "https://developer.android.com/develop/ui/compose/touch-input/focus/change-focus-traversal-order#two-dimensional-focus-traversal"
+      },
+      {
+        "id": "windows-keyboard-accessibility",
+        "title": "Windows apps: keyboard accessibility, navigation among UI elements (tab order)",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/design/accessibility/keyboard-accessibility#keyboard-navigation-among-ui-elements"
+      },
+      {
+        "id": "windows-keyboard-tab-stops",
+        "title": "Windows apps: keyboard interactions, tab stops (a Checkbox is its own tab stop)",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#tab-stops"
+      },
+      {
+        "id": "windows-keyboard-navigation",
+        "title": "Windows apps: keyboard interactions, navigation (Shift+Tab)",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#navigation"
+      },
+      {
+        "id": "windows-single-tab-stop",
+        "title": "Windows apps: keyboard interactions, a single tab stop for familiar patterns (RadioButtons)",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#assign-single-tab-stop-to-familiar-ui-patterns"
+      },
+      {
+        "id": "windows-keyboard-space",
+        "title": "Windows apps: keyboard interactions, Space key (invokes the focused control)",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#space-key"
+      },
+      {
+        "id": "hig-toggles-ios",
+        "title": "Apple HIG: Toggles, iOS and iPadOS (the switch only in a list row; outside a list, a button that behaves like a toggle)",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/toggles#iOS-iPadOS"
+      },
+      {
+        "id": "hig-toggles-macos",
+        "title": "Apple HIG: Toggles, macOS (macOS supports the checkbox style)",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/toggles#macOS"
+      },
+      {
+        "id": "swiftui-istoggle",
+        "title": "SwiftUI: AccessibilityTraits.isToggle (iOS 17, macOS 14)",
+        "url": "https://developer.apple.com/documentation/swiftui/accessibilitytraits/istoggle"
+      },
+      {
+        "id": "swiftui-accessibility-value",
+        "title": "SwiftUI: accessibilityValue(_:)",
+        "url": "https://developer.apple.com/documentation/swiftui/view/accessibilityvalue(_:)"
+      },
+      {
+        "id": "uikit-togglebutton",
+        "title": "UIKit: UIAccessibilityTraits.toggleButton (on, off or mixed; iOS 17)",
+        "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/togglebutton"
+      },
+      {
+        "id": "swiftui-togglestyle-checkbox",
+        "title": "SwiftUI: ToggleStyle.checkbox (macOS)",
+        "url": "https://developer.apple.com/documentation/swiftui/togglestyle/checkbox"
+      },
+      {
+        "id": "compose-checkbox",
+        "title": "Jetpack Compose: Checkbox (TriStateCheckbox for the indeterminate state, parent and child checkboxes)",
+        "url": "https://developer.android.com/develop/ui/compose/components/checkbox"
+      },
+      {
+        "id": "winui-checkbox",
+        "title": "Windows apps: CheckBox (IsThreeState, the indeterminate state, a select-all parent)",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/checkbox"
+      },
+      {
+        "id": "uia-checkbox-control-type",
+        "title": "WinUI: CheckBoxAutomationPeer (the CheckBox control type, the Toggle pattern)",
+        "url": "https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.peers.checkboxautomationpeer"
+      },
+      {
+        "id": "uia-togglestate",
+        "title": "WinUI automation: ToggleState (Off, On, Indeterminate)",
+        "url": "https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.automation.togglestate"
+      },
+      {
+        "id": "understanding-resize-text",
+        "title": "Understanding 1.4.4 Resize Text: intent",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html#intent"
+      },
+      {
+        "id": "hig-typography-dynamic-type",
+        "title": "Apple HIG: Typography, supporting Dynamic Type",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/typography#Supporting-Dynamic-Type"
+      },
+      {
+        "id": "windows-text-scaling",
+        "title": "Windows: text scaling, UX guidance",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/text-scaling#ux-guidance"
+      },
+      {
+        "id": "windows-text-scaling-wrap",
+        "title": "Windows: text scaling, use text wrapping",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/text-scaling#use-text-wrapping"
+      },
+      {
+        "id": "hig-toggles-checkboxes",
+        "title": "Apple HIG: Toggles, checkboxes (on, off or mixed; the mixed state of a checkbox governing subordinate ones)",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/toggles#Checkboxes"
+      },
+      {
+        "id": "apg-checkbox-mixed",
+        "title": "APG: Checkbox example (mixed-state)",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/examples/checkbox-mixed/"
       }
     ]
   },
@@ -820,6 +1165,35 @@
             "description": "Carrier rates may apply"
           }
         ]
+      }
+    },
+    {
+      "id": "vertical-medium-brand",
+      "name": "Vertical, medium, brand",
+      "props": {
+        "orientation": "vertical",
+        "size": "medium",
+        "label": "Notifications",
+        "name": "notifications",
+        "options": [
+          {
+            "label": "Email",
+            "value": "email",
+            "description": "A daily digest",
+            "checked": true
+          },
+          {
+            "label": "Push",
+            "value": "push",
+            "checked": true
+          },
+          {
+            "label": "Text message",
+            "value": "sms",
+            "description": "Carrier rates may apply"
+          }
+        ],
+        "intent": "brand"
       }
     },
     {
@@ -874,6 +1248,32 @@
           {
             "label": "Updated",
             "value": "updated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vertical-large",
+      "name": "Vertical, large",
+      "description": "Next to large fields and a large Button, as in a sign-up form.",
+      "props": {
+        "orientation": "vertical",
+        "size": "large",
+        "label": "Notifications",
+        "name": "notifications",
+        "options": [
+          {
+            "label": "Email",
+            "value": "email",
+            "checked": true
+          },
+          {
+            "label": "Text message",
+            "value": "sms"
+          },
+          {
+            "label": "Phone call",
+            "value": "phone"
           }
         ]
       }
@@ -994,7 +1394,8 @@
         "orientation": "data-orientation",
         "size": "data-size",
         "disabled": "disabled",
-        "severity": "data-severity"
+        "severity": "data-severity",
+        "intent": "data-intent"
       },
       "stateAttribute": "data-state",
       "partSelectors": {
@@ -1016,6 +1417,617 @@
     "radio-group"
   ],
   "decisions": [
+    {
+      "id": "defaults",
+      "date": "2026-12-10",
+      "version": "0.32.2",
+      "area": "variant",
+      "status": "active",
+      "text": "A Checkbox group that sets nothing is vertical, medium, neutral, with no option checked, not required (markedFields optional), without a description or option descriptions, severity (none) or disabled state, its severity icon at the start of the message: the Checkbox's defaults (decision defaults, mirrored), the Radio group's orientation and the Forms family's. Two departures from the Figma prototype's Checkbox are recorded and kept: it draws the small only, and it shows its helper text by default, which the repository leaves off. Nothing is reported back to Figma.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 20), asked as a proposal (Yes / No): \"Oui\". Every default of the Checkbox group was compared with the Figma prototype's set and the siblings' (Text field, Radio group, Switch): only the size and the description depart, every other default matching the prototype or having no counterpart in it. Medium follows default-size-medium (the Text field's, Button's and Icon button's decision, all 21 sized specs defaulting to medium): a small default would put 16 px boxes next to 36 px fields and Buttons and break every consumer relying on the default. A description is content its author writes, so none is drawn by default, as the Text field, the Radio group and the Switch; the generated Figma set draws it off (Show description false) and takes medium as its default variant, the spec's default coming first on each axis. Set aside: small by default; the description shown by default (a placeholder text in every instance). No token, CSS, template, blueprint or screen change; nothing renders differently."
+    },
+    {
+      "id": "select-all-composed",
+      "date": "2026-12-10",
+      "version": "0.32.1",
+      "area": "anatomy",
+      "status": "active",
+      "text": "No parent \"select all\" option in the Checkbox group: a checkbox governing subordinate ones in the mixed state is composed by the product, a Checkbox above the group whose indeterminate state the application sets from the options and whose activation checks or unchecks them. Apple describes such a checkbox (alignment and indentation, mixed when the subordinate boxes differ) and the APG builds one inside the group's fieldset with aria-controls; neither the Figma prototype nor a request asks the group for it. Set aside: an optional parent option inside the group, its options indented under it (a property, an indent token, the group's indeterminate tokens, a mixed state computed by script, the blueprint and the themes).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 19, point 19.2), asked as A (keep: a Checkbox above the group, composed by the product, recommended) or B (add a parent option inside the group): \"A\". Sheet build/review/19-2-select-all.html.",
+      "refs": [
+        "hig-toggles-checkboxes",
+        "apg-checkbox-mixed"
+      ]
+    },
+    {
+      "id": "figma-variants-mapping",
+      "date": "2026-12-10",
+      "version": "0.32.1",
+      "area": "variant",
+      "status": "active",
+      "text": "The Figma prototype's variants map to the repository's model, which stays the reference: its selection axis (unchecked, checked, indeterminate) is the checked property plus the indeterminate state, set by the application through the platform's API; its state axis is the default state (enabled), focus-visible (focus: keyboard focus only, pointer focus shows no ring), the severity property (error) and the disabled property; its warning state does not exist on a choice (decision forms-severity); its helper boolean is the description text; the text it draws above every variant (12 px, medium, secondary) is the Checkbox group's legend, a lone Checkbox having none. The repository adds the hover state (pointer only), the indeterminate box in error (decision error-state-forms), the size and intent properties. Nothing is reported back to Figma.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 19, point 19.1), asked as a proposal (Yes / No): \"Oui, consigner\". A keep decision recording the departures of the Figma prototype's variants (selection and state axes, helper boolean, label above every variant, no hover, no indeterminate in error)."
+    },
+    {
+      "id": "grows-with-text-size",
+      "date": "2026-12-10",
+      "version": "0.32.0",
+      "area": "size",
+      "status": "active",
+      "text": "Each option grows with the text size on every platform that lets people raise it (Dynamic Type on iOS, the font size on Android, text scaling on Windows), by the Button's and the fields' rule (their decisions grows-with-text-size): the label grows with the text, and the box grows by the same factor, as an icon next to its text (Iconography decision icons-follow-text-size): its size, its corner radius and its mark, so it keeps its ratio to the label's line (0.95 / 1.04 / 1.25 at small / medium / large) at every text size and stays centred on the label's first line. The border width, the gaps and the platform's minimum target do not scale; the size tokens are the sizes at the default text size. The legend, the option labels and descriptions, the description and the message wrap onto as many lines as they need, a word longer than the line breaking rather than spilling out, and are never truncated (the fields' long-text-wraps). Where nothing scales the text (macOS), and on the web, where text and box are px lengths that zoom scales together, the box keeps its size. Measured in a 343 px column at 200 % text in Chromium 159 and WebKit 27.2: before, the box kept 16 / 20 / 24 px beside a 33.6 / 38.4 px line (0.48 to 0.63 of it), and an address in a label or a description spilled 41 to 169 px out of the column; after, the box is 32 / 40 / 48 px, centred, and nothing spills. A root font size of 200 % changes nothing on the web (every length is a px token). Set aside: a box sized in rem or em on the web; scaling the border, the gaps or the target.",
+      "tokens": [
+        "checkbox-group.control.size.*",
+        "checkbox-group.control.border-radius.*",
+        "checkbox-group.control.mark-width",
+        "checkbox-group.option-label.typography.*"
+      ],
+      "refs": [
+        "wcag:1.4.4",
+        "understanding-resize-text",
+        "hig-typography-dynamic-type",
+        "windows-text-scaling",
+        "windows-text-scaling-wrap"
+      ]
+    },
+    {
+      "id": "native-control-per-platform",
+      "date": "2026-12-10",
+      "version": "0.31.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "Each option is the platform's own checkbox where there is one, and a toggle drawn as a box where there is none (iOS, iPadOS: SwiftUI Toggle with a box toggle style, UIKit the toggleButton trait with accessibilityValue); Android Compose Checkbox with toggleable on the row; macOS the checkbox toggle style or AppKit checkbox; Windows the WinUI CheckBox, UI Automation's CheckBox control type with the Toggle pattern.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 17), asked as a proposal (Yes / No): « Oui ». The contract said every platform has a native checkbox; Apple's Toggles page gives the checkbox style to macOS only. Set aside: the platform's switch on iOS (that is the Switch component, and Apple keeps the checkbox for a hierarchy and a mixed state, which a switch cannot show). No source opened names the words VoiceOver or TalkBack speak for the mixed state: the contract states the exposed state only. Linux: no source, nothing stated.",
+      "refs": [
+        "wcag:4.1.2",
+        "hig-toggles-ios",
+        "hig-toggles-macos",
+        "uikit-togglebutton",
+        "compose-checkbox",
+        "winui-checkbox",
+        "uia-checkbox-control-type"
+      ]
+    },
+    {
+      "id": "keyboard-on-every-platform",
+      "date": "2026-12-10",
+      "version": "0.30.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "Being reached and toggled from a keyboard is a requirement on every platform (WCAG 2.1.1 on the web, EN 301 549 11.2.1.1.1 for native software), met, as on the Button and the Text field, through the platform's native checkbox and its keyboard services; the keys are named wherever the platform's own documentation names them. Web: Tab and Space (APG). iOS and iPadOS: Full Keyboard Access, no key named and no keyboard navigation of one's own on iPadOS. Android: Tab and Shift+Tab in appearance order, the arrow keys and the D-pad two-dimensionally; no activation key named (Compose names Space and Enter for clickable elements only). macOS: Full Keyboard Access, Tab and Shift-Tab through the key view loop. Windows: Tab and Shift+Tab in the tab order, Space toggles the focused box. In a group every option is its own stop on every platform that names one, unlike a radio group: the web (each check box a focusable area), Android (each a focus target in appearance order) and Windows (a single tab stop is for radio buttons).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 16, #102), asked as a proposal (Yes / No): « Oui ». The keyboard requirement holds everywhere; the contract stated it for the web only. Set aside, no source naming them: Space or Enter on Android, Enter on Windows (the check box is not among the controls Enter activates), a key on iOS.",
+      "refs": [
+        "wcag:2.1.1",
+        "en-301-549-keyboard",
+        "apg-checkbox-keyboard",
+        "hig-keyboards-best-practices",
+        "compose-focus-traversal",
+        "windows-keyboard-tab-stops",
+        "windows-keyboard-space",
+        "windows-single-tab-stop"
+      ]
+    },
+    {
+      "id": "touch-target-hit-region",
+      "date": "2026-12-10",
+      "version": "0.29.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "Each option is one target on every platform, the Checkbox's rule (decision touch-target-hit-region in both, the fields' reading): the box, the 8 px between box and label, the label and the side of its description toggle it, the drawn row keeps its size, and its hit region reaches the platform's minimum, centred on the row: 24 CSS px on the web (WCAG 2.5.8, checkbox-group.option.min-height = space.24), 44 pt on iOS, 48 dp on Android, 20 pt on macOS, 40 epx on Windows with touch. Each option is at least that minimum less the gap between options tall, its box and label centred, so in a column, and between the wrapped lines of a row, two hit regions meet in the middle of the gap and never overlap: on the web small options are 24 px apart (21 before), medium 24 and large 28 (unchanged); on iOS options are 44 pt apart, on Android 48 dp; an option with a description, already as tall, keeps its height. This replaces the former iOS and Android rule, option rows at least 44 pt / 48 dp tall with 4 between them. On the web the label's ::after carries the region, under the box and the text, with no script.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 15, point 15.1), A as recommended, among: A, the fields' reading, a hit region around the drawn row (chosen); B, the group's former reading, each row at least the platform's minimum tall with the options' gap between rows (on the web, options 28 px from one to the next at every size, a lone Checkbox 24 px tall; on iOS 48 pt, on Android 52 dp; every row taller than what it draws). Keeping today was not an option: since the label went to line height 1.2 (point 5.3b) and the box is contained (8.4) a row is 17 / 20 / 24 px tall (small / medium / large); the box and the label were two targets with 8 px of dead space between them; a column of small options put the boxes, and the full-width labels, 21 px apart, so their 24 px circles overlapped by 3 px and WCAG 2.5.8 failed (medium options touched, large ones passed by size); and the Checkbox and its group stated two rules. Set aside: the Button's first reading, a region reserved all around the drawn row (it moves the label away from the box on mobile; the fields rejected it); platform row heights as tokens (a semantic addition); fixing the small size alone (the question was the rule). Measured with real pointer hit tests (elementFromPoint every 0.25 px through the box, the 8 px between box and label and the label; Playwright, Inter loaded, Chromium 159 and WebKit 27.2, 1440 and 390 px wide, the same within the 1 px sampling step): today the 8 px between box and label toggled nothing; with the hit region the whole option toggles, at least 24 px tall at every size, a lone Checkbox 24 px over the space around it; in a column the options are 24 / 24 / 28 px apart (small +3 px, medium and large unchanged), an option with a description keeps its height (its region covers it, 33 / 36 / 40 px). Sources opened: WCAG 2.5.8 and its Understanding (the spacing exception's 24 px circle; a target is the region that accepts a pointer action); Apple HIG Accessibility, Mobility (iOS and iPadOS default control size 44 x 44 pt, minimum 28 x 28; macOS 28 x 28, minimum 20 x 20; \"Consider spacing between controls as important as size\"); Android accessibility, large simple controls (48 x 48 dp); Compose minimum touch target sizes (a selection control lifted to its row with toggleable; Compose expands a small clickable's touch target outside its bounds and asks for a large enough minimum size so touch areas never overlap); Windows guidelines for touch targets (7.5 mm, 40 x 40 epx). The Radio group and the Switch take the same rule in their refinements (#132).",
+      "tokens": [
+        "checkbox-group.option.min-height"
+      ],
+      "refs": [
+        "wcag:2.5.8",
+        "hig-accessibility-mobility",
+        "android-large-controls",
+        "compose-target-sizes",
+        "windows-touch-targeting"
+      ]
+    },
+    {
+      "id": "focus-ring-offset",
+      "date": "2026-12-10",
+      "version": "0.28.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "The focus ring stays the Focus foundation's width (focus.ring.width, 2.4 px) and color (color.focus.ring), on both intents, checked or not, and in error, but sits 2 px from the box (space.2, checkbox-group.control.outline-offset.focus-visible) instead of the foundation's 4 px, so it fits in the 4 px between two options, as the Checkbox does (Focus rule choice-controls). The Figma prototype draws a 1.2 px #497EDE ring ending 2 px from its 16 px box (drawn inside a 20 px rectangle, radius 3): a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 14). Asked as A (keep the foundation's 4 px) / B (1 px, space.1, recommended); the Driver asked for 2 px instead (C, chosen: « Mets l'anneau à 2 px de la case »). Set aside: the prototype's 1.2 px ring (declined for every component, focus-ring-strong); a wider gap between options (undoes point 8.4); a ring around the whole option (crosses the neighbours the same); a new focus offset token (space.2 carries 2 px). Measured with a real keyboard Tab (:focus-visible), Chromium 159 and WebKit 27.2 alike, light and dark, both intents, in a column, a wrapped row, in error and alone: the browsers draw the 2.4 px ring 2 px wide, so it ends 4 px from the box; between two options (4 px apart, point 8.4) it stops at the next and the previous box's edge at medium and large and 1 px before it at small, where the 4 px ring of the foundation crossed them by 2 px (1 px at small), painted under the box below and over the box above; the label stays 4 px clear (2 px before). The ring against the surface is unchanged, 5.45:1 light and 9.58:1 dark at the lowest (WCAG 1.4.11), with 2 px of surface between it and the box, so it still reads as a ring on a checked box of either intent (brand fill: the ring's own color; neutral fill: 2.80:1 light, 1.08:1 dark). WCAG 2.4.7 asks for a visible indicator, no thickness or offset; 2.4.11 is about author content hiding the focused component, not a ring meeting a neighbour; the 2.4 px ring keeps the 2 px perimeter of 2.4.13 (AAA), whose Understanding allows an offset without requiring one. The Radio group, whose options are 4 px apart too, follows in its refinement (#132).",
+      "tokens": [
+        "checkbox-group.control.outline-offset.focus-visible",
+        "checkbox-group.control.outline-width.focus-visible",
+        "checkbox-group.control.outline-color.focus-visible"
+      ],
+      "refs": [
+        "wcag:2.4.7",
+        "wcag:1.4.11",
+        "wcag:2.4.13"
+      ]
+    },
+    {
+      "id": "disabled-text-dims",
+      "date": "2026-12-10",
+      "version": "0.27.5",
+      "area": "color",
+      "status": "active",
+      "text": "A disabled group draws its legend, its required mark and its description, and a disabled option its label and its description, in the disabled text color, global.text.state.disabled.default (#8C8C8C light, #9C9C9C dark), the boxes and their marks in the disabled roles, as the Checkbox (disabled-text-dims). The group's message, if it shows one, keeps its severity's color (Forms forms-disabled-text).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 13). Asked as a proposal, Yes / No: keep the description dimmed with the label (chosen, \"Oui\"). Set aside: the prototype's helper at its enabled color on a disabled box (the help would read stronger than the dimmed name; no other control does it, and the prototype's own text input and radio dim theirs); global.text.on-base.neutral.tertiary (not a disabled role, and the disabled text's #9C9C9C in dark mode); a dimmed message (it says what is wrong with the value, which stays true while the control is disabled; the Text field keeps it). Measured on the resolved tokens (iOS and Android identical; levels 0 / 1 / 2 / 3 / sunken; truncated), Chromium 159 and WebKit 27.2 rendering the same: global.text.state.disabled.default 3.30 / 3.12 / 3.30 / 3.12 / 3.12 light, 3.79 / 3.60 / 3.39 / 3.14 / 3.89 dark; the prototype's helper (global.text.on-base.neutral.secondary) 12.78 / 12.09 / 12.78 / 12.09 / 12.09 light, 8.86 / 8.11 / 7.43 / 6.65 / 9.28 dark; the error message on a disabled box (form.message.color.error) 6.12 / 5.79 / 6.12 / 5.79 / 5.79 light, 7.06 / 6.47 / 5.92 / 5.30 / 7.40 dark. Text and non-text parts of an inactive user interface component have no contrast requirement (WCAG 1.4.3, Incidental; WCAG 1.4.11, except for inactive components). No token change.",
+      "tokens": [
+        "checkbox-group.legend.color.disabled",
+        "checkbox-group.mark.color.disabled",
+        "checkbox-group.description.color.disabled",
+        "checkbox-group.option-label.color.disabled",
+        "checkbox-group.option-description.color.disabled"
+      ],
+      "refs": [
+        "wcag:1.4.3",
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "error-state-forms",
+      "date": "2026-12-10",
+      "version": "0.27.4",
+      "area": "color",
+      "status": "active",
+      "text": "In error every box of the group keeps the Forms rules, as the Checkbox (error-state-forms there, mirrored): an empty box takes the subtle error fill inside the error border, at rest and on hover; a checked box keeps the fill of its intent inside the error border; the severity icon and the message take the on-base error red. Departures from the Figma prototype, recorded here, nothing reported back: no fill in an empty box in error, a #DF2821 icon (a fill role).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 12). Asked as a proposal, Yes / No: Yes (\"Yes, keep the Forms rules\"). Set aside: the prototype's empty box without fill (option A of forms-choice-error-fill, declined on 2026-11-26); its icon global.bg.accent.functional.error.default, a fill role (2.80:1 on dark level 3); a checked box turning red (option C there: 2.80:1 on dark level 3, and a checked box must still read checked); the prototype's warning state (a single choice has no warning or success, decision forms-severity). Measured on the resolved tokens (iOS and Android identical; levels 0 / 1 / 2 / 3 / sunken; truncated), Chromium 159 and WebKit 27.2 rendering the same: the error border against the surface 6.12 / 5.79 / 6.12 / 5.79 / 5.79 light, 4.97 / 4.55 / 4.16 / 3.73 / 5.20 dark, on the subtle error fill 5.45 light and 5.14 dark; the error fill against the surface 1.12 / 1.06 / 1.12 / 1.06 / 1.06 light, 1.03 / 1.12 / 1.23 / 1.37 / 1.01 dark (decoration, not the cue); a checked or indeterminate box against the surface, neutral 16.20 / 15.32 / 16.20 / 15.32 / 15.32 light, 13.82 / 12.66 / 11.59 / 10.38 / 14.49 dark, brand 5.77 / 5.45 / 5.77 / 5.45 / 5.45 light, 12.76 / 11.68 / 10.70 / 9.58 / 13.37 dark, its mark 16.20 / 13.82 (neutral) and 5.72 / 13.05 (brand); the error border against that fill 2.64 / 2.78 (neutral) and 1.06 / 2.56 (brand), not the boundary WCAG 1.4.11 measures (the fill against the surface is) and the prototype's own red on #313131 is 2.80; the icon and the message 6.12 / 5.79 / 6.12 / 5.79 / 5.79 light, 7.06 / 6.47 / 5.92 / 5.30 / 7.40 dark, where the prototype's #DF2821 reads 4.62 / 4.37 light and 3.73 / 3.42 / 3.13 / 2.80 / 3.91 dark, under 3:1 on dark level 3. The error is said in text by the message (WCAG 1.4.1, 3.3.1). No token change.",
+      "tokens": [
+        "checkbox-group.control.background.error",
+        "checkbox-group.control.border-color.error",
+        "checkbox-group.severity-icon.color.error"
+      ],
+      "refs": [
+        "wcag:1.4.11",
+        "wcag:1.4.1"
+      ]
+    },
+    {
+      "id": "disabled-fill-shared",
+      "date": "2026-12-10",
+      "version": "0.27.3",
+      "area": "color",
+      "status": "active",
+      "text": "A disabled box of the group, empty or checked, takes the shared disabled fill, global.bg.state.disabled.default (#B5B5B5 at 10 % light, #767676 at 30 % dark), inside the disabled border, as the Checkbox (disabled-fill-shared there, mirrored) and the disabled Text field (Forms forms-choice-disabled-fill). The Figma prototype fills only a checked disabled box: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 11, point 11.3). Asked A / B, A recommended: A, keep the shared disabled fill on an empty and a checked box alike (chosen, \"A, shared fill\"); B, the rest fill (form.control.background.default) on an empty disabled box and the disabled fill only when checked or indeterminate, the Figma prototype's logic, which needed a new component token. Set aside: no fill at all on an empty disabled box (point 11.1 decided an empty box shows the page level 0) and a change of global.bg.state.disabled.default itself (a Color question for every disabled control of the system). Measured on the resolved tokens (iOS and Android identical; levels 0 / 1 / 2 / 3 / sunken; truncated), Chromium 159 and WebKit 27.2 rendering the same: the disabled fill against the surface 1.06 / 1.05 / 1.06 / 1.05 / 1.05 light, 1.43 / 1.42 / 1.40 / 1.37 / 1.42 dark; the disabled border against the surface 1.29 / 1.27 / 1.29 / 1.27 / 1.27 light, 1.28 / 1.21 / 1.14 / 1.06 / 1.31 dark, against the disabled fill 1.26 / 1.24 light and 1.01 to 1.17 dark: in dark mode the fill is what keeps a disabled box visible. Disabled controls are exempt from WCAG 1.4.11 (inactive user interface components). No token change.",
+      "tokens": [
+        "checkbox-group.control.background.disabled"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "hover-fill-forms-family",
+      "date": "2026-12-10",
+      "version": "0.27.2",
+      "area": "color",
+      "status": "active",
+      "text": "On hover every empty box of the group takes the Forms family's tint, form.control.background.hover (global.bg.level.0.hover: #F7F7F7 light, #212121 dark), and keeps its rest border, as the Text field and the Checkbox (hover-fill-forms-family there, mirrored; Forms forms-choice-hover-fill). In error it keeps its error fill; a checked box is never repainted. The Figma prototype draws no hover: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 11, point 11.2): \"on veut le même comportement que pour Text Field au hover\". Asked A / B, A recommended: A, keep the family's tint (chosen); B, no tint (the rest fill on hover), the Figma prototype drawing no hover. Set aside: a tint following each surface level (a component does not know its level, no token carries it); a darker border on hover (the family keeps its rest border on hover, border-forms-family); a translucent tint (global.bg.subtle.neutral.default, declined in the Text field's fill-page-level). Measured on the resolved tokens (iOS and Android identical; levels 0 / 1 / 2 / 3 / sunken; truncated): the hover fill against the rest fill 1.05 light and 1.09 dark on every level; against the surface 1.05 / 1.00 / 1.05 / 1.00 / 1.00 light, 1.09 / 1.00 / 1.09 / 1.22 / 1.14 dark; the border (global.border.base.neutral.5) on the hover fill 3.12 light and 5.86 dark on every level, against the surface unchanged (3.30 / 3.12 / 3.30 / 3.12 / 3.12 light, 6.40 / 5.86 / 5.36 / 4.80 / 6.70 dark): WCAG 1.4.11 holds. Checked with the real pointer in Chromium 159 and WebKit 27.2: every empty box, small, medium, large, alone and in a group, goes from #FDFDFD to #F7F7F7 (light) and #191919 to #212121 (dark) exactly as the Text field beside it, its border unchanged; in error the box and the field both keep the error fill (#FEECEA / #2B0B08); a checked box is never repainted. No token change.",
+      "tokens": [
+        "checkbox-group.control.background.hover"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "checked-border-family",
+      "date": "2026-12-10",
+      "version": "0.27.1",
+      "area": "color",
+      "status": "active",
+      "text": "A checked box keeps a 1 px border in the accent border of its intent's family (control.border-color.<intent>.checked = global.border.accent.<intent>.default): neutral #313131 (light) / #CFCFCF (dark) on #1F1F1F / #E4E4E4, brand #1148A9 / #53D6F2 on #175DD6 / #9EE7FA, the pairing of the Button at the accent emphasis and of the checked Radio group and Switch.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 10, point 10b), asked as A (keep the family's accent border, recommended, today) or B (no visible border, color.transparent, the Figma prototype's plain fill): \"A, keep the border\". The Color foundation pairs each accent fill with the accent border of its family and every accent control of the system draws it (the Button's container.border-color.accent.<intent>.default, measured 1 px). Not a contrast requirement: once checked, the fill identifies the box (WCAG 1.4.11, met by both families); the border against the fill measures 1.26:1 / 1.22:1 (neutral) and 1.41:1 / 1.24:1 (brand), a soft edge. Nothing renders differently. Departs from the Figma prototype, which draws no stroke.",
+      "tokens": [
+        "checkbox-group.control.border-color.neutral.*",
+        "checkbox-group.control.border-color.brand.*"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "empty-fill-forms-family",
+      "date": "2026-12-10",
+      "version": "0.27.1",
+      "area": "color",
+      "status": "active",
+      "text": "Every empty box of the group keeps the Forms family's fill, form.control.background.default (global.bg.level.0.default, the page's level 0: #FDFDFD light, #191919 dark), on every surface, as the Checkbox (empty-fill-forms-family there, mirrored; Forms forms-choice-empty-fill). The Figma prototype draws no fill: a departure recorded here, nothing is reported back. The hover tint (point 11.2) and the disabled fill (11.3) are decided apart.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 11, point 11.1). Asked A / B, A recommended: A, keep the family's fill (chosen, \"A, keep the family fill\"); B, no fill (color.transparent), the Figma prototype's, an override of the family by the choice controls. Set aside: the level 1 fill the prototype gives its Text field (declined family-wide in the Text field's fill-page-level: it equals the surface on levels 1 and 3) and a translucent neutral fill (declined in the same decision; a box needs no tint, its border identifies it). Measured on the resolved tokens (iOS and Android trees identical; levels 0 / 1 / 2 / 3 / sunken; truncated), with Chromium 159 and WebKit 27.2 rendering the same: the fill against the surface 1.00 / 1.05 / 1.00 / 1.05 / 1.05 light and 1.00 / 1.09 / 1.19 / 1.33 / 1.04 dark (it does not identify the box: its border does); the border (global.border.base.neutral.5, decision border-forms-family) against the surface 3.30 / 3.12 / 3.30 / 3.12 / 3.12 light and 6.40 / 5.86 / 5.36 / 4.80 / 6.70 dark, and against the inside of the box 3.30 light and 6.40 dark on every level, so WCAG 1.4.11 holds on both sides of the boundary (with no fill it would hold too: the border against the surface on both sides). No token change.",
+      "tokens": [
+        "checkbox-group.control.background.default"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "intent-default-neutral",
+      "date": "2026-12-10",
+      "version": "0.27.0",
+      "area": "color",
+      "status": "active",
+      "text": "A Checkbox group that sets no intent is neutral: intent defaults to neutral, its checked boxes filled with global.bg.accent.neutral.default and their mark in global.icon.on-accent.neutral.primary; brand is set on purpose on the control that should stand out, as the Button's intent defaults to neutral. Overrides the brand fill of selection-control-colors.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 10, point 10.2), asked as A (brand stays the default, nothing renders differently) or B (neutral by default, recommended): \"B, neutral\". Rule choice-accent keeps brand for the one control that stands out, so most checkboxes are one among others (lists, settings, table rows) and the default is the common case, brand the exception set on purpose, as the Button's intent (default neutral) and the family of the Figma prototype's checkbox. Neutral meets WCAG 1.4.11 on every surface level in both modes: at the lowest 15.32:1 (light) and 10.38:1 (dark), the mark 16.20:1 and 13.82:1. Renders differently: the two screens with a checkbox (Subscription preferences, the Dashboard's row selection), which set no intent. The Radio group and the Switch stay brand until their own refinements (#132). Set aside: no default (every instance setting one), unlike every other enum of the system.",
+      "tokens": [
+        "checkbox-group.control.background.neutral.*",
+        "checkbox-group.control.border-color.neutral.*",
+        "checkbox-group.control.color.neutral.*"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "intent-accent-family",
+      "date": "2026-12-10",
+      "version": "0.26.0",
+      "area": "color",
+      "status": "active",
+      "text": "A checked box takes the accent fill of the group's intent, a new property, as the Checkbox (decision intent-accent-family there): brand (global.bg.accent.brand.default, mark global.icon.on-accent.brand.default, the fill until now) or neutral (global.bg.accent.neutral.default, mark global.icon.on-accent.neutral.primary). Tokens control.background.<intent>.checked and .checked-error, control.border-color.<intent>.checked (global.border.accent.<intent>.default) and control.color.<intent>.checked; the tokens without an intent hold for both. Default brand.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 10, point 10.1). Asked whether a checked box keeps the brand fill (A, recommended against) or takes the neutral accent fill the Figma prototype points to (B, recommended), the Driver answered with a rule: \"certains form controls devraient pouvoir être accent. Checkboxes : A pour accent brand, B pour accent neutral. Sans choisir tout de suite le rendu, c'est pareil pour radio button, toggle, et pour un bouton de submit. Subtilité, dans un même form, on pourrait avoir tous les form controls en accent neutral et peut-être un seul toggle (ou autre) en accent brand.\" Restated and confirmed (\"Oui\"): both fills are kept, as a property chosen per instance, named and valued as the Button's intent (accent emphasis only); a form may set every control neutral and one control brand to make it stand out (Forms forms-choice-accent-family). Measured on the resolved tokens (ratios truncated), the fill against the surface levels 0 / 1 / 2 / 3 / sunken: brand light 5.77 / 5.45 / 5.77 / 5.45 / 5.45, dark 12.76 / 11.68 / 10.70 / 9.58 / 13.37:1, the mark on it 5.72:1 (light) and 13.05:1 (dark); neutral light 16.20 / 15.32 / 16.20 / 15.32 / 15.32, dark 13.82 / 12.66 / 11.59 / 10.38 / 14.49:1, the mark on it 16.20:1 and 13.82:1; the same in Chromium 159 and WebKit 27.2 from the rendered colors. Both meet WCAG 1.4.11, which asks 3:1 for the visual information identifying a state, the check of a checkbox included (Understanding 1.4.11). Set aside: global.bg.accent.neutral.hover (#313131, the prototype's exact value, the hover step of the neutral accent fill, against the semantic-role rule); a subtle or translucent fill (the mark under 3:1, or far from the prototype); a new selected role (an addition, both fills pass). The default stays brand, today's rendering, until point 10.2 decides it; the checked border follows the fill's family until point 10b decides whether it stays. A departure from the Figma prototype only in that it offers brand too: its checkbox is neutral (#313131). The Radio group and the Switch take the same rule in their own refinements (#132).",
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "border-forms-family",
+      "date": "2026-12-10",
+      "version": "0.25.0",
+      "area": "color",
+      "status": "active",
+      "text": "Each option's box border at rest and on hover is the Forms family's, form.control.border-color.default (global.border.base.neutral.5: #8C8C8C in light mode, #9C9C9C in dark mode), the field family's border (Text field decision border-base-neutral-5): control.border-color.default and .hover alias it, and the override of the accent neutral border that form-family-aliases kept until this refinement ends. Hover keeps the rest border and tints the fill, as the Text field. The checked and indeterminate border, the error border and the disabled border are unchanged.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 9, #132 \"whether the Select, the Checkbox and the groups keep their border override at rest or take the family's border\"): \"B, la famille\", as recommended, among: A, keep global.border.accent.neutral.default (#313131 / #CFCFCF, the Figma prototype's value: 12.09:1 light and 8.47:1 dark at the lowest); B, the Forms family's border (chosen). B is the default of the family, the same border as the Text field, the Number field, the Textarea and the Search field next to the box in a form, and an empty box stands further apart from a checked one; it passes 3:1 everywhere, with the least margin in light mode on levels 1, 3 and sunken. Measured on the resolved tokens (ratios truncated), border against the surface levels 0 / 1 / 2 / 3 / sunken: light 3.30 / 3.12 / 3.30 / 3.12 / 3.12:1, dark 6.40 / 5.86 / 5.36 / 4.80 / 6.70:1, and against the hover fill 3.12:1 (light) and 5.86:1 (dark); the box's own fill is the page (level 0), so against the inside 3.30:1 and 6.40:1. The same in Chromium 159 and WebKit 27.2 from the rendered colors. WCAG 1.4.11 asks 3:1 against the adjacent colors, and the boundary is what identifies an empty box (Understanding 1.4.11, Boundaries: a boundary is required when there is no other visual way to identify the control). Set aside: global.border.accent.neutral.active (the pressed step of the accent border, against the semantic-role rule, as in #103 step 9); global.border.base.neutral.4 and lighter (under 3:1); a new role between the two (an addition nothing asks for). A departure from the Figma prototype, which draws #313131. The Radio group, the Switch and the Select keep the accent neutral border until their own refinements (#132).",
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "description-options-gap",
+      "date": "2026-12-10",
+      "version": "0.24.0",
+      "area": "layout",
+      "status": "active",
+      "text": "The group's description stands 6 px (description.margin-block-end → form.container.gap) above the first option, as the legend does when there is no description: the heading stands as far from its options in every case (Forms decision forms-group-heading-gap).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.8): \"For 8.8 it's C, 6px always\", asked as A (keep 4 px) / B (4 px, 6 px when the options are described, recommended) / C (6 px always). Since 8.4 a described list is 6 px apart, so 4 px glued the description to the first option; with C the heading gap is one value whether or not there is a description. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: 6 px at every size, in a column and in a row. Renders 2 px lower in every group with a description (the complex form screen's add-ons). The Figma blueprint already draws 6 px. The Radio group keeps 4 px until its refinement (#132)."
+    },
+    {
+      "id": "options-gaps-forms",
+      "date": "2026-12-10",
+      "version": "0.23.1",
+      "area": "dimension",
+      "status": "active",
+      "text": "The group's options and message gaps alias the Forms family's: container.gap.vertical → form.options.gap, container.gap.vertical-described → form.options.gap-described, container.gap.horizontal → form.options.gap-inline, message.margin-block-start → form.options.message-gap. Same values (4, 6, 16, 8 px); nothing renders differently.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.7; #132 G2): \"B, Forms rule\", the rhythm of points 8.4 to 8.6 made the Forms rule for every group of choices (Forms decision forms-option-gaps). The legend's and the description's gaps stay the group's own tokens. The Radio group takes the same aliases in its refinement (#132)."
+    },
+    {
+      "id": "row-wrap-gap",
+      "date": "2026-12-10",
+      "version": "0.23.0",
+      "area": "layout",
+      "status": "active",
+      "text": "In a row, options stay 16 px apart side by side (container.gap.horizontal → space.16); when the row wraps, its lines stand as close as a column's options: 4 px (container.gap.vertical), 6 px as soon as one option has a description (container.gap.vertical-described). No new token.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.6). Preparing it found that the options' flex gap was one value for both axes: a row that wrapped put its lines 16 px apart, the gap between two fields (form.gap.field), so a second line could read as another group. Asked as A (16 px both ways, today) / B (wrapped lines as a column, recommended): B. The wrapped lines read as one list with the rhythm of options-gap-described, and the group stays far tighter than the 16 px to the next field; side by side, 16 px keeps the next box twice as far as a label from its own box (8 px, box-label-gap). Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: side by side 16 px at every size; wrapped lines 4 px for labels alone, 6 px with descriptions, and under WCAG 1.4.12 text spacing; a row on one line renders as before. Set aside: 12 px side by side (1.5 times the box → label gap) and 24 px (a short row would spread). The Figma blueprint draws a row on one line (auto layout does not wrap): nothing to draw. The Radio group wraps the same way and would follow in its refinement (#132)."
+    },
+    {
+      "id": "message-gap-options",
+      "date": "2026-12-10",
+      "version": "0.22.0",
+      "area": "layout",
+      "status": "active",
+      "text": "The group's message sits 8 px (message.margin-block-start → space.8) under the last option, more than between two options (4 px, 6 px when described), so it reads as the whole group's, not the last option's. The legend keeps 6 px above the options (container.row-gap → form.container.gap). The Figma blueprint draws the message 6 px under the options (auto layout's one gap).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.5), answering its own reservation in 8.2 that under a last option with a help the message could read as that option's. Asked as A (keep 6 px, the Forms part gap) / B (8 px, recommended); after 8.4 made a described list 6 px apart, a third value, C 12 px, was added and recommended; the team chose B. A message 8 px under the options is twice the gap of a list of labels alone and 2 px more than a described list's, and stays half the 16 px between fields (form.gap.field); the message also starts under the boxes, not under the labels (description-start-label), and carries its icon, color and size. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: 8 px at every size, with or without a help on the last option, in a column and in a row, and under WCAG 1.4.12 text spacing. A new component token (an existing space token, no semantic addition); the web takes back the fieldset's flex gap (container.row-gap) before the message. Set aside: 16 px (the next field's gap) and moving the message (8.2). A group-only departure from the Forms part gap (forms-part-gaps): the Checkbox and the Text field keep 6 px, their message belonging to one control; whether every group takes it is point 8.7. The Radio group has the same message and would follow in its refinement (#132)."
+    },
+    {
+      "id": "options-gap-described",
+      "date": "2026-12-10",
+      "version": "0.21.0",
+      "area": "layout",
+      "status": "active",
+      "text": "In a column, options of labels alone stay 4 px apart (container.gap.vertical → space.4) at every size; as soon as one option has a description, every option of the list is 6 px apart (container.gap.vertical-described → space.6, the gap of the group's parts). A row keeps container.gap.horizontal. The whole list takes the gap, never one option, so its rhythm stays even.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.4), in its own words: \"Si c'est juste le label 4px entre les options peu importe la taille / Si il y a au moins un message ou une description, ça devrait être 6\" (an option has no message of its own in the model: the rule reads descriptions; the group's message is point 8.5). Asked as A (4 px everywhere, today) / B (the team's rule, recommended): B. With 4 px a described list ran together: an option's help sat 2 px under its own label and only 4 px above the next option's box; with 6 px each option reads as its label and its help, three times closer inside than to the next, while a short list keeps the tight rhythm the team asked for in 8.3. Measured on the fixed layout (box-contained) with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: labels alone, boxes 5 / 4 / 4 px apart (small / medium / large); with descriptions, a help 6 px above the next box at every size, and under WCAG 1.4.12 text spacing; a list with one described option takes 6 px between every option. On the web the column selects itself with :has(.ds-checkbox-group__option-description); the Figma blueprint cannot switch a bound gap with the Show option descriptions property and draws 4 px (notDrawn, step 22). Set aside: 6 px for every list (short lists stay tight) and 6 px only after the described option (the rhythm would change halfway). The Checkbox has no options; the Radio group shares the gap and the descriptions and would follow in its refinement (#132)."
+    },
+    {
+      "id": "box-contained",
+      "date": "2026-12-10",
+      "version": "0.20.0",
+      "area": "layout",
+      "status": "active",
+      "text": "Each option contains its whole box: when the box is taller than the label's line (large: a 24 px box on a 19 px line), it takes the label's line and makes room above it of half the difference, so the box, centred on the label's first line, never reaches into the space around it. Options stay 4 px (container.gap.vertical → space.4) apart box to box at every size, and a group's legend 6 px above the first box. Web layout only, no token changes; the Figma blueprint already draws a row as tall as the box.",
+      "rationale": "An implementation fix, found on 2026-12-10 while preparing #147 step 8, point 8.4 (the gap between options, still to decide): the Driver saw that the large options did not look 4 px apart and showed in the browser's inspector that an option was only as tall as its label's line, the box sticking out of it; the team agreed to fix it (\"Probably yes. Tu es le développeur hein.\"). The box is centred on the label's first line by a negative top margin (box-first-line-web); at large that margin moved it 2 px above its option, into the gap: two large boxes stood 2 px apart, the legend 4 px above the first box, and a large Checkbox 14 px under the field above in a 16 px form gap. The root (Checkbox) and the option (group) now take the label's font size and line height and a top padding of max(0, (box − 1lh) / 2): 0 at small, under half a pixel at medium, 2 px at large, and 0 under WCAG 1.4.12 text spacing, where the line is taller than every box. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: between two boxes 5 / 4 / 4 px (small / medium / large, was 5 / 4 / 2), legend → first box 6 px (was 6 / 6 / 4), a help → the next box 4 px (was 4 / 4 / 2), a field → a large Checkbox 16 px (was 14); a large option is 2 px taller. Not a fix: a 6 px gap between large options (a token per size that only made up for the overflow). The focus ring still reaches over the next box (step 14). The Radio group, with the same layout and no large size (its medium moves under half a pixel), keeps it until its refinement (#132)."
+    },
+    {
+      "id": "description-gap-label",
+      "date": "2026-12-10",
+      "version": "0.19.0",
+      "area": "layout",
+      "status": "active",
+      "text": "A description sits 2 px (checkbox-group.option.row-gap → space.2) under its label's line at every size, the gap between a group's legend and its description: a box taller than the label's line (large) no longer pushes the help away from its label. The Figma prototype spaces its helper 6 px under its 20 px row: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.3), asked as A (keep 2 px under the box-and-label row, recommended) / B (2 px under the label at every size): B, \"B respecte mieux le concept de proximité. Ça évitera d'avoir des espaces trop importants entre les checkboxes d'un groupe\". The help was spaced from the taller of the box and the label: at large the 24 px box is taller than the label's 19 px line, so the help sat 4 px under the label instead of 2 (at medium, under half a pixel more). On the web the box now spans the description's row when there is one (grid-row: span 2, selected with :has), so the row gap is measured from the label's line; the box stays centred on the label's first line (box-first-line-web) and overlaps the help's row in its own column. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: 2 px from the label's line to the help at every size, with and without WCAG 1.4.12 text spacing; a one-line option with a help is 2 px shorter at large. Wrapped Vietnamese with stacked marks under the label's descenders touches at large, the limit 5.3b and 6b accepted, a product overriding the line height for that script. The Figma blueprint still spaces the description from its row (4 px at large) until step 22 redraws the rows. Set aside: the prototype's 6 px (the parts' gap, wider than the 4 px between options and the legend's 2 px, 6b.3) and 4 px (the gap between two options). The Radio group and the Switch, with the same layout, keep theirs until their refinements (#132)."
+    },
+    {
+      "id": "description-start-label",
+      "date": "2026-12-09",
+      "version": "0.18.4",
+      "area": "layout",
+      "status": "active",
+      "text": "An option's description starts in its label's column, aligned with the label, at every size (web: grid-column 2), as the Checkbox's description and message; the group's description and message stay under the legend. The Figma prototype starts its helper and its message under the box: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 8, point 8.2), asked as A (keep under the label, recommended) / B (under the box, as the prototype): A. The Figma prototype stacks its row (box and label) and its helper in one vertical frame, so its helper and its message start under the box (x 0, the label at x 28). Kept in the label's column, the label, its help and its message read as one block of text with one start edge, and the boxes keep a column of their own: in a group every box lines up down the list and no help runs under a box, as in the Radio group and the Switch; the Forms rule anatomy already aligns the Checkbox's message with its label. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: the description and the message start 24 / 28 / 32 px from the box's start edge (small / medium / large), left to right and right to left; under the box they would gain 24 / 28 / 32 px of line, saving a line only now and then in a 16 rem column (the Vietnamese help at large, the English help under WCAG 1.4.12 text spacing at small and medium). Set aside: the description and the message at different edges. The team noted, for point 8.4, that a group's message, 6 px under the last option's description, can read as that option's rather than the group's: the rhythm of the gaps around it is asked there. No token change."
+    },
+    {
+      "id": "box-label-gap",
+      "date": "2026-12-09",
+      "version": "0.18.3",
+      "area": "layout",
+      "status": "active",
+      "text": "The label stays 8 px (space.8, checkbox-group.option.column-gap) from the drawn box at every size, the gap of every choice control. The Figma prototype's label stands 10 px from its drawn 16 px box (8 px from a 20 px slot): a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 8, point 8.1), asked as A (keep 8 px, recommended) / B (10 px, space.10): A. The Figma prototype spaces every choice control 8 px from a 20 px slot, whatever it draws inside it: its 16 px box is inset 2 px, so its label stands 10 px from the drawn box (its radio 9 px from an 18 px circle, its switch 12 px from its track); the repository reads that rule from the drawn control, the gap of the Radio group, the Switch and the Text field's icon (icon.margin-inline). Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike, 4x captures: 8 px at every size (the label at 24 / 28 / 32 px), 9.0 / 9.25 / 9.25 px from the box's edge to the first letter's ink, unchanged under WCAG 1.4.12 text spacing; the focus ring (2.4 px, 4 px off the box) ends 1.6 px before the label by the tokens, 2.75 to 3.25 px of ink, step 14's question. Set aside: the slot rule per size (10 / 8 / 8 px), a gap growing with the box (8 / 10 / 12 px). No token change."
+    },
+    {
+      "id": "message-icon-gap-forms",
+      "date": "2026-12-09",
+      "version": "0.18.2",
+      "area": "layout",
+      "status": "active",
+      "text": "The group's severity icon keeps the Forms family's 4 px (space.4) before the message, as the Checkbox's (message-icon-gap-forms there, mirrored; Forms forms-severity-icon-gap).",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 7, point 7.2), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike, 4x captures, at every size: the glyph sits about 1.9 px inside its 16 px box, so 4 px between the boxes leaves 6.5 px of clear space from the icon's ink to the text's (error, success) and 6.0 px (warning), what the Figma prototype shows; its 6 px would leave 8.5 / 8.0 px. Set aside: 6 px, the prototype's (a wider gap than the Button's icon gap, for the 8 form controls). No token change."
+    },
+    {
+      "id": "message-size-forms",
+      "date": "2026-12-09",
+      "version": "0.18.1",
+      "area": "typography",
+      "status": "active",
+      "text": "The group's message keeps the Forms family's sizes (form.message.font-size: 14, 16 and 16 px), the legend's size, larger than the descriptions, as the Checkbox's message (message-size-forms there, mirrored) and every form control's.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 7, point 7.1), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2: the message is 14 / 16 / 16 px, medium, on 16.8 / 19.2 / 19.2 px lines, under a 14 / 16 / 16 px label and after a 12 / 12 / 14 px description, the same in the Checkbox group and in a medium Text field beside it. Set aside: 12 px, the Figma prototype's (the error would be the smallest text of the control, below the label it relies on, unlike every other form control's message); 14 px at every size (smaller than the medium's 16 px label, against the Forms rule anatomy). No token change.",
+      "tokens": [
+        "checkbox-group.message.typography.*"
+      ]
+    },
+    {
+      "id": "description-gaps",
+      "date": "2026-12-09",
+      "version": "0.18.0",
+      "area": "layout",
+      "status": "active",
+      "text": "Forms decision forms-group-description-gaps (#147 step 6b, point 6b.3): the group's description sits 2 px under its legend (description.margin-block-start, space.2; was 0) and 4 px above the first option (description.margin-block-end, space.4; was container.row-gap, 6 px). On the web, the legend's bottom margin is the 2 px and the description takes the row gap back to 4 px. The Figma component draws the 2 px and keeps 6 px before the options (auto layout, listed as not drawn).",
+      "rationale": "Decided by the team on 2026-12-09: see the Forms decision forms-group-description-gaps for the options, the team's words and the measurements in Chromium 159 and WebKit 27.2.",
+      "tokens": [
+        "checkbox-group.description.margin-block-start",
+        "checkbox-group.description.margin-block-end"
+      ]
+    },
+    {
+      "id": "help-message-line-height-tight",
+      "date": "2026-12-09",
+      "version": "0.17.0",
+      "area": "typography",
+      "status": "active",
+      "text": "Forms decision forms-text-line-height-tight (#147 step 6b): the option descriptions, the group's own description and the message take the tight line height, 1.2 (font.line-height.tight), the label's, instead of the normal 1.5; sizes, weights and letter spacing unchanged. The severity icon at the start of the message is centred on the message's first line as drawn: the message resolves 1lh into a registered length that the icon reads, so a user's line height (WCAG 1.4.12) moves it with the text. Known limit, as the Forms rule anatomy says: Vietnamese capitals with stacked marks on a wrapped line touch the line above; a product whose texts need it sets the line height back to font.line-height.normal. Supersedes description-line-height-normal (6.3).",
+      "rationale": "Decided by the team on 2026-12-09 for every form control at once (#147 step 6b, points 6b.1 and 6b.2): see the Forms decision forms-text-line-height-tight for the options, the measurements in Chromium 159 and WebKit 27.2 and what was set aside. No raw or semantic token changes.",
+      "tokens": [
+        "checkbox-group.description.typography.*",
+        "checkbox-group.option-description.typography.*",
+        "checkbox-group.message.typography.*"
+      ],
+      "refs": [
+        "wcag:1.4.12"
+      ],
+      "supersedes": [
+        "description-line-height-normal"
+      ]
+    },
+    {
+      "id": "description-letter-spacing",
+      "date": "2026-12-09",
+      "version": "0.16.3",
+      "area": "typography",
+      "status": "active",
+      "text": "The option descriptions and the group's own description keep the normal letter spacing, 0 (font.letter-spacing.normal), at every size, as the Checkbox's description (description-letter-spacing there, mirrored) and every description of the system.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 6, point 6.4), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2, regular, on one line: \"We send one email a month. You can unsubscribe at any time.\" 297.00 / 297.44 px at 12 px (282.84 / 283.28 px at -0.24) and 346.50 / 347.00 px at 14 px (329.97 / 330.48 px at -0.28). Set aside: the Button label's tight steps on the description (-0.24 px at small and medium, as the prototype, -0.28 px at large): the Button's tracking without its weight or line height, a second exception to the Typography rule scales, and a description apart from every other one. WCAG 1.4.12 text spacing overrides letter spacing whatever the token. No token change.",
+      "tokens": [
+        "checkbox-group.option-description.typography.*",
+        "checkbox-group.description.typography.*"
+      ]
+    },
+    {
+      "id": "description-line-height-normal",
+      "date": "2026-12-09",
+      "version": "0.16.2",
+      "area": "typography",
+      "status": "superseded",
+      "text": "The option descriptions and the group's own description keep the normal line height (font.line-height.normal, 1.5) at every size, as the Checkbox's description (description-line-height-normal there, mirrored) and every description of the system.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 6, point 6.3), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2, 4x captures of a Vietnamese line of descenders (\"gặp ộ ỵ gjpq ự ợ\") above a line of stacked capitals (\"Ỗ Ể Ẫ Ấ Ở Ữ\"): the clear space between the ink of the two lines is +1.00 / +0.75 px at 12 px and +1.25 / +1.25 px at 14 px on 1.5; on 1.2 the ink overlaps by 2.75 to 3 px; on 1.0 by 5 to 5.75 px. A wrapped Vietnamese help in a 16 rem column stays three lines at every size, an English one two. Set aside: 1.2 (font.line-height.tight, the label's since label-option-line-height-tight) and 1.0 (font.line-height.compact, the Figma prototype's, whose helper is never wrapped): the ink of wrapped lines overlaps. No token change.",
+      "tokens": [
+        "checkbox-group.option-description.typography.*",
+        "checkbox-group.description.typography.*"
+      ]
+    },
+    {
+      "id": "description-weight-regular",
+      "date": "2026-12-09",
+      "version": "0.16.1",
+      "area": "typography",
+      "status": "active",
+      "text": "The option descriptions and the group's own description stay regular (body.weight.regular, 400) at every size, as the Checkbox's description (description-weight-regular there, mirrored) and every description of the system, under regular option labels and the medium legend.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 6, point 6.2), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2: the description 400 at every size under the 400 label; the group's description 400 under its 500 legend; a medium Text field's help 400 under its 500 label. Set aside: medium (500, body.weight.medium), the Figma prototype's, the kit's default weight for nearly all its text: the help would weigh more than its regular label. No token change.",
+      "tokens": [
+        "checkbox-group.option-description.typography.*",
+        "checkbox-group.description.typography.*"
+      ]
+    },
+    {
+      "id": "description-family-size",
+      "date": "2026-12-09",
+      "version": "0.16.0",
+      "area": "typography",
+      "status": "active",
+      "text": "The option descriptions take the Forms family's description sizes per control size (form.description.font-size.*): 12 px at small and medium, 14 px at large, as the Checkbox's description (description-family-size there, mirrored) and the group's own description under its legend. Every help text of a group is then the same size, the help of the fields of the same size. Before, option descriptions were 12 / 14 / 14 px (body.size.xs, sm, sm), the option's own size.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 6, point 6.1, #132 \"whether the Checkbox keeps its 14 px medium description\"), B as recommended, among: A, keep 12 / 14 / 14 px, the option's own size one step under the label (rejected); B, the Forms family's 12 / 12 / 14 px (chosen). First asked on two sizes, with A recommended (the medium's 14 px was then the large field's help); re-asked after point 2b added the large size, which took that role. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2, the same in both and in both modes: at medium the description is 12 px on an 18 px line under the 16 px label (was 14 px on 21 px), the medium Text field's help; at large 14 px on 21 px, the large Text field's; a three-line Vietnamese help in a 16 rem column stays three lines (54 px at medium, was 63). Set aside: the Checkbox at one size and its options at another (the group mirrors the Checkbox), 14 px at small (a help as large as the label), 12 px at large (under the large field's help). The Figma prototype's helper is 12 px, its small. The Radio group's option descriptions and the Switch's description keep 14 px at medium until their refinements (#132). Colors unchanged: the description reads 12.09:1 in light mode and 6.65:1 in dark mode at the lowest surface level, as measured for this pull request.",
+      "tokens": [
+        "checkbox-group.option-description.typography.*"
+      ],
+      "refs": [
+        "wcag:1.4.3"
+      ]
+    },
+    {
+      "id": "large-size",
+      "date": "2026-12-09",
+      "version": "0.15.0",
+      "area": "size",
+      "status": "active",
+      "text": "Three sizes, the Checkbox's (decision large-size, mirrored): small, 16 px boxes (size.2) with 14 px option labels; medium, 20 px boxes (size.3) with 16 px option labels, the default; and large, 24 px boxes (size.4), 4 px corners, with the large field's text: legend 16 px (form.label.font-size.large), its description 14 px (form.description.font-size.large), option labels 16 px (body.size.md), option descriptions 14 px (body.size.sm), message 16 px (form.message.font-size.large). The group takes the size of the fields and Buttons around it, large next to large ones. With today's 4 px gap the large boxes stand 1.6 px apart, the gap between options being point 8.1. The Radio group keeps two sizes until its own refinement (#132).",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 2, point 2b, added at the Driver's request before point 6.1: \"pourquoi tu n'as pas introduit de size large ... Dans un form large, on aurait un text input large, un bouton large, quid des checkboxes, radio buttons\"), B as recommended, among: A, keep two sizes, a large form taking the medium, whose text is already the large field's (rejected); B, a large size (chosen). Step 2 had set a large box aside in one line without asking it. Measured with Playwright, Inter loaded, in Chromium 159 and WebKit 27.2 at 2x, the same in both and in both modes, in a sign-in form with large Text fields and a large Button (44 px high): box 24 px, corners 4 px, label 16 px on a 19.2 px line, description 14 px, the box centred on the first line (0.01 px off); in a group with today's 4 px gap the large boxes stand 1.6 px apart (3.6 px at medium), a 25.6 px pitch, the gap being point 8.1. Set aside: a 32 px box (size.5, no sibling control of that size), an 18 px label (the Forms family's large label is 16 px). No semantic token added: size.4 and the family's large sizes exist. Bootstrap's .check-lg (1.5rem) maps the large. The group mirrors the Checkbox (group-mirrors-checkbox).",
+      "tokens": [
+        "checkbox-group.control.size.*",
+        "checkbox-group.control.border-radius.*",
+        "checkbox-group.legend.typography.*",
+        "checkbox-group.description.typography.*",
+        "checkbox-group.option-label.typography.*",
+        "checkbox-group.option-description.typography.*",
+        "checkbox-group.mark.typography.*",
+        "checkbox-group.message.typography.*",
+        "checkbox-group.asterisk.margin-inline-start.*"
+      ],
+      "supersedes": [
+        "two-sizes-figma-small"
+      ]
+    },
+    {
+      "id": "box-first-line-web",
+      "date": "2026-12-09",
+      "version": "0.14.1",
+      "area": "layout",
+      "status": "active",
+      "text": "Web implementation, mirrored from the Checkbox: each option's box is centred on its label's first line with 1lh, and each option is a block grid (display: grid, not inline-grid), so its list item no longer takes a line box from the page's font: the pitch between options is the row plus the gap, 20.8 / 23.6 px today, in any page. Script-free, no token. The Radio group and the Switch change in their own refinements (#132).",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 5, point 5.3c, found while measuring 5.3b), asked as Yes / No, Yes recommended. Measured with Playwright, Inter loaded, Chromium 159, WebKit 27.2 and Firefox 159, the same within 0.5 px: before, the pitch between a group's options was 23 / 23.7 px on the docs site (WebKit 22.5 / 23.6) instead of a row plus the 4 px gap, 20.8 / 23.6 px, and 44 px in a page whose base text is 20 px at line height 2; the box ended 2.1 / 2.4 px off the label's first line with the WCAG 1.4.12 text-spacing bookmarklet and 5.6 / 6.4 px with a user line height of 2. After: 20.8 / 23.6 px in every page, the box on the first line in every case, a three-line label included. Sources: CSS Values and Units 4, the lh unit is the computed line-height of the element it is used on (https://www.w3.org/TR/css-values-4/#lh); WCAG 2.2 SC 1.4.12 Text Spacing (packages/components/specs/a11y/wcag.json). Set aside: align-items: first baseline (a box drawn with appearance: none has no text baseline, its bottom edge is taken); a script; making the standalone Checkbox a block (it is inline on purpose)."
+    },
+    {
+      "id": "label-option-line-height-tight",
+      "date": "2026-12-09",
+      "version": "0.14.0",
+      "area": "typography",
+      "status": "active",
+      "text": "The option labels take the tight line height, 1.2 (font.line-height.tight), as the Checkbox's label (label-option-line-height-tight there) and the legend; the gap between options stays 4 px until point 8.1. A product whose labels stack marks on capitals (Vietnamese) may set it back to font.line-height.normal. The Figma prototype sets its labels at 1.0: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 5, point 5.3b, reopening 5.3 at the Driver's request: \"1.5 semble beaucoup au final\"). Asked as A, keep 1.5 with options 4 px apart (recommended); B, 1.2 with options 8 px apart, the same pitch; C, 1.2 with options 6 px apart. The team chose the tight line height and left the gap between options to a later point. Their words: \"on choisit l'option avec font.line-height.tight (même si ça peut dans des edge cases en Vietnamien avec majuscule + double accentuation poser quelques soucis, mais un produit avec ça pourra override le line-height spécifiquement)\". Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 at 2x, the same in both: a wrapped label's lines overlap their stacked marks by 2.2 / 2.3 px at 1.2 (2 / 2.5 px clear at 1.5); an English label on three lines measures 50.4 / 57.6 px (63 / 72 px at 1.5); the pitch between options is 20.8 / 23.6 px with today's 4 px gap (25 / 28 px before); a standalone Checkbox's row is 16.8 / 19.6 px (21 / 24 px before), the row height against WCAG 2.5.8 being step 15. With WCAG 1.4.12 text spacing, the box, placed from the line-height token, ends 2.1 / 2.4 px above the first line's centre: nothing is lost, so 1.4.12 is met, and a script-free alignment on 1lh is asked apart (point 5.3c). The Radio group and the Switch keep 1.5 until their own refinements (#132).",
+      "tokens": [
+        "checkbox-group.option-label.typography.*"
+      ],
+      "supersedes": [
+        "label-option-line-height"
+      ]
+    },
+    {
+      "id": "label-option-letter-spacing",
+      "date": "2026-12-09",
+      "version": "0.13.4",
+      "area": "typography",
+      "status": "active",
+      "text": "The option labels keep the normal letter spacing, 0 (font.letter-spacing.normal), as the Checkbox's label (label-option-letter-spacing there) and the legend. The Figma prototype tracks its labels at -0.28 px: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 5, point 5.4), asked as a proposal, Yes / No: Yes. Set aside: the Button label's tight steps on the box's label (-0.28 px at small, as the prototype, -0.48 px at medium; -2 % of 16 px, -0.32 px, has no token and would be an addition): the Button's tracking without its weight or line height, a second exception to the Typography rule scales, and a box's label apart from the Radio group, the Switch and the legend. Measured in Chromium, regular, on one line: \"Accept the terms and conditions\" 214.85 px at 14 px (206.17 px at -0.28) and 245.54 px at 16 px (230.66 px at -0.48). WCAG 1.4.12 text spacing overrides letter spacing whatever the token; the box's layout does not depend on it. No token change.",
+      "tokens": [
+        "checkbox-group.option-label.typography.*"
+      ]
+    },
+    {
+      "id": "label-option-line-height",
+      "date": "2026-12-09",
+      "version": "0.13.3",
+      "area": "typography",
+      "status": "superseded",
+      "text": "The option labels keep the running-text line height, 1.5 (font.line-height.normal), as the Checkbox's label (label-option-line-height there); the legend, a single-line field name, keeps 1.2. The Figma prototype sets its labels at 1.0: a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 5, point 5.3): A, keep 1.5, as recommended, among: A (chosen); B, the tight 1.2 of the field label and the legend (rejected). Measured with Playwright, Inter loaded, in Chromium 159 and WebKit 27.2 at 2x, the same in both: with a first line \"gặp ộ ỵ gjpq\" and a second \"Ỗ Ể Ẫ Ấ Ở\", 1.5 leaves 2 px (14 px) and 2.5 px (16 px) clear between the lines, 1.2 overlaps their ink by 2.2 / 2.3 px (the marks touch the descenders) and 1.0 by 5 / 5.5 px; labels do not clip. With WCAG 1.4.12 text spacing (line height 1.5, letter spacing 0.12 em, word spacing 0.16 em) the box stays centred on the first line at 1.5, where at 1.2 it ended 2.1 / 2.4 px above that line's centre (nothing lost, but misaligned). B would have made rows 4.2 / 4.4 px shorter (16.8 / 19.6 px against 21 / 24 px); the row height against WCAG 2.5.8 is step 15. Set aside: the prototype's 1.0 (the Button label's compact line height; marks collide). No token change.",
+      "tokens": [
+        "checkbox-group.option-label.typography.*"
+      ]
+    },
+    {
+      "id": "label-option-weight",
+      "date": "2026-12-09",
+      "version": "0.13.2",
+      "area": "typography",
+      "status": "active",
+      "text": "The option labels stay regular (body.weight.regular, 400), as the Checkbox's label (label-option-weight there), while the legend, a field's name, stays medium: at the same size, the weight keeps the legend above its options. The Figma prototype sets its labels at medium (500): a departure recorded here, nothing is reported back.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 5, point 5.2): A, keep regular, as recommended, among: A (chosen); B, medium (body.weight.medium), as the Figma prototype (rejected: in a group the legend and its options would share size and weight, the line height alone telling them apart, and the Checkbox would part from the Radio group and the Switch until their own refinements). Contrast is unchanged either way (WCAG 1.4.3 depends on the colors). No token change.",
+      "tokens": [
+        "checkbox-group.option-label.typography.*",
+        "checkbox-group.legend.typography.*"
+      ]
+    },
+    {
+      "id": "label-option-size",
+      "date": "2026-12-09",
+      "version": "0.13.1",
+      "area": "typography",
+      "status": "active",
+      "text": "The option labels keep 14 px at small and 16 px at medium, the option's own size (checkbox-group.option-label.typography.* aliasing body.size.sm and body.size.md, unchanged), the Checkbox's label now aliasing the same tokens (the mirror's label.typography). This answers #132 b4 for the option labels: the Forms sizes hold in value, not as an alias; the legend, a field's name, keeps form.label.font-size.* and the group's required mark follows it.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 5, point 5.1), asked as a proposal, Yes / No: Yes. If the field labels' size changes later, every choice label (Checkbox, Checkbox group, Radio group, Switch) stays together instead of the Checkbox moving alone. Set aside: the box's label and the group's option labels on form.label.font-size.* (a Forms change, parting the box's label from the Radio group's and the Switch's at the next change of field labels); one 14 px at both sizes (the prototype's one size is the small, step 2). Measured in Chromium: 14 px on a 21 px line, 16 px on a 24 px line, equal to the Radio group's options and the Switch's label. No new token.",
+      "tokens": [
+        "checkbox-group.option-label.typography.*"
+      ]
+    },
+    {
+      "id": "mark-one-stroke",
+      "date": "2026-12-09",
+      "version": "0.13.0",
+      "area": "dimension",
+      "status": "active",
+      "text": "The option boxes draw the Checkbox's check with its one stroke at every size (decision mark-one-stroke, mirrored): 1.2 px, checkbox-group.control.mark-width aliasing stroke-width.md, the box border's width; the check's geometry stays a fraction of the box. The Figma prototype's glyph is a departure recorded on the Checkbox.",
+      "rationale": "The group mirrors the Checkbox (group-mirrors-checkbox), so the Checkbox's answer holds for its options; the new token is compared by the mirror check. The group has no indeterminate state. Decided in #147 step 4.",
+      "tokens": [
+        "checkbox-group.control.mark-width"
+      ]
+    },
+    {
+      "id": "radius-controls-rule",
+      "date": "2026-12-09",
+      "version": "0.12.0",
+      "area": "dimension",
+      "status": "active",
+      "text": "The option boxes keep the Checkbox's corner radius (decision radius-controls-rule, mirrored): 2 px at small (corner-radius.2xs) and 4 px at medium (corner-radius.xs), the Shape foundation's rule for controls. The Figma prototype's 1 px corners are a departure recorded on the Checkbox. The sizes decision (2026-10-03) is unchanged; this one records why it holds.",
+      "rationale": "The group mirrors the Checkbox (group-mirrors-checkbox), so the Checkbox's answer holds for its options. No token changes. Decided in #147 step 3.",
+      "tokens": [
+        "checkbox-group.control.border-radius.*"
+      ]
+    },
+    {
+      "id": "two-sizes-figma-small",
+      "date": "2026-12-09",
+      "version": "0.11.0",
+      "area": "size",
+      "status": "superseded",
+      "text": "Two sizes stay, the Checkbox's (decision two-sizes-figma-small, mirrored): small, 16 px boxes (size.2) with 14 px option labels, and medium, 20 px boxes (size.3) with 16 px option labels, the default. The group takes the size of the fields and Buttons around it, as the Checkbox. The Figma prototype has no Checkbox group set; its checkbox set is the small. The sizes decision (2026-10-03) is unchanged; this one records why it holds.",
+      "rationale": "The group mirrors the Checkbox (group-mirrors-checkbox), so the Checkbox's answer holds for its options; the Radio group, its sibling, has the same two steps. No token changes. Decided in #147 step 2.",
+      "tokens": [
+        "checkbox-group.control.size.*",
+        "checkbox-group.option-label.typography.*",
+        "checkbox-group.option-description.typography.*"
+      ]
+    },
+    {
+      "id": "group-mirrors-checkbox",
+      "date": "2026-12-09",
+      "version": "0.10.0",
+      "area": "layout",
+      "status": "active",
+      "text": "The Checkbox group renders the same box as the Checkbox of the same size and state, once per option: box size, corners, border, fills, check, focus ring and motion, the option's label and description (checkbox-group.option-label.*, checkbox-group.option-description.*, compared with the Checkbox's label and description), the gaps between box, label and description (checkbox-group.option.*, the Checkbox's container.*), the message, the severity icon, the mark and the asterisk are the Checkbox's; its own description is compared with the Checkbox's description, and the gap between its legend, its options and its message with the Checkbox's gap before its message (container.row-gap with container.gap). A rendering decision on the Checkbox applies to the group in the same change, and pnpm validate fails when a token they share differs, in any platform or mode (MIRRORS in scripts/lib/mirrors.mjs). What the group has alone is declared, not compared: the legend and the gaps between its options (checkbox-group.legend.*, checkbox-group.container.gap.*). What it lacks is declared too: the indeterminate state, which belongs to a parent Checkbox above the group. Two shared values differ on purpose: the description at medium (the group's 12 px, the Forms family's, where the Checkbox overrides it to 14 px, asked in step 6) and the mark's line height (the legend's 1.2 in a group, the label's 1.5 on a Checkbox). The mirror covers rendering only: a contract decision (keyboard, target size, text size, default) is asked for each of the two. The Radio group is not mirrored (#132).",
+      "rationale": "Nothing tied the group to the Checkbox: it drew the same box with tokens of its own that resolved to the same values, so a decision on the Checkbox could leave it behind. Mirroring it lets every rendering step of the refinement change both in the same commit and pnpm validate prove they agree, where the alternatives (the Checkbox alone, with a b step per decision or an issue for the group) leave the group out of step in between. Decided in #147 step 1.",
+      "tokens": [
+        "checkbox-group.container.row-gap",
+        "checkbox-group.control.*",
+        "checkbox-group.option.*",
+        "checkbox-group.option-label.*",
+        "checkbox-group.option-description.*",
+        "checkbox-group.description.*",
+        "checkbox-group.message.*",
+        "checkbox-group.severity-icon.*",
+        "checkbox-group.mark.*",
+        "checkbox-group.asterisk.*"
+      ]
+    },
     {
       "id": "mark-part",
       "date": "2026-11-27",
@@ -1058,7 +2070,7 @@
       "text": "A checked box in error keeps its brand fill through a token for both states, control.background.checked-error (= global.bg.accent.brand.default, the role of the checked fill), inside its error border: a token path may name two states, joined by a hyphen in the spec's state order, and such a token applies when both hold and wins over the token of each state alone (packages/tokens/AGENTS.md, Which token applies). The path stays the only thing that says when a component token applies, so the token inspector, pnpm validate, the Specs export and the Figma and Penpot variants Severity=error, State=checked (4 variants) take the brand fill the web always drew; since error-fill they took control.background.error. No rendered value changes on the web.",
       "rationale": "Decided by the team on 2026-11-27 (#105 step 2b, point b3.1): \"A\", as recommended, a token for two states. Rejected: B, a precedence per slot declared in the spec's states (no token, but a reader of the tokens alone, such as Tokens Studio, the Style Dictionary outputs or a Specs reader without the sidecar, would still get the error fill); C, accept the inspector's simplification and give the Figma plan a hand-written rule. The state segment is one, checked-error, not two (checked.error): a DTCG token cannot also be a group, and checked already holds a value; the CSS variable is the same either way. Measured on the review sheet: the mark on the brand fill 5.72:1 in light mode and 13.06:1 in dark mode, on the error fill the Figma variants drew 1.11:1 and 1.01:1 (WCAG 1.4.11 asks 3:1).",
       "tokens": [
-        "checkbox-group.control.background.checked-error"
+        "checkbox-group.control.background.brand.checked-error"
       ],
       "refs": [
         "wcag:1.4.11"
@@ -1223,6 +2235,236 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.32.4",
+      "date": "2026-12-11",
+      "note": "Fix, no decision changed (#147): on the web, a word longer than the line breaks with overflow-wrap: break-word instead of anywhere, which shrank the texts to one letter in a container sized to its content; the texts start next to the box whatever the container aligns (text-align: start)."
+    },
+    {
+      "version": "0.32.3",
+      "date": "2026-12-10",
+      "note": "Fix, no decision changed (#147 step 21): the Error state says a checked box keeps the fill of its intent, not its brand fill; the layout notes give the heading, options and message gaps decided in steps 6b, 8.4 to 8.8 (2 px under the legend, 6 px above the options, 4 / 6 / 16 px between options, wrapped lines as a column, 8 px to the message), stale since 6b.3; the text contrast guideline gives the error message 5.79:1 and 5.30:1 at the lowest, the severity icon 5.79:1 (light), as measured (was 5.81). Token checkbox-group.container.row-gap's description no longer says it spaces the message. Docs: the focus ring sits in the gap between options, an option is 18 px tall with 6 px between options, the Windows asterisk line under Desktop."
+    },
+    {
+      "version": "0.32.2",
+      "date": "2026-12-10",
+      "note": "Decision defaults (#147 step 20): medium and no description by default kept, the Figma prototype's small set and visible helper text recorded as departures."
+    },
+    {
+      "version": "0.32.1",
+      "date": "2026-12-10",
+      "note": "Decisions figma-variants-mapping and select-all-composed (#147 step 19): the Figma prototype's variants mapped to the repository's model, departures recorded; no parent \"select all\" option in the group, a Checkbox above it composed by the product. APG mixed-state example referenced."
+    },
+    {
+      "version": "0.32.0",
+      "date": "2026-12-10",
+      "note": "Decision grows-with-text-size (#147 step 18): the box grows with its label as an icon next to its text (size, corner radius, mark), centred on the first line; border, gaps and target unchanged; every text wraps, a word longer than the line breaking (web: overflow-wrap: anywhere). Resize Text guidelines and their references added."
+    },
+    {
+      "version": "0.31.0",
+      "date": "2026-12-10",
+      "note": "Decision native-control-per-platform (#147 step 17): the universal guideline no longer says every platform has a native checkbox; iOS and iPadOS use a toggle drawn as a box; the control is named on every platform. iOS, Android and desktop guidelines and their references added."
+    },
+    {
+      "version": "0.30.0",
+      "date": "2026-12-10",
+      "note": "Decision keyboard-on-every-platform (#147 step 16, #102): the keys are stated on every platform whose own documentation names them. Android: Tab, Shift+Tab, the arrow keys and the D-pad; macOS: Tab and Shift-Tab with Full Keyboard Access; Windows: Tab, Shift+Tab, Space. iOS, Android and desktop guidelines added; the web keys are unchanged. Every option is its own stop on the web, Android and Windows, unlike a radio group."
+    },
+    {
+      "version": "0.29.0",
+      "date": "2026-12-10",
+      "note": "Decision touch-target-hit-region (#147 step 15, point 15.1): each option is one target, its hit region at least 24 px tall on the web (new checkbox-group.option.min-height = space.24, the label's ::after; each option at least 24 px minus the options' gap tall), 44 pt on iOS, 48 dp on Android, 20 pt on macOS, 40 epx on Windows with touch. Small options are now 24 px apart (21 before), so WCAG 2.5.8 is met by size; medium and large unchanged. The web, iOS, Android and desktop guidelines rewritten (the Android one no longer says \"label and radio\")."
+    },
+    {
+      "version": "0.28.0",
+      "date": "2026-12-10",
+      "note": "Decision focus-ring-offset (#147 step 14): the focus ring sits 2 px from the box (space.2) instead of 4 px, with the foundation's width and color, so it no longer crosses the neighbouring options' boxes."
+    },
+    {
+      "version": "0.27.5",
+      "date": "2026-12-10",
+      "note": "Decision disabled-text-dims (#147 step 13): a disabled group or option dims its description with its label, as the Checkbox; the message keeps its color. No token or rendering change."
+    },
+    {
+      "version": "0.27.4",
+      "date": "2026-12-10",
+      "note": "Decision error-state-forms (#147 step 12): the box in error keeps the Forms rules, the indeterminate box confirmed; departures from the Figma prototype recorded. No token or rendering change."
+    },
+    {
+      "version": "0.27.3",
+      "date": "2026-12-10",
+      "note": "Decision disabled-fill-shared (#147 step 11, point 11.3): a disabled box, empty or checked, keeps the shared disabled fill, as the Text field. No token or rendering change."
+    },
+    {
+      "version": "0.27.2",
+      "date": "2026-12-10",
+      "note": "Decision hover-fill-forms-family (#147 step 11, point 11.2): on hover every empty box takes the Forms family's tint, as the Text field. No token or rendering change."
+    },
+    {
+      "version": "0.27.1",
+      "date": "2026-12-10",
+      "note": "Decision checked-border-family (#147 step 10, point 10b): a checked box keeps the 1 px accent border of its intent's family, as the accent Button; nothing renders differently."
+    },
+    {
+      "version": "0.27.1",
+      "date": "2026-12-10",
+      "note": "Decision empty-fill-forms-family (#147 step 11, point 11.1): every empty box keeps the Forms family's fill, the page level 0, as the Checkbox. No token or rendering change."
+    },
+    {
+      "version": "0.27.0",
+      "date": "2026-12-10",
+      "note": "Decision intent-default-neutral (#147 step 10, point 10.2): intent defaults to neutral, so a Checkbox group that sets no intent fills its checked boxes with global.bg.accent.neutral.default (#1F1F1F light, #E4E4E4 dark); brand is set on purpose. Example vertical-medium-neutral becomes vertical-medium-brand. Bootstrap's .check maps the neutral tokens."
+    },
+    {
+      "version": "0.26.0",
+      "date": "2026-12-10",
+      "note": "Decision intent-accent-family (#147 step 10, point 10.1): new property intent, brand (default, the fill until now) or neutral (global.bg.accent.neutral.default, mark global.icon.on-accent.neutral.primary); the checked tokens move under control.<property>.<intent>. Nothing renders differently at the default."
+    },
+    {
+      "version": "0.25.0",
+      "date": "2026-12-10",
+      "note": "Decision border-forms-family (#147 step 9): the box's border at rest and on hover takes the Forms family's, form.control.border-color.default (global.border.base.neutral.5, #8C8C8C / #9C9C9C), the field family's border. Renders a lighter empty box."
+    },
+    {
+      "version": "0.24.0",
+      "date": "2026-12-10",
+      "note": "Decision description-options-gap (#147 step 8, point 8.8): the description stands 6 px above the options (description.margin-block-end → form.container.gap). Renders 2 px lower in groups with a description."
+    },
+    {
+      "version": "0.23.1",
+      "date": "2026-12-10",
+      "note": "Decision options-gaps-forms (#147 step 8, point 8.7): the options and message gaps alias form.options.*. No rendering change."
+    },
+    {
+      "version": "0.23.0",
+      "date": "2026-12-10",
+      "note": "Decision row-wrap-gap (#147 step 8, point 8.6): a wrapping row puts its lines 4 px apart (6 px with descriptions) instead of 16 px; side by side stays 16 px. Renders only rows that wrap."
+    },
+    {
+      "version": "0.22.0",
+      "date": "2026-12-10",
+      "note": "Decision message-gap-options (#147 step 8, point 8.5): the group's message sits 8 px under the last option (new token message.margin-block-start). Renders 2 px lower."
+    },
+    {
+      "version": "0.21.0",
+      "date": "2026-12-10",
+      "note": "Decision options-gap-described (#147 step 8, point 8.4): a column of options with at least one description takes 6 px between options (new token container.gap.vertical-described); labels alone keep 4 px. Renders 2 px more per option in described lists."
+    },
+    {
+      "version": "0.20.0",
+      "date": "2026-12-10",
+      "note": "Fix box-contained (found in #147 step 8, point 8.4): the Checkbox and each option contain their whole box, so a large box no longer reaches 2 px into the space above it. Renders 2 px taller at large, options 4 px apart box to box."
+    },
+    {
+      "version": "0.19.0",
+      "date": "2026-12-10",
+      "note": "Decision description-gap-label (#147 step 8, point 8.3): the description sits 2 px under the label at every size; on the web the box spans the description's row. Renders 2 px closer at large."
+    },
+    {
+      "version": "0.18.4",
+      "date": "2026-12-09",
+      "note": "Decision description-start-label (#147 step 8, point 8.2): the description (and the Checkbox's message) start under the label. No token change."
+    },
+    {
+      "version": "0.18.3",
+      "date": "2026-12-09",
+      "note": "Decision box-label-gap (#147 step 8, point 8.1): the label stays 8 px from the box. No token change."
+    },
+    {
+      "version": "0.18.2",
+      "date": "2026-12-09",
+      "note": "Decision message-icon-gap-forms (#147 step 7, point 7.2), mirrored: the severity icon keeps 4 px before the message. No token change."
+    },
+    {
+      "version": "0.18.1",
+      "date": "2026-12-09",
+      "note": "Decision message-size-forms (#147 step 7, point 7.1), mirrored: the message keeps 14 / 16 / 16 px. No token change."
+    },
+    {
+      "version": "0.18.0",
+      "date": "2026-12-09",
+      "note": "Decision description-gaps (#147 step 6b, point 6b.3): the description 2 px under the legend (was 0) and 4 px above the options (was 6). New tokens description.margin-block-start and description.margin-block-end."
+    },
+    {
+      "version": "0.17.0",
+      "date": "2026-12-09",
+      "note": "Decision help-message-line-height-tight (#147 step 6b, Forms forms-text-line-height-tight): the option descriptions, the group's own description and the message on line height 1.2 (was 1.5). The severity icon in the message is centred on the line as drawn (1lh)."
+    },
+    {
+      "version": "0.16.3",
+      "date": "2026-12-09",
+      "note": "Decision description-letter-spacing (#147 step 6, point 6.4), mirrored: descriptions keep letter spacing 0. No token change."
+    },
+    {
+      "version": "0.16.2",
+      "date": "2026-12-09",
+      "note": "Decision description-line-height-normal (#147 step 6, point 6.3), mirrored: descriptions keep line height 1.5. No token change."
+    },
+    {
+      "version": "0.16.1",
+      "date": "2026-12-09",
+      "note": "Decision description-weight-regular (#147 step 6, point 6.2), mirrored: descriptions stay regular. No token change."
+    },
+    {
+      "version": "0.16.0",
+      "date": "2026-12-09",
+      "note": "Decision description-family-size (#147 step 6, point 6.1), mirrored from the Checkbox: option descriptions take form.description.font-size.*, 12 / 12 / 14 px; medium was 14 px (body.size.sm). Renders 2 px smaller at medium."
+    },
+    {
+      "version": "0.15.0",
+      "date": "2026-12-09",
+      "note": "Decision large-size (#147 step 2, point 2b), mirrored from the Checkbox, superseding two-sizes-figma-small: a large size, 24 px boxes, 4 px corners, the large field's text (legend 16, description 14, option labels 16, option descriptions 14, message 16 px); new tokens for each per-size token at large."
+    },
+    {
+      "version": "0.14.1",
+      "date": "2026-12-09",
+      "note": "Decision box-first-line-web (#147 step 5, point 5.3c): the box centred with 1lh and each option a block grid, web CSS only, no token."
+    },
+    {
+      "version": "0.14.0",
+      "date": "2026-12-09",
+      "note": "Decision label-option-line-height-tight (#147 step 5, point 5.3b), mirrored from the Checkbox, superseding label-option-line-height: the option labels take line height 1.2 instead of 1.5; the gap between options stays 4 px until point 8.1."
+    },
+    {
+      "version": "0.13.4",
+      "date": "2026-12-09",
+      "note": "Decision label-option-letter-spacing (#147 step 5, point 5.4), mirrored from the Checkbox: the option labels keep letter spacing 0. No token change."
+    },
+    {
+      "version": "0.13.3",
+      "date": "2026-12-09",
+      "note": "Decision label-option-line-height (#147 step 5, point 5.3), mirrored from the Checkbox: the option labels keep line height 1.5, the legend 1.2. No token change."
+    },
+    {
+      "version": "0.13.2",
+      "date": "2026-12-09",
+      "note": "Decision label-option-weight (#147 step 5, point 5.2), mirrored from the Checkbox: the option labels stay regular (400), the legend medium. No token change."
+    },
+    {
+      "version": "0.13.1",
+      "date": "2026-12-09",
+      "note": "Decision label-option-size (#147 step 5, point 5.1), mirrored from the Checkbox: the option labels keep body.size.sm / md (14 / 16 px), which the Checkbox's label now aliases too. No token change."
+    },
+    {
+      "version": "0.13.0",
+      "date": "2026-12-09",
+      "note": "Decision mark-one-stroke (#147 step 4), mirrored from the Checkbox: the check takes one 1.2 px stroke at every size, the new checkbox-group.control.mark-width (stroke-width.md), instead of 0.12 of the box."
+    },
+    {
+      "version": "0.12.0",
+      "date": "2026-12-09",
+      "note": "Decision radius-controls-rule (#147 step 3), mirrored from the Checkbox: 2 px corners at small, 4 px at medium. No token value changes."
+    },
+    {
+      "version": "0.11.0",
+      "date": "2026-12-09",
+      "note": "Decision two-sizes-figma-small (#147 step 2), mirrored from the Checkbox: small (16 px boxes) and medium (20 px boxes) stay; the Figma prototype's checkbox set is the small. No token value changes."
+    },
+    {
+      "version": "0.10.0",
+      "date": "2026-12-09",
+      "note": "Decision group-mirrors-checkbox (#147 step 1): the group mirrors the Checkbox (entry in scripts/lib/mirrors.mjs: option-label to label, option-description to description, option to container, container.row-gap to container.gap; the Checkbox's indeterminate tokens ignored; legend.* and container.gap.* the group's own; description.typography.medium and mark.typography.* differing on purpose). No token value changes: 54 shared tokens compared in every platform and mode, all equal; contrast unchanged. A rendering decision on the Checkbox now changes the group in the same commit."
+    },
     {
       "version": "0.9.0",
       "date": "2026-11-27",

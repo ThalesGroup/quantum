@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "focus",
   "name": "Focus ring",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "status": "draft",
   "summary": "The one visible focus indicator every focusable component shows on keyboard focus.",
   "description": "People who move through an interface with a keyboard, a switch or another assistive input need to see which component will receive their next action. The focus ring is the system's single answer: the same solid ring, in the same color, at the same distance, around every focusable component, on every surface and in every mode. Components do not design their own focus indicator; they draw this one from their focus-visible tokens, which alias the tokens below.",
@@ -31,7 +31,7 @@
     {
       "id": "placement",
       "name": "Placement",
-      "text": "Outside the component, separated from its edge by the focus offset, so the surface shows between the component and the ring. The component's fill, border and label do not change. Exception: see the rule on text-entry controls.",
+      "text": "Outside the component, separated from its edge by the focus offset, so the surface shows between the component and the ring. The component's fill, border and label do not change. Exceptions: see the rules on text-entry controls and on choice controls in a list.",
       "tokens": [
         "focus.ring.offset"
       ]
@@ -68,6 +68,24 @@
       "exempts": {
         "components": ["text-field", "number-field", "search-field", "textarea"],
         "tokens": ["focus.ring.offset"]
+      }
+    },
+    {
+      "id": "choice-controls",
+      "name": "Choice controls in a list",
+      "text": "The Checkbox and the Checkbox group draw the ring 2 px from the box (space.2) instead of at the focus offset, with the ring width and the focus color: their options are 4 px apart, narrower than the focus offset plus the ring width, so the ring at the focus offset would cross the neighbouring boxes. 2 px of surface still separates the ring from the box. The Radio group follows in its refinement.",
+      "tokens": [
+        "focus.ring.width",
+        "color.focus.ring"
+      ],
+      "exempts": {
+        "components": [
+          "checkbox",
+          "checkbox-group"
+        ],
+        "tokens": [
+          "focus.ring.offset"
+        ]
       }
     },
     {
@@ -271,6 +289,23 @@
   ],
   "decisions": [
     {
+      "id": "choice-ring-offset",
+      "date": "2026-12-10",
+      "version": "0.4.0",
+      "area": "dimension",
+      "status": "active",
+      "text": "The Checkbox and the Checkbox group draw the ring 2 px from the box (space.2) instead of at the focus offset (4 px), keeping the ring width and the focus color; the validator no longer requires focus.ring.offset of them (rule choice-controls). Every other component keeps the focus offset; the Radio group, whose options are 4 px apart too, follows in its refinement.",
+      "rationale": "Decided by the team on 2026-12-10 for the Checkbox (#147 step 14; its decision focus-ring-offset holds the options, the measurements and the rationale). Between two options 4 px apart, the 4 px offset plus the 2.4 px width crossed the neighbouring boxes by 2 px, under the box below and over the box above; at 2 px the ring stops at their edge (as the browsers draw it, 2 px wide) and keeps 2 px of surface from its own box, so its contrast stays the one pair checked here, against the surface (WCAG 1.4.11). The 2.4 px width keeps the 2.4.13 claim.",
+      "tokens": [
+        "focus.ring.offset"
+      ],
+      "refs": [
+        "wcag:2.4.7",
+        "wcag:1.4.11",
+        "wcag:2.4.13"
+      ]
+    },
+    {
       "id": "text-entry-flush",
       "date": "2026-11-19",
       "version": "0.3.0",
@@ -323,6 +358,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.4.0",
+      "date": "2026-12-10",
+      "note": "New rule choice-controls and decision choice-ring-offset (#147 step 14): the Checkbox and the Checkbox group draw the ring 2 px from the box (space.2) and are exempt from focus.ring.offset."
+    },
     {
       "version": "0.3.2",
       "date": "2026-11-25",

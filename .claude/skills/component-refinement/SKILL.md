@@ -1,6 +1,6 @@
 ---
 name: component-refinement
-description: Refine an existing component end to end - challenge its component tokens against the semantic tier, its accessibility contract and its platform agnosticity, compare it with its Figma export (raw_content/components/<id>-variants-raw.json) when there is one, and decide every finding with the team one step at a time in a draft pull request, down to the Figma blueprint and the framework themes, closing with a figma issue when the Figma library must converge. Use when the user asks to refine, review, rework, challenge or improve a component, to align or compare it with Figma, adds a component export, or continues such a pull request ("continue step N").
+description: Refine an existing component end to end - challenge its component tokens against the semantic tier, its accessibility contract and its platform agnosticity, compare it with its Figma export (raw_content/components/<id>-variants-raw.json) when there is one, and decide every finding with the team one step at a time in a draft pull request, down to the Figma blueprint and the framework themes, closing with the Figma and Penpot drawings generated from the repository (nothing is reported back to Figma). Use when the user asks to refine, review, rework, challenge or improve a component, to align or compare it with Figma, adds a component export, or continues such a pull request ("continue step N").
 ---
 
 # Refine a component
@@ -9,7 +9,9 @@ A refinement goes through **everything** a component is made of and asks, for ea
 the current answer is still the right one: the tokens, the spec and its accessibility contract,
 how it holds on every platform, the web implementation, the docs, the Figma blueprint, the
 framework themes and the screens. When the component has a Figma export, every difference with
-it is part of the run, and the run ends by reporting the departures back to Figma. It runs as a
+it is part of the run. The repository is the source of truth: nothing is reported back to the
+Figma prototype or the Figma library; the run ends by generating the Figma and Penpot drawings
+from the repository. It runs as a
 step-by-step pull request (skill `stepwise-pr`), one question per step, each shown on a review
 sheet (skill `review-sheet`). Reference runs: an earlier step-by-step pull request (Button and
 Icon button against their Figma export) and ThalesGroup/quantum#62 (Icon, without an export).
@@ -46,7 +48,9 @@ directory touched.
   2.5.8, contrast 1.4.3 / 1.4.11, focus 2.4.7…) is shown with its criterion and the source you
   opened, and a compliant option is recommended.
 - **One question at a time**, with its context, a review sheet when rendering is involved, and a
-  recommendation. Nothing is applied before the answer. A step with several independent parts
+  recommendation. Only real options (`review-sheet`, "How many options"): a step with one
+  defensible answer is asked Yes / No, a throwaway option is set aside in one line, never
+  analysed. Nothing is applied before the answer. A step with several independent parts
   becomes points (`1`, `2`, `2b`…), each asked, applied and committed alone.
 - **Native first on the web.** Prefer a script-free HTML and CSS answer when it gives the same
   result (`:placeholder-shown`, a grid, an attribute), and show the no-script option on the sheet
@@ -62,7 +66,7 @@ directory touched.
    without it). Without it, the references are the foundations the component follows, the
    semantic tier and the platforms' guidelines; the export can still come later as its own step.
    Git ignores `raw_content/`, so copy the export into the new worktree. It is read-only, local
-   and never committed; the pull request and the issues cite it as "the Figma prototype", never
+   and never committed; the pull request cites it as "the Figma prototype", never
    by path (`agents/token-sources.md`).
 2. **Branch.** Worktree and branch `feat/<id>-improvements` from the branch the component lives
    on (`origin/nextgen` for Quantum NextGen, `origin/main` otherwise), `pnpm install`,
@@ -74,7 +78,9 @@ directory touched.
    (borders across states, fills, labels, ghost and disabled), then the focus ring, then the
    accessibility contract, then platform behaviours, then variants the repository models
    differently, then defaults, then the spec and docs fixes, then the Figma blueprint, then the
-   framework themes, and last the closing step. Write "What already matches". Push, open the
+   framework themes, and last the closing step. A step lists only its real options; when one
+   answer is the only defensible one, write it as a proposal ("Proposal: …; set aside: …"), asked
+   Yes / No, rather than inventing alternatives. Write "What already matches". Push, open the
    draft pull request with the plan as its description (`stepwise-pr` §2), with the labels that
    fit and `nextgen` when it applies; with an export, keep a **Departures from Figma so far**
    section.
@@ -150,31 +156,23 @@ platform and in every mode.
   related to a step and should be fixed right away: a step of its own after the one that found
   it (`1b`), no issue. A foundation that the step's decision makes out of date is always this
   case. The rest becomes an issue at once (skill `backlog`), in the step that finds it and never
-  "at close" (siblings sharing the gap a step just closed are listed one by one in it), labelled
-  `figma` when the Figma library or its primitives must change, and linked under Follow-ups;
-  what the Figma library must change goes to the closing Figma issue.
+  "at close" (siblings sharing the gap a step just closed are listed one by one in it), linked
+  under Follow-ups. A token the semantic tier lacks is decided here (an addition, asked first),
+  never asked of the Figma library: no issue is written for the Figma designers.
 
 ## 4. Close
 
 1. Recheck the whole component against the audit checklist, variant by variant (every color of
    the final repository, resolved, against the export when there is one, and every dimension):
    the final list of what changed and of what was kept on purpose, not just the sum of the steps.
-2. **Report back to Figma.** One issue labelled `figma`, `components`, the component
-   labels and `nextgen` when it applies (skill `backlog`), written for the Figma designer:
-   - each departure: Figma value, repository value, the Figma variable to bind (token path
-     written with `/`, e.g. `global/text/on-base/neutral/primary`), the decision id;
-   - the repository additions the Figma library lacks (variables to create);
-   - the limits of the Figma library the run met (a value that fails WCAG in a mode);
-   - with an export: the export noise to ignore and the variants the repository models as
-     another component.
-   Without an export, open it only when the run met a departure from the Figma prototype (the
-   component drawn as another's variant still counts), a limit or an addition that no open issue
-   already holds (`gh issue list --label figma`, and the designers' token issues): name the
-   component's decision in that issue instead, and say in the pull request why none was opened.
-3. `pnpm figma:export <id>` and `pnpm penpot:export <id>` build: they give the Figma designer the
-   result, bound to variables named after the token paths of the issue (`agents/token-sources.md`
-   "Drawing a component in Figma"). A check in the real tool that the team defers goes into the
-   closing issue as a checklist, so it is run later. Rebuild the themes and look at their demos in light and dark
+2. **No report back to Figma.** The repository is the source of truth for the Figma prototype
+   and the Figma library alike: no issue lists the departures, the variables to bind or the
+   library's limits for the designers. The departures stay in the decisions and in the pull
+   request's "Departures from Figma" list, for the record.
+3. `pnpm figma:export <id>` and `pnpm penpot:export <id>` build: they generate the component in
+   Figma and Penpot from the repository, bound to variables named after the token paths
+   (`agents/token-sources.md` "Drawing a component in Figma"). A check in the real tool that the
+   team defers becomes an issue (skill `backlog`, labels `figma` or `penpot`), so it is run later. Rebuild the themes and look at their demos in light and dark
    (`pnpm themes:demo`). In a worktree, serve the worktree's demos instead
    (`pnpm --dir apps/theme-demos exec vite --port 4501 --open false`): `pnpm themes:demo` and the
    `theme-demos` launch configuration of the preview tools serve the main checkout's.
@@ -186,6 +184,32 @@ platform and in every mode.
 
 Newest first. Each entry: date, component, what was off, what changed in the process.
 
+- **2026-12-10, Checkbox, close.** Five lessons from the run (24 steps over two days):
+  - Preparing the independent steps in parallel sessions, while the team decided another
+    step, sped the run up a lot. `stepwise-pr` §3 now says how.
+  - Sessions waiting for their turn were not woken, and lost time. Every session that pushes
+    now tells the next one (`stepwise-pr` §3, "Record").
+  - One sheet mixed a simulated hover (`data-state="hover"`) with the real one, and the team
+    misread it. A sheet that simulates a state now always has a "Live" variant (`review-sheet`,
+    "What a sheet shows").
+  - A box ticked in the description was later lost when the description was rewritten (10b). The
+    rewrite is now checked against the box list (`stepwise-pr` §3, "Record").
+  - Adding trusted sources blocked a step halfway. The sources a step will cite are now checked
+    against `packages/components/specs/a11y/sources.json` while the step is prepared
+    (`stepwise-pr` §3, "Resume").
+
+- **2026-12-09, Checkbox, step 2.** The step's sheet said the closing Figma issue would record
+  that the prototype's single size is the small. The team decided that nothing goes back to the
+  Figma prototypes or the Figma library any more, token issues included: the repository is the
+  source of truth and the Figma side is generated from it. §4 no longer opens a Figma issue,
+  §3 sends a missing token to an addition asked here, and `stepwise-pr`, `backlog`,
+  `agents/workflow.md`, `agents/git.md` and `agents/token-sources.md` say the same.
+- **2026-12-09, Checkbox, step 1.** The plan and the session brief gave three options (mirror;
+  the Checkbox only with a `b` step per decision; the Checkbox only with an issue) and the sheet
+  analysed all three, though only the mirror was defensible: the team felt options were padded to
+  three and that reading the throwaway ones wasted their time. Questions now list only real
+  options; one real option is asked Yes / No and the others are set aside in one line
+  (`review-sheet`, "How many options"; `stepwise-pr` §3; plan step 4 above).
 - **2026-11-26, Text field, step 25.** Steps holding several questions were split into points
   as they came (12, 13, 15, 16, 19, 20, 23, 24): the ground rules now plan it. Steps 12 to 16
   concerned every field and waited on the Forms foundation's pull request, on which this one was

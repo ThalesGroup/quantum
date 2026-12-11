@@ -85,9 +85,9 @@
       "prefixes": ["https://developer.apple.com/design/human-interface-guidelines/", "https://developer.apple.com/documentation/accessibility/", "https://developer.apple.com/documentation/uikit/", "https://developer.apple.com/documentation/appkit/", "https://developer.apple.com/documentation/swiftui/"]
     },
     "android": {
-      "name": "Android accessibility documentation, the Compose focus, keyboard and text input guides, and the Compose quick guide on validating input",
+      "name": "Android accessibility documentation, the Compose focus, keyboard and text input guides, the Compose quick guide on validating input, the Compose checkbox guide and the API references of the tri-state checkbox",
       "kind": "platform",
-      "prefixes": ["https://developer.android.com/guide/topics/ui/accessibility", "https://developer.android.com/develop/ui/compose/accessibility", "https://developer.android.com/develop/ui/compose/touch-input/", "https://developer.android.com/develop/ui/compose/text/", "https://developer.android.com/develop/ui/compose/quick-guides/content/validate-input"]
+      "prefixes": ["https://developer.android.com/guide/topics/ui/accessibility", "https://developer.android.com/develop/ui/compose/accessibility", "https://developer.android.com/develop/ui/compose/touch-input/", "https://developer.android.com/develop/ui/compose/text/", "https://developer.android.com/develop/ui/compose/quick-guides/content/validate-input", "https://developer.android.com/develop/ui/compose/components/checkbox", "https://developer.android.com/reference/kotlin/androidx/compose/material3/TriStateCheckbox", "https://developer.android.com/reference/kotlin/androidx/compose/ui/state/ToggleableState", "https://developer.android.com/reference/kotlin/androidx/compose/foundation/selection/package-summary", "https://developer.android.com/reference/android/view/accessibility/AccessibilityNodeInfo"]
     },
     "material": {
       "name": "Material Design 3 foundations and component guidelines",

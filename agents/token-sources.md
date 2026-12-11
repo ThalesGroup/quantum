@@ -13,6 +13,17 @@ read it skip without it. When the work needs it (a comparison with Figma, the or
 and it is missing, ask for it rather than guessing. A new worktree starts without it: copy it
 from the main checkout.
 
+## The repository leads
+
+The repository is the source of truth; Figma follows it. Nothing is reported back to the Figma
+prototypes or to the Figma library: no issue lists departures, variables to bind or values for
+the designers to change, token issues included (since 2026-12-09). A decision taken here
+(a component token, a raw or semantic addition asked first, a dark value) stays here, and the
+Figma side is generated from the repository: the Figma token format and the Figma plugin, which
+draws the components bound to variables recreated from the tokens (`pnpm figma:export`, "Drawing
+a component in Figma" below). The exports in `raw_content/` remain read-only reference material:
+a candidate rendering to compare with, never a target to converge to.
+
 ## Where the tokens come from
 
 The raw and semantic tokens have two origins, kept in separate directories so that the origin
@@ -37,7 +48,8 @@ of any token shows in its path:
   so in its `$description`. Nothing else is added: no semantic layer of sizes, radii or text
   styles over the library's scales. The one exception is the Forms family's dimensions (its font
   sizes per control size and its part gap, `form.<part>.font-size.<size>`, `form.container.gap`),
-  approved by the team with decision `forms-token-family`; it covers that family only. A new
+  approved by the team with decision `forms-token-family`, and the rhythm of a group of choices
+  (`form.options.*`, decision `forms-option-gaps`); it covers that family only. A new
   addition is a decision to ask for, never a convenience.
 - **Component exports.** `raw_content/components/<id>-variants-raw.json` is the Figma export of
   a component set of the Figma library, made with figma-cli: its variant properties and their

@@ -16,6 +16,7 @@
  */
 
 .ds-radio-group {
+  text-align: start; /* the texts start at the component's edge, whatever the container aligns */
   /* Defaults = orientation "vertical", size "medium", state "default". */
   --_options-gap: var(--radio-group-container-gap-vertical);
   --_control-size: var(--radio-group-control-size-medium);
@@ -123,12 +124,13 @@
   letter-spacing: var(--_mark-letter-spacing);
 }
 /* A legend sits outside the flex flow of its fieldset: the row gap is written as its bottom margin.
-   A description sits right under its legend (0), the two read as one heading. */
+   A description sits 2 px under its legend, the two read as one heading, and 4 px above the options, the gap between
+   two options; the row gap after it is taken back (Forms decision forms-group-description-gaps). */
 .ds-radio-group__legend {
   margin-block-end: var(--radio-group-container-row-gap);
 }
 .ds-radio-group__legend:has(+ .ds-radio-group__description) {
-  margin-block-end: 0;
+  margin-block-end: var(--radio-group-description-margin-block-start);
 }
 .ds-radio-group__legend + * {
   margin-block-start: 0;
@@ -136,6 +138,7 @@
 
 .ds-radio-group__description {
   margin: 0;
+  margin-block-end: calc(var(--radio-group-description-margin-block-end) - var(--radio-group-container-row-gap));
   color: var(--_description-color);
   font-family: var(--_description-font-family);
   font-size: var(--_description-font-size);
@@ -157,7 +160,17 @@
   flex-wrap: wrap;
 }
 
+@property --_message-line {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 .ds-radio-group__message {
+  /* The message's line as drawn, a user's line height (WCAG 1.4.12) included: 1lh resolved here, on the message,
+     through a registered length, so the severity icon (its own line height being its size) is centred on the
+     message's first line (Forms decision forms-text-line-height-tight). */
+  --_message-line: 1lh;
   margin: 0;
   color: var(--radio-group-message-color-error);
   font-family: var(--_message-font-family);
@@ -183,7 +196,7 @@
   flex: none;
   place-content: center;
   inline-size: var(--radio-group-severity-icon-size-message);
-  block-size: calc(var(--_message-font-size) * var(--_message-line-height));
+  block-size: var(--_message-line); /* the message's first line as drawn (see the message) */
   color: var(--radio-group-severity-icon-color-error);
   font-family: var(--radio-group-severity-icon-font-family);
   font-size: var(--radio-group-severity-icon-size-message);

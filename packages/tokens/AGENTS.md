@@ -157,7 +157,7 @@ token inspector shows its result. The web CSS follows the same rule by conventio
    instance enum properties of a repeated part (a menu item's `intent`) count as enum
    properties of the parts they affect (`dropdown.item.background.error.hover`); each instance
    matches with its own value. The state segment may name **two states**, joined by a hyphen in
-   the spec's state order (`checkbox.control.background.checked-error`): one segment, because a
+   the spec's state order (`checkbox.control.background.brand.checked-error`): one segment, because a
    DTCG token cannot also be a group (`checked` holds a value, so it cannot hold `checked.error`).
    Both must be declared, neither `default` (`pnpm validate`).
 2. **Slots.** Tokens with the same part, property and keys form a slot: one CSS declaration.
@@ -172,7 +172,7 @@ token inspector shows its result. The web CSS follows the same rule by conventio
    A slot with none of them is inactive (`outline-width.focus-visible` at rest).
    A token naming two states applies when both hold. It ranks with the higher of the two and,
    at that rank, wins over the token of that state alone: a checked box in error takes
-   `control.background.checked-error`, not `.checked` nor `.error`, while a state that outranks
+   `control.background.brand.checked-error`, not `.brand.checked` nor `.error`, while a state that outranks
    both (`disabled`) keeps its own token. Two such tokens of one rank go by their other state.
    Add one only where two states that hold together need a value neither gives alone, and alias
    the role that fits (Checkbox, decision `checked-error-fill`: the checked fill's).

@@ -10,6 +10,7 @@
  */
 
 .ds-card {
+  text-align: start; /* the texts start at the component's edge, whatever the container aligns */
   --_background: var(--card-container-background-level-1);
   --_border-color: var(--card-container-border-color-level-1);
 

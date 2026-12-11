@@ -36,6 +36,10 @@ sub-heading named after it; everything else holds everywhere.
   its width and the text never moves. One with a severity (error, warning, success) draws it in
   the severity's color, not the focus color. Focus reaches an editable field from a pointer as well as the keyboard, so their ring shows
   on both.
+- **Checkboxes in a list, closer.** The Checkbox and the Checkbox group draw the same ring 2 px
+  from the box instead of the usual gap: their options are 4 px apart, and the ring at the usual
+  gap would run over the boxes above and below. The surface still shows between the ring and the
+  box.
 
 ## When it appears
 
@@ -80,6 +84,8 @@ the ring against that surface too, and pick a surface token that keeps it visibl
   `color.focus.ring`. The validator requires the width and the color for every focusable role.
   A text-entry control has no offset token: it draws the ring flush, with an offset of minus its
   border width, which the CSS computes because a token alias cannot negate a token.
+  The Checkbox and the Checkbox group alias `space.2` instead of `focus.ring.offset`, so the ring
+  fits in the 4 px between two options.
 - Do not tint the fill or change the border on focus to replace the ring. Hover and press
   styles may still apply while the component is focused.
 - Leave room for the ring. A parent that clips its content (scroll areas, cards with hidden
@@ -128,4 +134,5 @@ the ring against that surface too, and pick a surface token that keeps it visibl
 
 - Button and Icon button draw this ring on their `focus-visible` state, at a gap.
 - Text field, Number field, Search field and Textarea draw it flush over their border.
+- Checkbox and Checkbox group draw it 2 px from the box, inside the 4 px between their options.
 - Modes: the focus color takes another value in dark mode; the same tokens, another context.

@@ -73,6 +73,41 @@ export const MIRRORS = [
     // several rows needs from its first line on.
     differs: ['control.padding-block.*'],
   },
+  // The Checkbox group draws the Checkbox's box, label, description, message, severity icon, mark and
+  // asterisk once per option (decision group-mirrors-checkbox in
+  // packages/components/specs/components/checkbox-group.spec.json): a rendering decision on the
+  // Checkbox applies to both in the same change. Its option label, option description and option gaps
+  // are the Checkbox's label, description and gaps; its group description, message and mark are
+  // compared with the Checkbox's too, the group carrying them once for all its options.
+  {
+    component: 'checkbox-group',
+    of: 'checkbox',
+    paths: [
+      ['option-label.', 'label.'],
+      ['option-description.', 'description.'],
+      ['option.', 'container.'],
+      ['container.row-gap', 'container.gap'],
+    ],
+    // A group has no indeterminate state: the mixed state belongs to a parent Checkbox above it.
+    ignore: [
+      'control.background.brand.indeterminate',
+      'control.background.brand.indeterminate-error',
+      'control.background.neutral.indeterminate',
+      'control.background.neutral.indeterminate-error',
+      'control.border-color.brand.indeterminate',
+      'control.border-color.neutral.indeterminate',
+      'control.color.brand.indeterminate',
+      'control.color.neutral.indeterminate',
+    ],
+    // The legend and the gaps between options place what a lone Checkbox lacks.
+    // The description's margins place it between the legend and the options, which a lone Checkbox lacks.
+    // The message's top margin sets it apart from the last option, which a lone Checkbox does not have (#147 point 8.5).
+    own: ['legend.*', 'container.gap.*', 'description.margin-block-start', 'description.margin-block-end', 'message.margin-block-start'],
+    // The mark follows what it ends: the legend in a group (form.label.font-size), the label on a Checkbox
+    // (body.size). (The description, which differed at medium until #147 point 6.1, takes the Forms family's
+    // sizes in both, decision description-family-size.)
+    differs: ['mark.typography.*'],
+  },
 ];
 
 /** A resolved value as people read it: a hex color (with its alpha), a length, or JSON. */

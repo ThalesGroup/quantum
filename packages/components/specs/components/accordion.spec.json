@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "accordion",
   "name": "Accordion",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "status": "draft",
   "role": "disclosure",
   "summary": "A stack of sections whose content shows and hides under a header people activate.",
@@ -579,6 +579,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.2.1",
+      "date": "2026-12-11",
+      "note": "Fix, no decision changed (#147): on the web, the texts start at the component's edge whatever the container aligns (text-align: start); they took a centred container's alignment."
+    },
     {
       "version": "0.2.0",
       "date": "2026-11-05",

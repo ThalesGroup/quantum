@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "card",
   "name": "Card",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "status": "draft",
   "role": "container",
   "summary": "A surface that groups a title and related content as one unit.",
@@ -309,6 +309,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.1.2",
+      "date": "2026-12-11",
+      "note": "Fix, no decision changed (#147): on the web, the texts start at the component's edge whatever the container aligns (text-align: start); they took a centred container's alignment."
+    },
     {
       "version": "0.1.1",
       "date": "2026-11-06",

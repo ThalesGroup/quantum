@@ -115,6 +115,13 @@ A field stacks four parts, top to bottom:
 A group of checkboxes or radios has the same parts around its options, with a legend as its
 label, and the message after the options.
 
+**A disabled control dims all its text but the message.** Its label (or legend), required mark,
+description, options and value take the disabled text color together, so the whole control reads
+unavailable and its name stays the strongest line; the message keeps its severity's color, since
+what it says about the value is still true. An inactive control has no contrast requirement
+([Understanding 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html),
+[Understanding 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)).
+
 **Every control sets its name, help and message at the same sizes**, one per control size, so a
 Select or a Radio group under a Text field does not look smaller. The label (or the legend) and
 the message share a size and a medium weight, so the fix reads as easily as the name; the
@@ -332,28 +339,40 @@ get them as variables. They are the same on every platform today; the Tokens tab
 
 **Inside a field and a group, the parts are 6 px apart.** A field's label, control, description
 and message stack 6 px apart, so the label sits nearer to its own control than to anything else. A
-group takes the same 6 px from its legend to its options, from its description to its options and
-from its options to its message. Its description sits right under the legend, with no space, so
-the two read as one heading; its options stack 4 px apart (16 px in a row), closer than the parts
-around them, so the list reads as one unit. The 6 px between a control's parts is a token of the
-Forms family ([Tokens every control starts from](#tokens-every-control-starts-from)), which each
-control's gap points to; a group's 4 px, 16 px and 0 are its own tokens. At these values a small
-option is 21 px tall and 25 px from the next one, so the 24 px circles of the spacing exception
-clear each other
-([WCAG 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).
+group takes the same 6 px from its heading to its options: from its legend, or from its
+description when it has one. The description sits 2 px under the legend, as a checkbox's
+description under its label, so the two read as one heading, and the heading stands as far from
+the options whether or not it has a description.
+
+**A group of choices has its own rhythm.** Options that are labels alone stack 4 px apart, close
+enough to read as one list; as soon as one option has a description, every option of the list is
+6 px apart, so each help stays closer to its own label than to the next option. In a row, options
+stand 16 px apart, twice the gap between a box and its label, and a row that wraps puts its lines as
+close as a column's. The group's message sits 8 px under the last option, further than the options
+from each other, so it reads as the whole group's and not as the last option's. These are four
+tokens of the Forms family, `form.options.gap`, `form.options.gap-described`,
+`form.options.gap-inline` and `form.options.message-gap`, which a group's gaps point to; the 6 px
+between a control's parts is one too, `form.container.gap`
+([Tokens every control starts from](#tokens-every-control-starts-from)), while a group's 2 px under its legend is its own. The Checkbox group follows this rhythm; the Radio
+group still spaces its options 4 px apart, its description 4 px above them and its message 6 px
+under them until its refinement.
 
 ### iOS
 
-Each option of a checkbox or radio group reaches Apple's 44 by 44 pt hit region as a row at least
-44 pt tall, 4 pt from the next: options so close cannot share the room between them as a field's
-hit region does ([Apple HIG: accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
+Each option of a checkbox or radio group keeps its drawn row and reaches Apple's 44 by 44 pt with
+a hit region centred on it, as a field's: each option is at least 44 pt minus the gap between
+options tall, so two regions meet in the middle of the gap, 44 pt from one option to the next
+([Apple HIG: accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
 The other gaps stay as on the web and grow with Dynamic Type.
 
 ### Android
 
-Material's Checkbox and RadioButton set a 48 dp minimum themselves when they can receive actions
+A group lifts each option's selection to its row, whose touch target Compose extends to 48 dp
+outside its bounds
 ([Compose: minimum target sizes](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#minimum-target-sizes)):
-each option row is at least 48 dp tall, 4 dp from the next. The other gaps stay as on the web.
+each option is at least 48 dp minus the gap between options tall, so the touch areas meet and
+never overlap. The other gaps stay as on the web. The Radio group still states rows at least
+44 pt / 48 dp tall until its refinement.
 
 ### Desktop
 
@@ -369,6 +388,18 @@ which a Windows product may override.
 On macOS, Apple's minimum control size is 20 by 20 pt
 ([Apple HIG: accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)):
 an option row, 21 pt small and 24 pt medium, meets it, so the web's values apply as they are.
+
+## Choice controls take an accent
+
+A checked checkbox, a selected radio, a Switch that is on and the submit Button are filled with an
+accent color, and each of them takes its family from an `intent`, as the Button does: brand to draw
+the eye to the main path, neutral for a control among others
+([Color: families](/foundations/color#roles)). The family is a choice of the form, not of the
+component: a form can set every choice control neutral and keep brand for the one that should stand
+out, a single Switch or the submit Button. Both families meet the 3:1 a state needs on every surface
+level, in both modes ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast)).
+The Checkbox and the Checkbox group carry it (`intent`, neutral by default as the Button's); the Radio group and the
+Switch take it in their own refinements, and the Button has had it from the start.
 
 ## Required fields
 
@@ -529,7 +560,7 @@ not the fill, identifies the control.
 
 **A choice control fills its empty boxes.** An unchecked checkbox or radio box in error takes the
 same subtle error fill inside its error border, at rest and on hover, so every control in error
-looks alike; a checked or indeterminate box keeps its brand fill, so checked still reads checked.
+looks alike; a checked or indeterminate box keeps the fill of its intent, so checked still reads checked.
 On a 16 to 24 px box the tint is barely seen (1.03 to 1.37:1 against the surface): the border and
 the message carry the error
 ([WCAG 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast),
@@ -1174,8 +1205,9 @@ which field comes last.
 form control shares are tokens of their own, `form.*`, which this foundation owns: the control's
 fill at rest, on hover, read-only and in each severity, its border, its value and its placeholder;
 the label, the description, the message and the severity icon; the required mark and the
-asterisk; the label's, description's and message's sizes per control size; and the space between a
-control's parts. Each control's own tokens point to them, so a decision taken for every form,
+asterisk; the label's, description's and message's sizes per control size; the space between a
+control's parts; and the gaps of a group of choices between its options and above its message
+([Spacing](#spacing)). Each control's own tokens point to them, so a decision taken for every form,
 such as the error fill or the message's size, is one token to change, and a new form control gets
 the form's look by pointing its tokens to the family before it decides anything of its own. Each
 family token stands for a role of the color, typography or spacing scales, so it has that role's
@@ -1190,11 +1222,11 @@ the controls, not the parts inside one.
 
 **A control overrides the family where its case differs.** The family is a default, not a lock:
 a control keeps a value of its own when its use needs one, and that is a decision of its own
-refinement, recorded with it. Today the Select, the Checkbox, the Checkbox group and the Radio
-group keep their earlier, darker border at rest until they are refined, and the Checkbox keeps
-its larger medium description. What belongs to one control never comes from the family: its
-disabled colors, its heights, paddings and radii, a box's checked colors, and the gaps a group
-puts between its options and under its legend.
+refinement, recorded with it. Today the Select and the Radio group keep their earlier, darker
+border at rest until they are refined; the Checkbox and the Checkbox group took the family's
+border in theirs. What belongs to one control never comes from the family: its
+disabled colors, its heights, paddings and radii, a box's checked colors, and the 2 px a group
+puts between its legend and its description.
 
 **The family includes sizes, by exception.** The design system otherwise adds no layer of sizes
 over the Figma library's scales: a component picks scale steps in its own tokens. Forms is the

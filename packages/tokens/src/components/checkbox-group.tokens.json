@@ -5,16 +5,20 @@
       "row-gap": {
         "$type": "dimension",
         "$value": "{form.container.gap}",
-        "$description": "Between the legend and the options when no description follows (the legend's bottom margin), and between the description, the options and the message. A description sits right under its legend (0), the two read as one heading."
+        "$description": "Between the legend and the options when no description follows (the legend's bottom margin). A description sits 2 px under its legend and 6 px above the options (description.margin-block-start, description.margin-block-end; Forms decisions forms-group-description-gaps and forms-group-heading-gap); the message sits message.margin-block-start under the options."
       },
       "gap": {
         "$type": "dimension",
         "$description": "Between two options: closer in a column than the parts around them, so the list reads as one unit.",
         "vertical": {
-          "$value": "{space.4}"
+          "$value": "{form.options.gap}"
         },
         "horizontal": {
-          "$value": "{space.16}"
+          "$value": "{form.options.gap-inline}"
+        },
+        "vertical-described": {
+          "$value": "{form.options.gap-described}",
+          "$description": "In a column, as soon as one option has a description: every option of the list 6 px apart, the gap of the group's parts, so each option reads as its label and its help, 2 px apart, against 6 px to the next (decision options-gap-described)."
         }
       }
     },
@@ -30,7 +34,7 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Legend text: the Forms family's label sizes per control size (form.label.font-size: body.size.sm, md), medium weight, the tight line height of single lines and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
+        "$description": "Legend text: the Forms family's label sizes per control size (form.label.font-size: body.size.sm, md, md), medium weight, the tight line height of single lines and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
         "small": {
           "$value": {
             "fontFamily": "{body.family}",
@@ -44,6 +48,15 @@
           "$value": {
             "fontFamily": "{body.family}",
             "fontSize": "{form.label.font-size.medium}",
+            "fontWeight": "{body.weight.medium}",
+            "lineHeight": "{font.line-height.tight}",
+            "letterSpacing": "{font.letter-spacing.normal}"
+          }
+        },
+        "large": {
+          "$value": {
+            "fontFamily": "{body.family}",
+            "fontSize": "{form.label.font-size.large}",
             "fontWeight": "{body.weight.medium}",
             "lineHeight": "{font.line-height.tight}",
             "letterSpacing": "{font.letter-spacing.normal}"
@@ -63,13 +76,13 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Description text: the Forms family's description sizes per control size, smaller than the label (form.description.font-size: body.size.xs, xs), regular weight, the normal line height and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
+        "$description": "Description text: the Forms family's description sizes per control size, smaller than the label (form.description.font-size: body.size.xs, xs, sm), regular weight, the tight line height, the label's (Forms decision forms-text-line-height-tight), and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
         "small": {
           "$value": {
             "fontFamily": "{body.family}",
             "fontSize": "{form.description.font-size.small}",
             "fontWeight": "{body.weight.regular}",
-            "lineHeight": "{font.line-height.normal}",
+            "lineHeight": "{font.line-height.tight}",
             "letterSpacing": "{font.letter-spacing.normal}"
           }
         },
@@ -78,13 +91,37 @@
             "fontFamily": "{body.family}",
             "fontSize": "{form.description.font-size.medium}",
             "fontWeight": "{body.weight.regular}",
-            "lineHeight": "{font.line-height.normal}",
+            "lineHeight": "{font.line-height.tight}",
+            "letterSpacing": "{font.letter-spacing.normal}"
+          }
+        },
+        "large": {
+          "$value": {
+            "fontFamily": "{body.family}",
+            "fontSize": "{form.description.font-size.large}",
+            "fontWeight": "{body.weight.regular}",
+            "lineHeight": "{font.line-height.tight}",
             "letterSpacing": "{font.letter-spacing.normal}"
           }
         }
+      },
+      "margin-block-start": {
+        "$type": "dimension",
+        "$value": "{space.2}",
+        "$description": "Between the legend and its description: 2 px, as a Checkbox's label and its description, the two reading as one heading (Forms decision forms-group-description-gaps)."
+      },
+      "margin-block-end": {
+        "$type": "dimension",
+        "$value": "{form.container.gap}",
+        "$description": "Between the description and the first option: the part gap, 6 px, as between a legend alone and the options, so the heading stands as far from its options whether or not it has a description (Forms decision forms-group-heading-gap)."
       }
     },
     "message": {
+      "margin-block-start": {
+        "$type": "dimension",
+        "$value": "{form.options.message-gap}",
+        "$description": "Between the last option and the group's message: 8 px, more than between two options (4 px, 6 px when described), so the message reads as the whole group's, not the last option's; the web takes back container.row-gap, the flex gap before it (decision message-gap-options)."
+      },
       "color": {
         "$type": "color",
         "error": {
@@ -93,13 +130,13 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Message text: the Forms family's message sizes per control size, the label's (form.message.font-size: body.size.sm, md), larger than the description, so the message that says what to fix reads as easily as the field; medium weight, the normal line height and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
+        "$description": "Message text: the Forms family's message sizes per control size, the label's (form.message.font-size: body.size.sm, md, md), larger than the description, so the message that says what to fix reads as easily as the field; medium weight, the tight line height, the label's (Forms decision forms-text-line-height-tight), and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
         "small": {
           "$value": {
             "fontFamily": "{body.family}",
             "fontSize": "{form.message.font-size.small}",
             "fontWeight": "{body.weight.medium}",
-            "lineHeight": "{font.line-height.normal}",
+            "lineHeight": "{font.line-height.tight}",
             "letterSpacing": "{font.letter-spacing.normal}"
           }
         },
@@ -108,7 +145,16 @@
             "fontFamily": "{body.family}",
             "fontSize": "{form.message.font-size.medium}",
             "fontWeight": "{body.weight.medium}",
-            "lineHeight": "{font.line-height.normal}",
+            "lineHeight": "{font.line-height.tight}",
+            "letterSpacing": "{font.letter-spacing.normal}"
+          }
+        },
+        "large": {
+          "$value": {
+            "fontFamily": "{body.family}",
+            "fontSize": "{form.message.font-size.large}",
+            "fontWeight": "{body.weight.medium}",
+            "lineHeight": "{font.line-height.tight}",
             "letterSpacing": "{font.letter-spacing.normal}"
           }
         }
@@ -124,6 +170,11 @@
         "$type": "dimension",
         "$value": "{space.2}",
         "$description": "Between an option's label and its description."
+      },
+      "min-height": {
+        "$type": "dimension",
+        "$value": "{space.24}",
+        "$description": "The minimum height of the pointer target on the web (WCAG 2.5.8, 24 x 24 CSS px): the option's hit region, the label's ::after, reaches it centred on the row: each option is at least this height minus the gap between options, so two regions meet in the middle of the gap and never overlap; the drawn row keeps its height (decision touch-target-hit-region). iOS (44 pt) and Android (48 dp) reach their own minimum the same way, in their guidelines."
       }
     },
     "control": {
@@ -135,6 +186,9 @@
         },
         "medium": {
           "$value": "{size.3}"
+        },
+        "large": {
+          "$value": "{size.4}"
         }
       },
       "border-radius": {
@@ -144,11 +198,19 @@
         },
         "medium": {
           "$value": "{corner-radius.xs}"
+        },
+        "large": {
+          "$value": "{corner-radius.xs}"
         }
       },
       "border-width": {
         "$type": "dimension",
         "$value": "{stroke-width.md}"
+      },
+      "mark-width": {
+        "$type": "dimension",
+        "$value": "{stroke-width.md}",
+        "$description": "The stroke of the check at every size, the Checkbox's (checkbox.control.mark-width): the box border's width (stroke-width.md, 1.2 px; decision mark-one-stroke)."
       },
       "background": {
         "$type": "color",
@@ -158,16 +220,29 @@
         "hover": {
           "$value": "{form.control.background.hover}"
         },
-        "checked": {
-          "$value": "{global.bg.accent.brand.default}"
+        "brand": {
+          "$description": "The fill of a checked box with intent brand: the brand accent fill (decision intent-accent-family). A token without an intent (default, hover, error, disabled) holds for both intents.",
+          "checked": {
+            "$value": "{global.bg.accent.brand.default}"
+          },
+          "checked-error": {
+            "$value": "{global.bg.accent.brand.default}",
+            "$description": "The fill of a checked box in error: its brand fill, the role of control.background.brand.checked, inside its error border; the border and the message carry the error (decision checked-error-fill, Forms forms-choice-error-fill). A token for two states: it applies when the box is checked and in error, and wins over control.background.brand.checked and control.background.error (packages/tokens/AGENTS.md, Which token applies)."
+          }
         },
-        "checked-error": {
-          "$value": "{global.bg.accent.brand.default}",
-          "$description": "The fill of a checked box in error: its brand fill, the role of control.background.checked, inside its error border; the border and the message carry the error (decision checked-error-fill, Forms forms-choice-error-fill). A token for two states: it applies when the box is checked and in error, and wins over control.background.checked and control.background.error (packages/tokens/AGENTS.md, Which token applies)."
+        "neutral": {
+          "$description": "The fill of a checked box with intent neutral: the neutral accent fill (decision intent-accent-family). A token without an intent (default, hover, error, disabled) holds for both intents.",
+          "checked": {
+            "$value": "{global.bg.accent.neutral.default}"
+          },
+          "checked-error": {
+            "$value": "{global.bg.accent.neutral.default}",
+            "$description": "The fill of a checked box in error: its neutral accent fill, the role of control.background.neutral.checked, inside its error border; the border and the message carry the error (decision checked-error-fill, Forms forms-choice-error-fill). A token for two states: it applies when the box is checked and in error, and wins over control.background.neutral.checked and control.background.error (packages/tokens/AGENTS.md, Which token applies)."
+          }
         },
         "error": {
           "$value": "{form.control.background.error}",
-          "$description": "The fill of an unchecked box in error, inside its error border, at rest and on hover alike: the subtle error background, as a field in error (Forms foundation, decisions forms-severity-fill and forms-choice-error-fill); a checked box keeps its brand fill (control.background.checked-error). The border and the message carry the error, the tint is not the cue."
+          "$description": "The fill of an unchecked box in error, inside its error border, at rest and on hover alike: the subtle error background, as a field in error (Forms foundation, decisions forms-severity-fill and forms-choice-error-fill); a checked box keeps the fill of its intent (control.background.<intent>.checked-error). The border and the message carry the error, the tint is not the cue."
         },
         "disabled": {
           "$value": "{global.bg.state.disabled.default}"
@@ -175,15 +250,22 @@
       },
       "border-color": {
         "$type": "color",
-        "$description": "The border at rest keeps global.border.accent.neutral.default, an override of the Forms family's default (form.control.border-color.default, the field family's base neutral border) until this control's own refinement (decision form-family-aliases).",
+        "$description": "The border at rest and on hover is the Forms family's, form.control.border-color.default (global.border.base.neutral.5, the field family's border): the override of the accent neutral border ended in this control's refinement (decision border-forms-family). Hover keeps the rest border and tints the fill, as the Text field.",
         "default": {
-          "$value": "{global.border.accent.neutral.default}"
+          "$value": "{form.control.border-color.default}"
         },
         "hover": {
-          "$value": "{global.border.accent.neutral.default}"
+          "$value": "{form.control.border-color.default}"
         },
-        "checked": {
-          "$value": "{global.border.accent.brand.default}"
+        "brand": {
+          "checked": {
+            "$value": "{global.border.accent.brand.default}"
+          }
+        },
+        "neutral": {
+          "checked": {
+            "$value": "{global.border.accent.neutral.default}"
+          }
         },
         "error": {
           "$value": "{form.control.border-color.error}"
@@ -195,8 +277,15 @@
       "color": {
         "$type": "color",
         "$description": "Color of the check mark when checked.",
-        "checked": {
-          "$value": "{global.icon.on-accent.brand.default}"
+        "brand": {
+          "checked": {
+            "$value": "{global.icon.on-accent.brand.default}"
+          }
+        },
+        "neutral": {
+          "checked": {
+            "$value": "{global.icon.on-accent.neutral.primary}"
+          }
         },
         "disabled": {
           "$value": "{global.icon.state.disabled.default}"
@@ -211,7 +300,8 @@
       "outline-offset": {
         "$type": "dimension",
         "focus-visible": {
-          "$value": "{focus.ring.offset}"
+          "$value": "{space.2}",
+          "$description": "2 px from the box, not the foundation's 4 px: the ring fits in the 4 px between two options (Focus rule choice-controls, decision focus-ring-offset)."
         }
       },
       "outline-color": {
@@ -248,7 +338,7 @@
             "fontFamily": "{body.family}",
             "fontSize": "{body.size.sm}",
             "fontWeight": "{body.weight.regular}",
-            "lineHeight": "{font.line-height.normal}",
+            "lineHeight": "{font.line-height.tight}",
             "letterSpacing": "{font.letter-spacing.normal}"
           }
         },
@@ -257,7 +347,16 @@
             "fontFamily": "{body.family}",
             "fontSize": "{body.size.md}",
             "fontWeight": "{body.weight.regular}",
-            "lineHeight": "{font.line-height.normal}",
+            "lineHeight": "{font.line-height.tight}",
+            "letterSpacing": "{font.letter-spacing.normal}"
+          }
+        },
+        "large": {
+          "$value": {
+            "fontFamily": "{body.family}",
+            "fontSize": "{body.size.md}",
+            "fontWeight": "{body.weight.regular}",
+            "lineHeight": "{font.line-height.tight}",
             "letterSpacing": "{font.letter-spacing.normal}"
           }
         }
@@ -275,21 +374,31 @@
       },
       "typography": {
         "$type": "typography",
+        "$description": "Option description text: the Forms family's description sizes per control size (form.description.font-size: body.size.xs, xs, sm), as the Checkbox's description, mirrored (decision description-family-size).",
         "small": {
           "$value": {
             "fontFamily": "{body.family}",
-            "fontSize": "{body.size.xs}",
+            "fontSize": "{form.description.font-size.small}",
             "fontWeight": "{body.weight.regular}",
-            "lineHeight": "{font.line-height.normal}",
+            "lineHeight": "{font.line-height.tight}",
             "letterSpacing": "{font.letter-spacing.normal}"
           }
         },
         "medium": {
           "$value": {
             "fontFamily": "{body.family}",
-            "fontSize": "{body.size.sm}",
+            "fontSize": "{form.description.font-size.medium}",
             "fontWeight": "{body.weight.regular}",
-            "lineHeight": "{font.line-height.normal}",
+            "lineHeight": "{font.line-height.tight}",
+            "letterSpacing": "{font.letter-spacing.normal}"
+          }
+        },
+        "large": {
+          "$value": {
+            "fontFamily": "{body.family}",
+            "fontSize": "{form.description.font-size.large}",
+            "fontWeight": "{body.weight.regular}",
+            "lineHeight": "{font.line-height.tight}",
             "letterSpacing": "{font.letter-spacing.normal}"
           }
         }
@@ -370,6 +479,15 @@
             "lineHeight": "{font.line-height.tight}",
             "letterSpacing": "{font.letter-spacing.normal}"
           }
+        },
+        "large": {
+          "$value": {
+            "fontFamily": "{body.family}",
+            "fontSize": "{form.label.font-size.large}",
+            "fontWeight": "{body.weight.regular}",
+            "lineHeight": "{font.line-height.tight}",
+            "letterSpacing": "{font.letter-spacing.normal}"
+          }
         }
       }
     },
@@ -392,6 +510,9 @@
           "$value": "{space.2}"
         },
         "medium": {
+          "$value": "{space.4}"
+        },
+        "large": {
           "$value": "{space.4}"
         }
       }

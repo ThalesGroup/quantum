@@ -31,6 +31,7 @@ export function render(props = {}) {
     name = null,
     orientation = 'vertical',
     size = 'medium',
+    intent = 'neutral',
     options = [{ label: 'Option 1', value: '1' }, { label: 'Option 2', value: '2' }],
     disabled = false,
     required = false,
@@ -58,7 +59,7 @@ export function render(props = {}) {
   const messageId = `${groupId}-message`;
   const describedBy = [description ? descriptionId : null, hasMessage ? messageId : null].filter(Boolean).join(' ');
 
-  const rootAttrs = ['class="ds-checkbox-group"', `data-orientation="${escapeAttr(orientation)}"`, `data-size="${escapeAttr(size)}"`];
+  const rootAttrs = ['class="ds-checkbox-group"', `data-orientation="${escapeAttr(orientation)}"`, `data-size="${escapeAttr(size)}"`, `data-intent="${escapeAttr(intent)}"`];
   if (disabled) rootAttrs.push('data-disabled', 'disabled');
   if (severity && severity !== 'none') rootAttrs.push(`data-severity="${escapeAttr(severity)}"`);
   if (state && state !== 'default') rootAttrs.push(`data-state="${escapeAttr(state)}"`);

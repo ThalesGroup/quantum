@@ -20,11 +20,31 @@
         "$description": "In a label column (labelPlacement start), between the end of the column, where every label ends, and its control. Not form.gap.title: a title introduces the fields under it, a label in the column names the control beside it; the two share a value today, not a meaning."
       }
     },
+    "options": {
+      "$type": "dimension",
+      "$description": "The rhythm of a group of choices (a Checkbox group, a Radio group): its options and its message (rule spacing, decision forms-option-gaps). A group's component tokens alias them.",
+      "gap": {
+        "$value": "{space.4}",
+        "$description": "Between two options in a column when every option is a label alone: close enough to read as one list."
+      },
+      "gap-described": {
+        "$value": "{space.6}",
+        "$description": "Between every two options in a column as soon as one option has a description: each help stays closer to its own label (2 px) than to the next option. Also between the lines of a row that wraps, with descriptions."
+      },
+      "gap-inline": {
+        "$value": "{space.16}",
+        "$description": "Between two options side by side in a row, twice the gap between a box and its own label; a row that wraps puts its lines form.options.gap (or gap-described) apart."
+      },
+      "message-gap": {
+        "$value": "{space.8}",
+        "$description": "Between a group's last option and its message: further than the options from each other, so the message reads as the whole group's, not the last option's."
+      }
+    },
     "container": {
       "gap": {
         "$type": "dimension",
         "$value": "{space.6}",
-        "$description": "Between the parts of a form control: its label (or a group's legend), its control (or a group's options), its description and its message (rule spacing, decision forms-part-gaps). A control's container gap aliases it; a group's other gaps (between its options, under its legend) stay its own."
+        "$description": "Between the parts of a form control: its label (or a group's legend), its control (or a group's options), its description and its message (rule spacing, decision forms-part-gaps). A control's container gap aliases it; a group's options and message take form.options.* (decision forms-option-gaps), its legend's gaps stay its own."
       }
     },
     "control": {
@@ -51,7 +71,7 @@
         }
       },
       "border-color": {
-        "$description": "The control's border, and its outline in a severity. At rest the base neutral border, the field family's; the Select, the Checkbox, the Checkbox group and the Radio group keep global.border.accent.neutral.default at rest until their own refinement. In a severity the accent functional border of the severity (rule statuses).",
+        "$description": "The control's border, and its outline in a severity. At rest the base neutral border, the field family's; the Checkbox and the Checkbox group take it too (their refinement, #147); the Select and the Radio group keep global.border.accent.neutral.default at rest until their own refinement. In a severity the accent functional border of the severity (rule statuses).",
         "default": {
           "$value": "{global.border.base.neutral.5}"
         },

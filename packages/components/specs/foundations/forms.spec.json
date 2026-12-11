@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "forms",
   "name": "Forms",
-  "version": "0.64.0",
+  "version": "0.70.0",
   "status": "draft",
   "summary": "What a form control is, and how every form control is labelled, described, marked as required and validated, and how a form reports its errors, on every platform.",
   "description": "A form control is a component through which people enter or choose a value the product keeps, whether or not it sits in a form that is submitted. Each control is specified on its own page; this foundation says which components are form controls and holds what they share, so that a field behaves the same way next to its neighbours and on every platform: its anatomy (label, description, message), how a required field is marked, which severities exist and how they render, how messages are written, when a value is checked, how errors are announced and summarised, how fields are spaced and how the keyboard moves through a form; and the tokens every form control starts from, the Forms family (form.*).",
@@ -21,6 +21,7 @@
     "form.mark.*",
     "form.asterisk.*",
     "form.container.*",
+    "form.options.*",
     "form.gap.*"
   ],
   "specimens": [
@@ -92,7 +93,7 @@
     {
       "id": "token-family",
       "name": "The Forms token family",
-      "text": "Every form control starts from the same tokens, the Forms family (form.*), semantic tokens this foundation owns: its component tokens alias them wherever the default holds, and keep a value of their own where the control's case differs, an override decided in its own refinement. The family holds the control's fill at rest, on hover, read-only and in each severity (form.control.background.*), its border at rest and in each severity, which also colors the outline in a severity (form.control.border-color.*), its value and its placeholder (form.control.color.default, form.control.placeholder-color.default); the label's color, which a group's legend and a box's label take too (form.label.color.default), the description's (form.description.color.default, an option's description too), the message's and the severity icon's in each severity (form.message.color.<severity>, form.severity-icon.color.<severity>), the mark's and the asterisk's (form.mark.color.default, form.asterisk.color.default); the label's, the description's and the message's font sizes per control size (form.label.font-size.<size>, form.description.font-size.<size>, form.message.font-size.<size>, rule anatomy); and the gap between a control's parts (form.container.gap, rule spacing). Each aliases the semantic role or the scale step it stands for, so it carries that role's value in every mode and on every platform. The names follow the component token grammar, form.<part>.<property>[.<option>][.<state>], with the part names the controls use, so a control's token has the same path with its own id: select.control.background.default aliases form.control.background.default. The form's layout gaps keep their own names, form.gap.<role> (rule spacing). What stays each control's own: its disabled colors (the disabled state roles), its geometry (heights, paddings, radii, icon sizes), a box's checked colors, and a group's gaps between its options and under its legend. Overrides today: the Select, the Checkbox, the Checkbox group and the Radio group keep global.border.accent.neutral.default for their border at rest, where the family has the field family's global.border.base.neutral.5, and the Checkbox keeps 14 px (body.size.sm) for its medium description; each control's own refinement decides them. The Text field, the Number field, the Textarea and the Search field alias the family with their own refinement. The Forms family is the one semantic layer of sizes the design system adds over the Figma library's scales: its font sizes and its part gap are form defaults, an exception to the additions rule for this family only, approved with it (forms-token-family)."
+      "text": "Every form control starts from the same tokens, the Forms family (form.*), semantic tokens this foundation owns: its component tokens alias them wherever the default holds, and keep a value of their own where the control's case differs, an override decided in its own refinement. The family holds the control's fill at rest, on hover, read-only and in each severity (form.control.background.*), its border at rest and in each severity, which also colors the outline in a severity (form.control.border-color.*), its value and its placeholder (form.control.color.default, form.control.placeholder-color.default); the label's color, which a group's legend and a box's label take too (form.label.color.default), the description's (form.description.color.default, an option's description too), the message's and the severity icon's in each severity (form.message.color.<severity>, form.severity-icon.color.<severity>), the mark's and the asterisk's (form.mark.color.default, form.asterisk.color.default); the label's, the description's and the message's font sizes per control size (form.label.font-size.<size>, form.description.font-size.<size>, form.message.font-size.<size>, rule anatomy); the gap between a control's parts (form.container.gap, rule spacing); and the gaps of a group of choices, between its options, between its lines in a row and above its message (form.options.gap, form.options.gap-described, form.options.gap-inline, form.options.message-gap, rule spacing, decision forms-option-gaps). Each aliases the semantic role or the scale step it stands for, so it carries that role's value in every mode and on every platform. The names follow the component token grammar, form.<part>.<property>[.<option>][.<state>], with the part names the controls use, so a control's token has the same path with its own id: select.control.background.default aliases form.control.background.default. The form's layout gaps keep their own names, form.gap.<role> (rule spacing). What stays each control's own: its disabled colors (the disabled state roles), its geometry (heights, paddings, radii, icon sizes), a box's checked colors, and the 2 px between a group's legend and its description (rule spacing). Overrides today: the Select and the Radio group keep global.border.accent.neutral.default for their border at rest, where the family has the field family's global.border.base.neutral.5; each control's own refinement decides it, and the Checkbox and the Checkbox group took the family's border in theirs (#147 step 9). The Checkbox and the Checkbox group take the family's description sizes, their options' descriptions included (#147 point 6.1). The Text field, the Number field, the Textarea and the Search field alias the family with their own refinement. The Forms family is the one semantic layer of sizes the design system adds over the Figma library's scales: its font sizes and its part gap are form defaults, an exception to the additions rule for this family only, approved with it (forms-token-family)."
     },
     {
       "id": "form-actions",
@@ -102,7 +103,7 @@
     {
       "id": "anatomy",
       "name": "Anatomy of a field",
-      "text": "A field stacks a visible label, the control, an optional description (format, example, constraint) and, when it shows a severity, a message saying what is wrong and how to fix it, what to check or what was confirmed. The message sits under the description, for every severity: the help and the message are both visible, and the control's aria-describedby lists the description, then the message. A group of checkboxes or radios takes the same parts around its options, with a legend as its label and the message after the options. The message is never in place of the description, the description is not moved above the control, and no line is reserved for the message (the form's spacing reserves none, rule spacing). Every form control that can show a severity has a message part, after its description (the Checkbox's under its description, aligned with its label); the validator refuses a control with a severity and no message part. Every form control sets its name, help and message at one size per control size, the field family's: the label (or a group's legend) form.label.font-size.<size>, body.size.sm, md, md for small, medium and large (14, 16 and 16 px), medium weight, the tight line height; the description form.description.font-size.<size>, body.size.xs, xs, sm (12, 12, 14 px), regular; the message form.message.font-size.<size>, body.size.sm, md, md, medium weight, larger than the description so the fix reads as easily as the field. A control with two sizes takes the small and medium steps. Options and their labels keep their own styles: they are choices, not names. A default, which each control's own refinement may revisit (forms-text-sizes); the sizes are tokens of the Forms family (rule token-family)."
+      "text": "A field stacks a visible label, the control, an optional description (format, example, constraint) and, when it shows a severity, a message saying what is wrong and how to fix it, what to check or what was confirmed. The message sits under the description, for every severity: the help and the message are both visible, and the control's aria-describedby lists the description, then the message. A group of checkboxes or radios takes the same parts around its options, with a legend as its label and the message after the options. The message is never in place of the description, the description is not moved above the control, and no line is reserved for the message (the form's spacing reserves none, rule spacing). Every form control that can show a severity has a message part, after its description (the Checkbox's under its description, aligned with its label); the validator refuses a control with a severity and no message part. Every form control sets its name, help and message at one size per control size, the field family's: the label (or a group's legend) form.label.font-size.<size>, body.size.sm, md, md for small, medium and large (14, 16 and 16 px), medium weight, the tight line height; the description form.description.font-size.<size>, body.size.xs, xs, sm (12, 12, 14 px), regular; the message form.message.font-size.<size>, body.size.sm, md, md, medium weight, larger than the description so the fix reads as easily as the field. The three take the tight line height, 1.2 (font.line-height.tight), so a field's name, help and message read as one block; Latin text keeps its wrapped lines apart, and a product whose help or messages wrap in a script with stacked marks on capitals (Vietnamese) sets their line height back to font.line-height.normal (forms-text-line-height-tight). A control with two sizes takes the small and medium steps. Options and their labels keep their own styles: they are choices, not names. A default, which each control's own refinement may revisit (forms-text-sizes); the sizes are tokens of the Forms family (rule token-family)."
     },
     {
       "id": "label",
@@ -113,6 +114,11 @@
       "id": "label-placement",
       "name": "Where the label sits",
       "text": "The anatomy fixes the order (label, control, description, message) and the association; where the label sits is a layout choice. The generic rule, applied as is on the web: the label sits above a field-like control (Text field, Number field, Search field, Textarea, Select) by default; a form may put the labels of its fields in a column at the start. Where the labels sit is a setting of the form, never of a field: labelPlacement, above (the default) or start, set once per form and passed to every field-like control of the form, as markedFields is, so a form never mixes placements, and the form sizes one column for all its labels. A group's legend sits in that column; a checkbox, a radio or a switch keeps its label after the box whatever the setting. A design tool draws the setting outside the component's variants, as markedFields. In the column, every label and every group legend aligns to its end, against its control: the column is as wide as the longest label, at most 14 em (a longer label wraps), and each label ends form.gap.label-column (space.12, 12 px) from its control whatever the other labels' lengths, immediately before its field. A label's first line is centred on a one-line control's box and level with the first line of text of a multi-line control (the Textarea), at any number of rows; the description and the message stay under the control; in a right-to-left language start and end mirror, so the labels sit to the right of their fields. By default the column stacks, every label back above its field, when the form itself is narrower than 30 rem (480 px), wherever the form sits (a page, a dialog, a side panel), so it also stacks when people zoom in; a product may keep the column at smaller widths, or move the threshold, when its labels and controls still fit, still without scrolling in two dimensions at a width of 320 CSS px. On iOS and Android the column also stacks at the largest text sizes; a checkbox, a radio or a switch has its label after the box; the label never sits inside the box, so there is no floating label on the web. On iOS, Android and desktop, a control follows its platform's own requirements and constraints where the platform has them, and the generic rule where it has none: a floating label is allowed where it is that platform's standard way, such as Material's text field label on Android; on Windows, whose Forms guidance places labels above the input control, the labels stay above whatever the form's setting. On the web each field-like control carries its row of the form's grid (a subgrid row, its label in the first column, its own column gap, the stacking under 30 rem of the form's width), and the form's grid, fit-content(14em) minmax(0, 1fr) with form.gap.label-column as a size container, is the product's CSS."
+    },
+    {
+      "id": "choice-accent",
+      "name": "Choice controls take an accent",
+      "text": "A checked checkbox, a selected radio, a Switch that is on and the submit Button are filled with an accent color whose family is an intent, as the Button's: brand to draw the eye to the main path, neutral for a control among others. The family is the form's choice, not the component's: a form can set every choice control neutral and keep brand for the one that should stand out. Both families meet 3:1 against every surface level in both modes (WCAG 1.4.11). The Checkbox and the Checkbox group carry it as intent, neutral by default as the Button's, brand set on purpose (decisions intent-accent-family, intent-default-neutral); the Radio group and the Switch take it in their own refinements; the Button has it."
     },
     {
       "id": "required",
@@ -127,7 +133,7 @@
     {
       "id": "severity-fill",
       "name": "Severity in the fill",
-      "text": "The severity is also shown in the control's fill, a solid color, never translucent: the subtle functional background of the severity, form.control.background.<severity> (global.bg.subtle.functional.<severity>.default; error, warning, success), at rest and on hover alike (the field family as the reference rendering). A hover tint does not apply in a severity: the error hover step (global.bg.subtle.functional.error.hover) would bring the placeholder under 4.5:1 in light mode (4.33:1, WCAG 1.4.3), and every severity behaves the same. The value and the placeholder keep their colors on the fill. Every border passes against its fill: error 5.45:1 (light) and 5.14:1 (dark), warning 5.86:1 and 8.27:1, success 7.17:1 and 6.16:1. The choice controls (Checkbox, Checkbox group, Radio group) follow it in their empty boxes: an unchecked box in error takes the subtle error fill inside its error border, at rest and on hover; a checked or indeterminate box keeps its brand fill, so checked still reads checked (forms-choice-error-fill)."
+      "text": "The severity is also shown in the control's fill, a solid color, never translucent: the subtle functional background of the severity, form.control.background.<severity> (global.bg.subtle.functional.<severity>.default; error, warning, success), at rest and on hover alike (the field family as the reference rendering). A hover tint does not apply in a severity: the error hover step (global.bg.subtle.functional.error.hover) would bring the placeholder under 4.5:1 in light mode (4.33:1, WCAG 1.4.3), and every severity behaves the same. The value and the placeholder keep their colors on the fill. Every border passes against its fill: error 5.45:1 (light) and 5.14:1 (dark), warning 5.86:1 and 8.27:1, success 7.17:1 and 6.16:1. The choice controls (Checkbox, Checkbox group, Radio group) follow it in their empty boxes: an unchecked box in error takes the subtle error fill inside its error border, at rest and on hover; a checked or indeterminate box keeps the fill of its intent (neutral or brand, rule choice-accent), so checked still reads checked (forms-choice-error-fill, forms-choice-error-intent)."
     },
     {
       "id": "severity-icon",
@@ -167,7 +173,7 @@
     {
       "id": "spacing",
       "name": "Spacing",
-      "text": "Two fields of a form stack form.gap.field (space.16, 16 px) apart, at every field size, from the bottom of a field's last part (its control, description or message) to the next field's label. A field here is any form control with its label, a Checkbox group or a Radio group included: a group of options is one control. The label then sits closer to its own control than to the field above it. Two groups of fields, sections of a form with their own title (such as a delivery address), stack form.gap.group (space.32, 32 px) apart, twice the field gap, from the bottom of a group's last field to the next group's title, and a group's title sits form.gap.title (space.12, 12 px) above its first field, closer to its fields than they are to each other, so it reads as theirs. A Checkbox group or a Radio group is not a group of fields: it takes the field gap. The space shows the grouping, and the structure carries it too (a fieldset and its legend on the web), never the space alone. The form's actions (its submit button and the buttons next to it) take the gap of what precedes them: form.gap.field after a form without groups, form.gap.group after a grouped form, with no token of their own, since they act on the whole form and not on its last group; the buttons stand space.8 (8 px) apart. The values hold on every platform: Windows, whose Forms page spaces input controls 24 px apart and groups of controls 48 px apart, keeps 16 and 32 px, recorded differences and not platform values. These gaps, with the label column's (form.gap.label-column, rule label-placement), are semantic tokens the design system adds (the Figma library has none for them), the same on every platform today; a platform may override them, none does. Inside a field, the label, the control, the description and the message are 6 px apart (form.container.gap, space.6, which each control's gap token aliases). A group takes the same 6 px from its legend to its options when there is no description, from its description to its options and from its options to its message; its description sits right under its legend (0 px), the two read as one heading, and its options stack 4 px apart (16 px in a row), closer than the parts around them, so the list reads as one unit. These are component values, the same on every platform: on iOS each option row is at least 44 pt tall and on Android 48 dp (Material sets it), both keeping 4 between rows; macOS keeps the web's values, its 20 pt minimum met; Windows' Spacing page gives 8 epx between a control and its header and 12 epx between a control and its label, a recorded difference a product may override."
+      "text": "Two fields of a form stack form.gap.field (space.16, 16 px) apart, at every field size, from the bottom of a field's last part (its control, description or message) to the next field's label. A field here is any form control with its label, a Checkbox group or a Radio group included: a group of options is one control. The label then sits closer to its own control than to the field above it. Two groups of fields, sections of a form with their own title (such as a delivery address), stack form.gap.group (space.32, 32 px) apart, twice the field gap, from the bottom of a group's last field to the next group's title, and a group's title sits form.gap.title (space.12, 12 px) above its first field, closer to its fields than they are to each other, so it reads as theirs. A Checkbox group or a Radio group is not a group of fields: it takes the field gap. The space shows the grouping, and the structure carries it too (a fieldset and its legend on the web), never the space alone. The form's actions (its submit button and the buttons next to it) take the gap of what precedes them: form.gap.field after a form without groups, form.gap.group after a grouped form, with no token of their own, since they act on the whole form and not on its last group; the buttons stand space.8 (8 px) apart. The values hold on every platform: Windows, whose Forms page spaces input controls 24 px apart and groups of controls 48 px apart, keeps 16 and 32 px, recorded differences and not platform values. These gaps, with the label column's (form.gap.label-column, rule label-placement), are semantic tokens the design system adds (the Figma library has none for them), the same on every platform today; a platform may override them, none does. Inside a field, the label, the control, the description and the message are 6 px apart (form.container.gap, space.6, which each control's gap token aliases). A group takes the same 6 px from its heading to its options, its legend or, when it has one, its description (forms-group-heading-gap); its description sits 2 px under its legend, as a Checkbox's description under its label, the two read as one heading (forms-group-description-gaps). Its options and its message follow the rhythm of a group of choices, the Forms family's form.options.* (forms-option-gaps): options of labels alone stack 4 px apart (form.options.gap), every option 6 px apart as soon as one has a description (form.options.gap-described), 16 px side by side in a row (form.options.gap-inline) with a wrapped row's lines as close as a column's, and the message 8 px under the last option (form.options.message-gap), so the list reads as one unit and the message as the whole group's. The Checkbox group follows it; the Radio group joins in its refinement (#132). These values are the same on every platform: on iOS each option row is at least 44 pt tall and on Android 48 dp (Material sets it), both keeping 4 between rows; macOS keeps the web's values, its 20 pt minimum met; Windows' Spacing page gives 8 epx between a control and its header and 12 epx between a control and its label, a recorded difference a product may override."
     },
     {
       "id": "keyboard",
@@ -1239,7 +1245,7 @@
         "tier": "presentation"
       },
       {
-        "text": "On iOS, each option of a checkbox or radio group reaches Apple's 44 x 44 pt hit region as a row at least 44 pt tall, 4 pt from the next; the other gaps of a field and a group stay as on the web.",
+        "text": "On iOS, each option of a checkbox or radio group keeps its drawn row and reaches Apple's 44 x 44 pt with a hit region centred on it, as a field's: each option is at least 44 pt minus the gap between options tall, so two regions meet in the middle of the gap, 44 pt from one option to the next; the other gaps of a field and a group stay as on the web.",
         "platforms": [
           "ios"
         ],
@@ -1248,7 +1254,7 @@
         ]
       },
       {
-        "text": "On Android, Material's Checkbox and RadioButton set a 48 dp minimum themselves when they can receive actions: each option row is at least 48 dp tall, 4 dp from the next; the other gaps stay as on the web.",
+        "text": "On Android, a checkbox or radio group lifts each option's selection to its row, whose touch target Compose extends to 48 dp outside its bounds: each option is at least 48 dp minus the gap between options tall, so the touch areas meet and never overlap; the other gaps stay as on the web.",
         "platforms": [
           "android"
         ],
@@ -2092,6 +2098,180 @@
   ],
   "decisions": [
     {
+      "id": "forms-choice-target-hit-region",
+      "date": "2026-12-10",
+      "version": "0.70.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "A choice control reaches the platform's target the way a field does (touch-target-hit-region): the whole option, box, gap and label, is one target whose hit region reaches 24 CSS px on the web, 44 pt on iOS and 48 dp on Android, centred on the drawn row, which keeps its size; in a group each option is at least that minimum less the gap between options tall, so two hit regions meet in the middle of the gap and never overlap. It replaces the rows at least 44 pt / 48 dp tall with 4 between them that this foundation stated for the options of a group on iOS and Android.",
+      "rationale": "Decided by the team on 2026-12-10 with the Checkbox and the Checkbox group (#147 step 15, point 15.1, A: their decision touch-target-hit-region gives the measurements, the sources and the options). The Radio group still states the former rows and takes this rule in its refinement (#132).",
+      "refs": [
+        "wcag:2.5.8",
+        "hig-accessibility-mobility",
+        "compose-target-sizes"
+      ]
+    },
+    {
+      "id": "forms-disabled-text",
+      "date": "2026-12-10",
+      "version": "0.69.6",
+      "area": "color",
+      "status": "active",
+      "text": "A disabled form control draws every text of its own in the disabled text color, global.text.state.disabled.default: its label or legend, its required mark or asterisk, its description, its options' labels and descriptions, its value and placeholder; only its message keeps its severity's color, since what it says about the value stays true while the control is disabled. The Text field, the Checkbox, the Checkbox group, the Radio group and the Switch already do so; the Checkbox and the Checkbox group record it (disabled-text-dims), the others confirm it in their own refinements (#132). It extends forms-mark-style and forms-asterisk-style (the mark and the asterisk dim as the label) to the whole control.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 13, on the Checkbox). Asked as a proposal, Yes / No: keep the description dimmed with the label (chosen, \"Oui\"). Set aside: the prototype's helper at its enabled color on a disabled box (the help would read stronger than the dimmed name; no other control does it, and the prototype's own text input and radio dim theirs); global.text.on-base.neutral.tertiary (not a disabled role, and the disabled text's #9C9C9C in dark mode); a dimmed message (it says what is wrong with the value, which stays true while the control is disabled; the Text field keeps it). Measured on the resolved tokens (iOS and Android identical; levels 0 / 1 / 2 / 3 / sunken; truncated), Chromium 159 and WebKit 27.2 rendering the same: global.text.state.disabled.default 3.30 / 3.12 / 3.30 / 3.12 / 3.12 light, 3.79 / 3.60 / 3.39 / 3.14 / 3.89 dark; the prototype's helper (global.text.on-base.neutral.secondary) 12.78 / 12.09 / 12.78 / 12.09 / 12.09 light, 8.86 / 8.11 / 7.43 / 6.65 / 9.28 dark; the error message on a disabled box (form.message.color.error) 6.12 / 5.79 / 6.12 / 5.79 / 5.79 light, 7.06 / 6.47 / 5.92 / 5.30 / 7.40 dark. Text and non-text parts of an inactive user interface component have no contrast requirement (WCAG 1.4.3, Incidental; WCAG 1.4.11, except for inactive components). No token change.",
+      "tokens": [
+        "global.text.state.disabled.default"
+      ],
+      "refs": [
+        "wcag:1.4.3",
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "forms-choice-error-intent",
+      "date": "2026-12-10",
+      "version": "0.69.5",
+      "area": "color",
+      "status": "active",
+      "text": "A choice control in error keeps forms-choice-error-fill, read with the intent (rule choice-accent): a checked or indeterminate box keeps the fill of its intent, neutral or brand, where forms-choice-error-fill said brand, the only one then; an empty box keeps the subtle error fill, the severity icon the on-base error red (forms-severity-icon-color). The Checkbox and the Checkbox group record it (error-state-forms); the Radio group confirms it in its refinement (#132).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 12, on the Checkbox). Asked as a proposal, Yes / No: Yes (\"Yes, keep the Forms rules\"). Set aside: the prototype's empty box without fill (option A of forms-choice-error-fill, declined on 2026-11-26); its icon global.bg.accent.functional.error.default, a fill role (2.80:1 on dark level 3); a checked box turning red (option C there: 2.80:1 on dark level 3, and a checked box must still read checked); the prototype's warning state (a single choice has no warning or success, decision forms-severity). Measured on the resolved tokens (iOS and Android identical; levels 0 / 1 / 2 / 3 / sunken; truncated), Chromium 159 and WebKit 27.2 rendering the same: the error border against the surface 6.12 / 5.79 / 6.12 / 5.79 / 5.79 light, 4.97 / 4.55 / 4.16 / 3.73 / 5.20 dark, on the subtle error fill 5.45 light and 5.14 dark; the error fill against the surface 1.12 / 1.06 / 1.12 / 1.06 / 1.06 light, 1.03 / 1.12 / 1.23 / 1.37 / 1.01 dark (decoration, not the cue); a checked or indeterminate box against the surface, neutral 16.20 / 15.32 / 16.20 / 15.32 / 15.32 light, 13.82 / 12.66 / 11.59 / 10.38 / 14.49 dark, brand 5.77 / 5.45 / 5.77 / 5.45 / 5.45 light, 12.76 / 11.68 / 10.70 / 9.58 / 13.37 dark, its mark 16.20 / 13.82 (neutral) and 5.72 / 13.05 (brand); the error border against that fill 2.64 / 2.78 (neutral) and 1.06 / 2.56 (brand), not the boundary WCAG 1.4.11 measures (the fill against the surface is) and the prototype's own red on #313131 is 2.80; the icon and the message 6.12 / 5.79 / 6.12 / 5.79 / 5.79 light, 7.06 / 6.47 / 5.92 / 5.30 / 7.40 dark, where the prototype's #DF2821 reads 4.62 / 4.37 light and 3.73 / 3.42 / 3.13 / 2.80 / 3.91 dark, under 3:1 on dark level 3. The error is said in text by the message (WCAG 1.4.1, 3.3.1). No token change; the rule severity-fill now says the intent's fill.",
+      "tokens": [
+        "global.bg.subtle.functional.error.default",
+        "global.icon.on-base.functional.error.default"
+      ],
+      "refs": [
+        "wcag:1.4.11",
+        "wcag:1.4.1"
+      ]
+    },
+    {
+      "id": "forms-choice-disabled-fill",
+      "date": "2026-12-10",
+      "version": "0.69.4",
+      "area": "color",
+      "status": "active",
+      "text": "A disabled choice control's box, empty or selected, takes the shared disabled fill, global.bg.state.disabled.default, as a disabled field: one disabled look for the text-entry fields and the choice controls (after forms-choice-empty-fill and forms-choice-hover-fill). An empty and a selected disabled box differ by the mark. The Checkbox and the Checkbox group record it (disabled-fill-shared); the Radio group and the Switch, which read the same token today, confirm it in their own refinements (#132).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 11, point 11.3, on the Checkbox). Asked A / B, A recommended: A, keep the shared disabled fill on an empty and a checked box alike (chosen, \"A, shared fill\"); B, the rest fill (form.control.background.default) on an empty disabled box and the disabled fill only when checked or indeterminate, the Figma prototype's logic, which needed a new component token. Set aside: no fill at all on an empty disabled box (point 11.1 decided an empty box shows the page level 0) and a change of global.bg.state.disabled.default itself (a Color question for every disabled control of the system). Measured on the resolved tokens (iOS and Android identical; levels 0 / 1 / 2 / 3 / sunken; truncated), Chromium 159 and WebKit 27.2 rendering the same: the disabled fill against the surface 1.06 / 1.05 / 1.06 / 1.05 / 1.05 light, 1.43 / 1.42 / 1.40 / 1.37 / 1.42 dark; the disabled border against the surface 1.29 / 1.27 / 1.29 / 1.27 / 1.27 light, 1.28 / 1.21 / 1.14 / 1.06 / 1.31 dark, against the disabled fill 1.26 / 1.24 light and 1.01 to 1.17 dark: in dark mode the fill is what keeps a disabled box visible. Disabled controls are exempt from WCAG 1.4.11 (inactive user interface components). No token change.",
+      "tokens": [
+        "global.bg.state.disabled.default"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "forms-choice-hover-fill",
+      "date": "2026-12-10",
+      "version": "0.69.3",
+      "area": "color",
+      "status": "active",
+      "text": "A choice control's empty box behaves on hover as a field: it takes the family's tint, form.control.background.hover (the page level 0's hover step), and keeps its rest border; in a severity the severity fill holds (rule severity-fill); a selected box is not repainted. One hover rule for the text-entry fields and the choice controls (rule token-family, after forms-choice-empty-fill). The Checkbox and the Checkbox group record it (hover-fill-forms-family); the Radio group, which takes the tint already, and the Switch's off track confirm it in their own refinements (#132).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 11, point 11.2, on the Checkbox): \"on veut le même comportement que pour Text Field au hover\". Asked A / B, A recommended: A, keep the family's tint (chosen); B, no tint (the rest fill on hover), the Figma prototype drawing no hover. Set aside: a tint following each surface level (a component does not know its level, no token carries it); a darker border on hover (the family keeps its rest border on hover, border-forms-family); a translucent tint (global.bg.subtle.neutral.default, declined in the Text field's fill-page-level). Measured on the resolved tokens (iOS and Android identical; levels 0 / 1 / 2 / 3 / sunken; truncated): the hover fill against the rest fill 1.05 light and 1.09 dark on every level; against the surface 1.05 / 1.00 / 1.05 / 1.00 / 1.00 light, 1.09 / 1.00 / 1.09 / 1.22 / 1.14 dark; the border (global.border.base.neutral.5) on the hover fill 3.12 light and 5.86 dark on every level, against the surface unchanged (3.30 / 3.12 / 3.30 / 3.12 / 3.12 light, 6.40 / 5.86 / 5.36 / 4.80 / 6.70 dark): WCAG 1.4.11 holds. Checked with the real pointer in Chromium 159 and WebKit 27.2: every empty box, small, medium, large, alone and in a group, goes from #FDFDFD to #F7F7F7 (light) and #191919 to #212121 (dark) exactly as the Text field beside it, its border unchanged; in error the box and the field both keep the error fill (#FEECEA / #2B0B08); a checked box is never repainted. No token change.",
+      "tokens": [
+        "form.control.background.hover"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "forms-choice-empty-fill",
+      "date": "2026-12-10",
+      "version": "0.69.2",
+      "area": "color",
+      "status": "active",
+      "text": "A choice control's empty box takes the family's fill like every form control, form.control.background.default (the page's level 0), not the surface it sits on: one fill rule for the text-entry fields and the choice controls (rule token-family; the Text field's fill-page-level). The fill does not identify the box, its border does (3:1 against the surface and the fill, WCAG 1.4.11). The Checkbox and the Checkbox group record it (empty-fill-forms-family); the Radio group and the Switch's off track, which read level 0 today, confirm it in their own refinements (#132).",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 11, point 11.1, on the Checkbox). Asked A / B, A recommended: A, keep the family's fill (chosen, \"A, keep the family fill\"); B, no fill (color.transparent), the Figma prototype's, an override of the family by the choice controls. Set aside: the level 1 fill the prototype gives its Text field (declined family-wide in the Text field's fill-page-level: it equals the surface on levels 1 and 3) and a translucent neutral fill (declined in the same decision; a box needs no tint, its border identifies it). Measured on the resolved tokens (iOS and Android trees identical; levels 0 / 1 / 2 / 3 / sunken; truncated), with Chromium 159 and WebKit 27.2 rendering the same: the fill against the surface 1.00 / 1.05 / 1.00 / 1.05 / 1.05 light and 1.00 / 1.09 / 1.19 / 1.33 / 1.04 dark (it does not identify the box: its border does); the border (global.border.base.neutral.5, decision border-forms-family) against the surface 3.30 / 3.12 / 3.30 / 3.12 / 3.12 light and 6.40 / 5.86 / 5.36 / 4.80 / 6.70 dark, and against the inside of the box 3.30 light and 6.40 dark on every level, so WCAG 1.4.11 holds on both sides of the boundary (with no fill it would hold too: the border against the surface on both sides). Bootstrap fills its own check with the page background too (--check-bg: var(--bg-body), Bootstrap 6.0.0-alpha.2 scss/forms/_check.scss). No token change.",
+      "tokens": [
+        "form.control.background.default"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "forms-choice-accent-family",
+      "date": "2026-12-10",
+      "version": "0.69.0",
+      "area": "color",
+      "status": "active",
+      "text": "Some form controls can be accent: the checked or selected box of a choice control (checkbox, radio), the on track of a switch and the submit Button take an accent family per instance, brand or neutral, as the Button's intent. A form may set every control neutral and one control brand. Rule choice-accent. The Checkbox and the Checkbox group carry it first (intent-accent-family); the Radio group and the Switch decide their rendering in their own refinements (#132).",
+      "rationale": "Stated by the Driver on 2026-12-10 while step 10 of #147 asked whether a checked checkbox keeps the brand fill or takes the neutral accent fill the Figma prototype draws: \"certains form controls devraient pouvoir être accent. Checkboxes : A pour accent brand, B pour accent neutral. Sans choisir tout de suite le rendu, c'est pareil pour radio button, toggle, et pour un bouton de submit. Subtilité, dans un même form, on pourrait avoir tous les form controls en accent neutral et peut-être un seul toggle (ou autre) en accent brand.\" Restated as this rule and confirmed (\"Oui\"). The Color foundation keeps brand for the main path and neutral for most things: the family follows what the control is for in its form. Brand and neutral accent fills both pass WCAG 1.4.11 on every level in both modes (at the lowest 5.45:1 light and 9.58:1 dark for brand, 15.32:1 and 10.38:1 for neutral).",
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "forms-group-heading-gap",
+      "date": "2026-12-10",
+      "version": "0.68.0",
+      "area": "layout",
+      "status": "active",
+      "text": "A group's heading, its legend alone or its legend with its description, stands form.container.gap (space.6, 6 px) above its options in every case: the description no longer sits 4 px above the first option. Replaces that part of forms-group-description-gaps; the description stays 2 px under its legend. The same on every platform.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.8), after point 8.4 (options-gap-described) set a described list 6 px apart, so a group's description sat 2 px closer to the first option than the options to each other and could read as that option's. Asked as A (keep 4 px) / B (follow the options' gap: 4 px, 6 px when described, recommended) / C (6 px always), with an annotated sheet of the four cases (with and without a group description, with and without option descriptions): \"For 8.8 it's C, 6px always\". One heading gap whether or not the group has a description, as a legend alone already stood; a list of labels alone then sits 2 px further from its heading than the 4 px between its options. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: 6 px from the heading to the first option in every case, size and orientation. On the web the description's bottom margin no longer takes back part of the fieldset's flex gap; the Figma blueprint already drew 6 px (auto layout's one gap). The Checkbox group follows now; the Radio group in its refinement (#132).",
+      "tokens": [
+        "form.container.gap"
+      ]
+    },
+    {
+      "id": "forms-option-gaps",
+      "date": "2026-12-10",
+      "version": "0.67.0",
+      "area": "layout",
+      "status": "active",
+      "text": "A group of choices (a Checkbox group, a Radio group) follows one rhythm, four semantic additions owned by the Forms foundation: form.options.gap → {space.4} between options of labels alone in a column; form.options.gap-described → {space.6} between every option of a column as soon as one has a description, and between the lines of a wrapped row with descriptions; form.options.gap-inline → {space.16} between options side by side in a row, a wrapped row's lines taking form.options.gap; form.options.message-gap → {space.8} between the last option and the group's message. Replaces, for the options and the message, forms-part-gaps (options 4 px apart, 16 px in a row, the message 6 px under the options) and the matching words of forms-group-description-gaps; the legend's and the description's gaps do not change. The same on every platform; a platform may override them in its overlay, and none does.",
+      "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.7; #132 G2), after the Checkbox group's points 8.4 (options-gap-described), 8.5 (message-gap-options) and 8.6 (row-wrap-gap). Asked as A (the values stay the Checkbox group's component tokens, Forms naming it a departure) / B (a Forms rule for every group of choices with four form.* additions, recommended): \"B, Forms rule\"; the choice is the approval these additions need, as no semantic token beyond the Figma library is added without asking. The rhythm belongs to a list of choices under a legend, not to checkboxes: a Radio group with descriptions runs together the same way, and one rule keeps every group of a form alike. The Checkbox group aliases the tokens now and renders as before; the Radio group keeps its values in #147 (Checkbox and Checkbox group only) and takes the rule in its refinement (#132). Measured in the review sheet with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike. Like form.gap.*, a semantic token reaches Figma and Penpot as a variable; the Figma library has none of them (the repository leads).",
+      "tokens": [
+        "form.options.gap",
+        "form.options.gap-described",
+        "form.options.gap-inline",
+        "form.options.message-gap"
+      ]
+    },
+    {
+      "id": "forms-severity-icon-gap",
+      "date": "2026-12-09",
+      "version": "0.66.1",
+      "area": "layout",
+      "status": "active",
+      "text": "The severity icon in the message stays space.4 (4 px) before the text, in every form control (forms-severity-icon-size): with the glyph's own inset it reads as about 6 px, and 4 px is the Button's icon-to-label gap at medium and large.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 7, point 7.2), asked as a proposal, Yes / No: Yes. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike, 4x captures, at every size: the glyph sits about 1.9 px inside its 16 px box, so 4 px between the boxes leaves 6.5 px of clear space from the icon's ink to the text's (error, success) and 6.0 px (warning), what the Figma prototype shows; its 6 px would leave 8.5 / 8.0 px. Set aside: 6 px, the prototype's (a wider gap than the Button's icon gap, for the 8 form controls). No token change."
+    },
+    {
+      "id": "forms-group-description-gaps",
+      "date": "2026-12-09",
+      "version": "0.66.0",
+      "area": "layout",
+      "status": "active",
+      "text": "A group's description sits 2 px under its legend (space.2), as a Checkbox's description under its label, the two reading as one heading, and 4 px above the first option (space.4), the gap between two options; the 6 px of forms-part-gaps stays between the legend and the options when there is no description and between the options and the message. Replaces forms-part-gaps' 0 px between a legend and its description. Applies to the Checkbox group and the Radio group (description.margin-block-start, description.margin-block-end).",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 6b, point 6b.3). Asked as B, 2 px between the legend and its description, the Checkbox's label → description gap (recommended), or C, 4 px; set aside, keeping 0 px. The team chose 2 px under the legend and added the second gap: \"On part sur 2px sous legend, par contre, entre la description de legend et le premier checkbox du groupe ce serait du 4px\". Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2, 4x captures, the Checkbox group and the Radio group at every size, on the 1.2 line heights of forms-text-line-height-tight: the clear ink between the legend's last line and the description's first is -0.56 to +1.05 px in Latin (\"Shipping gjpqy\" over \"École Été hdlk\") and -2.31 to -0.95 px in Vietnamese (\"gặp ộ ỵ gjpq ự ợ\" over \"Ỗ Ể Ẫ Ấ Ở Ữ\") at 0 px; +1.69 to +3.44 and -0.56 to +0.94 at 2 px; +3.94 to +5.05 and +1.19 to +3.19 at 4 px. The 0 px of forms-part-gaps was decided on 1.5 descriptions, whose half-leading kept the two apart. The Figma component draws the 2 px; it draws 6 px between the description and the options, auto layout spacing the heading and the options by one gap whether the description shows or not.",
+      "tokens": [
+        "space.2",
+        "space.4",
+        "form.container.gap"
+      ]
+    },
+    {
+      "id": "forms-text-line-height-tight",
+      "date": "2026-12-09",
+      "version": "0.65.0",
+      "area": "typography",
+      "status": "active",
+      "text": "Every form control sets its name, help and message on the tight line height, 1.2 (font.line-height.tight): the label or legend as before, and now the description (and an option's description) and the message, which were on 1.5. Sizes and weights stay forms-text-sizes': the label or legend body.size.sm, md, md (small, medium, large), medium weight; the description body.size.xs, xs, sm, regular; the message body.size.sm, md, md, medium weight. Applied at once to the Text field, Textarea, Number field, Search field, Select, Checkbox, Checkbox group, Radio group and the Switch's description. The severity icon at the start of the message stays centred on the message's first line as drawn, a user's line height included. Known limit: Vietnamese capitals with stacked marks on a wrapped line touch the line above; a product whose texts need it sets the description's and the message's line height back to font.line-height.normal.",
+      "rationale": "Decided by the team on 2026-12-09 (#147 step 6b; point 6b.1, B as recommended, among A, keep 1.5, and B, 1.2; point 6b.2, A as recommended, every form control now, among A and B, the Text field, the Checkbox and the Checkbox group now and the others in their refinements, #132). The Driver's words: \"on se dit qu'il faudrait probablement une line-height de 1.2 au lieu de 1.5 pour les descriptions de tous les form controls, mais aussi pour les messages\". Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2, 4x captures: between two wrapped lines, Latin descenders over French accented capitals (\"gjpqy, page\" over \"École Été hdlk\") keep +0.5 to +2.25 px clear at 1.2 (+4.5 to +6.25 at 1.5); Vietnamese descenders over capitals with stacked marks (\"gặp ộ ỵ gjpq ự ợ\" over \"Ỗ Ể Ẫ Ấ Ở Ữ\") overlap their ink by 2.75 to 3.75 px at 1.2 (+0.75 to +1.25 clear at 1.5), the limit the Checkbox label accepted in label-option-line-height-tight. Between parts at 1.2, the description and the message stay 3.4 to 4.8 px apart (8 to 8.75 before). Heights saved with a description and a message on two lines each: Text field 15.6 / 16.9 / 18 px (small, medium, large), Checkbox 15.6 / 21.7 / 27.1 px; a form of the nine controls, medium, 1410.7 → 1279.6 px. The severity icon in the message is centred on its first line from the line as drawn: the message resolves 1lh into a registered length (--_message-line), read by the icon, whose own line height is its size; with WCAG 1.4.12 text spacing forced, nothing is clipped and the icon stays centred (it was 2.41 px high with a box computed from the token). WCAG 1.4.12 does not set the authored line height (Understanding 1.4.12: \"Content is not required to use these text spacing values\"); 1.4.8, which asks for a mechanism, is AAA and not targeted. Set aside: 1.0, the Figma prototype's (wrapped Latin lines overlap 1.5 to 1.75 px); a value between 1.2 and 1.5 (no token: a semantic addition); 1.2 on one of the two parts only. No raw or semantic token changes: each control's description, option description and message alias font.line-height.tight. The group's legend and its description touching (no gap between them) is a finding measured here, decided apart (6b.3).",
+      "supersedes": [
+        "forms-text-sizes"
+      ],
+      "tokens": [
+        "font.line-height.tight",
+        "font.line-height.normal"
+      ],
+      "refs": [
+        "wcag:1.4.12",
+        "wcag:1.4.8"
+      ]
+    },
+    {
       "id": "forms-label-multiline",
       "date": "2026-11-27",
       "version": "0.64.0",
@@ -2164,7 +2344,7 @@
       "date": "2026-11-27",
       "version": "0.60.0",
       "area": "typography",
-      "status": "active",
+      "status": "superseded",
       "text": "Every form control takes the field family's text sizes per control size, stated once in the rule anatomy: the label or legend body.size.sm, md, md (small, medium, large), medium weight, the tight line height; the description body.size.xs, xs, sm, regular weight, the normal line height; the message body.size.sm, md, md, medium weight, the normal line height. The Select takes all three steps; the Checkbox group and the Radio group, which have a small and a medium size, take the first two (before, every one of these parts was 14 px at every size). Option labels and option descriptions keep their own styles. The Select's 6 px part gap, the other half of the recommendation, was already decided with the form's spacing (forms-part-gaps, step 10 point 5). A default: each control's own refinement may revisit it.",
       "rationale": "Decided by the team on 2026-11-26 (#105 step 2b, point b4): A, every control, a Forms rule, as recommended, among: A (chosen); B, the Select only, the groups waiting for their own refinement (rejected: a Radio group's 14 px legend next to 16 px labels); C, today, every name, help and message at 14 px. The team's words: \"We choose A but we'll probably refine them properly when we'll tackle the Select, Checkbox Group, etc. form controls.\" Hence a default each control's refinement may revisit. The sizes are the Text field's, decided in #103 (the label at the value's size, the description at the helper size, the message at the label's size). Token paths per size: a change of the component tokens at 0.x, a minor bump.",
       "tokens": [
@@ -3183,6 +3363,86 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.70.0",
+      "date": "2026-12-10",
+      "note": "Decision forms-choice-target-hit-region (#147 step 15, point 15.1): a choice control's options reach the platform's target with a hit region around the drawn row, as a field's, each option at least the minimum less the options' gap tall; the iOS and Android guidelines on group options rewritten. No token change."
+    },
+    {
+      "version": "0.69.6",
+      "date": "2026-12-10",
+      "note": "Decision forms-disabled-text (#147 step 13): a disabled control dims all its text, its description included, and keeps its message's color. No token or rendering change."
+    },
+    {
+      "version": "0.69.5",
+      "date": "2026-12-10",
+      "note": "Decision forms-choice-error-intent (#147 step 12): a checked choice box in error keeps the fill of its intent; rule severity-fill reworded. No token or rendering change."
+    },
+    {
+      "version": "0.69.4",
+      "date": "2026-12-10",
+      "note": "Decision forms-choice-disabled-fill (#147 step 11, point 11.3): a disabled choice control's box keeps the shared disabled fill, empty or selected, as a field. No token or rendering change."
+    },
+    {
+      "version": "0.69.3",
+      "date": "2026-12-10",
+      "note": "Decision forms-choice-hover-fill (#147 step 11, point 11.2): a choice control's empty box takes the family's hover tint and keeps its border, as a field. No token or rendering change."
+    },
+    {
+      "version": "0.69.2",
+      "date": "2026-12-10",
+      "note": "Decision forms-choice-empty-fill (#147 step 11, point 11.1): a choice control's empty box keeps the family's fill, the page level 0, as the fields. No token or rendering change."
+    },
+    {
+      "version": "0.69.1",
+      "date": "2026-12-10",
+      "note": "Rule choice-accent: the Checkbox and the Checkbox group are neutral by default (their decision intent-default-neutral, #147 point 10.2), brand set on purpose."
+    },
+    {
+      "version": "0.69.0",
+      "date": "2026-12-10",
+      "note": "Decision forms-choice-accent-family and rule choice-accent (#147 step 10, point 10.1): choice controls and the submit Button take an accent family per instance, brand or neutral; the Checkbox and the Checkbox group first (intent). Rule severity-fill's page text: a checked box keeps the fill of its intent."
+    },
+    {
+      "version": "0.68.2",
+      "date": "2026-12-10",
+      "note": "Rule token-family: the family lists the gaps of a group of choices (form.options.*, decision forms-option-gaps, #147 point 8.7), which it still called each group's own; only the 2 px between a group's legend and its description stays the group's. The Forms page says the same. No token change."
+    },
+    {
+      "version": "0.68.1",
+      "date": "2026-12-10",
+      "note": "Rule token-family: the Checkbox and the Checkbox group no longer override the family's border at rest; they take form.control.border-color.default (Checkbox decision border-forms-family, #147 step 9). No family token changes."
+    },
+    {
+      "version": "0.68.0",
+      "date": "2026-12-10",
+      "note": "Decision forms-group-heading-gap (#147 step 8, point 8.8): a group's description stands 6 px above its options, as a legend alone does. The rule spacing says so."
+    },
+    {
+      "version": "0.67.0",
+      "date": "2026-12-10",
+      "note": "Decision forms-option-gaps (#147 step 8, point 8.7): a group of choices spaces its options and its message with four new semantic tokens, form.options.gap, .gap-described, .gap-inline and .message-gap (space.4, 6, 16, 8). The rule spacing says so. The Checkbox group follows; the Radio group in #132."
+    },
+    {
+      "version": "0.66.1",
+      "date": "2026-12-09",
+      "note": "Decision forms-severity-icon-gap (#147 step 7, point 7.2): the message's severity icon keeps 4 px before the text. No token change."
+    },
+    {
+      "version": "0.66.0",
+      "date": "2026-12-09",
+      "note": "Decision forms-group-description-gaps (#147 step 6b, point 6b.3): a group's description sits 2 px under its legend (was 0) and 4 px above the first option (was 6); rule spacing says it."
+    },
+    {
+      "version": "0.65.0",
+      "date": "2026-12-09",
+      "note": "Decision forms-text-line-height-tight (#147 step 6b), superseding forms-text-sizes: the description and the message of every form control take the tight line height, 1.2, the label's; rule anatomy says it. The severity icon in the message is centred on the line as drawn (1lh). No family token changes."
+    },
+    {
+      "version": "0.64.1",
+      "date": "2026-12-09",
+      "note": "Rule token-family: the Checkbox no longer overrides the family's medium description size; the Checkbox and the Checkbox group take form.description.font-size.* for their description and their options' (Checkbox decision description-family-size, #147 point 6.1). No family token changes."
+    },
     {
       "version": "0.64.0",
       "date": "2026-11-27",

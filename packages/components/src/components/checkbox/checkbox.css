@@ -16,13 +16,23 @@
 
 .ds-checkbox {
   /* Defaults = size "medium", state "default". */
+  text-align: start; /* the texts start next to the box, whatever the container aligns */
   --_control-size: var(--checkbox-control-size-medium);
   --_control-radius: var(--checkbox-control-border-radius-medium);
   --_control-background: var(--checkbox-control-background-default);
   --_control-background-hover: var(--checkbox-control-background-hover);
   --_control-border-color: var(--checkbox-control-border-color-default);
   --_control-border-color-hover: var(--checkbox-control-border-color-hover);
-  --_control-color: var(--checkbox-control-color-checked);
+  /* Intent "neutral" (the default): the checked and indeterminate fill, border and mark (decisions intent-accent-family, intent-default-neutral). */
+  --_checked-background: var(--checkbox-control-background-neutral-checked);
+  --_checked-error-background: var(--checkbox-control-background-neutral-checked-error);
+  --_checked-border-color: var(--checkbox-control-border-color-neutral-checked);
+  --_checked-color: var(--checkbox-control-color-neutral-checked);
+  --_indeterminate-background: var(--checkbox-control-background-neutral-indeterminate);
+  --_indeterminate-error-background: var(--checkbox-control-background-neutral-indeterminate-error);
+  --_indeterminate-border-color: var(--checkbox-control-border-color-neutral-indeterminate);
+  --_indeterminate-color: var(--checkbox-control-color-neutral-indeterminate);
+  --_control-color: var(--_checked-color);
   --_label-color: var(--checkbox-label-color-default);
   --_mark-color: var(--checkbox-mark-color-default);
   --_description-color: var(--checkbox-description-color-default);
@@ -54,6 +64,15 @@
   row-gap: var(--checkbox-container-row-gap);
   align-items: start;
   vertical-align: middle;
+  /* The root contains its whole box: a box taller than the label's line (large) is centred on that line by moving up,
+     so the root takes the label's line and makes room above it, and the box never reaches into the space around the
+     Checkbox (decision box-contained). 0 when the line is as tall as the box or taller (WCAG 1.4.12). */
+  font-size: var(--_label-font-size);
+  line-height: var(--_label-line-height);
+  padding-block-start: max(0px, (var(--_control-size) - 1lh) / 2);
+  /* The label's ::after, the hit region, is positioned on the root and painted under the box and the text. */
+  position: relative;
+  isolation: isolate;
 }
 
 /* ---- Size ---------------------------------------------------------------- */
@@ -83,6 +102,45 @@
   --_message-letter-spacing: var(--checkbox-message-typography-small-letter-spacing);
 }
 
+.ds-checkbox[data-size="large"] {
+  --_control-size: var(--checkbox-control-size-large);
+  --_control-radius: var(--checkbox-control-border-radius-large);
+  --_label-font-family: var(--checkbox-label-typography-large-font-family);
+  --_label-font-size: var(--checkbox-label-typography-large-font-size);
+  --_label-font-weight: var(--checkbox-label-typography-large-font-weight);
+  --_label-line-height: var(--checkbox-label-typography-large-line-height);
+  --_label-letter-spacing: var(--checkbox-label-typography-large-letter-spacing);
+  --_mark-font-family: var(--checkbox-mark-typography-large-font-family);
+  --_mark-font-size: var(--checkbox-mark-typography-large-font-size);
+  --_mark-font-weight: var(--checkbox-mark-typography-large-font-weight);
+  --_mark-line-height: var(--checkbox-mark-typography-large-line-height);
+  --_mark-letter-spacing: var(--checkbox-mark-typography-large-letter-spacing);
+  --_description-font-family: var(--checkbox-description-typography-large-font-family);
+  --_description-font-size: var(--checkbox-description-typography-large-font-size);
+  --_description-font-weight: var(--checkbox-description-typography-large-font-weight);
+  --_description-line-height: var(--checkbox-description-typography-large-line-height);
+  --_description-letter-spacing: var(--checkbox-description-typography-large-letter-spacing);
+  --_message-font-family: var(--checkbox-message-typography-large-font-family);
+  --_message-font-size: var(--checkbox-message-typography-large-font-size);
+  --_message-font-weight: var(--checkbox-message-typography-large-font-weight);
+  --_message-line-height: var(--checkbox-message-typography-large-line-height);
+  --_message-letter-spacing: var(--checkbox-message-typography-large-letter-spacing);
+}
+
+/* ---- Intent -------------------------------------------------------------- */
+/* The accent family of a checked or indeterminate box (decisions intent-accent-family, intent-default-neutral); neutral is the default above. */
+
+.ds-checkbox[data-intent="brand"] {
+  --_checked-background: var(--checkbox-control-background-brand-checked);
+  --_checked-error-background: var(--checkbox-control-background-brand-checked-error);
+  --_checked-border-color: var(--checkbox-control-border-color-brand-checked);
+  --_checked-color: var(--checkbox-control-color-brand-checked);
+  --_indeterminate-background: var(--checkbox-control-background-brand-indeterminate);
+  --_indeterminate-error-background: var(--checkbox-control-background-brand-indeterminate-error);
+  --_indeterminate-border-color: var(--checkbox-control-border-color-brand-indeterminate);
+  --_indeterminate-color: var(--checkbox-control-color-brand-indeterminate);
+}
+
 /* ---- Parts --------------------------------------------------------------- */
 
 .ds-checkbox__control {
@@ -93,8 +151,11 @@
   block-size: var(--_control-size);
   flex: none;
   margin: 0;
-  /* Centers the box on the first line of the label. */
-  margin-block-start: calc((var(--_label-line-height) * var(--_label-font-size) - var(--_control-size)) / 2);
+  /* Centres the box on the label's first line: the control takes the label's font size and line height, so 1lh is the
+     label's actual line, a user's line height (WCAG 1.4.12) included (decision box-first-line-web). */
+  font-size: var(--_label-font-size);
+  line-height: var(--_label-line-height);
+  margin-block-start: calc((1lh - var(--_control-size)) / 2);
   border: var(--checkbox-control-border-width) solid var(--_control-border-color);
   border-radius: var(--_control-radius);
   background-color: var(--_control-background);
@@ -108,7 +169,8 @@
 }
 
 /* The mark: a check (two borders rotated) when checked, a bar when indeterminate. Drawn in currentColor
-   from the control's color token; its geometry is a fraction of the control size, never a literal length. */
+   from the control's color token; its geometry is a fraction of the control size, never a literal length, and its
+   stroke is control.mark-width at every size, the check and the bar alike (decision mark-one-stroke). */
 .ds-checkbox__control::after {
   content: "";
   display: block;
@@ -117,12 +179,19 @@
   block-size: calc(var(--_control-size) * 0.55);
   margin-block-end: calc(var(--_control-size) * 0.12);
   border: solid currentColor;
-  border-width: 0 calc(var(--_control-size) * 0.12) calc(var(--_control-size) * 0.12) 0;
+  border-width: 0 var(--checkbox-control-mark-width) var(--checkbox-control-mark-width) 0;
   transform: rotate(45deg);
   opacity: 0;
 }
 
+/* A description sits the row gap under the label's line at every size: the box spans the description's row, so a box
+   taller than the label's line (large) does not push the help away from its label (decision description-gap-label). */
+.ds-checkbox:has(> .ds-checkbox__description) > .ds-checkbox__control {
+  grid-row: span 2;
+}
+
 .ds-checkbox__label {
+  overflow-wrap: break-word; /* a word longer than the line breaks at large text sizes (decision grows-with-text-size), without shrinking the text to one letter in a container sized to its content */
   grid-column: 2;
   color: var(--_label-color);
   font-family: var(--_label-font-family);
@@ -131,6 +200,18 @@
   line-height: var(--_label-line-height);
   letter-spacing: var(--_label-letter-spacing);
   cursor: pointer;
+}
+
+/* The target: the label's ::after covers the whole Checkbox, the box, the 8 px between box and label, the label and the
+   side of the description, and reaches 24 px (WCAG 2.5.8) centred on the row, over the space around it; a click on it is
+   a click on the label, so it toggles the box with no script (decision touch-target-hit-region). Under the box and the
+   text (z-index -1 in the root's own stacking context): the box keeps its hover, the description its text selection. */
+.ds-checkbox__label::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block: min(0px, (100% - var(--checkbox-container-min-height)) / 2);
 }
 
 /* The required mark, inside the label after a word space (markedFields; decision mark-part, Forms forms-mark-style). */
@@ -144,6 +225,7 @@
 }
 
 .ds-checkbox__description {
+  overflow-wrap: break-word; /* a word longer than the line breaks at large text sizes (decision grows-with-text-size), without shrinking the text to one letter in a container sized to its content */
   grid-column: 2;
   margin: 0;
   color: var(--_description-color);
@@ -156,7 +238,18 @@
 
 /* The message: in the label's column, container.gap after the description (or the label), the grid's row
    gap included (Forms decisions forms-message-part-every-control and forms-part-gaps). */
+@property --_message-line {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 .ds-checkbox__message {
+  overflow-wrap: break-word; /* a word longer than the line breaks at large text sizes (decision grows-with-text-size), without shrinking the text to one letter in a container sized to its content */
+  /* The message's line as drawn, a user's line height (WCAG 1.4.12) included: 1lh resolved here, on the message,
+     through a registered length, so the severity icon (its own line height being its size) is centred on the
+     message's first line (Forms decision forms-text-line-height-tight). */
+  --_message-line: 1lh;
   grid-column: 2;
   margin: 0;
   margin-block-start: calc(var(--checkbox-container-gap) - var(--checkbox-container-row-gap));
@@ -184,7 +277,7 @@
   flex: none;
   place-content: center;
   inline-size: var(--checkbox-severity-icon-size-message);
-  block-size: calc(var(--_message-font-size) * var(--_message-line-height));
+  block-size: var(--_message-line); /* the message's first line as drawn (see the message) */
   color: var(--checkbox-severity-icon-color-error);
   font-family: var(--checkbox-severity-icon-font-family);
   font-size: var(--checkbox-severity-icon-size-message);
@@ -217,7 +310,7 @@
 
 /* An unchecked box in error takes the subtle error fill inside its error border, at rest and on hover
    (decision error-fill; Forms forms-choice-error-fill). Before the checked rules, at low specificity,
-   so a checked or indeterminate box keeps its brand fill. */
+   so a checked or indeterminate box keeps the fill of its intent. */
 :where(.ds-checkbox[data-state="error"] .ds-checkbox__control, .ds-checkbox[data-severity="error"] .ds-checkbox__control, .ds-checkbox__control[aria-invalid="true"]):not(:checked, :indeterminate) {
   --_control-background: var(--checkbox-control-background-error);
   --_control-background-hover: var(--checkbox-control-background-error);
@@ -226,36 +319,36 @@
 
 .ds-checkbox:where([data-state="checked"]) .ds-checkbox__control,
 .ds-checkbox__control:checked {
-  --_control-background: var(--checkbox-control-background-checked);
-  --_control-border-color: var(--checkbox-control-border-color-checked);
-  --_control-color: var(--checkbox-control-color-checked);
+  --_control-background: var(--_checked-background);
+  --_control-border-color: var(--_checked-border-color);
+  --_control-color: var(--_checked-color);
 }
 .ds-checkbox:where([data-state="checked"]) .ds-checkbox__control::after,
 .ds-checkbox__control:checked::after {
   opacity: 1;
 }
 
-/* A checked box in error keeps its brand fill, through the token for both states (decision
+/* A checked box in error keeps the fill of its intent, through the token for both states (decision
    checked-error-fill), as the token rule says: after the checked rule, at its specificity, so a
    disabled box still wins. The indeterminate one follows the indeterminate rule. */
 :where(.ds-checkbox[data-state="error"], .ds-checkbox[data-severity="error"]) .ds-checkbox__control:checked,
 .ds-checkbox__control:where([aria-invalid="true"]):checked,
 .ds-checkbox:where([data-state="checked"][data-severity="error"]) .ds-checkbox__control {
-  --_control-background: var(--checkbox-control-background-checked-error);
+  --_control-background: var(--_checked-error-background);
 }
 
 .ds-checkbox:where([data-state="indeterminate"]) .ds-checkbox__control,
 .ds-checkbox__control:indeterminate {
-  --_control-background: var(--checkbox-control-background-indeterminate);
-  --_control-border-color: var(--checkbox-control-border-color-indeterminate);
-  --_control-color: var(--checkbox-control-color-indeterminate);
+  --_control-background: var(--_indeterminate-background);
+  --_control-border-color: var(--_indeterminate-border-color);
+  --_control-color: var(--_indeterminate-color);
 }
 .ds-checkbox:where([data-state="indeterminate"]) .ds-checkbox__control::after,
 .ds-checkbox__control:indeterminate::after {
   inline-size: calc(var(--_control-size) * 0.5);
   block-size: 0;
   margin: 0;
-  border-width: 0 0 calc(var(--_control-size) * 0.12) 0;
+  border-width: 0 0 var(--checkbox-control-mark-width) 0;
   transform: none;
   opacity: 1;
 }
@@ -263,7 +356,7 @@
 :where(.ds-checkbox[data-state="error"], .ds-checkbox[data-severity="error"]) .ds-checkbox__control:indeterminate,
 .ds-checkbox__control:where([aria-invalid="true"]):indeterminate,
 .ds-checkbox:where([data-state="indeterminate"][data-severity="error"]) .ds-checkbox__control {
-  --_control-background: var(--checkbox-control-background-indeterminate-error);
+  --_control-background: var(--_indeterminate-error-background);
 }
 
 .ds-checkbox:where([data-state="error"], [data-severity="error"]) .ds-checkbox__control,

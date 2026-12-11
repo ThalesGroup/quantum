@@ -12,6 +12,7 @@
  */
 
 .ds-accordion {
+  text-align: start; /* the texts start at the component's edge, whatever the container aligns */
   --_title-font-family: var(--accordion-title-typography-medium-font-family);
   --_title-font-size: var(--accordion-title-typography-medium-font-size);
   --_title-font-weight: var(--accordion-title-typography-medium-font-weight);
