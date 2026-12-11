@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.25.3",
+  "version": "0.25.4",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -1900,6 +1900,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.25.4",
+      "date": "2026-12-11",
+      "note": "Fix, no decision changed (#147): on the web, a word longer than the line breaks with overflow-wrap: break-word instead of anywhere, which shrank the texts to one letter in a container sized to its content; the texts start next to the box whatever the container aligns (text-align: start)."
+    },
     {
       "version": "0.25.3",
       "date": "2026-12-10",

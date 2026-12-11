@@ -16,6 +16,7 @@
 
 .ds-checkbox {
   /* Defaults = size "medium", state "default". */
+  text-align: start; /* the texts start next to the box, whatever the container aligns */
   --_control-size: var(--checkbox-control-size-medium);
   --_control-radius: var(--checkbox-control-border-radius-medium);
   --_control-background: var(--checkbox-control-background-default);
@@ -190,7 +191,7 @@
 }
 
 .ds-checkbox__label {
-  overflow-wrap: anywhere; /* a word longer than the line breaks at large text sizes (decision grows-with-text-size) */
+  overflow-wrap: break-word; /* a word longer than the line breaks at large text sizes (decision grows-with-text-size), without shrinking the text to one letter in a container sized to its content */
   grid-column: 2;
   color: var(--_label-color);
   font-family: var(--_label-font-family);
@@ -224,7 +225,7 @@
 }
 
 .ds-checkbox__description {
-  overflow-wrap: anywhere; /* a word longer than the line breaks at large text sizes (decision grows-with-text-size) */
+  overflow-wrap: break-word; /* a word longer than the line breaks at large text sizes (decision grows-with-text-size), without shrinking the text to one letter in a container sized to its content */
   grid-column: 2;
   margin: 0;
   color: var(--_description-color);
@@ -244,7 +245,7 @@
 }
 
 .ds-checkbox__message {
-  overflow-wrap: anywhere; /* a word longer than the line breaks at large text sizes (decision grows-with-text-size) */
+  overflow-wrap: break-word; /* a word longer than the line breaks at large text sizes (decision grows-with-text-size), without shrinking the text to one letter in a container sized to its content */
   /* The message's line as drawn, a user's line height (WCAG 1.4.12) included: 1lh resolved here, on the message,
      through a registered length, so the severity icon (its own line height being its size) is centred on the
      message's first line (Forms decision forms-text-line-height-tight). */
