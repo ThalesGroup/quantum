@@ -13,8 +13,8 @@
     "@component-anatomy/core": "^0.2.0",
     "@quantum-ds/tokens": "workspace:*",
     "@shikijs/transformers": "^4.6.0",
-    "astro": "^7.4.13",
-    "marked": "^18.3.0",
+    "astro": "^7.4.14",
+    "marked": "^18.4.0",
     "shiki": "^4.6.0"
   }
 }
