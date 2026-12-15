@@ -1,5 +1,5 @@
 {
-  "$description": "Component tokens for Skeleton. Path grammar: skeleton.<part>.<property>[.<shape>]. Parts, options and states must exist in packages/components/specs/components/skeleton.spec.json. Values alias semantic tokens only (Figma library mapped colors and scales, and the additions).",
+  "$description": "Component tokens for Skeleton. Path grammar: skeleton.<part>.<property>[.<shape>]. Parts, options and states must exist in packages/components/specs/components/skeleton.spec.json. Values alias semantic tokens only.",
   "skeleton": {
     "container": {
       "background": {

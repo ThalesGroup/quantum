@@ -14,7 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadAll, flatten, cssVarName } from './lib/dtcg.mjs';
+import { loadAll, flatten, cssVarName, differsOnlyInDescriptions } from './lib/dtcg.mjs';
 import { loadScreens, screenComponents } from './lib/screens.mjs';
 import { mirrorsOf } from './lib/mirrors.mjs';
 import { loadA11y } from './lib/a11y.mjs';
@@ -282,10 +282,16 @@ for (const file of changed) {
 }
 
 // Version bumps: a component's spec, tokens, CSS or template changed -> version and changelog move.
+// A token file whose only change is its descriptions changes no decision: prose, like the docs, needs no version.
+const proseOnly = (file) => {
+  const before = base && tryGit('show', `${base}:${file}`);
+  const after = fs.existsSync(path.join(root, file)) ? fs.readFileSync(path.join(root, file), 'utf8') : null;
+  return before != null && after != null && differsOnlyInDescriptions(before, after);
+};
 const bumpErrors = [];
 for (const spec of specs) {
   const a = artifacts(spec.id);
-  const touched = [a.spec, a.tokens, a.css, a.template].filter(isChanged);
+  const touched = [a.spec, a.tokens, a.css, a.template].filter(isChanged).filter((f) => f !== a.tokens || !proseOnly(f));
   if (touched.length === 0) continue;
   if (!spec.changelog?.some((c) => c.version === spec.version)) bumpErrors.push(`${spec.id}: no changelog entry for ${spec.version}`);
   const before = base && tryGit('show', `${base}:${a.spec}`);

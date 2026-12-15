@@ -1,5 +1,5 @@
 {
-  "$description": "Component tokens for Breadcrumb. Path grammar: breadcrumb.<part>.<property>[.<size>][.<state>]. Parts, options and states must exist in packages/components/specs/components/breadcrumb.spec.json. Values alias semantic tokens only (Figma library mapped colors and scales, and the additions).",
+  "$description": "Component tokens for Breadcrumb. Path grammar: breadcrumb.<part>.<property>[.<size>][.<state>]. Parts, options and states must exist in packages/components/specs/components/breadcrumb.spec.json. Values alias semantic tokens only.",
   "breadcrumb": {
     "container": {
       "gap": {

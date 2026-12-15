@@ -1,5 +1,5 @@
 {
-  "$description": "Recreated from the Figma library (Colors / Palette Switch) by scripts/figma-library.mjs: same paths made valid, same values, same aliases. Ash mode: the default palette. The Slate mode is not recreated yet. The system's own tokens live in tokens/additions/.",
+  "$description": "The palette switch: the neutral ramp the mapped roles read, here the Ash palette, the default. The Slate palette has no tokens yet.",
   "light-switch": {
     "base": {
       "25": {"$type":"color","$value":"{neutral.light.ash.25}"},

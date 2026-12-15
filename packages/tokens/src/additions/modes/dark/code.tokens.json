@@ -1,5 +1,5 @@
 {
-  "$description": "Dark mode of the code colors the design system adds (src/additions/semantic/code.tokens.json). The line backgrounds alias the subtle fills, which change by themselves.",
+  "$description": "Dark mode of the code colors of src/additions/semantic/code.tokens.json. The line backgrounds alias the subtle fills, which change by themselves.",
   "global": {
     "text": {
       "code": {

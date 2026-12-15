@@ -1,5 +1,5 @@
 {
-  "$description": "Code colors the design system adds to the Figma library's global.text.code (Code foundation): diff, invalid code and links, and the line states of highlighted code. Not in the Figma library: added by the design system, from colors it already has (to backport to the Figma library). Text colors alias palette steps, with their dark value in tokens/additions/modes/dark/code.tokens.json; line backgrounds alias the subtle fills, which carry their own dark value.",
+  "$description": "Code colors beyond the syntax categories of global.text.code (Code foundation): diff, invalid code and links, and the line states of highlighted code, picked from colors the system already has. Text colors alias palette steps, with their dark value in tokens/additions/modes/dark/code.tokens.json; line backgrounds alias the subtle fills, which carry their own dark value.",
   "global": {
     "text": {
       "code": {
@@ -14,7 +14,7 @@
     "bg": {
       "code": {
         "$type": "color",
-        "$description": "Backgrounds of marked lines in a block of code, drawn over the code surface (global.bg.code.surface, from the Figma library). Each one also carries a marker (+, -, a bar): never color alone.",
+        "$description": "Backgrounds of marked lines in a block of code, drawn over the code surface (global.bg.code.surface). Each one also carries a marker (+, -, a bar): never color alone.",
         "highlighted": { "$value": "{global.bg.subtle.brand.default}", "$description": "A line the author points out." },
         "inserted": { "$value": "{global.bg.subtle.functional.success.default}", "$description": "A line an example adds." },
         "deleted": { "$value": "{global.bg.subtle.functional.error.default}", "$description": "A line an example removes." },

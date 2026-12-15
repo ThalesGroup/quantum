@@ -33,5 +33,7 @@ and prints a checklist; `pnpm check` then proves the mechanical part of the cons
 | A skill (`.claude/skills/<name>/SKILL.md`) | The "Skills" table of the root `AGENTS.md`. |
 
 `pnpm impact` fails when a component's spec, tokens, CSS or template, or a foundation spec,
-changed and its version did not move. Every other unchanged linked artifact is a review item: update it or say in the
+changed and its version did not move. A token file whose only change is its `$description`s is
+prose, like the docs: it changes no decision and needs no version (`differsOnlyInDescriptions`,
+`scripts/lib/dtcg.mjs`); the same holds for the description of a foundation's token sample. Every other unchanged linked artifact is a review item: update it or say in the
 report why it stays as it is. In CI it runs on pull requests against the target branch.

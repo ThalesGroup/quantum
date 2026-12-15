@@ -1,5 +1,5 @@
 {
-  "$description": "Component tokens for Badge. Path grammar: badge.<part>.<property>[.<emphasis>][.<intent>] for colors, badge.<part>.<property>.<size> for dimensions and type. A badge has no interaction state. Parts and options must exist in packages/components/specs/components/badge.spec.json. Values alias semantic tokens only (Figma library mapped colors and scales, and the additions).",
+  "$description": "Component tokens for Badge. Path grammar: badge.<part>.<property>[.<emphasis>][.<intent>] for colors, badge.<part>.<property>.<size> for dimensions and type. A badge has no interaction state. Parts and options must exist in packages/components/specs/components/badge.spec.json. Values alias semantic tokens only.",
   "badge": {
     "container": {
       "background": {

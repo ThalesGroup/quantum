@@ -1,5 +1,5 @@
 {
-  "$description": "Colors the design system adds to the Figma library: transparent and the focus ring. Not in the Figma library: added by the design system.",
+  "$description": "Semantic colors: transparent and the focus ring.",
   "color": {
     "$type": "color",
     "transparent": {

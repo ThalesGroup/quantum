@@ -1,5 +1,5 @@
 {
-  "$description": "The focus ring of every component (Focus ring foundation). Not in the Figma library: added by the design system.",
+  "$description": "The focus ring of every component (Focus ring foundation).",
   "focus": {
     "$type": "dimension",
     "ring": {

@@ -1,5 +1,5 @@
 {
-  "$description": "Typography the design system adds to the Figma library: the icon font and its axes, line heights and letter spacing. Not in the Figma library: added by the design system.",
+  "$description": "Typography beyond the font scales: the icon font and its axes, line heights and letter spacing.",
   "font": {
     "icon": {
       "$description": "Icon font: Material Symbols Outlined, latest version served by Google Fonts. The axes (fill, weight, grade, optical size) are fixed: web/fonts.css requests exactly these values, change both together.",
@@ -42,7 +42,7 @@
       "$description": "Line heights as multipliers of the font size.",
       "compact": {
         "$value": 1,
-        "$description": "The line box equals the font size: single-line labels set as in the Figma prototype (Button)."
+        "$description": "The line box equals the font size: single-line labels (Button)."
       },
       "tight": {
         "$value": 1.2
@@ -61,7 +61,7 @@
         }
       },
       "tight": {
-        "$description": "Negative tracking of the Figma prototype's button labels: -2 % of body.size.xs and body.size.sm, -3 % of body.size.md, written in px (the token format has no em).",
+        "$description": "Negative tracking of the Button label: -2 % of body.size.xs and body.size.sm, -3 % of body.size.md, written in px (the token format has no em).",
         "xs": {
           "$value": {
             "value": -0.24,

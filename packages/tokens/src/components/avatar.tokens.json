@@ -1,5 +1,5 @@
 {
-  "$description": "Component tokens for Avatar. Path grammar: avatar.<part>.<property>[.<size>|.<shape>]. Parts, options and states must exist in packages/components/specs/components/avatar.spec.json. Values alias semantic tokens only (Figma library mapped colors and scales, and the additions).",
+  "$description": "Component tokens for Avatar. Path grammar: avatar.<part>.<property>[.<size>|.<shape>]. Parts, options and states must exist in packages/components/specs/components/avatar.spec.json. Values alias semantic tokens only.",
   "avatar": {
     "container": {
       "size": {

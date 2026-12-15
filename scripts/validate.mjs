@@ -22,7 +22,7 @@ import { allContexts, evaluateContrast, formatRatio } from './lib/contrast.mjs';
 import { checkSiteCss, checkSiteMarkup } from './lib/site-check.mjs';
 import { checkLogicalCss } from './lib/logical-css.mjs';
 import { checkBlueprint } from './lib/blueprint.mjs';
-import { checkCurrentState, checkSpecProse } from './lib/docs-history.mjs';
+import { checkCurrentState, checkSpecProse, checkTokenDescriptions } from './lib/docs-history.mjs';
 import { checkTokenMap, parseTokenPath, statePair, kindOf, matchesTokenPattern } from './lib/token-map.mjs';
 import { missingFills } from './lib/backdrop.mjs';
 import { DISPLAYS, checkSpecimen, uncoveredTokens } from './lib/specimens.mjs';
@@ -702,6 +702,27 @@ for (const dir of ['components', 'foundations']) {
 // The spec prose the site shows, too: everything but the decision log and the changelog.
 for (const { spec, where } of specs) for (const p of checkSpecProse(spec)) error(`${where} ${p.pointer}`, p.message);
 for (const spec of foundations) for (const p of checkSpecProse(spec)) error(`${PATHS.specs}/foundations/${spec.id}.spec.json ${p.pointer}`, p.message);
+// And the token descriptions, which reach the site and the design tool exports.
+for (const f of fs.readdirSync(path.join(root, PATHS.tokensSrc), { recursive: true }).filter((f) => f.endsWith('.json')).sort()) {
+  const file = `${PATHS.tokensSrc}/${f}`;
+  let tree;
+  try { tree = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')); } catch { continue; }
+  for (const p of checkTokenDescriptions(tree)) error(`${file} ${p.pointer}`, p.message);
+}
+// The token files the foundations show as code samples, too.
+for (const f of fs.readdirSync(path.join(root, PATHS.specs, 'foundations'), { recursive: true }).filter((f) => f.includes('/') && f.endsWith('.json')).sort()) {
+  const file = `${PATHS.specs}/foundations/${f}`;
+  let tree;
+  try { tree = JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')); } catch { continue; }
+  for (const p of checkTokenDescriptions(tree)) error(`${file} ${p.pointer}`, p.message);
+}
+// The tier and mode descriptions of the token config, which the DTCG resolver and Tokens Studio publish.
+{
+  const config = JSON.parse(fs.readFileSync(path.join(root, FILES.tokensConfig), 'utf8'));
+  const entries = (k) => (Array.isArray(config[k]) ? config[k].map((t, i) => [t.name ?? t.id ?? String(i), t]) : Object.entries(config[k] ?? {}));
+  const described = Object.fromEntries(['tiers', 'modes', 'platforms'].flatMap((k) => entries(k).map(([id, t]) => [`${k}-${id}`, { $description: t?.description ?? '' }])));
+  for (const p of checkTokenDescriptions(described)) error(`${FILES.tokensConfig} ${p.pointer}`, p.message);
+}
 
 // ---------------------------------------------------------------------------
 // 3g. Mirrored components: the same rendering as their original (scripts/lib/mirrors.mjs)

@@ -1,5 +1,5 @@
 {
-  "$description": "Dark mode values of the semantic colors the design system adds to the Figma library. Not in the Figma library: added by the design system.",
+  "$description": "Dark mode values of the semantic colors of src/additions/semantic/color.tokens.json.",
   "color": {
     "$type": "color",
     "focus": {

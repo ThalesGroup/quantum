@@ -1,5 +1,5 @@
 {
-  "$description": "Component tokens for Switch. Path grammar: switch.<part>.<property>[.<size>][.<state>]: colors vary by state only, dimensions and type by size. The thumb is drawn by the control (a pseudo-element on the web), so it has tokens but no element. Parts, options and states must exist in packages/components/specs/components/switch.spec.json. Values alias semantic tokens only (Figma library mapped colors and scales, and the additions).",
+  "$description": "Component tokens for Switch. Path grammar: switch.<part>.<property>[.<size>][.<state>]: colors vary by state only, dimensions and type by size. The thumb is drawn by the control (a pseudo-element on the web), so it has tokens but no element. Parts, options and states must exist in packages/components/specs/components/switch.spec.json. Values alias semantic tokens only.",
   "switch": {
     "container": {
       "column-gap": { "$type": "dimension", "$value": "{space.8}", "$description": "Between the track and the label column." },

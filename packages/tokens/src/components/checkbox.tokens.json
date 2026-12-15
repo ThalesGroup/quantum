@@ -1,5 +1,5 @@
 {
-  "$description": "Component tokens for Checkbox. Path grammar: checkbox.<part>.<property>[.<size>][.<state>]: colors vary by state only, dimensions and type by size. Parts, options and states must exist in packages/components/specs/components/checkbox.spec.json. Values alias semantic tokens only (Figma library mapped colors and scales, and the additions).",
+  "$description": "Component tokens for Checkbox. Path grammar: checkbox.<part>.<property>[.<size>][.<state>]: colors vary by state only, dimensions and type by size. Parts, options and states must exist in packages/components/specs/components/checkbox.spec.json. Values alias semantic tokens only.",
   "checkbox": {
     "container": {
       "column-gap": { "$type": "dimension", "$value": "{space.8}", "$description": "Between the control and the label column." },
@@ -22,7 +22,7 @@
         "large": { "$value": "{corner-radius.xs}" }
       },
       "border-width": { "$type": "dimension", "$value": "{stroke-width.md}" },
-      "mark-width": { "$type": "dimension", "$value": "{stroke-width.md}", "$description": "The stroke of the mark, the check and the indeterminate bar alike, at every size: the box border's width (stroke-width.md, 1.2 px), a light mark close to the Figma prototype's glyphs (decision mark-one-stroke)." },
+      "mark-width": { "$type": "dimension", "$value": "{stroke-width.md}", "$description": "The stroke of the mark, the check and the indeterminate bar alike, at every size: the box border's width (stroke-width.md, 1.2 px), a light mark (decision mark-one-stroke)." },
       "background": {
         "$type": "color",
         "default": { "$value": "{form.control.background.default}" },
@@ -226,7 +226,7 @@
       }
     },
     "asterisk": {
-      "$description": "Android and Windows only: the asterisk of a required checkbox, in place of the mark (Forms decision forms-asterisk-style). It takes the label's typography (label.typography.*). Neither the web reference rendering nor the Figma component draws it.",
+      "$description": "Android and Windows only: the asterisk of a required checkbox, in place of the mark (Forms decision forms-asterisk-style). It takes the label's typography (label.typography.*). Neither the web reference rendering nor the design tool drawings draw it.",
       "color": {
         "$type": "color",
         "default": {

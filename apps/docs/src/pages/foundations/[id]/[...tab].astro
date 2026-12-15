@@ -240,7 +240,7 @@ const aliasColumn = !byRole || followers.some((f) => f.aliases.length);
   {tab === 'tokens' ? (
   <section class="site-section" id="tokens">
     <h2>Tokens</h2>
-    <p class="site-muted site-small">Semantic tokens owned by the foundation (<code>tokens</code> in <code>{specFile}</code>). They live in <code>packages/tokens/src/semantic/</code> (recreated from the Figma library) or <code>tokens/additions/semantic/</code> (added by the design system), with their other values in <code>tokens/modes/</code>, <code>tokens/additions/modes/</code> and <code>tokens/platforms/</code>.</p>
+    <p class="site-muted site-small">Semantic tokens owned by the foundation (<code>tokens</code> in <code>{specFile}</code>). They live in <code>packages/tokens/src/semantic/</code> or <code>tokens/additions/semantic/</code>, with their other values in <code>tokens/modes/</code>, <code>tokens/additions/modes/</code> and <code>tokens/platforms/</code>.</p>
     <TokenTable rows={tokens} />
 
     <h3>Components following it</h3>

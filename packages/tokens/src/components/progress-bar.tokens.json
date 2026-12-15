@@ -1,5 +1,5 @@
 {
-  "$description": "Component tokens for Progress bar. Path grammar: progress-bar.<part>.<property>[.<size>]. The indicator is drawn by the track (a pseudo-element on the web), so it has tokens but no element. Parts and options must exist in packages/components/specs/components/progress-bar.spec.json. Values alias semantic tokens only (Figma library mapped colors and scales, and the additions).",
+  "$description": "Component tokens for Progress bar. Path grammar: progress-bar.<part>.<property>[.<size>]. The indicator is drawn by the track (a pseudo-element on the web), so it has tokens but no element. Parts and options must exist in packages/components/specs/components/progress-bar.spec.json. Values alias semantic tokens only.",
   "progress-bar": {
     "container": {
       "gap": {

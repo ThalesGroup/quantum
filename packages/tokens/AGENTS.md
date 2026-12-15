@@ -21,6 +21,12 @@ Every `*.json` file under a tier directory is loaded, deep-merged and flattened;
 
 - DTCG format: tokens are objects with `$value`; `$type` may sit on a group and is inherited;
   `$description` is encouraged on groups that carry meaning. Aliases are `"{path.to.token}"`.
+- A `$description` says what the token or the file holds, in the present tense, never where it
+  came from: no Figma, no export, no import, no value it had before. The tokens are the source of
+  truth, and their descriptions reach the docs site and the Figma, Penpot and Tokens Studio
+  exports; the provenance is in "Origin" below and in `agents/token-sources.md`, the history in the
+  specs' `decisions[]`. `pnpm validate` fails on a description that names Figma or tells that
+  history (`scripts/lib/docs-history.mjs`).
 - A token path is unique across all tiers (the build fails otherwise). Semantic and raw tokens
   may share a top-level group (`color`) as long as full paths differ.
 - Component token path grammar: `<component>.<part>.<property>[.<option>][.<state>]`.
@@ -198,7 +204,7 @@ Every raw and semantic token comes from one of two places, and its directory say
 | Directory | Origin |
 | --- | --- |
 | `src/raw/colors-base`, `src/raw/palette-switch`, `src/semantic/colors-mapped`, `src/semantic/dimension`, `src/semantic/effect`, `src/semantic/typography`, `src/modes/dark/colors-mapped` | Recreated from the Figma library (its local export, `agents/token-sources.md`) by `scripts/figma-library.mjs`, one file per collection and mode. |
-| `src/additions/**`, `src/platforms/**` | Added by the design system. Each file says so in its `$description`. |
+| `src/additions/**`, `src/platforms/**` | Added by the design system. |
 
 The recreation keeps the Figma library as it is: its paths, made valid only where a DTCG path or a CSS
 variable cannot carry them (kebab-case, no emoji, space or `&`: `black&white` becomes
@@ -206,7 +212,8 @@ variable cannot carry them (kebab-case, no emoji, space or `&`: `black&white` be
 (`global.bg.level.0.default` → `global.bg.base.neutral.1` → `light-switch.base.25` →
 `neutral.light.ash.25`), its typos and its errors. Where the library composes a color from a
 palette step and an opacity, or aliases a color it does not contain, the token holds the literal
-color and its `$description` says why. The Palette Switch is recreated in its Ash mode only.
+color and its `$description` says what it is made of (`light-switch.base.400 at opacity.10,
+written as the resulting color`), without naming the library. The Palette Switch is recreated in its Ash mode only.
 
 These files evolve by decisions like any token file. `pnpm tokens:figma-library` lists every path
 added, removed or changed since the library export (it needs the local export); never run `--write` again, it would undo them.

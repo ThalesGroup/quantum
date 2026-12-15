@@ -1,5 +1,5 @@
 {
-  "$description": "Component tokens for Pagination. Path grammar: pagination.<part>.<property>[.<size>][.<state>]. Parts, options and states must exist in packages/components/specs/components/pagination.spec.json. Values alias semantic tokens only (Figma library mapped colors and scales, and the additions).",
+  "$description": "Component tokens for Pagination. Path grammar: pagination.<part>.<property>[.<size>][.<state>]. Parts, options and states must exist in packages/components/specs/components/pagination.spec.json. Values alias semantic tokens only.",
   "pagination": {
     "container": {
       "gap": {

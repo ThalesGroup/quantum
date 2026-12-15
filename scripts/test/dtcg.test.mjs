@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatScalar, tierFromTrees, indexTiers, checkReferences, cssDeclarations, resolveValue, renderCss, platformFromTrees, applyPlatform, checkPlatforms, renderResolvedTree, EXT, modeFromTrees, applyMode, checkModes, resolveContext, planOutputs } from '../lib/dtcg.mjs';
+import { formatScalar, tierFromTrees, indexTiers, checkReferences, cssDeclarations, resolveValue, renderCss, platformFromTrees, applyPlatform, checkPlatforms, renderResolvedTree, EXT, modeFromTrees, applyMode, checkModes, resolveContext, planOutputs, withoutDescriptions, differsOnlyInDescriptions } from '../lib/dtcg.mjs';
 
 const config = {
   tiers: [
@@ -182,4 +182,15 @@ test('planOutputs writes mode contexts for the web and one tree per platform and
   assert.doesNotMatch(btn, /color-scheme/);
   assert.deepEqual([...out.keys()].filter((k) => k.endsWith('.json')).sort(), ['/t/ios/dark.tokens.json', '/t/ios/light.tokens.json']);
   assert.deepEqual(JSON.parse(out.get('/t/ios/dark.tokens.json')).$extensions[EXT], { platform: 'ios', mode: 'dark', overridden: [], modeOverridden: ['color.action.primary.bg'] });
+});
+
+test('a token file that changes only its descriptions changes no decision', () => {
+  const before = JSON.stringify({ $description: 'Old note.', space: { 4: { $type: 'dimension', $value: { value: 4, unit: 'px' }, $description: '4 px' } } });
+  const prose = JSON.stringify({ $description: 'New note.', space: { 4: { $type: 'dimension', $value: { value: 4, unit: 'px' } } } });
+  const value = JSON.stringify({ $description: 'New note.', space: { 4: { $type: 'dimension', $value: { value: 8, unit: 'px' } } } });
+  assert.deepEqual(withoutDescriptions(JSON.parse(before)), { space: { 4: { $type: 'dimension', $value: { value: 4, unit: 'px' } } } });
+  assert.equal(differsOnlyInDescriptions(before, prose), true);
+  assert.equal(differsOnlyInDescriptions(before, value), false);
+  assert.equal(differsOnlyInDescriptions(before, before), false, 'no change at all is not a prose change');
+  assert.equal(differsOnlyInDescriptions(before, '{ broken'), false);
 });

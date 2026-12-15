@@ -47,7 +47,7 @@ test('composed colors keep their literal value and say why', needsExport, () => 
   const subtle = mapped.get('global.bg.subtle.neutral.default');
   assert.equal(subtle.$value.hex, '#B5B5B5');
   assert.ok(Math.abs(subtle.$value.alpha - 0.1) < 1e-6);
-  assert.match(subtle.$description, /light-switch\.base\.400 at opacity\.10/);
+  assert.match(subtle.$description, /^light-switch\.base\.400 at opacity\.10, written as the resulting color/);
 });
 
 test('an alias to a color the export does not contain keeps its literal value and says why', () => {
@@ -60,7 +60,8 @@ test('an alias to a color the export does not contain keeps its literal value an
   const [p, out] = convert(token, ['dataviz', 'red'], new Set());
   assert.equal(p, 'dataviz.red');
   assert.deepEqual(out.$value, literal);
-  assert.match(out.$description, /Colors \/ Alias: extended\/red\/500, which it does not contain/);
+  assert.match(out.$description, /Colors \/ Alias: extended\/red\/500, has no token/);
+  assert.doesNotMatch(out.$description, /Figma/);
   const [, known] = convert(token, ['dataviz', 'red'], new Set(['extended.red.500']));
   assert.equal(known.$value, '{extended.red.500}');
 });
@@ -85,4 +86,12 @@ test('the dark mode keeps only the tokens whose value differs from light', needs
   for (const [p, t] of dark) assert.notDeepEqual(t.$value, light.get(p)?.$value, p);
   assert.equal(dark.has('global.bg.accent.functional.error.default'), false, 'same alias in both modes');
   assert.equal(dark.get('global.bg.accent.brand.default').$value, '{brand.palettes.core.dark.200}');
+});
+
+test('each recreated file says what it holds, as the repository file does, never where it came from', async () => {
+  const fs = await import('node:fs');
+  for (const c of COLLECTIONS) {
+    assert.ok(c.about && !/Figma|recreat|export/i.test(c.about), c.out);
+    assert.equal(JSON.parse(fs.readFileSync(c.out, 'utf8')).$description, c.about, c.out);
+  }
 });
