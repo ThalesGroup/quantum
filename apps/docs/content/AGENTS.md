@@ -81,6 +81,15 @@ order: 10               # optional, for future grouping
   sub-headings must hold everywhere. Do not create a platform section when nothing differs.
 - The decision log lives in the spec (`decisions[]`) and is rendered on the Decisions tab. Do
   not copy it here: explain what a decision means for people using the component.
+- Describe the system as it is, in the present tense, for a reader who never saw an earlier
+  version: "the error text reaches 4.5:1 on every surface", not "passes since an export moved
+  it". What changed, what a value was before, and where the tokens were imported from (the Figma
+  library, its exports and their dates) go to the spec's `decisions[]` and to
+  `agents/token-sources.md`, never here. Figma is named only for what the generated Figma
+  drawings do today ("In Figma the label stays above"). The same holds for the spec prose the
+  site shows next to the page (summary, description, rules, statements): only `decisions[]` and
+  the changelog tell history. `pnpm validate` fails on the phrases that tell it, in both
+  (`scripts/lib/docs-history.mjs`).
 - Plain Markdown only (no MDX, no components). Astro 7 renders it with its native processor.
 - Do not embed HTML examples; the site renders the spec's `examples[]` live.
 - The `## Accessibility` section is required. It explains the decisions behind the spec's

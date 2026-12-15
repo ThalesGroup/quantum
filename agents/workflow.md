@@ -94,7 +94,9 @@ decision may replace provisional content without superseding anything.
 5. **Web implementation.** CSS rules for every new option and state, template parts. CSS still
    reads only component tokens.
 6. **Docs.** Tables (variants, sizes, states), guidance, platform sub-headings. Docs explain
-   *why* and *when*; they do not copy the decision log.
+   *why* and *when*; they do not copy the decision log. They state the result in the present
+   tense, never the change: "the border reaches 3:1", not "since the export moved it" or "it
+   was 2.90:1" (`apps/docs/content/AGENTS.md` "Content rules").
 7. **Examples, states matrix, playground and screens.** They are generated from `examples[]`,
    `properties` and `states`: check on the site that they show the decision. Never patch the
    site for one component; if the viewer cannot show a decision, open an issue (`agents/git.md`). Update

@@ -2,10 +2,10 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "typography",
   "name": "Typography",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "status": "draft",
-  "summary": "The font families and their size and weight scales from the Figma library, plus the line heights and letter spacing components set their text with.",
-  "description": "The families (heading, body, mono) and their size and weight scales are the Figma library's Typography, as they are; line heights and letter spacing, which the Figma library lacks, are the design system's additions (tokens/additions/). Components and the docs site read them directly: a component's typography token is a composite of a family, a size and a weight from the Figma library and a line height and letter spacing from the additions. There are no semantic text styles in between.",
+  "summary": "The font families and their size and weight scales, plus the line heights and letter spacing components set their text with.",
+  "description": "Typography is three families (heading, body, mono) with their size and weight scales, plus line heights and letter spacing. Components and the docs site read them directly: a component's typography token is a composite of a family, a size, a weight, a line height and a letter spacing. There are no semantic text styles in between.",
   "tags": [
     "typography",
     "text",
@@ -22,7 +22,7 @@
     {
       "id": "families",
       "name": "Families",
-      "text": "Three families from the Figma library: heading, body (also used by the controls) and mono, for code. Each family has its own size and weight scales. A family is one font name, as the Figma library writes it, without a generic fallback. The icon font is not a text family: it belongs to the Iconography foundation."
+      "text": "Three families: heading, body (also used by the controls) and mono, for code. Each family has its own size and weight scales. A family is one font name, without a generic fallback. The icon font is not a text family: it belongs to the Iconography foundation."
     },
     {
       "id": "styles",
@@ -37,7 +37,7 @@
     {
       "id": "scales",
       "name": "Scales",
-      "text": "Sizes and weights come from each family's raw scale (the Figma library); line heights are multipliers of the font size (compact, 1, for the Button label; tight for single lines; normal for running text) and letter spacing is normal (0) everywhere except the Button label, which takes the tight steps (-2 % of body.size.xs and sm, -3 % of body.size.md, in px); both are added by the design system."
+      "text": "Sizes and weights come from each family's raw scale; line heights are multipliers of the font size (compact, 1, for the Button label; tight for single lines; normal for running text) and letter spacing is normal (0) everywhere except the Button label, which takes the tight steps (-2 % of body.size.xs and sm, -3 % of body.size.md, in px)."
     },
     {
       "id": "units",
@@ -119,7 +119,7 @@
       "tokens": [
         "font.line-height.*"
       ],
-      "description": "Multipliers of the font size: compact for the Button label, tight for labels and headings, normal for running text. Added by the design system: the Figma library has none."
+      "description": "Multipliers of the font size: compact for the Button label, tight for labels and headings, normal for running text."
     },
     {
       "id": "letter-spacing",
@@ -128,7 +128,7 @@
       "tokens": [
         "font.letter-spacing.*"
       ],
-      "description": "Tracking added between letters: normal (0) everywhere, tight for the Button label, one step per body size it uses. Added by the design system: the Figma library has none."
+      "description": "Tracking added between letters: normal (0) everywhere, tight for the Button label, one step per body size it uses."
     }
   ],
   "accessibility": {
@@ -152,7 +152,7 @@
         ]
       },
       {
-        "text": "Contrast is checked on the colors alone: every text color must reach 4.5:1 whatever its size (Color foundation; every text color reaches it since the Figma library's POC2 export moved the error colors).",
+        "text": "Contrast is checked on the colors alone: every text color must reach 4.5:1 whatever its size (Color foundation).",
         "refs": [
           "wcag:1.4.3"
         ]
@@ -247,6 +247,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.3.3",
+      "date": "2026-12-15",
+      "note": "Fix, no decision changed: the summary, description, rules and statements describe the current state, without the history of the tokens (the Figma library, its exports, earlier values), which stays in the decision log (issue #98)."
+    },
     {
       "version": "0.3.2",
       "date": "2026-11-06",

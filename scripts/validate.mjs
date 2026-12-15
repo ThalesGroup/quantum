@@ -22,6 +22,7 @@ import { allContexts, evaluateContrast, formatRatio } from './lib/contrast.mjs';
 import { checkSiteCss, checkSiteMarkup } from './lib/site-check.mjs';
 import { checkLogicalCss } from './lib/logical-css.mjs';
 import { checkBlueprint } from './lib/blueprint.mjs';
+import { checkCurrentState, checkSpecProse } from './lib/docs-history.mjs';
 import { checkTokenMap, parseTokenPath, statePair, kindOf, matchesTokenPattern } from './lib/token-map.mjs';
 import { missingFills } from './lib/backdrop.mjs';
 import { DISPLAYS, checkSpecimen, uncoveredTokens } from './lib/specimens.mjs';
@@ -689,6 +690,18 @@ if (exists(path.join(root, PATHS.content, 'foundations'))) {
     if (f.endsWith('.md') && !foundationIds.has(f.replace(/\.md$/, ''))) error(`${PATHS.content}/foundations/${f}`, 'has no matching foundation spec');
   }
 }
+// Guidance pages describe the current state, not the history of the tokens (lib/docs-history.mjs).
+for (const dir of ['components', 'foundations']) {
+  if (!exists(path.join(root, PATHS.content, dir))) continue;
+  for (const f of fs.readdirSync(path.join(root, PATHS.content, dir))) {
+    if (!f.endsWith('.md')) continue;
+    const file = `${PATHS.content}/${dir}/${f}`;
+    for (const p of checkCurrentState(fs.readFileSync(path.join(root, file), 'utf8'))) error(`${file}:${p.line}`, p.message);
+  }
+}
+// The spec prose the site shows, too: everything but the decision log and the changelog.
+for (const { spec, where } of specs) for (const p of checkSpecProse(spec)) error(`${where} ${p.pointer}`, p.message);
+for (const spec of foundations) for (const p of checkSpecProse(spec)) error(`${PATHS.specs}/foundations/${spec.id}.spec.json ${p.pointer}`, p.message);
 
 // ---------------------------------------------------------------------------
 // 3g. Mirrored components: the same rendering as their original (scripts/lib/mirrors.mjs)

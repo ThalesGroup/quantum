@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "button",
   "name": "Button",
-  "version": "0.30.2",
+  "version": "0.30.3",
   "status": "draft",
   "role": "button",
   "summary": "Triggers an action or event when activated.",
@@ -305,7 +305,7 @@
         ]
       },
       {
-        "text": "Label text contrasts at least 4.5:1 with the container background in every color mode, emphasis, intent and enabled state, on the default and subtle surfaces. Disabled buttons are inactive and exempt. Since the Figma library's POC2 export every pair passes: the lowest are the accent error fill at rest (4.56:1, both modes) and the subtle error fill on press (4.75:1, light mode).",
+        "text": "Label text contrasts at least 4.5:1 with the container background in every color mode, emphasis, intent and enabled state, on the default and subtle surfaces. Disabled buttons are inactive and exempt. Every pair passes: the lowest are the accent error fill at rest (4.56:1, both modes) and the subtle error fill on press (4.75:1, light mode).",
         "refs": [
           "wcag:1.4.3",
           "hig-accessibility-vision"
@@ -1423,6 +1423,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.30.3",
+      "date": "2026-12-15",
+      "note": "Fix, no decision changed: the summary, description, rules and statements describe the current state, without the history of the tokens (the Figma library, its exports, earlier values), which stays in the decision log (issue #98)."
+    },
     {
       "version": "0.30.2",
       "date": "2026-11-26",

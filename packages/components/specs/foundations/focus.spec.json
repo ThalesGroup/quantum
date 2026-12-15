@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "focus",
   "name": "Focus ring",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "status": "draft",
   "summary": "The one visible focus indicator every focusable component shows on keyboard focus.",
   "description": "People who move through an interface with a keyboard, a switch or another assistive input need to see which component will receive their next action. The focus ring is the system's single answer: the same solid ring, in the same color, at the same distance, around every focusable component, on every surface and in every mode. Components do not design their own focus indicator; they draw this one from their focus-visible tokens, which alias the tokens below.",
@@ -47,7 +47,7 @@
     {
       "id": "color",
       "name": "Color",
-      "text": "The focus color, the brand accent fill of each mode (brand 600 in light mode, brand dark 200 in dark mode). The same on every component whatever its emphasis or intent, so the ring never reads as a variant. The Figma library has no focus color: it is the design system’s addition (tokens/additions/), like the ring width and offset tokens. Exception: a text-entry control with a severity draws its ring in the severity's color.",
+      "text": "The focus color, the brand accent fill of each mode (brand 600 in light mode, brand dark 200 in dark mode). The same on every component whatever its emphasis or intent, so the ring never reads as a variant. Exception: a text-entry control with a severity draws its ring in the severity's color.",
       "tokens": [
         "color.focus.ring"
       ]
@@ -358,6 +358,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.4.1",
+      "date": "2026-12-15",
+      "note": "Fix, no decision changed: the summary, description, rules and statements describe the current state, without the history of the tokens (the Figma library, its exports, earlier values), which stays in the decision log (issue #98)."
+    },
     {
       "version": "0.4.0",
       "date": "2026-12-10",

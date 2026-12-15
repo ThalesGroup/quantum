@@ -202,7 +202,7 @@ This section explains the decisions behind it.
   Label text needs 4.5:1 against the button background in every emphasis, intent and enabled
   state, in light and in dark mode; disabled buttons are exempt
   ([WCAG 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)).
-  Every pair passes since the Figma library's POC2 export moved the error colors: the lowest are
+  Every pair passes: the lowest are
   the label on the accent error fill at rest (4.56:1, both modes) and on the subtle error fill on
   press (4.75:1, light mode). The Specification tab lists the ratios.
 - **Borders are not the boundary.** A button is identified by its label, so the light border of

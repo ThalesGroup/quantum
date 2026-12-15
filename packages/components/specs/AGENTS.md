@@ -96,6 +96,12 @@ Some components hold a list of parts that each carry their own options: the item
 the artifacts implement (`agents/workflow.md`, "Decisions"). Changelog says *what changed in a
 version*; the log says *what is decided* and stays true until superseded.
 
+They are the only places for history. Every other string of a spec (`summary`, `description`,
+rules, statements, specimen and contrast descriptions, property descriptions) is shown to readers
+and states the current state: no Figma library, no export, no "since", no value it had before
+(`apps/docs/content/AGENTS.md` "Content rules"). `pnpm validate` fails on those phrases
+(`scripts/lib/docs-history.mjs`).
+
 ```json
 "decisions": [{
   "id": "border-primary",

@@ -2,10 +2,10 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "motion",
   "name": "Motion",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "status": "draft",
   "summary": "Durations and easing curves, the state transitions of controls, and how motion gives way when people ask for less of it.",
-  "description": "Motion holds two durations and one easing curve, the design system's additions (packages/tokens/src/additions/): the Figma library has none. Components read them directly for one use: the transition of a control between its states. Every transition is a color change, unless a component's spec names a part that moves, and every component switches it off when people ask for reduced motion; an activity indicator then pulses its opacity instead of standing still.",
+  "description": "Motion holds two durations and one easing curve. Components read them directly for one use: the transition of a control between its states. Every transition is a color change, unless a component's spec names a part that moves, and every component switches it off when people ask for reduced motion; an activity indicator then pulses its opacity instead of standing still.",
   "tags": [
     "motion",
     "transition",
@@ -217,6 +217,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.3.1",
+      "date": "2026-12-15",
+      "note": "Fix, no decision changed: the summary, description, rules and statements describe the current state, without the history of the tokens (the Figma library, its exports, earlier values), which stays in the decision log (issue #98)."
+    },
     {
       "version": "0.3.0",
       "date": "2026-11-12",

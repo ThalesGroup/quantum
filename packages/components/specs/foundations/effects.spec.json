@@ -2,10 +2,10 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "effects",
   "name": "Elevation and effects",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "status": "draft",
-  "summary": "Opacity, blur, drop shadow and shadow colors from the Figma library, and why no component uses them yet.",
-  "description": "The Figma library brings opacity steps, blur radii, a drop-shadow number and five shadow colors (effect.shadow.1 to 5, a neutral step at 1 to 5 % opacity, in Colors / Mapped), all recreated as they are. No component uses an effect yet: translucency comes from color tokens, and surfaces stand apart by their color and border, not by elevation. This foundation owns the shadow colors, presents the primitives and states the rules any future effect follows.",
+  "summary": "Opacity, blur, drop shadow and shadow colors, and why no component uses them yet.",
+  "description": "The system has opacity steps, blur radii, a drop-shadow number and five shadow colors (effect.shadow.1 to 5, a neutral step at 1 to 5 % opacity, in Colors / Mapped). No component uses an effect yet: translucency comes from color tokens, and surfaces stand apart by their color and border, not by elevation. This foundation owns the shadow colors, presents the primitives and states the rules any future effect follows.",
   "tags": [
     "elevation",
     "opacity",
@@ -22,12 +22,12 @@
     {
       "id": "no-decision-yet",
       "name": "No semantic effect yet",
-      "text": "No component uses an effect yet. The opacity, blur and drop-shadow scales of the Figma library are read directly, like the other scales, by the first component that needs one."
+      "text": "No component uses an effect yet. The opacity, blur and drop-shadow scales are read directly, like the other scales, by the first component that needs one."
     },
     {
       "id": "opacity",
       "name": "Opacity",
-      "text": "Opacity steps from 0 to 90 %, stored as fractions. The Figma library uses them to compose translucent colors (Color foundation), which are color tokens, not opacity: they tint a fill without fading the content on it."
+      "text": "Opacity steps from 0 to 90 %, stored as fractions. They compose translucent colors (Color foundation), which are color tokens, not opacity: they tint a fill without fading the content on it."
     },
     {
       "id": "blur",
@@ -37,7 +37,7 @@
     {
       "id": "shadow",
       "name": "Drop shadow",
-      "text": "The Figma library gives five shadow colors (effect.shadow.1 to 5: neutral 900 in light mode at 1 to 5 % opacity) and a single drop-shadow number (0), but no shadow geometry: no shadow is drawn yet.",
+      "text": "There are five shadow colors (effect.shadow.1 to 5: neutral 900 in light mode at 1 to 5 % opacity) and a single drop-shadow number (0), but no shadow geometry: no shadow is drawn yet.",
       "tokens": [
         "effect.shadow.*"
       ]
@@ -79,7 +79,7 @@
       "tokens": [
         "drop-shadow.*"
       ],
-      "description": "The drop-shadow number the Figma library exports."
+      "description": "The drop-shadow number, a single value with no shadow geometry yet."
     },
     {
       "id": "shadow-colors",
@@ -88,7 +88,7 @@
       "tokens": [
         "effect.shadow.*"
       ],
-      "description": "The five shadow colors of the Figma library, in every mode."
+      "description": "The five shadow colors, in every mode."
     }
   ],
   "accessibility": {
@@ -136,6 +136,11 @@
     ]
   },
   "changelog": [
+    {
+      "version": "0.2.1",
+      "date": "2026-12-15",
+      "note": "Fix, no decision changed: the summary, description, rules and statements describe the current state, without the history of the tokens (the Figma library, its exports, earlier values), which stays in the decision log (issue #98)."
+    },
     {
       "version": "0.2.0",
       "date": "2026-10-02",

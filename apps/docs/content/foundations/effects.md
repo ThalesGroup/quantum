@@ -1,24 +1,24 @@
 ---
 foundation: effects
 title: Elevation and effects
-summary: Opacity, blur, drop shadow and shadow colors from the Figma library, and why no component uses them yet.
+summary: Opacity, blur, drop shadow and shadow colors, and why no component uses them yet.
 order: 5
 ---
 
 ## Overview
 
-The Figma library brings three kinds of effect: **opacity** steps, **blur** radii and a
+The system has three kinds of effect: **opacity** steps, **blur** radii and a
 **drop shadow** number, all raw primitives, and five **shadow colors** (`effect.shadow.1` to
 `5`), mapped roles with a light and a dark value. No component uses an effect yet: this page
 shows what is available and the rules any future effect follows.
 
-The current components (button, icon button, dropdown) are flat: their states are color
+The components are flat: their states are color
 changes and their edges are borders.
 
 ## What the system uses instead
 
 - **Translucency is color.** The subtle neutral fills and the disabled colors are translucent
-  neutral steps, composed by the Figma library from a palette step and an opacity step and written
+  neutral steps, composed from a palette step and an opacity step and written
   as the resulting color (Color foundation). They are color tokens with an alpha
   channel, measured for contrast over each surface, rather than an opacity applied to a whole
   element, which would fade its text too.
@@ -34,7 +34,7 @@ an effect adds a semantic token (for example an elevation level, or a backdrop b
 these primitives, and this foundation owns it from then on. The decision states what the level
 means and where it applies; the contrast and forced-colors rules below still hold.
 
-The Figma library gives the shadow colors but no geometry: the drop shadow is a single number (0). A
+The shadow colors have no geometry yet: the drop shadow is a single number (0). A
 real shadow needs a `shadow` composite (offset, blur, spread) built on those colors first.
 
 ## Accessibility

@@ -327,8 +327,8 @@ group gap under the last group of a grouped form. They act on the whole form, no
 group: after groups they stand apart as a group does, and in a plain form they are one more row.
 The buttons stand 8 px apart. No trusted page gives the space before a form's actions.
 
-**The gaps are tokens.** The spaces of a form's layout are semantic tokens the design system
-adds, since the Figma library has none for them: `form.gap.field` between two fields,
+**The gaps are tokens.** The spaces of a form's layout are semantic tokens:
+`form.gap.field` between two fields,
 `form.gap.group` between two groups of fields, `form.gap.title` between a group's title and its
 first field, and `form.gap.label-column` between a label column and its controls. The last two
 share a value, not a meaning: a title introduces the fields under it, a label in the column names
@@ -1229,7 +1229,7 @@ disabled colors, its heights, paddings and radii, a box's checked colors, and th
 puts between its legend and its description.
 
 **The family includes sizes, by exception.** The design system otherwise adds no layer of sizes
-over the Figma library's scales: a component picks scale steps in its own tokens. Forms is the
+over the scales: a component picks scale steps in its own tokens. Forms is the
 exception, approved with the family, because a form behaves like one component spread over many
 controls: its text sizes and its part gap are defaults every control shares, like its colors.
 

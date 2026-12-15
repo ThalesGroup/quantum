@@ -1,13 +1,13 @@
 ---
 foundation: spacing
 title: Spacing and sizing
-summary: The spacing scale and the element sizes from the Figma library, which components pick their paddings, gaps, heights and icon sizes from.
+summary: The spacing scale and the element sizes, which components pick their paddings, gaps, heights and icon sizes from.
 order: 3
 ---
 
 ## Overview
 
-Two scales from the Figma library (Dimension) measure everything in the system:
+Two scales measure everything in the system:
 
 - **Space** is the room inside and between elements: paddings, gaps, margins. It sits on a
   4 px grid, with a few finer steps (1, 2, 3, 5, 6, 7, 10 and 14 px) for optical adjustments.
@@ -36,8 +36,7 @@ small field line up.
 
 ### iOS
 
-Lengths are read as points. The control heights are the same as on the web: the Figma library has
-no platform values, so the extra small, small and medium controls are under the 44 pt hit
+Lengths are read as points. The control heights are the same as on the web, so the extra small, small and medium controls are under the 44 pt hit
 region Apple recommends (see Accessibility).
 
 ### Android
@@ -66,7 +65,7 @@ same with literal layout lengths, and will switch when layout tokens exist.
   ([Apple HIG: Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons#Best-practices),
   [Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
   The extra small, small and medium controls (24, 28 and 36 pt) fall under it today: the
-  overlay that raised them belonged to a semantic layer the Figma library does not have.
+  sizes have no iOS values of their own.
 - **48 dp on Android.** Android asks for touch targets of at least 48 by 48 dp
   ([Android: use large, simple controls](https://developer.android.com/guide/topics/ui/accessibility/apps#large-controls),
   [Compose: minimum touch target sizes](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#minimum-target-sizes)).

@@ -12,8 +12,7 @@ its ligature name, `arrow_forward` or `delete`, and the font draws the glyph. An
 Material Symbols set works; the Overview shows the ones the component examples use.
 
 Material Symbols is a variable font with four axes: fill, weight, grade and optical size. The
-system fixes them once, as the `font.icon.*` tokens (the design system's additions: the Figma library
-has no icon tokens), so every icon in every component has the same style: outlined, light
+system fixes them once, as the `font.icon.*` tokens, so every icon in every component has the same style: outlined, light
 weight, normal grade, drawn for 24 px. Components alias those tokens and never pick an axis
 value of their own.
 
@@ -103,7 +102,7 @@ macOS has no Dynamic Type, so icons keep their sizes there, like the text.
   ([WCAG 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html),
   [symbolic characters](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html#symbolic-or-graphical-text-characters)).
   Icons take the icon role of their context, which has the value of the text next to them
-  (Color foundation). Since the Figma library's POC2 export that text reaches 4.5:1 everywhere,
+  (Color foundation). That text reaches 4.5:1 everywhere,
   and every icon role on the page reaches 3:1, the warning icon in light mode at 6.16:1 the
   lowest since it reads the warning text's color (Color foundation).
 - **Icons complement color.** Apple suggests distinct shapes or icons in addition to color to

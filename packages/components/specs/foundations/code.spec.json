@@ -2,10 +2,10 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "code",
   "name": "Code",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "status": "draft",
   "summary": "The syntax highlighting colors of code, one per category, the surface of a block of code and the states of marked lines, readable on every surface in every mode.",
-  "description": "Code samples, token paths and snippets are set in the mono family (Typography foundation); this foundation colors them. Each syntax category (keyword, variable, function, class and type, string, number, comment) has a semantic color from the Figma library's code colors, global.text.code; the design system adds colors for diffs, invalid code and links, and backgrounds for marked lines, all picked from colors it already has. A block of code sits on the Figma library's code surface, global.bg.code.surface, the translucent neutral subtle fill. Everything else in code (plain identifiers, operators, punctuation) keeps the primary on-base text color. A highlighter maps the categories of its grammars to these colors: on the web, a Shiki theme generated from the tokens does it once for every mode, and a style sheet draws the marked lines.",
+  "description": "Code samples, token paths and snippets are set in the mono family (Typography foundation); this foundation colors them. Each syntax category (keyword, variable, function, class and type, string, number, comment) has a semantic color, one of the code colors global.text.code; the design system adds colors for diffs, invalid code and links, and backgrounds for marked lines, all picked from colors it already has. A block of code sits on the code surface, global.bg.code.surface, the translucent neutral subtle fill. Everything else in code (plain identifiers, operators, punctuation) keeps the primary on-base text color. A highlighter maps the categories of its grammars to these colors: on the web, a Shiki theme generated from the tokens does it once for every mode, and a style sheet draws the marked lines.",
   "tags": [
     "code",
     "color",
@@ -34,7 +34,7 @@
     {
       "id": "more-categories",
       "name": "Diffs, invalid code and links",
-      "text": "Five more text colors cover what is not syntax: inserted, deleted and changed for the lines of a diff (green, red and orange, the success, error and severe hues), invalid for code a grammar marks invalid or deprecated (the error hue), link for URLs and links (the brand hue). They are the design system's additions to the Figma library, picked from colors it already has: the steps of the matching text roles, moved to a passing step where a role fails on a surface.",
+      "text": "Five more text colors cover what is not syntax: inserted, deleted and changed for the lines of a diff (green, red and orange, the success, error and severe hues), invalid for code a grammar marks invalid or deprecated (the error hue), link for URLs and links (the brand hue). They are picked from colors the system already has: the steps of the matching text roles, moved to a passing step where a role fails on a surface.",
       "tokens": [
         "global.text.code.inserted",
         "global.text.code.deleted",
@@ -56,7 +56,7 @@
     {
       "id": "surface",
       "name": "Code surfaces",
-      "text": "A block of code sits on the code surface, global.bg.code.surface: the Figma library's own token, aliasing the neutral subtle fill (global.bg.subtle.neutral.default). It is translucent, so a block stands out by the same amount on whatever surface level or sunken it sits on, and needs no level of its own. The colors are checked against the code surface and every line background, over every level and sunken.",
+      "text": "A block of code sits on the code surface, global.bg.code.surface, aliasing the neutral subtle fill (global.bg.subtle.neutral.default). It is translucent, so a block stands out by the same amount on whatever surface level or sunken it sits on, and needs no level of its own. The colors are checked against the code surface and every line background, over every level and sunken.",
       "tokens": [
         "global.bg.code.surface"
       ]
@@ -733,6 +733,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.3.1",
+      "date": "2026-12-15",
+      "note": "Fix, no decision changed: the summary, description, rules and statements describe the current state, without the history of the tokens (the Figma library, its exports, earlier values), which stays in the decision log (issue #98)."
+    },
     {
       "version": "0.3.0",
       "date": "2026-11-23",

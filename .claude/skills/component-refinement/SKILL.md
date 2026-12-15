@@ -126,6 +126,10 @@ platform and in every mode.
   template defaults and fallbacks, attributes matching `implementations.web`.
 - **Docs.** Tables and guidance in step with the spec, typos, the Accessibility section linking
   its sources, the platform sub-headings; the docs blueprint still telling the component apart.
+  The docs describe the component as it is after the step: a departure from the Figma prototype,
+  a value it had before or an export that changed it goes to the decision and the pull request,
+  never to the page nor to the spec's other prose (rules, statements, descriptions;
+  `apps/docs/content/AGENTS.md` "Content rules").
 - **Figma blueprint** (`packages/figma/src/blueprints/<id>.mjs`): exists (create it from the CSS
   and template when missing, `packages/figma/AGENTS.md`), every slot bound or listed in
   `notDrawn` (a `notDrawn` slot exports no Figma variable and no Penpot token), open design tool
