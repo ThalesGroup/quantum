@@ -2,10 +2,10 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "shape",
   "name": "Shape",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "status": "draft",
   "summary": "Corner radii and stroke widths: how round components are and how thick their borders are.",
-  "description": "Two scales from the Figma library (Dimension), as they are, shape every component: corner radius, from sharp to fully round, and stroke width, from none to the strong focus stroke. Components and the docs site read them directly, each component choosing its radius and border width in its own tokens.",
+  "description": "Two scales shape every component: corner radius, from sharp to fully round, and stroke width, from none to the strong focus stroke. Components and the docs site read them directly, each component choosing its radius and border width in its own tokens.",
   "tags": [
     "shape",
     "radius",
@@ -148,6 +148,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.2.1",
+      "date": "2026-12-15",
+      "note": "Fix, no decision changed: the summary, description, rules and statements describe the current state, without the history of the tokens (the Figma library, its exports, earlier values), which stays in the decision log (issue #98)."
+    },
     {
       "version": "0.2.0",
       "date": "2026-10-02",

@@ -8,8 +8,7 @@ order: 6
 ## Overview
 
 Motion in the system is small on purpose. There are two durations (`duration.fast`,
-`duration.normal`) and one easing curve (`easing.standard`); the Figma library has no motion
-values, so these are the design system's additions, kept apart in `tokens/additions/`.
+`duration.normal`) and one easing curve (`easing.standard`), and no other motion values.
 
 Components read them directly for a single use, the **control transition**: when a control
 changes state (hovered, pressed, released), its fill, border and text colors move to the new

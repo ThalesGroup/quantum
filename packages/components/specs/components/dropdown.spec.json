@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "dropdown",
   "name": "Dropdown",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "status": "draft",
   "role": "disclosure",
   "summary": "A button that opens a menu of related actions.",
@@ -509,7 +509,7 @@
         ]
       },
       {
-        "text": "Item labels contrast at least 4.5:1 with the item background in every color mode, intent and enabled state, on the menu surface. Disabled items are inactive and exempt. Since the Figma library's POC2 export every pair passes; the lowest is a pressed error item in light mode (6.30:1).",
+        "text": "Item labels contrast at least 4.5:1 with the item background in every color mode, intent and enabled state, on the menu surface. Disabled items are inactive and exempt. Every pair passes; the lowest is a pressed error item in light mode (6.30:1).",
         "refs": [
           "wcag:1.4.3"
         ]
@@ -568,7 +568,7 @@
         ]
       },
       {
-        "text": "Apple recommends a hit region of at least 44 x 44 pt. The trigger at extra small to medium and the items (32 pt high) fall under it on iOS today: the Figma library has no platform heights.",
+        "text": "Apple recommends a hit region of at least 44 x 44 pt. The trigger at extra small to medium and the items (32 pt high) fall under it on iOS today: the heights have no platform values yet.",
         "refs": [
           "hig-buttons-best-practices",
           "hig-accessibility-mobility"
@@ -578,7 +578,7 @@
         ]
       },
       {
-        "text": "Android recommends a touch target of at least 48 x 48 dp. The trigger at extra small to medium and the items (32 dp high) fall under it on Android today: the Figma library has no platform heights.",
+        "text": "Android recommends a touch target of at least 48 x 48 dp. The trigger at extra small to medium and the items (32 dp high) fall under it on Android today: the heights have no platform values yet.",
         "refs": [
           "android-large-controls",
           "compose-target-sizes"
@@ -1095,6 +1095,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.7.1",
+      "date": "2026-12-15",
+      "note": "Fix, no decision changed: the summary, description, rules and statements describe the current state, without the history of the tokens (the Figma library, its exports, earlier values), which stays in the decision log (issue #98)."
+    },
     {
       "version": "0.7.0",
       "date": "2026-11-12",

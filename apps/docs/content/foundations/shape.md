@@ -9,8 +9,7 @@ order: 4
 
 Shape is two scales. **Corner radius** goes from sharp (`none`) to large rounded corners
 (`2xl`), plus `full` for pill ends. **Stroke width** goes from no border to the strong stroke
-of the focus ring. Both come from the Figma library (Dimension), as they are, and components and the
-docs site read them directly: there is no semantic layer on top of them.
+of the focus ring. Components and the docs site read both directly: there is no semantic layer on top of them.
 
 ## Radius
 

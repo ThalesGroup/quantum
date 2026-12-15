@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "icon-button",
   "name": "Icon button",
-  "version": "0.15.1",
+  "version": "0.15.2",
   "status": "draft",
   "role": "button",
   "summary": "Triggers an action with an icon alone; its label is given to assistive technology.",
@@ -383,7 +383,7 @@
         ]
       },
       {
-        "text": "The glyph is non-text content (a symbol), so it needs 3:1 against the container background in every color mode, emphasis, intent and enabled state; it takes the icon colors of the mapped roles, which equal the button's label colors (decision same-rendering-as-button). They clear 3:1 everywhere and, since the Figma library's POC2 export, the 4.5:1 of text too (lowest 4.56:1, accent error at rest). Disabled icon buttons are inactive and exempt.",
+        "text": "The glyph is non-text content (a symbol), so it needs 3:1 against the container background in every color mode, emphasis, intent and enabled state; it takes the icon colors of the mapped roles, which equal the button's label colors (decision same-rendering-as-button). They clear 3:1 everywhere and the 4.5:1 of text too (lowest 4.56:1, accent error at rest). Disabled icon buttons are inactive and exempt.",
         "refs": [
           "wcag:1.4.11",
           "wcag:1.4.3",
@@ -1176,6 +1176,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.15.2",
+      "date": "2026-12-15",
+      "note": "Fix, no decision changed: the summary, description, rules and statements describe the current state, without the history of the tokens (the Figma library, its exports, earlier values), which stays in the decision log (issue #98)."
+    },
     {
       "version": "0.15.1",
       "date": "2026-11-19",

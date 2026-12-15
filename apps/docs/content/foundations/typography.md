@@ -1,16 +1,15 @@
 ---
 foundation: typography
 title: Typography
-summary: The font families and their size and weight scales from the Figma library, plus the line heights and letter spacing components set their text with.
+summary: The font families and their size and weight scales, plus the line heights and letter spacing components set their text with.
 order: 2
 ---
 
 ## Overview
 
-Typography is a set of scales. The Figma library gives three families (heading, body, mono), with a
-size and a weight scale for each. It has no line height or letter spacing: three line heights
-(compact 1, tight 1.2, normal 1.5) and the letter spacings (normal 0, and tight steps for the
-Button label) are the design system's additions, kept apart in `tokens/additions/`. There are no text styles on top of them.
+Typography is a set of scales: three families (heading, body, mono), with a size and a weight
+scale for each, three line heights (compact 1, tight 1.2, normal 1.5) and the letter spacings
+(normal 0, and tight steps for the Button label). There are no text styles on top of them.
 
 ## Setting text
 
@@ -21,15 +20,15 @@ and `font.letter-spacing.normal` at the medium size. Labels inside controls use 
 at medium weight and the tight line height, one body size per control size; running text uses
 the regular weight and the normal line height. Never mix two families in one composite.
 
-The Button label is set as in its Figma prototype: the compact line height (1) and a slightly
+The Button label is set tighter: the compact line height (1) and a slightly
 negative letter spacing (`font.letter-spacing.tight.*`: −2 % of the text size at the two
 smaller sizes, −3 % at 16 px), written in px since the token format has no unit relative to
 the font size. Every other component keeps the tight line height and the normal letter spacing.
 
 ## Families
 
-Inter sets headings and body text, Fragment Mono sets code. The Figma library names each family
-alone, without a generic fallback, and the tokens keep it that way: if a font fails to load,
+Inter sets headings and body text, Fragment Mono sets code. Each family is named
+alone, without a generic fallback: if a font fails to load,
 the platform's default font takes over.
 
 ### Web
@@ -75,8 +74,7 @@ density-independent pixels.
 - **Contrast does not depend on size.** Every text color must reach 4.5:1, the minimum for
   normal text, so no text relies on the large-text exception
   ([WCAG 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html));
-  the Color foundation computes the ratios; every text color reaches it since the Figma
-  library's POC2 export moved the error colors.
+  the Color foundation computes the ratios.
 - **Dynamic Type on iOS.** The system font supports Dynamic Type; layouts must adapt to every
   text size, including the larger accessibility sizes
   ([Apple HIG: Supporting Dynamic Type](https://developer.apple.com/design/human-interface-guidelines/typography#Supporting-Dynamic-Type),

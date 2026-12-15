@@ -19,7 +19,7 @@ Typography foundation; this page is about color only.
 
 ## Categories
 
-Seven categories, the Figma library's code colors (`global.text.code`). Each one is a family of things a reader
+Seven categories, the code colors (`global.text.code`). Each one is a family of things a reader
 looks for, not a grammar detail:
 
 | Category | What it colors | Why it stands out |
@@ -39,7 +39,7 @@ highlighting into noise and make each color harder to keep readable.
 ### Beyond syntax
 
 Some code is not about syntax. The design system adds five text colors for it, picked from colors
-it already has (they are not in the Figma library yet):
+it already has:
 
 | Color | What it colors | Hue |
 | --- | --- | --- |
@@ -74,9 +74,8 @@ color is checked against the code surface and every line background, laid over e
 level and sunken, in every mode and on every platform, so a block can sit anywhere. The computed
 ratios are on the Specification section of this page.
 
-Every code color is the Figma library's own step, except the comment color in dark mode: the
-library's step reaches only 4.33:1 on a block of code over level 3, so comments take the next
-lighter grey.
+In dark mode the comment color is a light enough grey to reach 4.5:1 on a block of code over
+level 3, the highest surface.
 ## Modes
 
 Each category has a light and a dark value. Light mode uses the dark steps of each hue, dark

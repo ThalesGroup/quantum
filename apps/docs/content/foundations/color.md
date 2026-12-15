@@ -7,9 +7,8 @@ order: 1
 
 ## Overview
 
-Color in the system works in three layers, all recreated from the Figma library as they are. The
-**palettes** are raw material: ramps of hues going from 25 (almost white) to 950 (almost
-black). They say nothing about where a color goes. The **palette switch** is the neutral ramp
+Color in the system works in three layers. The **palettes** are raw material: ramps of hues
+going from 25 (almost white) to 950 (almost black). They say nothing about where a color goes. The **palette switch** is the neutral ramp
 the roles read, so the whole neutral palette can change in one place. The **mapped roles**
 are decisions: "the page", "a strong brand fill", "text on that fill", "a divider". Each role
 picks a palette step, and picks again in dark mode.
@@ -19,25 +18,17 @@ uses the brand accent fill, `global.bg.accent.brand.default`. That is what lets 
 without touching a component, and what will let another neutral palette replace ash in a
 single place.
 
-The Figma library is kept with its errors and limitations on purpose: it is the starting point the
-system evolves from, one decision at a time. Since its POC2 export (November 2026) its error
-colors pass the contrast minimum everywhere, and since its export of 2026-11-12 its warning icon
-does too. The design system departs from it in three values so far. Two are accent functional
-borders (`global.border.accent.functional.<intent>.default`), which identify an alert, a badge, a
-button or a form control: in light mode the warning one is functional warning 600 / 700 / 800
-(#765818 for the default), not 400 / 500 / 600 (#DFA700), the warning text's step as the error and
-success borders take theirs, so it reaches 3:1 on every surface level (it was 2.01:1 on level 1)
-and on the subtle warning fill (5.86:1), and in dark mode the error one is functional error
-400 / 500 / 600 (#EE5248 for the default), not 600 / 700 / 800 (#C01619), so it reaches 3:1 on
-every dark surface level (it was 2.11:1 on level 3). The third is `global.border.base.neutral.5`
-in dark mode: dark base 300 (#9C9C9C), not base 400 (#767676), so the border that identifies a text
-field reaches 3:1 on every dark surface level (it was 2.90:1 on level 3). It also departs in the
-warning text and icon on the page in light mode: `global.text.on-base.functional.warning.default`
-is warning 600 (#765818), the lightest step that passes 4.5:1 on every surface level, not 800
-(#3E2D0C, 12.36:1, two steps darker than text needs), and
-`global.icon.on-base.functional.warning.default` aliases it, as the error and success icon roles
-alias their text role, not warning 500 (#BD8107). The few colors the design system adds live apart,
-in `tokens/additions/`.
+A few roles pick their step for contrast first. The accent functional borders
+(`global.border.accent.functional.<intent>.default`) identify an alert, a badge, a button or a
+form control, so each one reaches 3:1 on every surface level: in light mode the warning one is
+functional warning 600 / 700 / 800 (#765818 for the default), the warning text's step as the error
+and success borders take theirs, which also gives 5.86:1 on the subtle warning fill; in dark mode
+the error one is functional error 400 / 500 / 600 (#EE5248 for the default).
+`global.border.base.neutral.5`, the border that identifies a text field, is dark base 300
+(#9C9C9C) in dark mode, so it reaches 3:1 on every dark surface level. On the page in light mode,
+`global.text.on-base.functional.warning.default` is warning 600 (#765818), the lightest step that
+passes 4.5:1 on every surface level, and `global.icon.on-base.functional.warning.default` aliases
+it, as the error and success icon roles alias their text role.
 
 ## Palettes
 
@@ -74,14 +65,13 @@ main path, a functional hue for a status (error for destructive or failed things
 hue for categories. **Emphasis** is how loud it is: accent or subtle. Pick the family
 from the meaning, then the emphasis from the hierarchy of the area, never the other way round.
 
-Some roles are **composed**: the Figma library builds them from a palette step and an opacity (the
+Some roles are **composed** from a palette step and an opacity (the
 subtle neutral fills, disabled and skeleton, transparency, the shadow colors). DTCG cannot
 compose two tokens, so they are written as the resulting translucent color; their description
 names the step and the opacity.
 
-The Figma library marks its **AI** (`ai.bg`, `ai.text`, `ai.icon`, `ai.border`) and **data
-visualization** (`dataviz`) roles as unfinished. They are kept as they are until a component
-needs them.
+The **AI** (`ai.bg`, `ai.text`, `ai.icon`, `ai.border`) and **data visualization** (`dataviz`)
+roles are not settled yet: they may change when a component first needs them.
 
 ## Surface levels
 
@@ -94,7 +84,8 @@ it says nothing about which element is drawn on top.
 - **Light mode alternates.** Raising a surface does not make it darker step after step: levels
   0 and 2 share the lightest step, levels 1 and 3 the next one. Each level differs from the one
   it sits on, and its border separates it.
-- **Dark mode** follows the Figma library's dark mapping.
+- **Dark mode climbs.** Each level is one step lighter than the one it sits on, from dark base
+  900 for the page to dark base 600 for level 3.
 - **Level 3 is the ceiling.** Nothing goes above it. When a layout needs level 3, its hierarchy
   is usually too deep: try to flatten it first.
 - **Sunken goes down, not up.** Sunken is a recess below the page, for wide areas such as a
@@ -118,9 +109,8 @@ the hover is subtler, and in dark mode barely shows, so it never carries meaning
 
 ## Modes
 
-Every role has a value in light mode (the default) and in dark mode, the Figma library's two
-mappings. The Overview shows both side by side, with the palette step each one aliases. A
-component never mentions a mode: it asks for "the brand accent fill" and gets the right one.
+Every role has a value in light mode (the default) and in dark mode. The Overview shows both
+side by side, with the palette step each one aliases. A component never mentions a mode: it asks for "the brand accent fill" and gets the right one.
 
 ### iOS
 
@@ -135,7 +125,7 @@ increased-contrast variant yet (see Accessibility).
   `global.text.on-subtle.<family>` on `global.bg.subtle.<family>`. Those are the pairs the
   contrast checks cover.
 - Never alias a palette step from a component. A meaning no role covers is a new decision:
-  check first whether the Figma library already has the role.
+  check first whether an existing role already covers it.
 
 ## Accessibility
 
@@ -148,9 +138,7 @@ increased-contrast variant yet (see Accessibility).
   icon read warning 600, as the error and the success read one color each: 6.16:1 at the lowest
   on the surface levels, over the 4.5:1 of text and the 3:1 of
   [WCAG 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
-  The Figma library maps the text to warning 800 (12.36:1) and the icon to warning 500 (3.09:1);
-  before its export of 2026-11-12 the icon read warning 300, 1.54:1 on the page in light mode. The error roles, which missed the minimum before the POC2 export, pass everywhere
-  too.
+  The error roles pass everywhere too.
 - **Measured as people see it.** Contrast is measured against the background the text is
   rendered over. The subtle neutral fill is translucent, so it is composited over each surface
   before measuring.
