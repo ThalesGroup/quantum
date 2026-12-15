@@ -1,5 +1,5 @@
 {
-  "$description": "Component tokens for Alert. Path grammar: alert.<part>.<property>[.<intent>]. An alert has no interaction state. Parts and options must exist in packages/components/specs/components/alert.spec.json. Values alias semantic tokens only (Figma library mapped colors and scales, and the additions).",
+  "$description": "Component tokens for Alert. Path grammar: alert.<part>.<property>[.<intent>]. An alert has no interaction state. Parts and options must exist in packages/components/specs/components/alert.spec.json. Values alias semantic tokens only.",
   "alert": {
     "container": {
       "background": {

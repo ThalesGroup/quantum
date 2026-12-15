@@ -1,5 +1,5 @@
 {
-  "$description": "Recreated from the Figma library (Colors / Base) by scripts/figma-library.mjs: same paths made valid, same values, same aliases. The system's own tokens live in tokens/additions/.",
+  "$description": "The raw color palettes: hidden primitives, which only semantic tokens alias.",
   "neutral": {
     "light": {
       "ash": {

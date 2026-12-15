@@ -1,5 +1,5 @@
 {
-  "$description": "Component tokens for Dropdown. The trigger is a Button (its own tokens, button.*), so only the menu is tokenized here. Path grammar: dropdown.<part>.<property>[.<intent>][.<state>], where <intent> is the item's intent (neutral, error); disabled depends on nothing else. Parts, options and states must exist in packages/components/specs/components/dropdown.spec.json. Values alias semantic tokens only (Figma library mapped colors and scales, and the additions).",
+  "$description": "Component tokens for Dropdown. The trigger is a Button (its own tokens, button.*), so only the menu is tokenized here. Path grammar: dropdown.<part>.<property>[.<intent>][.<state>], where <intent> is the item's intent (neutral, error); disabled depends on nothing else. Parts, options and states must exist in packages/components/specs/components/dropdown.spec.json. Values alias semantic tokens only.",
   "dropdown": {
     "menu": {
       "background": { "$type": "color", "$value": "{global.bg.level.2.default}", "$description": "The menu is a level 2 surface, whatever the surface it opens over: in dark mode it stays lighter than the page and than a level 1 panel." },

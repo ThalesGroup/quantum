@@ -3,7 +3,7 @@
   "tiers": [
     {
       "name": "raw",
-      "description": "Hidden primitives, recreated from the Figma library (scripts/figma-library.mjs): the color palettes (Colors / Base) and the palette switch (Colors / Palette Switch, ash). Only semantic tokens reference them, never a component or the site.",
+      "description": "Hidden primitives: the color palettes and the palette switch (ash). Only semantic tokens reference them, never a component or the site.",
       "sources": [
         "src/raw"
       ],
@@ -13,7 +13,7 @@
     },
     {
       "name": "semantic",
-      "description": "The tokens components and the site read. semantic/ is recreated from the Figma library: the mapped colors (Colors / Mapped, light) and the Dimension, Effect and Typography scales, which the Figma library applies directly. additions/semantic/ holds what the design system adds (line heights, letter spacing, motion, the icon font, transparent, the focus ring). References raw tokens and other semantic tokens. Platform overlays may override them; modes give them other values (modal).",
+      "description": "The tokens components and the site read: the mapped colors (light) and the dimension, effect and typography scales, read directly, plus line heights, letter spacing, motion, the icon font, transparent, the focus ring and the Forms family. References raw tokens and other semantic tokens. Platform overlays may override them; modes give them other values (modal).",
       "sources": [
         "src/semantic",
         "src/additions/semantic"

@@ -69,6 +69,23 @@ export function mergeTrees(trees) {
   return root;
 }
 
+/** A token tree with every $description removed: what the tokens decide, without their prose. */
+export function withoutDescriptions(node) {
+  if (Array.isArray(node)) return node.map(withoutDescriptions);
+  if (!node || typeof node !== 'object') return node;
+  return Object.fromEntries(Object.entries(node).filter(([k]) => k !== '$description').map(([k, v]) => [k, withoutDescriptions(v)]));
+}
+
+/** True when two token files (JSON text) differ only in their $description: no path, type, value or extension changed. */
+export function differsOnlyInDescriptions(beforeText, afterText) {
+  if (beforeText === afterText) return false;
+  try {
+    return JSON.stringify(withoutDescriptions(JSON.parse(beforeText))) === JSON.stringify(withoutDescriptions(JSON.parse(afterText)));
+  } catch {
+    return false;
+  }
+}
+
 export const isToken = (node) => !!node && typeof node === 'object' && '$value' in node;
 
 /**

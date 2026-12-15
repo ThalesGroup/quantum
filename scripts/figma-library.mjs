@@ -28,15 +28,19 @@ const SRC = path.join(ROOT, PATHS.rawContent);
 export const available = fs.existsSync(SRC);
 const out = (file) => `${PATHS.tokensSrc}/${file}`;
 
-/** One entry per Figma library collection (and mode): where its tokens go. */
+/**
+ * One entry per Figma library collection (and mode): where its tokens go, and the file's
+ * description (`about`), which says what the file holds and never where it came from: the
+ * tokens are the source of truth (packages/tokens/AGENTS.md "Rules").
+ */
 export const COLLECTIONS = [
-  { set: 'Colors / Base', file: 'Colors _ Base/Mode 1.tokens.json', out: out('raw/colors-base.tokens.json') },
-  { set: 'Colors / Palette Switch', file: 'Colors _ Palette Switch/Ash.tokens.json', out: out('raw/palette-switch.tokens.json'), note: 'Ash mode: the default palette. The Slate mode is not recreated yet.' },
-  { set: 'Dimension', file: 'Dimension/Mode 1.tokens.json', out: out('semantic/dimension.tokens.json') },
-  { set: 'Effect', file: 'Effect/Mode 1.tokens.json', out: out('semantic/effect.tokens.json') },
-  { set: 'Typography', file: 'Typography/Mode 1.tokens.json', out: out('semantic/typography.tokens.json') },
-  { set: 'Colors / Mapped', file: 'Colors _ Mapped/light.tokens.json', out: out('semantic/colors-mapped.tokens.json'), note: 'Light mode: the default mode.' },
-  { set: 'Colors / Mapped', file: 'Colors _ Mapped/dark.tokens.json', out: out('modes/dark/colors-mapped.tokens.json'), note: 'Dark mode: only the tokens whose value differs from the light mode.', overlayOf: 'Colors _ Mapped/light.tokens.json' },
+  { set: 'Colors / Base', file: 'Colors _ Base/Mode 1.tokens.json', out: out('raw/colors-base.tokens.json'), about: 'The raw color palettes: hidden primitives, which only semantic tokens alias.' },
+  { set: 'Colors / Palette Switch', file: 'Colors _ Palette Switch/Ash.tokens.json', out: out('raw/palette-switch.tokens.json'), about: 'The palette switch: the neutral ramp the mapped roles read, here the Ash palette, the default. The Slate palette has no tokens yet.' },
+  { set: 'Dimension', file: 'Dimension/Mode 1.tokens.json', out: out('semantic/dimension.tokens.json'), about: 'The dimension scales: space, size, corner radius and stroke width.' },
+  { set: 'Effect', file: 'Effect/Mode 1.tokens.json', out: out('semantic/effect.tokens.json'), about: 'The effect scales: opacity, blur and drop shadow.' },
+  { set: 'Typography', file: 'Typography/Mode 1.tokens.json', out: out('semantic/typography.tokens.json'), about: 'The typography scales: the heading, body and mono families, their sizes and weights.' },
+  { set: 'Colors / Mapped', file: 'Colors _ Mapped/light.tokens.json', out: out('semantic/colors-mapped.tokens.json'), about: 'The mapped color roles components and the site paint with. Light mode: the default mode.' },
+  { set: 'Colors / Mapped', file: 'Colors _ Mapped/dark.tokens.json', out: out('modes/dark/colors-mapped.tokens.json'), about: 'The mapped color roles in dark mode: only the tokens whose value differs from the light mode.', overlayOf: 'Colors _ Mapped/light.tokens.json' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -93,7 +97,7 @@ export function convert(token, segments, known) {
     value = { value: round(value), unit: 'px' };
   } else if (type === 'number' && p.startsWith('opacity.')) {
     value = round(value / 100);
-    notes.push(`${token.$value} % in the Figma library`);
+    notes.push(`${token.$value} %`);
   } else if (type === 'number' && /^(heading|body|mono)\.size\./.test(p)) {
     type = 'dimension';
     value = { value: round(value), unit: 'px' };
@@ -108,10 +112,10 @@ export function convert(token, segments, known) {
   } else if (alias) {
     const target = validName(alias.targetVariableName);
     if (known.has(target)) value = `{${target}}`;
-    else notes.push(`The Figma library aliases ${alias.targetVariableSetName}: ${alias.targetVariableName}, which it does not contain; its literal value is kept`);
+    else notes.push(`Literal value: its alias, ${alias.targetVariableSetName}: ${alias.targetVariableName}, has no token`);
   } else if (composed?.color && composed?.opacity) {
     const name = (ref) => validName(String(ref).replace(/^\{|\}$/g, ''));
-    notes.push(`${name(composed.color)} at ${name(composed.opacity)}: the Figma library composes them, DTCG cannot, so the resulting color is written as is`);
+    notes.push(`${name(composed.color)} at ${name(composed.opacity)}, written as the resulting color (DTCG cannot compose two tokens)`);
   }
 
   if (type) out.$type = type;
@@ -183,7 +187,7 @@ function write() {
   const known = knownPaths();
   for (const c of COLLECTIONS) {
     const entries = recreate(c, known);
-    const doc = { $description: `Recreated from the Figma library (${c.set}) by scripts/figma-library.mjs: same paths made valid, same values, same aliases.${c.note ? ' ' + c.note : ''} The system's own tokens live in tokens/additions/.`, ...nest(entries) };
+    const doc = { $description: c.about, ...nest(entries) };
     fs.mkdirSync(path.dirname(path.join(ROOT, c.out)), { recursive: true });
     fs.writeFileSync(path.join(ROOT, c.out), format(doc) + '\n');
     console.log(`${c.out}: ${entries.length} tokens`);

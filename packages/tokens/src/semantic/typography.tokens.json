@@ -1,5 +1,5 @@
 {
-  "$description": "Recreated from the Figma library (Typography) by scripts/figma-library.mjs: same paths made valid, same values, same aliases. The system's own tokens live in tokens/additions/.",
+  "$description": "The typography scales: the heading, body and mono families, their sizes and weights.",
   "heading": {
     "family": {"$type":"fontFamily","$value":"Inter"},
     "size": {

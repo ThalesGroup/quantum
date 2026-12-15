@@ -1,5 +1,5 @@
 {
-  "$description": "Recreated from the Figma library (Colors / Mapped) by scripts/figma-library.mjs: same paths made valid, same values, same aliases. Light mode: the default mode. The system's own tokens live in tokens/additions/.",
+  "$description": "The mapped color roles components and the site paint with. Light mode: the default mode.",
   "global": {
     "bg": {
       "level": {
@@ -82,12 +82,12 @@
           "lime": {
             "default": {"$type":"color","$value":"{extended.lime.100}"},
             "hover": {"$type":"color","$value":"{extended.lime.200}"},
-            "active": {"$type":"color","$value":"{extended.lime.300}","$description":"Created by the POC2 migration. Value not set. Remove -RET once assigned."}
+            "active": {"$type":"color","$value":"{extended.lime.300}","$description":"Placeholder value: not decided yet."}
           },
           "coral": {
             "default": {"$type":"color","$value":"{extended.coral.400}"},
             "hover": {"$type":"color","$value":"{extended.coral.500}"},
-            "active": {"$type":"color","$value":"{extended.coral.600}","$description":"Created by the POC2 migration. Value not set. Remove -RET once assigned."}
+            "active": {"$type":"color","$value":"{extended.coral.600}","$description":"Placeholder value: not decided yet."}
           },
           "forest": {
             "default": {"$type":"color","$value":"{extended.forest.300}"},
@@ -103,9 +103,9 @@
       },
       "subtle": {
         "neutral": {
-          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.7098863124847412,0.7098863124847412,0.7098863124847412],"alpha":0.10000000149011612,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.10: the Figma library composes them, DTCG cannot, so the resulting color is written as is"},
-          "hover": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.7098863124847412,0.7098863124847412,0.7098863124847412],"alpha":0.15000000596046448,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.15: the Figma library composes them, DTCG cannot, so the resulting color is written as is"},
-          "active": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.7098863124847412,0.7098863124847412,0.7098863124847412],"alpha":0.20000000298023224,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.20: the Figma library composes them, DTCG cannot, so the resulting color is written as is"}
+          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.7098863124847412,0.7098863124847412,0.7098863124847412],"alpha":0.10000000149011612,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.10, written as the resulting color (DTCG cannot compose two tokens)"},
+          "hover": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.7098863124847412,0.7098863124847412,0.7098863124847412],"alpha":0.15000000596046448,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.15, written as the resulting color (DTCG cannot compose two tokens)"},
+          "active": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.7098863124847412,0.7098863124847412,0.7098863124847412],"alpha":0.20000000298023224,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.20, written as the resulting color (DTCG cannot compose two tokens)"}
         },
         "brand": {
           "default": {"$type":"color","$value":"{brand.palettes.core.light.50}"},
@@ -143,22 +143,22 @@
           "lavender": {
             "default": {"$type":"color","$value":"{extended.lavender.50}"},
             "hover": {"$type":"color","$value":"{extended.lavender.100}"},
-            "active": {"$type":"color","$value":"{extended.lavender.200}","$description":"Created by the POC2 migration. Value not set. Remove -RET once assigned."}
+            "active": {"$type":"color","$value":"{extended.lavender.200}","$description":"Placeholder value: not decided yet."}
           },
           "lime": {
             "default": {"$type":"color","$value":"{extended.lime.25}"},
             "hover": {"$type":"color","$value":"{extended.lime.50}"},
-            "active": {"$type":"color","$value":"{extended.lime.100}","$description":"Created by the POC2 migration. Value not set. Remove -RET once assigned."}
+            "active": {"$type":"color","$value":"{extended.lime.100}","$description":"Placeholder value: not decided yet."}
           },
           "coral": {
             "default": {"$type":"color","$value":"{extended.coral.50}"},
             "hover": {"$type":"color","$value":"{extended.coral.100}"},
-            "active": {"$type":"color","$value":"{extended.coral.200}","$description":"Created by the POC2 migration. Value not set. Remove -RET once assigned."}
+            "active": {"$type":"color","$value":"{extended.coral.200}","$description":"Placeholder value: not decided yet."}
           },
           "forest": {
             "default": {"$type":"color","$value":"{extended.forest.50}"},
             "hover": {"$type":"color","$value":"{extended.forest.100}"},
-            "active": {"$type":"color","$value":"{extended.forest.200}","$description":"Created by the POC2 migration. Value not set. Remove -RET once assigned."}
+            "active": {"$type":"color","$value":"{extended.forest.200}","$description":"Placeholder value: not decided yet."}
           },
           "wood": {
             "default": {"$type":"color","$value":"{extended.wood.50}"},
@@ -169,20 +169,20 @@
       },
       "transparency": {
         "fade": {
-          "none": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.0: the Figma library composes them, DTCG cannot, so the resulting color is written as is"},
-          "thin": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0.10000000149011612,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.10: the Figma library composes them, DTCG cannot, so the resulting color is written as is"},
-          "light": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0.20000000298023224,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.20: the Figma library composes them, DTCG cannot, so the resulting color is written as is"},
-          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0.30000001192092896,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.30: the Figma library composes them, DTCG cannot, so the resulting color is written as is"},
-          "strong": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0.5,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.50: the Figma library composes them, DTCG cannot, so the resulting color is written as is"},
-          "blackout": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0.699999988079071,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.70: the Figma library composes them, DTCG cannot, so the resulting color is written as is"}
+          "none": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.0, written as the resulting color (DTCG cannot compose two tokens)"},
+          "thin": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0.10000000149011612,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.10, written as the resulting color (DTCG cannot compose two tokens)"},
+          "light": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0.20000000298023224,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.20, written as the resulting color (DTCG cannot compose two tokens)"},
+          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0.30000001192092896,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.30, written as the resulting color (DTCG cannot compose two tokens)"},
+          "strong": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0.5,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.50, written as the resulting color (DTCG cannot compose two tokens)"},
+          "blackout": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0.699999988079071,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.70, written as the resulting color (DTCG cannot compose two tokens)"}
         },
         "overlay": {
-          "none": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.0: the Figma library composes them, DTCG cannot, so the resulting color is written as is"},
-          "thin": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0.10000000149011612,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.10: the Figma library composes them, DTCG cannot, so the resulting color is written as is"},
-          "light": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0.20000000298023224,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.20: the Figma library composes them, DTCG cannot, so the resulting color is written as is"},
-          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0.30000001192092896,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.30: the Figma library composes them, DTCG cannot, so the resulting color is written as is"},
-          "strong": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0.5,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.50: the Figma library composes them, DTCG cannot, so the resulting color is written as is"},
-          "blackout": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0.699999988079071,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.70: the Figma library composes them, DTCG cannot, so the resulting color is written as is"}
+          "none": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.0, written as the resulting color (DTCG cannot compose two tokens)"},
+          "thin": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0.10000000149011612,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.10, written as the resulting color (DTCG cannot compose two tokens)"},
+          "light": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0.20000000298023224,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.20, written as the resulting color (DTCG cannot compose two tokens)"},
+          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0.30000001192092896,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.30, written as the resulting color (DTCG cannot compose two tokens)"},
+          "strong": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0.5,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.50, written as the resulting color (DTCG cannot compose two tokens)"},
+          "blackout": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0.699999988079071,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.70, written as the resulting color (DTCG cannot compose two tokens)"}
         }
       },
       "code": {
@@ -190,10 +190,10 @@
       },
       "state": {
         "skeleton": {
-          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.8667503595352173,0.8667503595352173,0.8667503595352173],"alpha":0.4000000059604645,"hex":"#DDDDDD"},"$description":"light-switch.base.200 at opacity.40: the Figma library composes them, DTCG cannot, so the resulting color is written as is"}
+          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.8667503595352173,0.8667503595352173,0.8667503595352173],"alpha":0.4000000059604645,"hex":"#DDDDDD"},"$description":"light-switch.base.200 at opacity.40, written as the resulting color (DTCG cannot compose two tokens)"}
         },
         "disabled": {
-          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.7098863124847412,0.7098863124847412,0.7098863124847412],"alpha":0.10000000149011612,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.10: the Figma library composes them, DTCG cannot, so the resulting color is written as is"}
+          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.7098863124847412,0.7098863124847412,0.7098863124847412],"alpha":0.10000000149011612,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.10, written as the resulting color (DTCG cannot compose two tokens)"}
         }
       }
     },
@@ -212,7 +212,7 @@
             "default": {"$type":"color","$value":"{functional.success.700}"}
           },
           "warning": {
-            "default": {"$type":"color","$value":"{functional.warning.600}","$description":"Warning 600 in light mode, not the Figma library's 800: the lightest step of the scale that passes 4.5:1 on every surface level (Color foundation, decision warning-on-base-600)."}
+            "default": {"$type":"color","$value":"{functional.warning.600}","$description":"Warning 600 in light mode: the lightest step of the scale that passes 4.5:1 on every surface level (Color foundation, decision warning-on-base-600)."}
           },
           "severe": {
             "default": {"$type":"color","$value":"{functional.severe.700}"}
@@ -226,16 +226,16 @@
         },
         "extended": {
           "lavender": {
-            "default": {"$type":"color","$value":"{extended.lavender.700}","$description":"Created by the POC2 migration. Value not set. Remove -RET once assigned."}
+            "default": {"$type":"color","$value":"{extended.lavender.700}","$description":"Placeholder value: not decided yet."}
           },
           "lime": {
-            "default": {"$type":"color","$value":"{extended.lime.800}","$description":"Created by the POC2 migration. Value not set. Remove -RET once assigned."}
+            "default": {"$type":"color","$value":"{extended.lime.800}","$description":"Placeholder value: not decided yet."}
           },
           "coral": {
-            "default": {"$type":"color","$value":"{extended.coral.700}","$description":"Created by the POC2 migration. Value not set. Remove -RET once assigned."}
+            "default": {"$type":"color","$value":"{extended.coral.700}","$description":"Placeholder value: not decided yet."}
           },
           "forest": {
-            "default": {"$type":"color","$value":"{extended.forest.700}","$description":"Created by the POC2 migration. Value not set. Remove -RET once assigned."}
+            "default": {"$type":"color","$value":"{extended.forest.700}","$description":"Placeholder value: not decided yet."}
           },
           "wood": {
             "default": {"$type":"color","$value":"{extended.wood.700}"}
@@ -361,7 +361,7 @@
             "default": {"$type":"color","$value":"{global.text.on-base.functional.success.default}"}
           },
           "warning": {
-            "default": {"$type":"color","$value":"{global.text.on-base.functional.warning.default}","$description":"The warning text role, as the error and success icon roles alias theirs, not the Figma library's warning 500 (Color foundation, decision warning-on-base-600)."}
+            "default": {"$type":"color","$value":"{global.text.on-base.functional.warning.default}","$description":"The warning text role, as the error and success icon roles alias theirs (Color foundation, decision warning-on-base-600)."}
           },
           "severe": {
             "default": {"$type":"color","$value":"{global.text.on-base.functional.severe.default}"}
@@ -696,18 +696,18 @@
       },
       "state": {
         "disabled": {
-          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.7098863124847412,0.7098863124847412,0.7098863124847412],"alpha":0.4000000059604645,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.40: the Figma library composes them, DTCG cannot, so the resulting color is written as is"}
+          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.7098863124847412,0.7098863124847412,0.7098863124847412],"alpha":0.4000000059604645,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.40, written as the resulting color (DTCG cannot compose two tokens)"}
         }
       }
     }
   },
   "effect": {
     "shadow": {
-      "1": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12153598666191101,0.12153598666191101,0.12153598666191101],"alpha":0.009999999776482582,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.1: the Figma library composes them, DTCG cannot, so the resulting color is written as is"},
-      "2": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12153598666191101,0.12153598666191101,0.12153598666191101],"alpha":0.019999999552965164,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.2: the Figma library composes them, DTCG cannot, so the resulting color is written as is"},
-      "3": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12153598666191101,0.12153598666191101,0.12153598666191101],"alpha":0.029999999329447746,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.3: the Figma library composes them, DTCG cannot, so the resulting color is written as is"},
-      "4": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12153598666191101,0.12153598666191101,0.12153598666191101],"alpha":0.03999999910593033,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.4: the Figma library composes them, DTCG cannot, so the resulting color is written as is"},
-      "5": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12153598666191101,0.12153598666191101,0.12153598666191101],"alpha":0.05000000074505806,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.5: the Figma library composes them, DTCG cannot, so the resulting color is written as is"}
+      "1": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12153598666191101,0.12153598666191101,0.12153598666191101],"alpha":0.009999999776482582,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.1, written as the resulting color (DTCG cannot compose two tokens)"},
+      "2": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12153598666191101,0.12153598666191101,0.12153598666191101],"alpha":0.019999999552965164,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.2, written as the resulting color (DTCG cannot compose two tokens)"},
+      "3": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12153598666191101,0.12153598666191101,0.12153598666191101],"alpha":0.029999999329447746,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.3, written as the resulting color (DTCG cannot compose two tokens)"},
+      "4": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12153598666191101,0.12153598666191101,0.12153598666191101],"alpha":0.03999999910593033,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.4, written as the resulting color (DTCG cannot compose two tokens)"},
+      "5": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12153598666191101,0.12153598666191101,0.12153598666191101],"alpha":0.05000000074505806,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.5, written as the resulting color (DTCG cannot compose two tokens)"}
     }
   },
   "brand-identity": {

@@ -4,8 +4,11 @@
  * The history of the tokens (where they were imported from, what an export changed, what a value
  * was before) belongs to the specs' decisions[] and changelog, their provenance to
  * agents/token-sources.md.
+ * The token descriptions too: the tokens are the source of truth, and their $description reaches
+ * the site and the Figma, Penpot and Tokens Studio exports, so it never names Figma either.
  * Pure: checkCurrentState(markdown) lists the lines that tell that history, checkSpecProse(spec)
- * the strings of a spec that do, outside its decisions[] and changelog.
+ * the strings of a spec that do, outside its decisions[] and changelog, and
+ * checkTokenDescriptions(tree) the $description of a token file that do or that name Figma.
  */
 
 /** Each phrase that tells the history of the tokens, with why it does not belong in the docs. */
@@ -18,10 +21,15 @@ export const HISTORY_PHRASES = [
   { pattern: /\bwas\s+\d+(?:\.\d+)?:1\b/i, reason: 'gives a ratio a value had before' },
 ];
 
+/** What a token description never says, on top of HISTORY_PHRASES. */
+export const TOKEN_PHRASES = [
+  { pattern: /\bFigma\b/i, reason: 'names Figma, which the tokens are the source of' },
+];
+
 /** The keys of a spec that hold its history, which the check skips. */
 export const HISTORY_KEYS = ['decisions', 'changelog'];
 
-const findPhrases = (text) => HISTORY_PHRASES.flatMap(({ pattern, reason }) => {
+const findPhrases = (text, phrases = HISTORY_PHRASES) => phrases.flatMap(({ pattern, reason }) => {
   const match = text.match(pattern);
   return match ? [`"${match[0]}" ${reason}: describe the current state, the history goes to the spec's decisions[]`] : [];
 });
@@ -46,5 +54,19 @@ export function checkSpecProse(spec) {
     }
   };
   walk(spec, '');
+  return problems;
+}
+
+/** Problems ({ pointer, message }) for every $description of a token file (`tree`) that tells the history of the tokens or names Figma. */
+export function checkTokenDescriptions(tree) {
+  const problems = [];
+  const walk = (node, pointer) => {
+    if (!node || typeof node !== 'object') return;
+    if (typeof node.$description === 'string') {
+      for (const message of findPhrases(node.$description, [...HISTORY_PHRASES, ...TOKEN_PHRASES])) problems.push({ pointer: pointer || '/', message: message.replace("the history goes to the spec's decisions[]", 'say what the token is') });
+    }
+    for (const [k, v] of Object.entries(node)) if (!k.startsWith('$')) walk(v, `${pointer}/${k}`);
+  };
+  walk(tree, '');
   return problems;
 }

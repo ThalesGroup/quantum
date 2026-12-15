@@ -44,8 +44,9 @@ of any token shows in its path:
   tokens the design system adds because the Figma library lacks them to render the components
   and lay out a form: line heights, letter spacing, motion, the icon font, `transparent`, the
   focus ring, the Forms family (`form.*`, Forms foundation: the defaults every form control
-  aliases and the gaps of a form's layout), and the iOS and Android font families. Each file says
-  so in its `$description`. Nothing else is added: no semantic layer of sizes, radii or text
+  aliases and the gaps of a form's layout), and the iOS and Android font families. Their directory
+  says so; their `$description`, like every token's, says what they are and never names Figma
+  (`packages/tokens/AGENTS.md` "Rules"). Nothing else is added: no semantic layer of sizes, radii or text
   styles over the library's scales. The one exception is the Forms family's dimensions (its font
   sizes per control size and its part gap, `form.<part>.font-size.<size>`, `form.container.gap`),
   approved by the team with decision `forms-token-family`, and the rhythm of a group of choices

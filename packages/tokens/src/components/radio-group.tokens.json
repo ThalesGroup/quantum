@@ -1,5 +1,5 @@
 {
-  "$description": "Component tokens for Radio group. Path grammar: radio-group.<part>.<property>[.<orientation>|.<size>][.<state>]: colors vary by state only, the gap between options by orientation, control dimensions and type by size. Parts, options and states must exist in packages/components/specs/components/radio-group.spec.json. Values alias semantic tokens only (Figma library mapped colors and scales, and the additions).",
+  "$description": "Component tokens for Radio group. Path grammar: radio-group.<part>.<property>[.<orientation>|.<size>][.<state>]: colors vary by state only, the gap between options by orientation, control dimensions and type by size. Parts, options and states must exist in packages/components/specs/components/radio-group.spec.json. Values alias semantic tokens only.",
   "radio-group": {
     "container": {
       "row-gap": { "$type": "dimension", "$value": "{form.container.gap}", "$description": "Between the legend and the options when no description follows (the legend's bottom margin), and between the options and the message. A description sits 2 px under its legend and 4 px above the options (description.margin-block-start, description.margin-block-end; Forms decision forms-group-description-gaps)." },
@@ -206,7 +206,7 @@
       }
     },
     "asterisk": {
-      "$description": "Android and Windows only: the asterisk of a required group, in place of the mark (Forms decision forms-asterisk-style). It takes the legend's typography (legend.typography.*). Neither the web reference rendering nor the Figma component draws it.",
+      "$description": "Android and Windows only: the asterisk of a required group, in place of the mark (Forms decision forms-asterisk-style). It takes the legend's typography (legend.typography.*). Neither the web reference rendering nor the design tool drawings draw it.",
       "color": {
         "$type": "color",
         "default": {

@@ -1,5 +1,5 @@
 {
-  "$description": "Component tokens for Select. Path grammar: select.<part>.<property>[.<size>][.<state>]: colors vary by state only, control dimensions and type by size. Parts, options and states must exist in packages/components/specs/components/select.spec.json. Values alias semantic tokens only (Figma library mapped colors and scales, and the additions).",
+  "$description": "Component tokens for Select. Path grammar: select.<part>.<property>[.<size>][.<state>]: colors vary by state only, control dimensions and type by size. Parts, options and states must exist in packages/components/specs/components/select.spec.json. Values alias semantic tokens only.",
   "select": {
     "container": {
       "gap": {
@@ -450,7 +450,7 @@
       }
     },
     "asterisk": {
-      "$description": "Android and Windows only: the asterisk of a required field, in place of the mark (Forms decision forms-asterisk-style). It takes the label's typography (label.typography.*). Neither the web reference rendering nor the Figma component draws it.",
+      "$description": "Android and Windows only: the asterisk of a required field, in place of the mark (Forms decision forms-asterisk-style). It takes the label's typography (label.typography.*). Neither the web reference rendering nor the design tool drawings draw it.",
       "color": {
         "$type": "color",
         "default": {

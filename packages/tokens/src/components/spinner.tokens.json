@@ -1,5 +1,5 @@
 {
-  "$description": "Component tokens for Spinner. Path grammar: spinner.<part>.<property>[.<size>]. The ring is the control itself (its border); its moving arc is the colored part of that border. Parts, options and states must exist in packages/components/specs/components/spinner.spec.json. Values alias semantic tokens only (Figma library mapped colors and scales, and the additions).",
+  "$description": "Component tokens for Spinner. Path grammar: spinner.<part>.<property>[.<size>]. The ring is the control itself (its border); its moving arc is the colored part of that border. Parts, options and states must exist in packages/components/specs/components/spinner.spec.json. Values alias semantic tokens only.",
   "spinner": {
     "container": {
       "gap": {

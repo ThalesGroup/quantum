@@ -1,5 +1,5 @@
 {
-  "$description": "Motion: durations and easing curves. Not in the Figma library: added by the design system.",
+  "$description": "Motion: durations and easing curves.",
   "duration": {
     "$type": "duration",
     "fast": {

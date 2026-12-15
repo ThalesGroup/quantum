@@ -1,5 +1,5 @@
 {
-  "$description": "PLACEHOLDER iOS overlay of the Figma library's Typography families: the system font family for heading and body text. Not in the Figma library: added by the design system.",
+  "$description": "PLACEHOLDER iOS overlay of the typography families: the system font family for heading and body text.",
   "heading": {
     "family": {
       "$type": "fontFamily",

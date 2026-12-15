@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkCurrentState, checkSpecProse } from '../lib/docs-history.mjs';
+import { checkCurrentState, checkSpecProse, checkTokenDescriptions } from '../lib/docs-history.mjs';
 
 const messages = (md) => checkCurrentState(md).map((p) => `${p.line}: ${p.message}`);
 
@@ -41,4 +41,22 @@ test('the spec prose states the current state; its decision log and changelog ke
   assert.ok(found.some((m) => m.startsWith('/summary "Figma library"')));
   assert.ok(found.some((m) => m.startsWith('/rules/1/text "POC2"')));
   assert.ok(!found.some((m) => m.startsWith('/rules/0') || m.startsWith('/decisions') || m.startsWith('/changelog')));
+});
+
+test('a token description says what the token is, never where it came from', () => {
+  const tree = {
+    $description: 'The effect scales: opacity, blur and drop shadow.',
+    opacity: {
+      10: { $type: 'number', $value: 0.1, $description: '10 %' },
+      20: { $type: 'number', $value: 0.2, $description: '20 % in the Figma library' },
+    },
+    motion: { $description: 'Not in the Figma library: added by the design system.', fast: { $value: '100ms' } },
+    old: { $value: '#000', $description: 'Recreated from the export.' },
+  };
+  const found = checkTokenDescriptions(tree).map((p) => `${p.pointer} ${p.message}`);
+  assert.ok(found.some((m) => m.startsWith('/opacity/20 "Figma library"')));
+  assert.ok(found.some((m) => m.startsWith('/opacity/20 "Figma"') && m.endsWith('say what the token is')));
+  assert.ok(found.some((m) => m.startsWith('/motion "Figma library"')));
+  assert.ok(found.some((m) => m.startsWith('/old "Recreated from"')));
+  assert.ok(!found.some((m) => m.startsWith('/opacity/10') || m.startsWith('/ ')));
 });
