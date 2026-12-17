@@ -2,8 +2,8 @@
  * A component as a Figma component set bound to Figma variables: the plan that the Figma plugin
  * of packages/figma/src/plugin.js draws (`pnpm figma:export`). Pure, zero-dependency.
  *
- * Variables mirror the token tiers, one collection each (COLLECTIONS): raw (hidden from
- * publishing, no scope), semantic (one mode per token mode, light then dark; scoped by semanticScopes)
+ * Variables mirror the token tiers, one collection each (COLLECTIONS), all published: raw (no scope,
+ * so in no picker, but published so that projects can alias it from their own semantic variables), semantic (one mode per token mode, light then dark; scoped by semanticScopes)
  * and component (scoped by COMPONENT_SCOPES). Each
  * token becomes one variable named after its path (`button/container/gap/medium`), a typography
  * token one variable per member (`…/typography/medium/font-size`), as in the CSS; aliases stay
@@ -227,7 +227,6 @@ export function figmaVariables(loaded, paths) {
       scopes: tier === 'raw' ? [] : tier === 'component' ? componentScopes(token.segments, member) : semanticScopes(segments, type),
       codeSyntax: { WEB: `var(${cssVarName(segments)})` },
       description: token.description ?? '',
-      hidden: tier === 'raw',
     };
     variables.set(name, variable);
     const tierModes = modeNames(tier);
@@ -255,7 +254,7 @@ export function figmaVariables(loaded, paths) {
   const used = new Set([...variables.values()].map((v) => v.collection));
   const collections = loaded.config.tiers
     .filter((t) => used.has(t.name))
-    .map((t) => ({ key: t.name, name: COLLECTIONS[t.name] ?? title(t.name), modes: modeNames(t.name), hidden: t.name === 'raw' }));
+    .map((t) => ({ key: t.name, name: COLLECTIONS[t.name] ?? title(t.name), modes: modeNames(t.name) }));
   // Aliases before the variables reading them is not needed (the plugin creates every variable first), but a stable order is.
   const ordered = [...variables.values()].sort((a, b) => collections.findIndex((c) => c.key === a.collection) - collections.findIndex((c) => c.key === b.collection) || a.name.localeCompare(b.name));
   return { collections, variables: ordered, skipped: [...skipped].sort() };

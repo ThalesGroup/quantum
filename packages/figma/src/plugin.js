@@ -71,7 +71,8 @@ async function syncVariables(plan) {
       }
     });
     try {
-      collection.hiddenFromPublishing = spec.hidden;
+      // Every tier is published, raw included: projects alias it from their own semantic variables (#148 step 7).
+      collection.hiddenFromPublishing = false;
     } catch (e) {
       warn('Collection "' + spec.name + '": hiddenFromPublishing not set (' + e.message + ').');
     }
@@ -108,7 +109,7 @@ async function syncVariables(plan) {
       variable.setValueForMode(modeIds[modeName], value);
     });
     variable.description = spec.description;
-    variable.hiddenFromPublishing = spec.hidden;
+    variable.hiddenFromPublishing = false;
     try {
       variable.scopes = spec.scopes;
     } catch (e) {

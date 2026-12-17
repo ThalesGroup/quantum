@@ -59,7 +59,6 @@ test('figmaVariables keeps aliases, one collection per tier, the modes on the mo
   assert.deepEqual(byName.bg.values, { Light: { alias: 'grey/100' }, Dark: { alias: 'grey/900' } });
   assert.equal(byName['grey/900'].values.Value.r, 0x11 / 255);
   assert.equal(byName['step/4'].values.Value, 4);
-  assert.equal(byName['grey/100'].hidden, true);
   assert.deepEqual(byName['grey/100'].scopes, []);
   assert.deepEqual(byName['chip/container/background'].scopes, ['FRAME_FILL', 'SHAPE_FILL']);
   assert.deepEqual(byName['chip/container/gap'].scopes, ['GAP']);
@@ -663,6 +662,8 @@ test('the plugin creates the variables and draws the Button bound to them', asyn
     ['Quantum / 1. Semantic', ['Light', 'Dark']],
     ['Quantum / 2. Components', ['Value']],
   ]);
+  // Every tier is published, raw included, so that projects can alias it (#148 step 7).
+  assert.ok([...fake.collections, ...fake.variables].every((x) => x.hiddenFromPublishing === false));
   const byName = new Map(fake.variables.map((v) => [v.name, v]));
   const fill = byName.get('button/container/background/accent/neutral/default');
   assert.equal(Object.values(fill.valuesByMode)[0].id, byName.get('global/bg/accent/neutral/default').id);
