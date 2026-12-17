@@ -108,13 +108,14 @@ nothing: the one way to get the tokens into Figma, `@quantum-ds/tokens` has no F
 open until closed. The package's own rules are in `packages/figma/AGENTS.md`.
 Without ids it draws every component; with ids, those and the components their instances use.
 
-- **Variables.** One collection per token tier: `Quantum / Raw` (hidden from publishing, no
-  scope), `Quantum / Semantic` (scoped from a word of each path, `semanticScopes`, so that the pickers
+- **Variables.** One collection per token tier: `Quantum / 3. Raw` (hidden from publishing, no
+  scope), `Quantum / 1. Semantic` (scoped from a word of each path, `semanticScopes`, so that the pickers
   offer a text color for text and a gap for a gap; a `Light` and a `Dark` mode, from the token modes; a second mode
-  needs a paid Figma plan) and `Quantum / Components`, holding only the tokens the drawn
+  needs a paid Figma plan) and `Quantum / 2. Components`, holding only the tokens the drawn
   components reach: a slot a blueprint lists in `notDrawn` has no variable, unless a drawn token
   aliases it (#103 step 23, Q4; the library holds what its components draw, as they draw the web
-  specification). A variable is named after its token path (`button/container/gap/medium`), a
+  specification). Figma lists the collections by name, so the number orders them by how often
+  designers apply them (#148 step 7). A variable is named after its token path (`button/container/gap/medium`), a
   typography token gives one variable per member (`button/label/typography/medium/font-size`),
   aliases stay aliases, and the web code syntax is the token's CSS variable. These are the
   repository's tokens, not the Figma library's own collections: the plugin never edits those.

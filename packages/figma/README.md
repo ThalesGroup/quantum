@@ -22,8 +22,8 @@ Then, in the Figma desktop app: **Plugins > Development > Import plugin from man
 components** > **Variables and components**, or **Variables only** to create every token's
 variable without drawing anything. Its window, built with the design system, shows the progress of the run (the
 variables, then each component, with its status) and the warnings at the end; close it when it
-is done. Both commands create or update three variable collections (`Quantum / Raw`, `Quantum / Semantic`
-with a Light and a Dark mode, `Quantum / Components`) and **Variables and components** draws each component on its own page, creating only the
+is done. Both commands create or update three variable collections (`Quantum / 1. Semantic` with a Light and a
+Dark mode, `Quantum / 2. Components`, `Quantum / 3. Raw`) and **Variables and components** draws each component on its own page, creating only the
 variables the components bind. A component set that already exists is kept: delete it to draw it again.
 
 The package ships the plugin only: `dist/manifest.json`, `dist/code.js` (the plugin, with every

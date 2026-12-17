@@ -19,11 +19,15 @@
 import { cssVarName, isAlias, aliasPath, resolveContext, resolveValue } from '../../../scripts/lib/dtcg.mjs';
 import { activeTokens, effectiveStates, isValueState, parseTokenPath } from '../../../scripts/lib/token-map.mjs';
 
-/** Figma variable collection of each token tier. */
+/**
+ * Figma variable collection of each token tier. Figma lists the collections by name, not in the
+ * order they are created, so the number puts Semantic first in the panels and pickers, the tier
+ * designers apply most, then Components, then Raw (#148 step 7).
+ */
 export const COLLECTIONS = {
-  raw: 'Quantum / Raw',
-  semantic: 'Quantum / Semantic',
-  component: 'Quantum / Components',
+  raw: 'Quantum / 3. Raw',
+  semantic: 'Quantum / 1. Semantic',
+  component: 'Quantum / 2. Components',
 };
 
 /** The mode of a collection that has a single one. */
