@@ -34,7 +34,7 @@ touches the spec but not the tokens, CSS, or docs leaves the repository inconsis
    point at forgotten states, unused tokens or uncited references. Walk the impact checklist:
    every linked artifact is either updated or consciously left as is.
 7. **Look at it:** `pnpm dev`, open the component page, check the examples, the
-   states matrix, the playground (and its token inspector: which token paints which part)
+   states matrix (its own page, linked from the web pages), the playground (and its token inspector: which token paints which part)
    on the web, the guidelines, tokens and Develop page of each other platform
    (`/components/<id>/<platform>`), and the accessibility contract on the Specification page; then the **Screens** using it, at
    every frame width and in every mode.

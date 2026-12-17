@@ -108,8 +108,13 @@ The repository is the GitHub repository
     updated, with the reason (`agents/impact.md`).
   - **How to review**: the precise places to look (files and lines, site pages, examples,
     states, modes), and the judgement calls the reviewer must confirm or reject.
-  - **Checks**: `pnpm check` and `pnpm impact --base origin/main` results.
+  - **Checks**: `pnpm check`, `pnpm impact --base origin/main` and `pnpm visual` results.
   - **Follow-ups**: issues opened for out-of-scope work (links).
+- **Before marking it ready for review** (or opening it as ready), run `pnpm visual`: the
+  local visual regression check of every component the branch can affect, against its base
+  (`scripts/AGENTS.md`). It never runs in CI, since screenshots depend on the machine. Every
+  changed, added or removed cell it reports must be intended: say so in **Checks** with the
+  components and why they changed; an unintended one is a regression to fix first.
 - Keep the description true: when review feedback adds commits, update it.
 - **When done, report** in the conversation: what was done (branch, commits, pull request
   link, labels), and what the reviewer must review precisely, the same list as the "How to

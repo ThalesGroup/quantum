@@ -1,0 +1,35 @@
+---
+// The <head> content every page of the site shares: the site's stylesheet and the design system
+// (@quantum-ds/tokens, then the web reference implementation, packages/components/src/, not
+// published: @quantum-ds/components ships only the specs), the title and, unless `followMode` is
+// false, the mode chosen with the Mode switch, restored before first paint. Layout.astro (the docs
+// chrome) and Bare.astro (a page alone, no chrome) both render it.
+import '../styles/site.css';
+import '@quantum-ds/tokens/css/index.css';
+import '../../../../packages/components/src/index.css';
+import { getModes } from '../lib/tokens';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Restore the mode remembered by the Mode switch (false: the page keeps the mode set on <html>). */
+  followMode?: boolean;
+}
+const { title, description, followMode = true } = Astro.props;
+const { modes, attribute, auto } = getModes();
+const values = [...(auto ? [auto] : []), ...modes.map((m) => m.id)];
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title} · Quantum Design System</title>
+{description ? <meta name="description" content={description} /> : null}
+{followMode && attribute ? (
+  <script is:inline define:vars={{ attribute, values }}>
+    // Before first paint: restore the mode chosen on a previous visit.
+    try {
+      const saved = localStorage.getItem('site-mode');
+      if (attribute && values.includes(saved)) document.documentElement.setAttribute(attribute, saved);
+    } catch {}
+  </script>
+) : null}
+<slot />

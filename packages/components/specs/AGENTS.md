@@ -45,8 +45,9 @@ cross-references to tokens, docs and web files.
   `default` next to state `default`): in a token path, each enum property takes one segment
   and the state comes last, so `button.container.background.default.default` is option
   `default`, state `default`.
-- A property that changes styling must list the parts it `affects`; the site builds the
-  states matrix from enum properties that affect at least one part.
+- A property that changes styling must list the parts it `affects`; the site's states matrix
+  crosses every enum property that affects at least one part (with the booleans and the optional
+  content properties) against the states.
 - Do not duplicate token values in the spec. The spec says *that* the container has a border;
   the tokens say *which* color and width.
 - Extending a vocabulary (component roles, part roles, states) means editing the schema enum
@@ -64,8 +65,8 @@ Some components hold a list of parts that each carry their own options: the item
   parts it may hold. An entry is an object of instance properties for the first part of `of`, or
   names its part with `part` (`{ "part": "separator" }`). Examples use the same shape.
 - States of parts: `parts` on a state says which parts take it. The site draws one states matrix
-  per part: rows are the enum properties affecting it (component properties, or the part's
-  instance properties), columns its states. A state of a repeated part is forced per instance
+  per part: rows are the properties changing it (component properties, then the part's instance
+  properties), columns its states. A state of a repeated part is forced per instance
   (the entry's sandbox `state`), and the part's `visibleIn` state is forced on the component so
   the part shows.
 - A part that is another component (`component: "button"`) is styled by that component's tokens:

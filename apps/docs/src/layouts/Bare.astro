@@ -1,0 +1,28 @@
+---
+// A page alone: the head every page shares (the site's stylesheet, the design system) and the
+// page's own content, without the docs chrome (no banner, sidebar, outline or footer). The page is
+// in the default mode whatever the Mode switch remembers, so it renders the same for everyone;
+// the page sets other modes on its own subtrees. Used by the states matrix page.
+import SiteHead from './SiteHead.astro';
+import { getModes } from '../lib/tokens';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+const { modes, attribute } = getModes();
+const initial = modes.find((m) => m.default)?.id ?? null;
+const htmlAttrs = attribute && initial ? { [attribute]: initial } : {};
+---
+<!doctype html>
+<html lang="en" {...htmlAttrs}>
+  <head>
+    <SiteHead title={title} description={description} followMode={false}>
+      <meta name="robots" content="noindex" />
+    </SiteHead>
+  </head>
+  <body class="site site--bare">
+    <slot />
+  </body>
+</html>

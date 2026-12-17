@@ -33,6 +33,7 @@
     "test": "node --test \"scripts/test/**/*.test.mjs\" \"packages/figma/test/**/*.test.mjs\" \"packages/penpot/test/**/*.test.mjs\" \"packages/bootstrap-theme/test/**/*.test.mjs\" \"packages/shadcn-theme/test/**/*.test.mjs\"",
     "check": "pnpm run tokens:build && pnpm run validate && pnpm run specs:check && pnpm run test",
     "impact": "node scripts/impact.mjs",
+    "visual": "node scripts/visual-regression.mjs",
     "commits:check": "node scripts/commit-lint.mjs",
     "a11y:wcag": "node scripts/a11y-wcag.mjs",
     "new:component": "node scripts/new-component.mjs",
@@ -44,7 +45,10 @@
   "devDependencies": {
     "@directededges/specs-schema": "0.42.0",
     "ajv": "^8.17.1",
-    "ajv-formats": "^3.0.1"
+    "ajv-formats": "^3.0.1",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.66.0",
+    "pngjs": "7.0.0"
   },
   "packageManager": "pnpm@12.10.1"
 }

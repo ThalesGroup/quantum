@@ -1,16 +1,13 @@
 ---
 import { getTemplate } from '../lib/web';
 import { getCollection } from 'astro:content';
-import '../styles/site.css';
+// The site's stylesheet and the design system (tokens, then the web reference implementation) come with the shared head.
+import SiteHead from './SiteHead.astro';
 import Status from '../components/Status.astro';
 import { getModes, getTokens } from '../lib/tokens';
 import { getScreens, getSections } from '../lib/screens';
 import { platforms } from '../lib/platforms';
 import { platformTabs } from '../lib/tabs';
-// The design system itself: the tokens package, then the web reference implementation (packages/components/src/,
-// not published: @quantum-ds/components ships only the specs).
-import '@quantum-ds/tokens/css/index.css';
-import '../../../../packages/components/src/index.css';
 
 interface Props {
   title: string;
@@ -75,17 +72,7 @@ const year = new Date().getFullYear();
 <!doctype html>
 <html lang="en" {...htmlAttrs}>
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · Quantum Design System</title>
-    {description ? <meta name="description" content={description} /> : null}
-    <script is:inline define:vars={{ attribute, values: choices.map((c) => c.value) }}>
-      // Before first paint: restore the mode chosen on a previous visit.
-      try {
-        const saved = localStorage.getItem('site-mode');
-        if (attribute && values.includes(saved)) document.documentElement.setAttribute(attribute, saved);
-      } catch {}
-    </script>
+    <SiteHead title={title} description={description} />
   </head>
   <body class="site">
     <a class="site-skip" href="#main">Skip to content</a>

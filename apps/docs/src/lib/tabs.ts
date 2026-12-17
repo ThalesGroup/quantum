@@ -14,7 +14,6 @@ export const SHARED_TABS = [
 export const PLATFORM_TABS = [
   { id: 'examples', label: 'Examples', web: true },
   { id: 'guidelines', label: 'Guidelines' },
-  { id: 'states', label: 'States matrix', web: true },
   { id: 'playground', label: 'Playground', web: true },
   { id: 'tokens', label: 'Tokens' },
   { id: 'code', label: 'Code', web: true },
@@ -33,8 +32,11 @@ export const componentHref = (base: string, id: string, platform: string | null,
   return `${base}/components/${id}${platform && platform !== 'web' ? `/${platform}` : ''}${slug ? `/${slug}` : ''}`;
 };
 
-// Tabs of a foundation page: the component tabs that apply to a foundation (no states matrix,
-// playground or implementation), same slugs and labels, except the first: an overview drawing the
+/** URL of a component's states matrix: a page of its own, without the docs chrome (pages/components/[id]/matrix.astro). */
+export const matrixHref = (base: string, id: string) => `${base}/components/${id}/matrix`;
+
+// Tabs of a foundation page: the component tabs that apply to a foundation (no playground or
+// implementation), same slugs and labels, except the first: an overview drawing the
 // foundation's specimens, then the components following it.
 export const FOUNDATION_TABS = [
   { slug: undefined, label: 'Overview' },

@@ -19,6 +19,7 @@ import { loadScreens, screenComponents } from './lib/screens.mjs';
 import { mirrorsOf } from './lib/mirrors.mjs';
 import { loadA11y } from './lib/a11y.mjs';
 import { followedByScope, componentsInScope } from './lib/foundation-scope.mjs';
+import { componentsUsingPaths as componentsUsingTokenPaths, tokenGraph } from './lib/affected-components.mjs';
 import { PATHS, FILES, artifacts, foundationArtifacts } from './lib/paths.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -74,9 +75,8 @@ const foundationLinks = (paths, why) => foundationsUsingPaths(paths).flatMap((f)
 let tokenIndex = null;
 function componentsUsingPaths(paths) {
   tokenIndex ??= loadAll(path.join(root, PATHS.tokens));
-  const seeds = new Set(paths);
-  const dependsOn = (t, trail = new Set()) => t.references.some((r) => seeds.has(r) || (!trail.has(r) && tokenIndex.byPath.get(r) && dependsOn(tokenIndex.byPath.get(r), new Set([...trail, r]))));
-  return [...new Set(tokenIndex.all.filter((t) => t.tier === 'component' && dependsOn(t)).map((t) => t.segments[0]))];
+  // Every platform overlay counts here: a change on ios or android may change that platform's appearance.
+  return componentsUsingTokenPaths(tokenGraph(tokenIndex, tokenIndex.platforms.map((p) => p.id)), paths);
 }
 // Token paths defined in a base tier file, or overridden by a platform overlay or mode file.
 function tokenFilePaths(file) {
@@ -249,6 +249,8 @@ const LINKS = [
   [/^scripts\/lib\/screens\.mjs$/, () => [['scripts/test/screens.test.mjs', 'a test per check'], [`${PATHS.screens}/AGENTS.md`, '"Checks"'], [`${PATHS.docsSrc}/lib/screens.ts`, 'the site loads screens with it'], ['scripts/AGENTS.md', 'library description, what validate.mjs checks']]],
   [/^scripts\/lib\/token-map\.mjs$/, () => [['scripts/test/token-map.test.mjs', 'a test per rule or kind'], [`${PATHS.docsSrc}/components/TokenInspector.astro`, 'the inspector decides the active tokens with it'], [`${PATHS.docsSrc}/lib/inspector.ts`, 'kinds and path reading for the inspector'], [`${PATHS.tokens}/AGENTS.md`, '"Which token applies" rule'], ['scripts/AGENTS.md', 'library description, what validate.mjs checks']]],
   [/^scripts\/lib\/site-check\.mjs$/, () => [['scripts/test/site-check.test.mjs', 'a test per check'], [`${PATHS.docs}/AGENTS.md`, '"Built with the design system" rules'], ['scripts/AGENTS.md', 'what validate.mjs checks']]],
+  [/^scripts\/lib\/(affected-components|visual-diff|static-server|visual-report)\.mjs$/, ([, name]) => [[`scripts/test/${name}.test.mjs`, 'a test per rule or check'], ['scripts/visual-regression.mjs', 'pnpm visual uses it'], ['scripts/AGENTS.md', 'library description']]],
+  [/^scripts\/lib\/all-pairs\.mjs$/, () => [['scripts/test/all-pairs.test.mjs', 'a test per set size or property'], [`${PATHS.docsSrc}/lib/matrix.ts`, 'the matrix page covers the crossed axes with it (pnpm visual compares its cells)'], ['scripts/AGENTS.md', 'library description']]],
   [/^scripts\/lib\/conventional-commits\.mjs$/, () => [['scripts/test/conventional-commits.test.mjs', 'a test per rule'], ['agents/git.md', '"Commits": types, scopes, breaking changes'], ['scripts/AGENTS.md', 'library description']]],
   [/^\.githooks\/.+/, () => [['package.json', '"prepare" installs the hooks (core.hooksPath)'], ['agents/git.md', '"Commits"']]],
   [/^package\.json$/, () => [['AGENTS.md', '"Commands" table'], ['.github/workflows/ci.yml', 'CI runs the scripts']]],
