@@ -126,9 +126,10 @@ Without ids it draws every component; with ids, those and the components their i
   Figma text style, drawn by a component or not, since designers set text with them in pages
   too: named after its path in folders (`text.label-compact.md.medium` is `Label compact/md/Medium`),
   its family, size, weight and letter spacing bound to its members' variables, its line height a
-  percentage. A drawn text applies the style its typography token aliases, then binds its own
-  variables (`button/label/typography/medium/font-size`) over it. Both commands create or update
-  them in place, found by name.
+  percentage. A drawn text carries the style its typography token aliases, and binds no
+  typography variable of its own: Figma would put them in the style's place (team, #148 step 8).
+  The component's typography variables (`button/label/typography/medium/font-size`) stay in the
+  library for designers. Both commands create or update the styles in place, found by name.
 - **Blueprints.** A component is drawn from its blueprint, `packages/figma/src/blueprints/<id>.mjs`:
   its Figma layer tree, read from the web implementation, naming the token slot that drives each
   field (format in `packages/figma/src/plan.mjs`). A blueprint holds no value: in each variant,

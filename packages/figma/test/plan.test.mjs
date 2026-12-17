@@ -717,7 +717,9 @@ test('the plugin creates the variables and draws the Button bound to them', asyn
   const label = first.children.find((n) => n.name === 'label');
   assert.equal(label.characters, 'Button');
   assert.deepEqual(label.componentPropertyReferences, { characters: 'Label#0:1' });
-  assert.equal(label.bound.fontSize, 'button/label/typography/medium/font-size');
+  // Its typography comes from its text style alone (#148 step 8).
+  assert.equal(label.textStyleId, fake.textStyles.find((st) => st.name === 'Label compact/md/Medium').id);
+  assert.equal(label.bound.fontSize, undefined);
   const focus = set.children.find((n) => n.name.includes('State=focus-visible'));
   assert.equal(focus.children.find((n) => n.name === 'focus-ring').bound.strokeWeight, 'button/container/outline-width/focus-visible');
 });
@@ -852,7 +854,7 @@ test('the plugin window is built with the design system', () => {
   assert.deepEqual(checkSiteCss(css, vars, { own: /^--qf-/, who: 'the plugin window' }).filter((p) => p.level === 'error'), []);
 });
 
-test('every text style token is a Figma text style bound to its members, and a text applies its token\'s style (#148 step 8)', async () => {
+test('every text style token is a Figma text style bound to its members, and a text carries its token\'s style alone (#148 step 8)', async () => {
   const text = figmaTextStyles(loaded);
   const names = text.styles.map((st) => st.name);
   assert.equal(names.length, loaded.all.filter((t) => t.type === 'typography' && t.segments[0] === 'text').length);
@@ -871,11 +873,11 @@ test('every text style token is a Figma text style bound to its members, and a t
   const display = fake.textStyles.find((st) => st.name === 'Display');
   assert.deepEqual(display.fontName, { family: 'Inter', style: 'Semi Bold' });
   assert.equal(display.bound.fontSize, 'text/display/font-size');
-  // A Button label applies its style, then binds its own variables over it.
+  // A Button label carries its style alone: no typography variable of its own, which Figma would put in the style's place.
   const texts = (n) => (n.type === 'TEXT' ? [n] : n.children.flatMap(texts));
   const label = texts(fake.figma.root.children.find((p) => p.name === 'Button').children[0])[0];
   assert.equal(label.textStyleId, fake.textStyles.find((st) => st.name === 'Label compact/md/Medium').id);
-  assert.match(label.bound.fontSize, /^button\/label\/typography\/(medium|large)\/font-size$/);
+  for (const field of ['fontFamily', 'fontSize', 'fontWeight', 'letterSpacing']) assert.equal(label.bound[field], undefined, field);
 
   // Running it again updates the styles in place.
   await runPlugin(fake);

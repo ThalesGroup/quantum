@@ -12,8 +12,9 @@
  *    the components drawn after it still use it for their instances.
  *
  * Text styles (#148 step 8): between 1 and 2, finds or creates a text style per text style token
- * (`text.*`), its fields bound to its members' variables; a drawn text applies the style its token
- * aliases, then binds its own variables. Running it again updates the styles in place.
+ * (`text.*`), its fields bound to its members' variables; a drawn text carries the style its token
+ * aliases, and no typography variable of its own (team, #148 step 8: Figma drops a style whose
+ * fields a text binds). Running it again updates the styles in place.
  *
  * The "Variables only" command (figma.command `variables`) does step 1 and the text styles, for
  * every token, and draws nothing; "Variables and components" creates only the variables the
@@ -340,7 +341,11 @@ async function syncTextStyles(styles) {
 /** Texts waiting for their text style, applied after each variant is drawn (the call is asynchronous). */
 var styledTexts = [];
 
-/** Applies each waiting text's style, then binds the text's own variables over it. */
+/**
+ * Applies each waiting text's style. The text binds no typography variable over it: Figma would
+ * replace the style with them (team, #148 step 8: a component text carries its style alone). When
+ * the style cannot be applied, the text keeps its own variables.
+ */
 async function applyTextStyles() {
   var pending = styledTexts;
   styledTexts = [];
@@ -350,8 +355,8 @@ async function applyTextStyles() {
       await p.node.setTextStyleIdAsync(textStyles[p.t.style]);
     } catch (e) {
       warn('Could not apply the text style "' + p.t.style + '": ' + e.message);
+      applyTypography(p.node, p.t, p.font);
     }
-    applyTypography(p.node, p.t, p.font);
   }
 }
 
@@ -365,8 +370,9 @@ function drawText(spec) {
   text.textAutoResize = spec.width === 'FILL' ? 'HEIGHT' : 'WIDTH_AND_HEIGHT';
   if (spec.textDecoration) text.textDecoration = spec.textDecoration;
   if (t) {
-    applyTypography(text, t, font);
+    // A text with a style takes its fields from it (applyTextStyles); the others bind their own variables.
     if (t.style && textStyles[t.style]) styledTexts.push({ node: text, t: t, font: font });
+    else applyTypography(text, t, font);
   }
   applyFields(text, { type: 'text', fills: spec.fills, bind: spec.bind, set: spec.set });
   return text;
