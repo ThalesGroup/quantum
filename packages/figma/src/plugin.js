@@ -11,8 +11,13 @@
  *    (delete it to draw it again), so the instances of a file never lose their main component;
  *    the components drawn after it still use it for their instances.
  *
- * The "Variables only" command (figma.command `variables`) does step 1 alone, for every token, and
- * draws nothing; "Variables and components" creates only the variables the components bind.
+ * Text styles (#148 step 8): between 1 and 2, finds or creates a text style per text style token
+ * (`text.*`), its fields bound to its members' variables; a drawn text applies the style its token
+ * aliases, then binds its own variables. Running it again updates the styles in place.
+ *
+ * The "Variables only" command (figma.command `variables`) does step 1 and the text styles, for
+ * every token, and draws nothing; "Variables and components" creates only the variables the
+ * components and the text styles bind.
  *
  * The window (`__html__`, src/ui/ui.mjs) follows the run: the plugin posts a message per step and
  * yields every few variants so that it repaints; it stays open on the summary until closed.
@@ -275,6 +280,63 @@ function applySizing(node, spec, parent) {
   if (spec.maxWidth !== undefined && (inLayout || autoLayout)) setField(node, 'maxWidth', spec.maxWidth);
 }
 
+// ---------------------------------------------------------------------------
+// Text styles
+// ---------------------------------------------------------------------------
+
+/** Text style name -> its id, for the texts drawn after. */
+var textStyles = {};
+
+/** Sets a text style's or a text's typography fields (`t`, from the plan), each bound to its variable when its font loaded. */
+function applyTypography(node, t, font) {
+  if (t.lineHeight) node.lineHeight = t.lineHeight;
+  node.fontSize = valueOf(t.fontSize);
+  if (t.letterSpacing) node.letterSpacing = { unit: 'PIXELS', value: valueOf(t.letterSpacing) };
+  ['fontSize', 'letterSpacing', 'fontFamily', 'fontWeight'].forEach(function (field) {
+    if (t[field] && (font || field === 'fontSize' || field === 'letterSpacing')) bindVariable(node, field, t[field]);
+  });
+}
+
+async function syncTextStyles(styles) {
+  var existing = await figma.getLocalTextStylesAsync();
+  for (var i = 0; i < styles.length; i++) {
+    var spec = styles[i];
+    await loadFont(valueOf(spec.fontFamily), valueOf(spec.fontWeight));
+    var font = fonts[fontKey(valueOf(spec.fontFamily), valueOf(spec.fontWeight))];
+    var style = existing.find(function (s) { return s.name === spec.name; });
+    if (!style) {
+      style = figma.createTextStyle();
+      style.name = spec.name;
+    }
+    try {
+      style.fontName = font || FALLBACK_FONT;
+      style.description = spec.description;
+      applyTypography(style, spec, font);
+    } catch (e) {
+      warn('Text style "' + spec.name + '" could not be set: ' + e.message);
+    }
+    textStyles[spec.name] = style.id;
+  }
+}
+
+/** Texts waiting for their text style, applied after each variant is drawn (the call is asynchronous). */
+var styledTexts = [];
+
+/** Applies each waiting text's style, then binds the text's own variables over it. */
+async function applyTextStyles() {
+  var pending = styledTexts;
+  styledTexts = [];
+  for (var i = 0; i < pending.length; i++) {
+    var p = pending[i];
+    try {
+      await p.node.setTextStyleIdAsync(textStyles[p.t.style]);
+    } catch (e) {
+      warn('Could not apply the text style "' + p.t.style + '": ' + e.message);
+    }
+    applyTypography(p.node, p.t, p.font);
+  }
+}
+
 function drawText(spec) {
   var text = figma.createText();
   text.name = spec.name;
@@ -285,12 +347,8 @@ function drawText(spec) {
   text.textAutoResize = spec.width === 'FILL' ? 'HEIGHT' : 'WIDTH_AND_HEIGHT';
   if (spec.textDecoration) text.textDecoration = spec.textDecoration;
   if (t) {
-    if (t.lineHeight) text.lineHeight = t.lineHeight;
-    text.fontSize = valueOf(t.fontSize);
-    if (t.letterSpacing) text.letterSpacing = { unit: 'PIXELS', value: valueOf(t.letterSpacing) };
-    ['fontSize', 'letterSpacing', 'fontFamily', 'fontWeight'].forEach(function (field) {
-      if (t[field] && (font || field === 'fontSize' || field === 'letterSpacing')) bindVariable(text, field, t[field]);
-    });
+    applyTypography(text, t, font);
+    if (t.style && textStyles[t.style]) styledTexts.push({ node: text, t: t, font: font });
   }
   applyFields(text, { type: 'text', fills: spec.fills, bind: spec.bind, set: spec.set });
   return text;
@@ -506,6 +564,7 @@ async function drawComponent(plan, progress) {
     var node = drawNode(variant.root, null, refs, nodes, true);
     node.name = variant.name;
     finish(nodes);
+    await applyTextStyles();
     drawn.push({ node: node, refs: refs, variant: variant });
     if ((i + 1) % PROGRESS_EVERY === 0) {
       progress(i + 1);
@@ -577,15 +636,17 @@ async function main() {
   post({ type: 'variables', status: 'running' });
   await tick();
   variables = await syncVariables(vars);
-  post({ type: 'variables', status: 'done', detail: detail });
-  if (variablesOnly) {
-    end(plural(vars.variables.length, 'variable') + ' in ' + plural(vars.collections.length, 'collection') + ', no component drawn.' + (warnings.length ? ' ' + plural(warnings.length, 'warning') + ', see the console.' : ''));
-    return;
-  }
   try {
     await figma.loadFontAsync(FALLBACK_FONT);
   } catch (e) {
     warn('The fallback font Inter Regular is not available: a text whose font is missing cannot be drawn.');
+  }
+  var styles = PLAN.textStyles || [];
+  await syncTextStyles(styles);
+  post({ type: 'variables', status: 'done', detail: detail + ', ' + plural(styles.length, 'text style') });
+  if (variablesOnly) {
+    end(plural(vars.variables.length, 'variable') + ' in ' + plural(vars.collections.length, 'collection') + ', ' + plural(styles.length, 'text style') + ', no component drawn.' + (warnings.length ? ' ' + plural(warnings.length, 'warning') + ', see the console.' : ''));
+    return;
   }
   var count = { done: 0, kept: 0, failed: 0, variants: 0 };
   var last = null;
@@ -618,6 +679,7 @@ async function main() {
   if (count.kept) parts.push(count.kept + ' kept');
   if (count.failed) parts.push(count.failed + ' failed');
   parts.push(plural(vars.variables.length, 'variable'));
+  parts.push(plural(styles.length, 'text style'));
   end(parts.join(', ') + '.' + (warnings.length ? ' ' + plural(warnings.length, 'warning') + ', see the console.' : ''));
 }
 

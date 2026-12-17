@@ -144,6 +144,74 @@ export const variableName = (pathOrSegments) => (Array.isArray(pathOrSegments) ?
 
 const title = (id) => id.charAt(0).toUpperCase() + id.slice(1);
 
+/** Size steps keep their case in a text style name (`Paragraph/md/Regular`). */
+const SIZE_STEP = /^\d*x*(s|l|m)$|^(sm|md|lg)$|^\d+$/;
+
+/**
+ * Figma text style of a text style token (`text.*`, Typography foundation): its path after `text`,
+ * a folder per segment, each word capitalised but the size steps: `text.label-compact.md.medium`
+ * is `Label compact/md/Medium` (#148 step 8).
+ */
+export function textStyleName(path) {
+  return path.split('.').slice(1).map((s) => (SIZE_STEP.test(s) ? s : title(s.replace(/-/g, ' ')))).join('/');
+}
+
+/** The text style a typography token aliases, following its aliases, or null when it lists its members. */
+export function textStyleOf(loaded, path) {
+  const seen = new Set();
+  let value = loaded.byPath.get(path)?.value;
+  while (typeof value === 'string' && isAlias(value)) {
+    const target = aliasPath(value);
+    if (target.split('.')[0] === 'text') return textStyleName(target);
+    if (seen.has(target)) break;
+    seen.add(target);
+    value = loaded.byPath.get(target)?.value;
+  }
+  return null;
+}
+
+/**
+ * A typography's line height for Figma: a unitless one is a percentage, without its variable
+ * (Figma reads a number variable as pixels).
+ * upstream(figma): a number variable bound to a line height is read as pixels.
+ */
+const figmaLineHeight = (lh) => (typeof lh === 'number' ? { unit: 'PERCENT', value: +(lh * 100).toFixed(2) } : lh === undefined ? null : { unit: 'PIXELS', value: px(lh) });
+
+/**
+ * The fields of a typography token (`path`, resolved to `value`) as Figma reads them: the variable of
+ * each member (its resolved value recorded in `values`), and the line height.
+ */
+function typographyFields(segments, value, values) {
+  const member = (m) => {
+    const name = variableName([...segments, TYPOGRAPHY_MEMBERS[m].segment]);
+    values[name] ??= figmaValue(TYPOGRAPHY_MEMBERS[m].type, value[m]);
+    return name;
+  };
+  return {
+    fontFamily: member('fontFamily'),
+    fontSize: member('fontSize'),
+    fontWeight: member('fontWeight'),
+    ...(value.letterSpacing !== undefined ? { letterSpacing: member('letterSpacing') } : {}),
+    lineHeight: figmaLineHeight(value.lineHeight),
+  };
+}
+
+/**
+ * Every text style token (`text.*`) as a Figma text style (#148 step 8): its name, description and
+ * fields bound to its members' variables, which `variables` holds, with their values in `values`.
+ * Designers set text with them, in pages as in components, so all are created, drawn or not.
+ */
+export function figmaTextStyles(loaded) {
+  const tokens = loaded.all.filter((t) => t.type === 'typography' && t.segments[0] === 'text');
+  const values = {};
+  const styles = tokens.map((t) => ({
+    name: textStyleName(t.path),
+    description: t.description ?? '',
+    ...typographyFields(t.segments, resolveValue(t.value, loaded.byPath), values),
+  }));
+  return { styles, variables: figmaVariables(loaded, tokens.map((t) => t.path)), values };
+}
+
 /** A resolved length in pixels (rem and em at 16 px), the unit of Figma. */
 export function px(value) {
   if (typeof value === 'number') return value;
@@ -399,24 +467,8 @@ export function figmaComponent(loaded, spec, blueprint) {
     values[name] ??= figmaValue(loaded.byPath.get(path).type, resolved(path), loaded.byPath.get(path).segments);
     return name;
   };
-  const typography = (path) => {
-    const value = resolved(path);
-    const member = (m) => {
-      const name = variableName([...path.split('.'), TYPOGRAPHY_MEMBERS[m].segment]);
-      values[name] ??= figmaValue(TYPOGRAPHY_MEMBERS[m].type, value[m]);
-      return name;
-    };
-    const lh = value.lineHeight;
-    return {
-      fontFamily: member('fontFamily'),
-      fontSize: member('fontSize'),
-      fontWeight: member('fontWeight'),
-      ...(value.letterSpacing !== undefined ? { letterSpacing: member('letterSpacing') } : {}),
-      // A unitless line height is a percentage in Figma, without its variable (Figma reads a number variable as pixels).
-      // upstream(figma): a number variable bound to a line height is read as pixels.
-      lineHeight: typeof lh === 'number' ? { unit: 'PERCENT', value: +(lh * 100).toFixed(2) } : lh === undefined ? null : { unit: 'PIXELS', value: px(lh) },
-    };
-  };
+  // A text's fields, and the text style its token aliases (#148 step 8), which the plugin applies first.
+  const typography = (path) => ({ ...typographyFields(path.split('.'), resolved(path), values), style: textStyleOf(loaded, path) });
   const useSlot = (slot) => {
     if (!slots.has(slot)) throw new Error(`${spec.id}: the blueprint names "${slot}", which no token of the component has`);
     used.add(slot);
@@ -625,9 +677,14 @@ export function pluginPlan(loaded, specs, blueprints) {
     c.variables.variables.forEach((v) => variables.set(v.name, v));
     c.variables.skipped.forEach((s) => skipped.add(s));
   }
+  // The text styles and their members' variables, created whether a component draws them or not (#148 step 8).
+  const text = figmaTextStyles(loaded);
+  text.variables.collections.forEach((col) => collections.set(col.key, col));
+  text.variables.variables.forEach((v) => variables.set(v.name, v));
   const order = loaded.config.tiers.map((t) => t.name);
   return {
-    values: Object.assign({}, ...components.map((c) => c.values)),
+    values: Object.assign({}, text.values, ...components.map((c) => c.values)),
+    textStyles: text.styles,
     variables: {
       collections: [...collections.values()].sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key)),
       variables: [...variables.values()],

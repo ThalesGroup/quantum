@@ -23,8 +23,10 @@ components** > **Variables and components**, or **Variables only** to create eve
 variable without drawing anything. Its window, built with the design system, shows the progress of the run (the
 variables, then each component, with its status) and the warnings at the end; close it when it
 is done. Both commands create or update three variable collections (`Quantum / 1. Raw`, `Quantum / 2. Semantic` with a
-Light and a Dark mode, `Quantum / 3. Component`) and **Variables and components** draws each component on its own page, creating only the
-variables the components bind. A component set that already exists is kept: delete it to draw it again.
+Light and a Dark mode, `Quantum / 3. Component`) and a text style per text style of the
+Typography foundation (`Display`, `Heading/1`, `Paragraph/md/Regular`, `Code/md`…), and
+**Variables and components** draws each component on its own page, its texts set with those
+styles, creating only the variables the components and the text styles bind. A component set that already exists is kept: delete it to draw it again.
 
 The package ships the plugin only: `dist/manifest.json`, `dist/code.js` (the plugin, with every
 component and variable it draws) and `dist/ui.html` (its window).

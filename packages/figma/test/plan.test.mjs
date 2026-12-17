@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { loadAll, indexTiers, tierFromTrees, modeFromTrees, cssDeclarations } from '../../../scripts/lib/dtcg.mjs';
 import { checkSiteCss } from '../../../scripts/lib/site-check.mjs';
 import { renderUi } from '../src/ui/ui.mjs';
-import { figmaVariables, figmaComponent, pluginPlan, withEveryVariable, semanticScopes, MANIFEST, rgba, px, variableName } from '../src/plan.mjs';
+import { figmaVariables, figmaComponent, figmaTextStyles, pluginPlan, withEveryVariable, semanticScopes, textStyleName, textStyleOf, MANIFEST, rgba, px, variableName } from '../src/plan.mjs';
 import { BLUEPRINTS } from '../src/blueprints/index.mjs';
 import { PATHS, artifacts } from '../../../scripts/lib/paths.mjs';
 
@@ -222,7 +222,8 @@ test('a slot a blueprint does not draw has no variable, unless a drawn token ali
   // #147 point 10.1: the neutral intent of the Checkbox (checked and indeterminate fills, fills in error, borders, marks: 8) and the Checkbox group (4) adds 12.
   // #147 step 22: the Checkbox group draws its message gap (message.margin-block-start, aliasing form.options.message-gap), which adds 2.
   // #148 step 8: the component typographies alias the text styles (text.*), whose members are variables too: the 28 styles they reach add 140.
-  assert.equal(plan.variables.variables.length, 2193);
+  // The plan also creates every text style, drawn or not: the 13 others' members and the scale steps only they read add 80.
+  assert.equal(plan.variables.variables.length, 2273);
 });
 
 test('the Text field draws its outline flush, a severity at its own width at rest and at the focus width, its token for two states, when focused', () => {
@@ -484,6 +485,7 @@ function fakeFigma({ fonts }) {
   const loadedFonts = new Set();
   const collections = [];
   const variables = [];
+  const textStyles = [];
 
   const node = (type, extra = {}) => ({
     id: id(),
@@ -507,7 +509,19 @@ function fakeFigma({ fonts }) {
     ...extra,
   });
   const text = () => {
-    const t = node('TEXT');
+    const t = node('TEXT', {
+      textStyleId: '',
+      async setTextStyleIdAsync(styleId) {
+        const style = textStyles.find((st) => st.id === styleId);
+        if (!style) throw new Error(`no text style ${styleId}`);
+        if (!loadedFonts.has(JSON.stringify(style.fontName))) throw new Error('font not loaded');
+        // Applying a style sets the text's fields from it and drops the variables bound on them.
+        this.textStyleId = styleId;
+        this.fontName = style.fontName;
+        this.fontSize = style.fontSize;
+        this.bound = {};
+      },
+    });
     let characters = '';
     Object.defineProperty(t, 'characters', {
       get: () => characters,
@@ -568,6 +582,12 @@ function fakeFigma({ fonts }) {
     createEllipse: () => node('ELLIPSE'),
     createVector: () => node('VECTOR'),
     createText: text,
+    async getLocalTextStylesAsync() { return [...textStyles]; },
+    createTextStyle() {
+      const style = node('TEXT_STYLE', { description: '' });
+      textStyles.push(style);
+      return style;
+    },
     combineAsVariants(nodes, parent) {
       for (const n of nodes) n.variantProperties = Object.fromEntries(n.name.split(', ').map((pair) => pair.split('=')));
       const set = node('COMPONENT_SET', {
@@ -637,7 +657,7 @@ function fakeFigma({ fonts }) {
       },
     },
   };
-  return { figma, collections, variables, page };
+  return { figma, collections, variables, textStyles, page };
 }
 
 function runPlugin(fake, ids = ['button'], { command = '', every = false } = {}) {
@@ -650,14 +670,14 @@ function runPlugin(fake, ids = ['button'], { command = '', every = false } = {})
   return closed.then((message) => ({ message, logs, plan }));
 }
 
-const FONTS = { Inter: ['Regular', 'Medium', 'Semi Bold'], 'Material Symbols Outlined': ['Light'] };
+const FONTS = { Inter: ['Regular', 'Medium', 'Semi Bold'], 'Fragment Mono': ['Regular'], 'Material Symbols Outlined': ['Light'] };
 
 test('the plugin creates the variables and draws the Button bound to them', async () => {
   const fake = fakeFigma({ fonts: FONTS });
   const { message, logs, plan } = await runPlugin(fake);
   assert.deepEqual(logs, []);
   assert.equal(fake.figma.root.children.find((p) => p.name === 'Button').children.length, 1);
-  assert.equal(message, `Quantum: 1 component drawn (${plan.components[0].variants.length} variants), ${plan.variables.variables.length} variables.`);
+  assert.equal(message, `Quantum: 1 component drawn (${plan.components[0].variants.length} variants), ${plan.variables.variables.length} variables, ${plan.textStyles.length} text styles.`);
   assert.deepEqual(fake.collections.map((c) => [c.name, c.modes.map((m) => m.name)]), [
     ['Quantum / 1. Raw', ['Value']],
     ['Quantum / 2. Semantic', ['Light', 'Dark']],
@@ -698,7 +718,7 @@ test('the plugin updates the variables in place and leaves an existing component
 });
 
 test('without the icon font, the plugin draws placeholder icons and says so', async () => {
-  const fake = fakeFigma({ fonts: { Inter: FONTS.Inter } });
+  const fake = fakeFigma({ fonts: { Inter: FONTS.Inter, 'Fragment Mono': FONTS['Fragment Mono'] } });
   const { message, logs } = await runPlugin(fake);
   assert.match(message, /1 warning/);
   assert.match(logs[0], /The font "Material Symbols Outlined" is not available/);
@@ -775,7 +795,8 @@ test('"Variables only" creates every token\'s variable and draws nothing (#148 s
     ['Quantum / 2. Semantic', ['Light', 'Dark']],
     ['Quantum / 3. Component', ['Value']],
   ]);
-  assert.equal(message, `Quantum: ${plan.variables.variables.length} variables in 3 collections, no component drawn.`);
+  assert.equal(message, `Quantum: ${plan.variables.variables.length} variables in 3 collections, ${plan.textStyles.length} text styles, no component drawn.`);
+  assert.equal(fake.textStyles.length, plan.textStyles.length);
   assert.equal(fake.figma.messages.find((m) => m.type === 'command').command, 'variables');
 });
 
@@ -784,7 +805,7 @@ test('"Variables and components" creates only the variables its components bind'
   const { message, plan } = await runPlugin(fake, ['button'], { command: 'components', every: true });
   assert.equal(fake.variables.length, plan.reached.length);
   assert.deepEqual(new Set(fake.variables.map((v) => v.name)), new Set(plan.reached));
-  assert.match(message, new RegExp(`, ${plan.reached.length} variables\\.$`));
+  assert.match(message, new RegExp(`, ${plan.reached.length} variables, ${plan.textStyles.length} text styles\\.$`));
 });
 
 test('a component that cannot be drawn fails alone; the others are drawn', async () => {
@@ -814,4 +835,34 @@ test('the plugin window is built with the design system', () => {
   }
   const css = fs.readFileSync(path.join(ROOT, PATHS.figma, 'src/ui/ui.css'), 'utf8');
   assert.deepEqual(checkSiteCss(css, vars, { own: /^--qf-/, who: 'the plugin window' }).filter((p) => p.level === 'error'), []);
+});
+
+test('every text style token is a Figma text style bound to its members, and a text applies its token\'s style (#148 step 8)', async () => {
+  const text = figmaTextStyles(loaded);
+  const names = text.styles.map((st) => st.name);
+  assert.equal(names.length, loaded.all.filter((t) => t.type === 'typography' && t.segments[0] === 'text').length);
+  for (const name of ['Display', 'Heading/1', 'Heading/6', 'Paragraph/md/Regular', 'Label/md/Medium', 'Label compact/md/Medium', 'Form/Label/Small', 'Code/md']) assert.ok(names.includes(name), name);
+  assert.equal(textStyleName('text.label-compact.xs.medium'), 'Label compact/xs/Medium');
+  assert.equal(textStyleOf(loaded, 'button.label.typography.large'), 'Label compact/md/Medium');
+  const h1 = text.styles.find((st) => st.name === 'Heading/1');
+  assert.deepEqual([h1.fontFamily, h1.fontSize, h1.fontWeight, h1.letterSpacing], ['text/heading/1/font-family', 'text/heading/1/font-size', 'text/heading/1/font-weight', 'text/heading/1/letter-spacing']);
+  assert.deepEqual(h1.lineHeight, { unit: 'PERCENT', value: 120 });
+
+  const fake = fakeFigma({ fonts: FONTS });
+  const { logs, plan } = await runPlugin(fake);
+  assert.deepEqual(logs, []);
+  // Every style is created, a component drawing it or not, with its fields bound.
+  assert.equal(fake.textStyles.length, plan.textStyles.length);
+  const display = fake.textStyles.find((st) => st.name === 'Display');
+  assert.deepEqual(display.fontName, { family: 'Inter', style: 'Semi Bold' });
+  assert.equal(display.bound.fontSize, 'text/display/font-size');
+  // A Button label applies its style, then binds its own variables over it.
+  const texts = (n) => (n.type === 'TEXT' ? [n] : n.children.flatMap(texts));
+  const label = texts(fake.figma.root.children.find((p) => p.name === 'Button').children[0])[0];
+  assert.equal(label.textStyleId, fake.textStyles.find((st) => st.name === 'Label compact/md/Medium').id);
+  assert.match(label.bound.fontSize, /^button\/label\/typography\/(medium|large)\/font-size$/);
+
+  // Running it again updates the styles in place.
+  await runPlugin(fake);
+  assert.equal(fake.textStyles.length, plan.textStyles.length);
 });
