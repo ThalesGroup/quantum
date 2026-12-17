@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "accordion",
   "name": "Accordion",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "status": "draft",
   "role": "disclosure",
   "summary": "A stack of sections whose content shows and hides under a header people activate.",
@@ -579,6 +579,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.2.2",
+      "date": "2026-12-17",
+      "note": "Fix, no decision changed (#148 step 8): every typography token aliases a text style of the Typography foundation (text.*) instead of listing its five members: text.label.md.medium, text.label.sm.medium, text.paragraph.md.regular, text.paragraph.sm.regular. The values, the CSS and the template are unchanged."
+    },
     {
       "version": "0.2.1",
       "date": "2026-12-11",

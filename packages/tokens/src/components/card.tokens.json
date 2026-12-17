@@ -44,13 +44,7 @@
       },
       "typography": {
         "$type": "typography",
-        "$value": {
-          "fontFamily": "{heading.family}",
-          "fontSize": "{heading.size.2xs}",
-          "fontWeight": "{heading.weight.semi-bold}",
-          "lineHeight": "{font.line-height.tight}",
-          "letterSpacing": "{font.letter-spacing.normal}"
-        }
+        "$value": "{text.heading.6}"
       }
     },
     "description": {
@@ -60,13 +54,7 @@
       },
       "typography": {
         "$type": "typography",
-        "$value": {
-          "fontFamily": "{body.family}",
-          "fontSize": "{body.size.sm}",
-          "fontWeight": "{body.weight.regular}",
-          "lineHeight": "{font.line-height.normal}",
-          "letterSpacing": "{font.letter-spacing.normal}"
-        }
+        "$value": "{text.paragraph.sm.regular}"
       }
     }
   }

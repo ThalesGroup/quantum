@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "card",
   "name": "Card",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "status": "draft",
   "role": "container",
   "summary": "A surface that groups a title and related content as one unit.",
@@ -309,6 +309,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.1.3",
+      "date": "2026-12-17",
+      "note": "Fix, no decision changed (#148 step 8): every typography token aliases a text style of the Typography foundation (text.*) instead of listing its five members: text.heading.6, text.paragraph.sm.regular. The values, the CSS and the template are unchanged."
+    },
     {
       "version": "0.1.2",
       "date": "2026-12-11",

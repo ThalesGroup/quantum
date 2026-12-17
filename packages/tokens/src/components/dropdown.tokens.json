@@ -66,7 +66,7 @@
         },
         "disabled": { "$value": "{global.text.state.disabled.default}" }
       },
-      "typography": { "$type": "typography", "$value": {"fontFamily": "{body.family}", "fontSize": "{body.size.sm}", "fontWeight": "{body.weight.medium}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}"} }
+      "typography": { "$type": "typography", "$value": "{text.label.sm.medium}" }
     },
     "item-icon": {
       "$description": "Glyphs of the icon font. They inherit the item label color through currentColor, so only the font and its size are tokenized.",

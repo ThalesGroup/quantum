@@ -110,7 +110,7 @@ export function semanticScopes(segments, type) {
   if (segments[0] === 'opacity') return ['OPACITY'];
   if (segments[0] === 'blur' || segments[0] === 'drop-shadow') return ['EFFECT_FLOAT'];
   if (has('size', 'font-size')) return ['FONT_SIZE'];
-  if (has('weight')) return ['FONT_WEIGHT'];
+  if (has('weight', 'font-weight')) return ['FONT_WEIGHT'];
   if (has('letter-spacing')) return ['LETTER_SPACING'];
   // A unitless line height has no Figma field (Figma reads pixels); the icon font's axes have none either.
   return [];

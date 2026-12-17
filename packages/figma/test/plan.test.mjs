@@ -221,7 +221,8 @@ test('a slot a blueprint does not draw has no variable, unless a drawn token ali
   // #147 point 8.7: the Checkbox group's drawn options gaps alias form.options.gap and form.options.gap-inline, which adds 2; the described gap and the message gap are not drawn.
   // #147 point 10.1: the neutral intent of the Checkbox (checked and indeterminate fills, fills in error, borders, marks: 8) and the Checkbox group (4) adds 12.
   // #147 step 22: the Checkbox group draws its message gap (message.margin-block-start, aliasing form.options.message-gap), which adds 2.
-  assert.equal(plan.variables.variables.length, 2053);
+  // #148 step 8: the component typographies alias the text styles (text.*), whose members are variables too: the 28 styles they reach add 140.
+  assert.equal(plan.variables.variables.length, 2193);
 });
 
 test('the Text field draws its outline flush, a severity at its own width at rest and at the focus width, its token for two states, when focused', () => {

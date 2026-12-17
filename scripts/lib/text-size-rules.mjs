@@ -23,8 +23,17 @@ export const TEXT_SIZE_RULES = [
   },
 ];
 
-/** The font size member of a typography token, as the semantic path it aliases (or its literal). */
-const fontSizeOf = (token) => {
+/**
+ * The font size member of a typography token, as the semantic path it aliases (or its literal),
+ * following a token that aliases a whole text style (`{text.label.md.regular}`).
+ */
+const fontSizeOf = (token, byPath, seen = new Set()) => {
+  if (typeof token?.value === 'string' && isAlias(token.value)) {
+    const path = aliasPath(token.value);
+    if (seen.has(path)) return undefined;
+    seen.add(path);
+    return fontSizeOf(byPath.get(path), byPath, seen);
+  }
   const v = token?.value?.fontSize;
   return typeof v === 'string' && isAlias(v) ? aliasPath(v) : v;
 };
@@ -46,8 +55,8 @@ export function checkTextSizeRules(rules, byPath) {
         problems.push({ message: `${!ta ? a : b} does not exist: ${a} takes the font size of ${b} (scripts/lib/text-size-rules.mjs)` });
         continue;
       }
-      const fa = fontSizeOf(ta);
-      const fb = fontSizeOf(tb);
+      const fa = fontSizeOf(ta, byPath);
+      const fb = fontSizeOf(tb, byPath);
       if (fa === undefined || fb === undefined || fa !== fb) {
         problems.push({ message: `${a} takes font size ${fa ?? 'none'} but ${b} takes ${fb ?? 'none'}: ${rule.why} (scripts/lib/text-size-rules.mjs)` });
       }

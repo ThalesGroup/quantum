@@ -98,7 +98,7 @@ export function scaffoldComponent({ id, name, role, summary, today, a11y }) {
         },
         label: {
           color: { $type: 'color', default: { default: { $value: '{global.text.on-base.neutral.primary}' } }, subtle: { default: { $value: '{global.text.on-base.neutral.tertiary}' } } },
-          typography: { $type: 'typography', $value: { fontFamily: '{body.family}', fontSize: '{body.size.md}', fontWeight: '{body.weight.regular}', lineHeight: '{font.line-height.normal}', letterSpacing: '{font.letter-spacing.normal}' } },
+          typography: { $type: 'typography', $value: '{text.paragraph.md.regular}' },
         },
       },
     }, null, 2) + '\n',

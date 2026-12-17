@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "search-field",
   "name": "Search field",
-  "version": "0.24.1",
+  "version": "0.24.2",
   "status": "draft",
   "role": "searchbox",
   "summary": "Lets people type what they are looking for.",
@@ -2114,6 +2114,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.24.2",
+      "date": "2026-12-17",
+      "note": "Fix, no decision changed (#148 step 8): every typography token aliases a text style of the Typography foundation (text.*) instead of listing its five members: text.form.description.large, text.form.description.medium, text.form.description.small, text.form.label.large, text.form.label.medium, text.form.label.small, text.form.message.large, text.form.message.medium, text.form.message.small, text.label.md.regular, text.label.sm.regular. The values, the CSS and the template are unchanged."
+    },
     {
       "version": "0.24.1",
       "date": "2026-12-11",

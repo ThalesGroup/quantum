@@ -105,9 +105,9 @@
       "typography": {
         "$type": "typography",
         "$description": "Label text: the option's own size per control size (body.size.sm, md, md: 14, 16 and 16 px; large takes the large field's label size, 16 px, decision large-size), as the Checkbox group's option labels, the Radio group's and the Switch's; not the field labels' form.label.font-size (Forms rule anatomy: options are choices, not names; decision label-option-size). Regular, the tight line height (1.2, decision label-option-line-height-tight; a product whose labels stack marks on capitals, as Vietnamese, may set it back to font.line-height.normal) and the normal letter spacing.",
-        "small": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.sm}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } },
-        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.md}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } },
-        "large": { "$value": { "fontFamily": "{body.family}", "fontSize": "{body.size.md}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } }
+        "small": { "$value": "{text.label.sm.regular}" },
+        "medium": { "$value": "{text.label.md.regular}" },
+        "large": { "$value": "{text.label.md.regular}" }
       }
     },
     "description": {
@@ -119,9 +119,9 @@
       "typography": {
         "$type": "typography",
         "$description": "Description text: the Forms family's description sizes per control size (form.description.font-size: body.size.xs, xs, sm; 12, 12 and 14 px), the help of the fields of the same size, regular weight, the tight line height, the label's (Forms decision forms-text-line-height-tight), and the normal letter spacing (decision description-family-size; Forms rule anatomy, decision forms-text-sizes).",
-        "small": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.description.font-size.small}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } },
-        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.description.font-size.medium}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } },
-        "large": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.description.font-size.large}", "fontWeight": "{body.weight.regular}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } }
+        "small": { "$value": "{text.form.description.small}" },
+        "medium": { "$value": "{text.form.description.medium}" },
+        "large": { "$value": "{text.form.description.large}" }
       }
     },
     "message": {
@@ -133,9 +133,9 @@
       "typography": {
         "$type": "typography",
         "$description": "Message text: the Forms family's message sizes per control size (form.message.font-size: body.size.sm, md, md), larger than the description, so the message that says what to fix reads as easily as the control; medium weight, the tight line height, the label's (Forms decision forms-text-line-height-tight), and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
-        "small": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.message.font-size.small}", "fontWeight": "{body.weight.medium}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } },
-        "medium": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.message.font-size.medium}", "fontWeight": "{body.weight.medium}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } },
-        "large": { "$value": { "fontFamily": "{body.family}", "fontSize": "{form.message.font-size.large}", "fontWeight": "{body.weight.medium}", "lineHeight": "{font.line-height.tight}", "letterSpacing": "{font.letter-spacing.normal}" } }
+        "small": { "$value": "{text.form.message.small}" },
+        "medium": { "$value": "{text.form.message.medium}" },
+        "large": { "$value": "{text.form.message.large}" }
       }
     },
     "severity-icon": {
@@ -197,31 +197,13 @@
         "$type": "typography",
         "$description": "The label's typography in the regular weight: the mark is the label's size, regular (Forms decision forms-mark-style).",
         "small": {
-          "$value": {
-            "fontFamily": "{body.family}",
-            "fontSize": "{body.size.sm}",
-            "fontWeight": "{body.weight.regular}",
-            "lineHeight": "{font.line-height.tight}",
-            "letterSpacing": "{font.letter-spacing.normal}"
-          }
+          "$value": "{text.label.sm.regular}"
         },
         "medium": {
-          "$value": {
-            "fontFamily": "{body.family}",
-            "fontSize": "{body.size.md}",
-            "fontWeight": "{body.weight.regular}",
-            "lineHeight": "{font.line-height.tight}",
-            "letterSpacing": "{font.letter-spacing.normal}"
-          }
+          "$value": "{text.label.md.regular}"
         },
         "large": {
-          "$value": {
-            "fontFamily": "{body.family}",
-            "fontSize": "{body.size.md}",
-            "fontWeight": "{body.weight.regular}",
-            "lineHeight": "{font.line-height.tight}",
-            "letterSpacing": "{font.letter-spacing.normal}"
-          }
+          "$value": "{text.label.md.regular}"
         }
       }
     },

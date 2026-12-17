@@ -87,22 +87,10 @@
       "typography": {
         "$type": "typography",
         "small": {
-          "$value": {
-            "fontFamily": "{body.family}",
-            "fontSize": "{body.size.sm}",
-            "fontWeight": "{body.weight.medium}",
-            "lineHeight": "{font.line-height.tight}",
-            "letterSpacing": "{font.letter-spacing.normal}"
-          }
+          "$value": "{text.label.sm.medium}"
         },
         "medium": {
-          "$value": {
-            "fontFamily": "{body.family}",
-            "fontSize": "{body.size.md}",
-            "fontWeight": "{body.weight.medium}",
-            "lineHeight": "{font.line-height.tight}",
-            "letterSpacing": "{font.letter-spacing.normal}"
-          }
+          "$value": "{text.label.md.medium}"
         }
       }
     },
@@ -164,22 +152,10 @@
       "typography": {
         "$type": "typography",
         "small": {
-          "$value": {
-            "fontFamily": "{body.family}",
-            "fontSize": "{body.size.sm}",
-            "fontWeight": "{body.weight.regular}",
-            "lineHeight": "{font.line-height.normal}",
-            "letterSpacing": "{font.letter-spacing.normal}"
-          }
+          "$value": "{text.paragraph.sm.regular}"
         },
         "medium": {
-          "$value": {
-            "fontFamily": "{body.family}",
-            "fontSize": "{body.size.md}",
-            "fontWeight": "{body.weight.regular}",
-            "lineHeight": "{font.line-height.normal}",
-            "letterSpacing": "{font.letter-spacing.normal}"
-          }
+          "$value": "{text.paragraph.md.regular}"
         }
       }
     }

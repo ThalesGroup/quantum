@@ -32,12 +32,12 @@ it because designers use it, whether a component does or not.
 
 ## Setting text
 
-A component writes its typography as one composite in its own tokens: a family, a size and a
-weight from one family's scales, a line height and a letter spacing. The Accordion title,
-for instance, is `body.family`, `body.size.md`, `body.weight.medium`, `font.line-height.tight`
-and `font.letter-spacing.normal` at the medium size. Labels inside controls use the body family
-at medium weight and the tight line height, one body size per control size; running text uses
-the regular weight and the normal line height. Never mix two families in one composite.
+A component's typography token aliases one text style, never lists the five members itself:
+the Accordion title is `{text.label.md.medium}` at the medium size, the Card title
+`{text.heading.6}`. Labels inside controls use the body family at medium weight and the tight
+line height, one body size per control size; running text uses the regular weight and the
+normal line height. When no style fits, the missing style is a decision for the team, as any
+new semantic role.
 
 The Button label is set tighter: the compact line height (1) and a slightly
 negative letter spacing (`font.letter-spacing.tight.*`: −2 % of the text size at the two

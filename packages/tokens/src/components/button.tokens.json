@@ -244,10 +244,10 @@
       },
       "typography": {
         "$type": "typography",
-        "xsmall": { "$value": {"fontFamily": "{body.family}", "fontSize": "{body.size.xs}", "fontWeight": "{body.weight.medium}", "lineHeight": "{font.line-height.compact}", "letterSpacing": "{font.letter-spacing.tight.xs}"} },
-        "small": { "$value": {"fontFamily": "{body.family}", "fontSize": "{body.size.sm}", "fontWeight": "{body.weight.medium}", "lineHeight": "{font.line-height.compact}", "letterSpacing": "{font.letter-spacing.tight.sm}"} },
-        "medium": { "$value": {"fontFamily": "{body.family}", "fontSize": "{body.size.md}", "fontWeight": "{body.weight.medium}", "lineHeight": "{font.line-height.compact}", "letterSpacing": "{font.letter-spacing.tight.md}"} },
-        "large": { "$value": {"fontFamily": "{body.family}", "fontSize": "{body.size.md}", "fontWeight": "{body.weight.medium}", "lineHeight": "{font.line-height.compact}", "letterSpacing": "{font.letter-spacing.tight.md}"} }
+        "xsmall": { "$value": "{text.label-compact.xs.medium}" },
+        "small": { "$value": "{text.label-compact.sm.medium}" },
+        "medium": { "$value": "{text.label-compact.md.medium}" },
+        "large": { "$value": "{text.label-compact.md.medium}" }
       }
     },
     "icon": {

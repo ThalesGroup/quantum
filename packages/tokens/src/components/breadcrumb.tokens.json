@@ -25,22 +25,10 @@
       "typography": {
         "$type": "typography",
         "small": {
-          "$value": {
-            "fontFamily": "{body.family}",
-            "fontSize": "{body.size.xs}",
-            "fontWeight": "{body.weight.regular}",
-            "lineHeight": "{font.line-height.normal}",
-            "letterSpacing": "{font.letter-spacing.normal}"
-          }
+          "$value": "{text.paragraph.xs.regular}"
         },
         "medium": {
-          "$value": {
-            "fontFamily": "{body.family}",
-            "fontSize": "{body.size.sm}",
-            "fontWeight": "{body.weight.regular}",
-            "lineHeight": "{font.line-height.normal}",
-            "letterSpacing": "{font.letter-spacing.normal}"
-          }
+          "$value": "{text.paragraph.sm.regular}"
         }
       },
       "border-radius": {

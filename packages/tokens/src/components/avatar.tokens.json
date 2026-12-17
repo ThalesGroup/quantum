@@ -44,31 +44,13 @@
       "typography": {
         "$type": "typography",
         "small": {
-          "$value": {
-            "fontFamily": "{body.family}",
-            "fontSize": "{body.size.2xs}",
-            "fontWeight": "{body.weight.medium}",
-            "lineHeight": "{font.line-height.tight}",
-            "letterSpacing": "{font.letter-spacing.normal}"
-          }
+          "$value": "{text.label.2xs.medium}"
         },
         "medium": {
-          "$value": {
-            "fontFamily": "{body.family}",
-            "fontSize": "{body.size.xs}",
-            "fontWeight": "{body.weight.medium}",
-            "lineHeight": "{font.line-height.tight}",
-            "letterSpacing": "{font.letter-spacing.normal}"
-          }
+          "$value": "{text.label.xs.medium}"
         },
         "large": {
-          "$value": {
-            "fontFamily": "{body.family}",
-            "fontSize": "{body.size.sm}",
-            "fontWeight": "{body.weight.medium}",
-            "lineHeight": "{font.line-height.tight}",
-            "letterSpacing": "{font.letter-spacing.normal}"
-          }
+          "$value": "{text.label.sm.medium}"
         }
       }
     }

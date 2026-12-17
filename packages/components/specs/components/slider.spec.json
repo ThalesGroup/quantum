@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "slider",
   "name": "Slider",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "status": "draft",
   "role": "slider",
   "summary": "Lets people pick a value in a range by moving a thumb along a track.",
@@ -623,6 +623,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.1.2",
+      "date": "2026-12-17",
+      "note": "Fix, no decision changed (#148 step 8): every typography token aliases a text style of the Typography foundation (text.*) instead of listing its five members: text.paragraph.sm.medium, text.paragraph.sm.regular. The values, the CSS and the template are unchanged."
+    },
     {
       "version": "0.1.1",
       "date": "2026-11-06",

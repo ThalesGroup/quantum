@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "breadcrumb",
   "name": "Breadcrumb",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "status": "draft",
   "role": "navigation",
   "summary": "Shows where the current page sits in a hierarchy, with a link to each level above it.",
@@ -551,6 +551,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.3.1",
+      "date": "2026-12-17",
+      "note": "Fix, no decision changed (#148 step 8): every typography token aliases a text style of the Typography foundation (text.*) instead of listing its five members: text.paragraph.sm.regular, text.paragraph.xs.regular. The values, the CSS and the template are unchanged."
+    },
     {
       "version": "0.3.0",
       "date": "2026-11-06",
