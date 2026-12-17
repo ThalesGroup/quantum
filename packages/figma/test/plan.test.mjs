@@ -658,9 +658,9 @@ test('the plugin creates the variables and draws the Button bound to them', asyn
   assert.equal(fake.figma.root.children.find((p) => p.name === 'Button').children.length, 1);
   assert.equal(message, `Quantum: 1 component drawn (${plan.components[0].variants.length} variants), ${plan.variables.variables.length} variables.`);
   assert.deepEqual(fake.collections.map((c) => [c.name, c.modes.map((m) => m.name)]), [
-    ['Quantum / 3. Raw', ['Value']],
-    ['Quantum / 1. Semantic', ['Light', 'Dark']],
-    ['Quantum / 2. Components', ['Value']],
+    ['Quantum / 1. Raw', ['Value']],
+    ['Quantum / 2. Semantic', ['Light', 'Dark']],
+    ['Quantum / 3. Component', ['Value']],
   ]);
   // Every tier is published, raw included, so that projects can alias it (#148 step 7).
   assert.ok([...fake.collections, ...fake.variables].every((x) => x.hiddenFromPublishing === false));
@@ -770,9 +770,9 @@ test('"Variables only" creates every token\'s variable and draws nothing (#148 s
   const names = new Set(fake.variables.map((v) => v.name));
   for (const name of ['space/2', 'text-field/asterisk/color/default']) assert.ok(names.has(name), name);
   assert.deepEqual(fake.collections.map((c) => [c.name, c.modes.map((m) => m.name)]), [
-    ['Quantum / 3. Raw', ['Value']],
-    ['Quantum / 1. Semantic', ['Light', 'Dark']],
-    ['Quantum / 2. Components', ['Value']],
+    ['Quantum / 1. Raw', ['Value']],
+    ['Quantum / 2. Semantic', ['Light', 'Dark']],
+    ['Quantum / 3. Component', ['Value']],
   ]);
   assert.equal(message, `Quantum: ${plan.variables.variables.length} variables in 3 collections, no component drawn.`);
   assert.equal(fake.figma.messages.find((m) => m.type === 'command').command, 'variables');

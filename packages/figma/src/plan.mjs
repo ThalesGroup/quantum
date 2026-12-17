@@ -21,13 +21,13 @@ import { activeTokens, effectiveStates, isValueState, parseTokenPath } from '../
 
 /**
  * Figma variable collection of each token tier. Figma lists the collections by name, not in the
- * order they are created, so the number puts Semantic first in the panels and pickers, the tier
- * designers apply most, then Components, then Raw (#148 step 7).
+ * order they are created, so the number keeps the tier order, Raw, then Semantic, then Component:
+ * in the pickers, where Raw (no scope) never shows, Semantic comes before Component (#148 step 7).
  */
 export const COLLECTIONS = {
-  raw: 'Quantum / 3. Raw',
-  semantic: 'Quantum / 1. Semantic',
-  component: 'Quantum / 2. Components',
+  raw: 'Quantum / 1. Raw',
+  semantic: 'Quantum / 2. Semantic',
+  component: 'Quantum / 3. Component',
 };
 
 /** The mode of a collection that has a single one. */
