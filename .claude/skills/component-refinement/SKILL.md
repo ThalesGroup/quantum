@@ -180,7 +180,8 @@ platform and in every mode.
    (`pnpm themes:demo`). In a worktree, serve the worktree's demos instead
    (`pnpm --dir apps/theme-demos exec vite --port 4501 --open false`): `pnpm themes:demo` and the
    `theme-demos` launch configuration of the preview tools serve the main checkout's.
-4. `stepwise-pr` §4: status line, checks, ready for review.
+4. `stepwise-pr` §4: status line, checks (`pnpm visual` included: the cells of this component and of
+   the ones drawing it that changed are the decided ones, nothing else), ready for review.
 5. **Improve this skill**: add what went wrong or was missing to "Lessons learned" below, and fix
    the step it concerns (here, or in `stepwise-pr`, `review-sheet`), in the same pull request.
 

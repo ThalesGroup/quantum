@@ -4,7 +4,6 @@ import Layout from '../../../layouts/Layout.astro';
 import { artifacts } from '../../../../../../scripts/lib/paths.mjs';
 import Status from '../../../components/Status.astro';
 import ExampleExplorer from '../../../components/ExampleExplorer.astro';
-import StateMatrix from '../../../components/StateMatrix.astro';
 import Playground from '../../../components/Playground.astro';
 import TokenTable from '../../../components/TokenTable.astro';
 import TokenFilter from '../../../components/TokenFilter.astro';
@@ -15,11 +14,10 @@ import A11yStatements from '../../../components/A11yStatements.astro';
 import CoverageTable from '../../../components/CoverageTable.astro';
 import { getTemplate, defaultProps } from '../../../lib/web';
 import { componentTokens, platformComponentTokens, platformTokens, hasOverlay } from '../../../lib/tokens';
-import { partMatrices } from '../../../lib/matrix';
 import { readRepoFile } from '../../../lib/repo';
 import { highlight, langOfFile } from '../../../lib/highlight';
 import { cite, conformanceTarget, publisherName } from '../../../lib/a11y';
-import { SHARED_TABS, platformTabs, componentHref } from '../../../lib/tabs';
+import { SHARED_TABS, platformTabs, componentHref, matrixHref } from '../../../lib/tabs';
 import { followersOf, inheritedOf } from '../../../lib/foundations';
 import { platforms, platformName, scopeLabel, scoped, stateOn, onPlatform } from '../../../lib/platforms';
 import { guidelinesFor } from '../../../lib/guidelines';
@@ -60,7 +58,6 @@ const platformLinks = platforms().map((p) => ({ ...p, href: componentHref(base, 
 
 const initial = defaultProps(spec);
 const tokens = componentTokens(spec.id);
-const matrices = partMatrices(spec, tokens);
 const parts = spec.anatomy.map((p: any) => p.id);
 // Token values of the page's platform (its overlay, or the base values without one).
 const rows = platform && !isWeb ? platformComponentTokens(spec.id, platform) : tokens;
@@ -112,9 +109,14 @@ const keyboard = platform ? (a11y?.keyboard ?? []).filter((k: any) => onPlatform
           <a href={t.href} aria-current={t === current ? 'page' : undefined}>{t.label}{t.slug === 'decisions' ? <span class="site-tabs__count">{activeDecisions}</span> : null}</a>
         ))}
       </nav>
-      <button type="button" class="ds-button" data-emphasis="subtle" data-intent="neutral" data-size="small" aria-expanded="false" aria-controls="site-coverage" data-coverage-toggle>
-        <span class="ds-button__label">Coverage</span>
-      </button>
+      <div class="site-component-bar__actions">
+        {/* The states matrix, a page of its own (no chrome) drawn by the reference rendering: on the web pages only.
+            A link that navigates stays a link (no Link component yet: a native <a>). */}
+        {isWeb && template ? <a class="site-component-bar__link" href={matrixHref(base, spec.id)} data-platform="web">States matrix</a> : null}
+        <button type="button" class="ds-button" data-emphasis="subtle" data-intent="neutral" data-size="small" aria-expanded="false" aria-controls="site-coverage" data-coverage-toggle>
+          <span class="ds-button__label">Coverage</span>
+        </button>
+      </div>
     </div>
     {/* Not a heading: the outline would list it while the panel is closed. */}
     <section class="site-coverage-panel" id="site-coverage" aria-labelledby="site-coverage-title" hidden>
@@ -150,30 +152,6 @@ const keyboard = platform ? (a11y?.keyboard ?? []).filter((k: any) => onPlatform
     ) : (
       <p class="site-callout site-callout--error">No web template found at <code>{web.template}</code>.</p>
     )}
-  </section>
-  ) : null}
-
-  {view === 'states' ? (
-  <section class="site-section" id="states">
-    <h2>States matrix</h2>
-    <p class="site-muted">Every option of each styling property against every state on the web, per part when states belong to parts. Properties whose options combine in one component token path are crossed: one table per combination of the others. States are forced with <code>{web.stateAttribute ?? 'data-state'}</code>, so what you see is exactly what the CSS defines, independent of the pointer. A column header names the inputs or platforms a state belongs to; states that do not exist on the web are listed under the table.</p>
-    {template ? matrices.map((m) => (
-      <div class="site-subsection">
-        {m.part ? <h3>Part <code>{m.part.id}</code>{m.part.component ? <span class="site-muted"> ({m.part.component})</span> : null}</h3> : null}
-        {m.part?.description ? <p class="site-muted site-small">{m.part.description}</p> : null}
-        {m.groups.map((g) => (
-          <>
-            {m.part ? <h4>By {g.properties.map((p, i) => <>{i ? ' × ' : ''}<code>{p.id}</code></>)}</h4> : <h3>By {g.properties.map((p, i) => <>{i ? ' × ' : ''}<code>{p.id}</code></>)}</h3>}
-            {g.tables.map((t) => (
-              <>
-                {t.fixed.length ? <h4>{t.fixed.map((f, i) => <>{i ? ', ' : ''}<code>{f.property.id}</code> = <code>{f.value}</code></>)}</h4> : null}
-                <StateMatrix spec={spec} template={template} matrix={m} property={t.property} fixed={t.fixed} baseProps={initial} />
-              </>
-            ))}
-          </>
-        ))}
-      </div>
-    )) : null}
   </section>
   ) : null}
 

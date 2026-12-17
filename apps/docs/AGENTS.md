@@ -22,17 +22,20 @@ src/lib/guidelines.ts          the `### <Platform name>` sections of a component
 src/lib/themes.ts              the framework themes (packages/*-theme): package, framework (from the package description) and the Quantum components each mapping maps (import.meta.glob of their src/mapping.mjs)
 src/lib/coverage.ts            coverageOf(spec, guidelines, inherited): per platform, guideline sections and accessibility statements of its own (plus the foundation guidelines it follows for that platform), examples, states, where the token values come from, how the docs draw it, the native control recorded; per framework theme, what it maps the component to
 src/lib/web.ts                 import.meta.glob of ../../../../packages/components/src/components/*/*.template.mjs; defaultProps(spec)
-src/lib/matrix.ts              states matrix layout: one set of matrices per part taking states (state `parts`; the component as a whole otherwise); enum properties sharing a component token path are crossed (one table per combination of the others); cellProps forces a state on a part, through the entry of a list property for a repeated part
-src/lib/backdrop.ts            the fill a rendering sits on (scripts/lib/backdrop.mjs): backdropData(spec) (every token and the CSS variable of the fill of those read on a fill the component does not draw; null for most components, memo), onBackdrop(spec, html, props, state) (the rendering in a `site-backdrop` span on that fill), used by ExampleExplorer, StateMatrix, Playground (in the browser too), the Modes page and the foundations' examples
+src/lib/matrix.ts              states matrix (see "States matrix" below): matrixCoverage (one matrix per part taking states, state `parts`; the component as a whole otherwise: its axes, the properties changing the rendering; its rows, the stable rows plus the full cross product up to MATRIX_ROW_CAP, else crossed groups plus all pairs through scripts/lib/all-pairs.mjs; its right-to-left rows, the stable ones; the properties it does not vary, with the reason), cellProps (forces a state on a part, through the entry of a list property for a repeated part), cellKey and keyPairs (the `data-matrix-cell` key)
+src/lib/backdrop.ts            the fill a rendering sits on (scripts/lib/backdrop.mjs): backdropData(spec) (every token and the CSS variable of the fill of those read on a fill the component does not draw; null for most components, memo), onBackdrop(spec, html, props, state) (the rendering in a `site-backdrop` span on that fill), used by ExampleExplorer, the states matrix page, Playground (in the browser too), the Modes page and the foundations' examples
 src/lib/inspector.ts           token inspector data: every component token read through scripts/lib/token-map.mjs (part, options, state, kind), its alias chain (semantic, then raw), resolved values and the decisions naming it or a token it aliases
 src/lib/format-html.ts         formatHtml(html): pretty-prints the one-line template output (one element per line, text-only elements on one line, attributes one per line past 72 columns); server and client
 src/lib/highlight.ts           Shiki (sync core, JS regex engine, fixed grammars): highlight(code, lang) -> inner HTML of <code>; server and client
-src/lib/tabs.ts                component pages: SHARED_TABS (specification, decisions: one page per component) and PLATFORM_TABS (by id: on the web Examples, Guidelines, States matrix, Playground, Tokens, Code; elsewhere Guidelines, Tokens, Develop: one page per platform), platformTabs (a platform's tabs, the first with no slug: its first page), componentHref (a platform tab by id, so a link to a platform's Guidelines lands on its first page); foundation tabs (FOUNDATION_TABS, the index being Overview: specimens, then examples)
+src/lib/tabs.ts                component pages: SHARED_TABS (specification, decisions: one page per component) and PLATFORM_TABS (by id: on the web Examples, Guidelines, Playground, Tokens, Code; elsewhere Guidelines, Tokens, Develop: one page per platform), platformTabs (a platform's tabs, the first with no slug: its first page), componentHref (a platform tab by id, so a link to a platform's Guidelines lands on its first page), matrixHref (the states matrix page); foundation tabs (FOUNDATION_TABS, the index being Overview: specimens, then examples)
 src/lib/screens.ts             screens (screens/, i.e. apps/docs/screens): modules through import.meta.glob of ../../screens/*/*.screen.mjs, sections, sources and licence texts through fs (memo), originLinks (original and code at the recorded commit), componentsOf (through scripts/lib/screens.mjs)
 src/lib/foundations.ts         foundation tokens (tokensOf), contrast in every platform x mode through scripts/lib/contrast.mjs (contrastOf), components following it (followersOf: the ones aliasing its tokens, or, for a scope read from the role profiles such as Forms' `input-components`, the components in scope with the rules each follows and the tokens each aliases when the foundation also owns tokens, the Forms family), specimens (specimenOf: each token's value, alias and inline style in every mode and on every platform overlay, through scripts/lib/specimens.mjs), icon names the component examples use (iconNamesOf)
-src/layouts/Layout.astro       chrome (`wide`: no outline column, for a page that is one wide table), laid out like the docs of quantum.thalesdigital.io minus what that site brings itself (header, breadcrumb): a top strip across the whole width (experimental banner: Alert) + a static sidebar (Mode switch: sets the design system's data-theme on <html>, remembered in localStorage, applied before paint; the areas of the site; then the pages of the current area: components, foundations in their docs `order`, screen sections of screens/sections.json, token tiers) + main (the page) + outline ("On this page": the h2/h3 of main listed by a client script, current one marked aria-current="location"; its column stays reserved, empty, on pages with fewer than two headings so main never moves; hidden under 1200 px) + footer (licences, links); imports src/styles/site.css AND the design system: @quantum-ds/tokens/css/index.css first, then packages/components/src/index.css (relative import)
+src/layouts/Layout.astro       chrome (`wide`: no outline column, for a page that is one wide table), laid out like the docs of quantum.thalesdigital.io minus what that site brings itself (header, breadcrumb): a top strip across the whole width (experimental banner: Alert) + a static sidebar (Mode switch: sets the design system's data-theme on <html>, remembered in localStorage, applied before paint; the areas of the site; then the pages of the current area: components, foundations in their docs `order`, screen sections of screens/sections.json, token tiers) + main (the page) + outline ("On this page": the h2/h3 of main listed by a client script, current one marked aria-current="location"; its column stays reserved, empty, on pages with fewer than two headings so main never moves; hidden under 1200 px) + footer (licences, links); its head is SiteHead
+src/layouts/SiteHead.astro     the <head> content of every page: imports src/styles/site.css AND the design system (@quantum-ds/tokens/css/index.css first, then packages/components/src/index.css, relative import), title, description, and the remembered mode restored before paint (`followMode`, on by default)
+src/layouts/Bare.astro         a page alone: SiteHead (no mode restored, `noindex`) and the page, no banner, sidebar, outline or footer; <html> in the default mode
 src/pages/index.astro          summary strip + component list, each with its blueprint as thumbnail (filter appears past 6 components)
 src/pages/components/[id]/[...tab].astro  agnostic first: a shared head on every page (name, summary, description, links to the shared Specification (incl. cited accessibility contract, then "From the <Foundation> foundation": the guidelines of the tiers it follows, derived by `lib/foundations.ts` `inheritedOf`) and Decisions pages, the Coverage disclosure; on every page of a platform the component's blueprint, a sheet; the anatomy is on the Specification page), then the platforms (Web: /components/<id>, the others: /components/<id>/<platform>) and the tabs of the current one, each its own static page with only that platform's content (see "Platform pages")
+src/pages/components/[id]/matrix.astro  the states matrix of a component with a web template, a Bare page (see "States matrix"); linked from its web pages ("States matrix", next to the Coverage button)
 src/pages/coverage.astro       every component x every platform: guideline sections and accessibility statements of its own, then the framework themes mapping it (lib/coverage.ts); a `wide` page
 src/pages/tokens/[...tier].astro  one static page per tier (/tokens = first tier), tokens grouped by first path segment, filtered by TokenFilter
 src/pages/platforms.astro      platform vocabulary + per-platform token overrides (platformTokens in lib/tokens.ts)
@@ -44,7 +47,8 @@ src/pages/screens/sources.astro  every source: links, commit, licence, shared ch
 src/pages/screens/[source]/[block]/index.astro  one screen: attribution (ScreenAttribution), preview iframe with Frame width, Mode context and Direction context selects (the direction is the `dir` of the frame's root, preset by `?dir=rtl` and carried by the link) and a link to open it alone, components it renders, gaps (issue links when the gap names issues), changes, formatted HTML
 src/pages/screens/[source]/[block]/frame.astro  the screen alone in a bare page: only @quantum-ds/tokens/css/index.css, packages/components/src/index.css (relative import) and ../../../../../screens/screens.css, mode from ?mode= or the remembered docs mode (follows the Mode switch through the storage event), right to left with ?dir=rtl
 src/pages/about.astro          renders the root AGENTS.md, then each guide of agents/ (links to a guide jump to its section)
-src/components/*.astro         CoverageTable (a component's coverage per platform, in its Coverage disclosure), CoverageShared (the dash of a coverage cell with nothing of its own), ScreenAttribution (source, original, code at the commit, licence and copyright of a screen), DecisionLog and A11yStatements (shared by component and foundation pages; on a foundation's own page, a guideline naming a tier shows it as a chip, with a line saying those are listed again on the pages of the components following that tier), Specimen (one foundation specimen drawn by its display; Play button for motion, see below), Anatomy (live rendering linked to the parts table by @component-anatomy/core, on the Specification page), Blueprint (a component's blueprint, `content/components/<id>.blueprint.json`, drawn as SVG by `scripts/lib/blueprint.mjs` on blueprint paper: `thumb` in lists at 10 px a cell, a sheet at 20 px a cell with centre marks and a title block in the head of every page of a platform; sets the mode context attribute to the default mode so the paper stays the brand blue in every mode), ExampleExplorer (examples tab: tabs + stage + props + playground link; with `samples`, a foundation's code examples: tabs + highlighted block + source, and the playground's Mode context select, shared by every block of the explorer), StateMatrix, Playground (client script, presets props from the query string; a mode context select sets data-theme on the stage; vision and text size simulations and a Direction context select of the stage (see Rules); dispatches `playground:render` { props, state } after each render; the formatted HTML spans the bottom of the playground, scrolls inside 400px and has a Copy button), TokenInspector (playground panel, see below), TokenTable, TokenFilter (client script filtering the TokenTables of its section; ?q= keeps the query), Status (badge or compact dot)
+src/components/*.astro         CoverageTable (a component's coverage per platform, in its Coverage disclosure), CoverageShared (the dash of a coverage cell with nothing of its own), ScreenAttribution (source, original, code at the commit, licence and copyright of a screen), DecisionLog and A11yStatements (shared by component and foundation pages; on a foundation's own page, a guideline naming a tier shows it as a chip, with a line saying those are listed again on the pages of the components following that tier), Specimen (one foundation specimen drawn by its display; Play button for motion, see below), Anatomy (live rendering linked to the parts table by @component-anatomy/core, on the Specification page), Blueprint (a component's blueprint, `content/components/<id>.blueprint.json`, drawn as SVG by `scripts/lib/blueprint.mjs` on blueprint paper: `thumb` in lists at 10 px a cell, a sheet at 20 px a cell with centre marks and a title block in the head of every page of a platform; sets the mode context attribute to the default mode so the paper stays the brand blue in every mode), ExampleExplorer (examples tab: tabs + stage + props + playground link; with `samples`, a foundation's code examples: tabs + highlighted block + source, and the playground's Mode context select, shared by every block of the explorer), Playground (client script, presets props from the query string; a mode context select sets data-theme on the stage; vision and text size simulations and a Direction context select of the stage (see Rules); dispatches `playground:render` { props, state } after each render; the formatted HTML spans the bottom of the playground, scrolls inside 400px and has a Copy button), TokenInspector (playground panel, see below), TokenTable, TokenFilter (client script filtering the TokenTables of its section; ?q= keeps the query), Status (badge or compact dot)
+public/samples/picture.svg     a neutral stand-in picture (greys, no third-party image) the states matrix draws in a part whose role is `media` (Avatar's image)
 src/styles/site.css            chrome only; every class is site-*; reads semantic tokens only (no literal color or font value), spacing from --space-* where the chrome is laid out; --site-* = layout constants (--site-top: the offset of sticky elements, 0 until a host header sits above the pages; sidebar and outline widths, content width), except the blueprint's `--site-bp-*` (its paper, ink and line tints: aliases and `color-mix()` of semantic tokens); `site-bp__*` = the classes coloring the blueprint's SVG (see Rules)
 ```
 
@@ -89,7 +93,7 @@ rules (`scripts/lib/site-check.mjs`):
 | Token filter, component filter (`type="search"`) | Search field | Rendered by the Search field template (`size: "small"`, its own label; `attrs` carries `data-filter`, `autocomplete`); the scripts find the input inside the bar |
 | Experimental banner (a strip across the whole width on top of every page, above the sidebar and the content) | Alert | Rendered by the Alert template in `Layout.astro` (`intent: "warning"`), in `site-banner`. It is in the page at load, so it is not announced as a live region (see the Alert docs); it stays until Quantum NextGen is no longer experimental |
 | Status and tier badges | Semantic intents, no Badge in the chrome yet (the Badge component exists; the chrome's `site-status` and `site-tier` are spans with no role, so the rule does not force the switch) | `site-status`, `site-tier` |
-| Links ("Open in playground", navigation, footer) | No Link yet | Native `<a>`, semantic tokens |
+| Links ("Open in playground", "States matrix" next to the Coverage button, navigation, footer) | No Link yet | Native `<a>`, semantic tokens |
 | Code highlighting | Code foundation (`global.text.code.*`) | Shiki with the generated theme `@quantum-ds/tokens/shiki-theme.json`, in `src/lib/highlight.ts` and the Markdown docs |
 
 ## Rules
@@ -140,7 +144,7 @@ rules (`scripts/lib/site-check.mjs`):
   table rows. Overlay colours come from the `--ca-*` variables mapped to semantic tokens in site.css.
 - Platform scopes are labels only: the site shows `inputs`/`platforms` from the spec, keeps
   each platform's states (`platforms`, and `inputs` against the platform's inputs) on that
-  platform's pages (the web's States matrix, the others' Develop), draws the examples on the web
+  platform's pages (the web's states matrix, the others' Develop), draws the examples on the web
   only and lists those that exclude it with their props (the reference rendering cannot draw
   them), groups accessibility guidelines by platform, and never decides itself what applies
   where.
@@ -148,7 +152,7 @@ rules (`scripts/lib/site-check.mjs`):
   specification and the decisions are shared pages, and the Coverage disclosure of the head (and
   the Coverage page) show everything that is covered, for every platform. The Guidelines tab
   shows the shared guidance and the `### <Platform>` sections of its platform only
-  (`lib/guidelines.ts`). Only the web is drawn: its Examples, States matrix and Playground are
+  (`lib/guidelines.ts`). Only the web is drawn: its Examples, Playground and states matrix are
   the reference rendering in color, the only rendering these docs have, and Code shows which
   framework theme maps the component, then the reference CSS and template, never presented as
   something to install (Quantum ships tokens, specs and framework themes; themes are linked,
@@ -181,13 +185,48 @@ rules (`scripts/lib/site-check.mjs`):
   sheet. site.css only colors it (`site-bp__*`). The pieces know shapes, never a component; a new
   piece goes in `PIECES` with a test, reads no component token and draws no realistic size. The
   anatomy (its parts on the live rendering) is on the Specification page only.
-- The states matrix crosses enum properties whose options appear together in one component
-  token path (`button.container.background.<emphasis>.<intent>.<state>`): the first in spec
-  order gives the rows, every combination of the others its own table. Properties never
-  combined in a path (`size`) keep a table of their own with the others at their default.
-- When states name `parts` (Dropdown: `trigger`, `item`), each part gets its own matrices: rows
-  from the enum properties affecting it (component properties, or the part's instance
-  properties), columns from its states.
+- States matrix (`pages/components/[id]/matrix.astro`, `lib/matrix.ts`): a page of its own at
+  `/components/<id>/matrix` (Bare layout, no chrome), linked from the component's web pages, for
+  every component with a web template. Every web state (columns) against enough configurations
+  (rows) that a visual regression test on the page catches any change of the rendering:
+  - one matrix per part taking states when states name `parts` (Dropdown: `trigger`, `item`),
+    the component as a whole otherwise;
+  - its axes, in spec order: every enum property affecting a part; every boolean; every optional
+    string, icon or number filling a part with no default (not one the web maps to an `aria-*`
+    attribute), drawn left out (`-`) and set (`set`: for a part whose role is `media` the site's
+    own picture `public/samples/picture.svg`, else the first value the web examples give it, else
+    a value derived from the spec: the template's first icon, the property's name, the middle of
+    the component's `min`/`max`); every number with a default that has another value (the first
+    other value of the examples and, for one filling a part, the component's `min` and `max`),
+    keyed by its values; then the instance properties of the part when a list property repeats it
+    (`<part>.<property>`). A component property goes to the matrices of the parts it affects or
+    fills, their ancestors and descendants included; one naming no such part goes to the first.
+    What no matrix varies is listed under the page's intro with the reason ("Not varied":
+    required, a list, an ARIA name, a constraint filling no part, a default with no other value,
+    an instance of a part taking no state);
+  - its rows: the stable rows (the row at rest, then each other value of each axis alone, the
+    others at their default), plus the full cross product while it stays within `MATRIX_ROW_CAP`
+    (400) rows; above, the enum properties whose options appear together in one component token
+    path (`button.container.background.<emphasis>.<intent>.<state>`) stay crossed in full, as one
+    factor, and every other pair of values appears in at least one row (all pairs,
+    `scripts/lib/all-pairs.mjs`, deterministic). Every value of every axis appears;
+  - one block per mode of `tokens.config.json` (the mode attribute on the block, which draws its
+    own surface), then one block right to left (`dir="rtl"`, default mode) with the stable rows,
+    then in each block the web examples as they are (lists with several entries);
+  - the machine contract the visual regression script reads: `<main data-matrix-page="<id>">`;
+    each rendering (with its fill) in exactly one `data-matrix-cell="<key>"` element, padded so
+    focus rings and shadows stay inside; the key `mode=<mode>|dir=<ltr|rtl>|part=<part or ->`,
+    then `<axis>=<value>` for the axes away from their default only, in axis order (booleans
+    `true`/`false`, content `-`/`set`, a number its value), then `state=<state>` (an example:
+    `…|part=-|example=<example id>|state=default`), values from the spec only, unique in the page;
+    nothing animates or transitions on the page. Leaving the defaults out keeps every key when a
+    property is added, and the stable rows keep theirs when a matrix switches between the full
+    cross product and all pairs; the other all-pairs rows may change with the spec, and changing a
+    default renames the cells that name it. Cells sit at the start and the top of their table
+    cell, so a rendering that changes size moves the others only by whole rows and columns.
+    Nothing clips a cell: it holds its whole rendering (text wraps at 24rem, what cannot wrap,
+    such as a wide table, widens the cell past it) and the page scrolls instead of a wrapper, so a
+    component wider than the window is still screenshot whole.
 - Token inspector (playground only for now): "Inspect tokens" is a disclosure (`aria-expanded`,
   `aria-controls`) opening a panel next to the stage (under it below 1280 px). The playground's
   first row is at least 720 px tall; its side panels (props, inspector) take the height of the row
@@ -252,8 +291,9 @@ rules (`scripts/lib/site-check.mjs`):
   preview (next to its Mode context) have a Direction context select that sets `dir` on the stage
   or on the frame's root, so directional parts mirror and directional glyphs flip (Iconography
   rule `direction`); `?dir=rtl` presets it, and the link to a screen alone carries it. The labels
-  are not translated, and the code shown has no `dir`. The Examples tab, the States matrix and the
-  Modes page stay left to right: a direction is checked one preview at a time.
+  are not translated, and the code shown has no `dir`. The Examples tab and the Modes page stay left to
+  right: a direction is checked one preview at a time. The states matrix has a right-to-left
+  block of its own.
 - The playground edits a `list` property as JSON in a textarea (invalid JSON keeps the last
   valid value and sets `aria-invalid`); examples pass list values to it as JSON in the query.
 - For a build under a subpath, set `SITE_BASE=/<path>` at build time; links use

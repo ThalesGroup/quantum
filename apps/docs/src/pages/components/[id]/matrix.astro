@@ -1,0 +1,144 @@
+---
+/**
+ * The states matrix of a component, a page alone (Bare layout: no docs chrome), linked from its
+ * web pages: every web state against enough configurations of its properties that a visual
+ * regression test on the page catches any change of its rendering (lib/matrix.ts), once per mode
+ * and once right to left, then the web examples as they are. Drawn by the reference rendering.
+ *
+ * Machine contract (the visual regression script relies on it):
+ * - the page root is <main data-matrix-page="<component id>">;
+ * - every rendering (with its fill when it sits on one) is in exactly one element carrying
+ *   data-matrix-cell="<key>", unique in the page: `mode=<mode>|dir=<ltr|rtl>|part=<part id or ->`,
+ *   then the row's axes that are away from their default, in axis order (`<property>=<value>`,
+ *   `<part>.<property>=<value>` for an instance property; booleans `true`/`false`; content `-`
+ *   (left out) or `set`; a number with a default, its value), then `state=<state id>`; an example
+ *   is `...|part=-|example=<example id>|state=default`;
+ * - nothing animates or transitions on the page.
+ * States are forced through the template's `state` prop (data-state), like the playground.
+ */
+import { getCollection } from 'astro:content';
+import Bare from '../../../layouts/Bare.astro';
+import { getTemplate, defaultProps, type Template } from '../../../lib/web';
+import { componentTokens, getModes } from '../../../lib/tokens';
+import { matrixCoverage, cellProps, rowValues, keyPairs, cellKey, matrixExamples, MATRIX_ROW_CAP, type CoverageMatrix } from '../../../lib/matrix';
+import { onBackdrop } from '../../../lib/backdrop';
+import { componentHref } from '../../../lib/tabs';
+import { scopeLabel, stateOn } from '../../../lib/platforms';
+
+// One page per component the reference rendering draws.
+export async function getStaticPaths() {
+  const specs = await getCollection('specs');
+  return specs.filter((s) => getTemplate(s.id)).map((s) => ({ params: { id: s.id }, props: { entry: s } }));
+}
+
+const { entry } = Astro.props as { entry: any };
+const spec = entry.data;
+const template = getTemplate(spec.id) as Template;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const initial = defaultProps(spec);
+// A part shown as media draws a local picture of the site (public/samples/), never a third-party image.
+const { matrices, unvaried } = matrixCoverage(spec, componentTokens(spec.id), initial, { icons: template.meta?.icons ?? [], media: `${base}/samples/picture.svg` });
+const { modes, attribute } = getModes();
+const defaultMode = modes.find((m) => m.default)?.id ?? modes[0]?.id ?? 'default';
+const modeAttrs = (mode: string) => (attribute ? { [attribute]: mode } : {});
+const examples = matrixExamples(spec);
+
+const webStates = (m: CoverageMatrix) => m.states.filter((s: any) => stateOn(s, 'web'));
+const elsewhere = (m: CoverageMatrix) => m.states.filter((s: any) => !stateOn(s, 'web'));
+const scope = (s: { inputs?: string[]; platforms?: string[] }) => [s.inputs?.length ? s.inputs.join(', ') : '', scopeLabel(s)].filter(Boolean).join(' · ');
+const attr = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const wrap = (key: string, html: string) => `<div class="site-matrix__cell" data-matrix-cell="${attr(key)}">${html}</div>`;
+
+/** One rendering of matrix `m`: `row` with `state` forced, keyed for its block. */
+const cell = (m: CoverageMatrix, row: number[], state: string, mode: string, dir: 'ltr' | 'rtl') => {
+  const props = cellProps(spec, m, initial, rowValues(m, row), state);
+  return wrap(cellKey(mode, dir, m.part?.id ?? null, keyPairs(m, row), state), onBackdrop(spec, template.render(props), props, state));
+};
+const exampleCell = (ex: any, mode: string, dir: 'ltr' | 'rtl') =>
+  wrap(cellKey(mode, dir, null, [`example=${ex.id}`], 'default'), onBackdrop(spec, template.render(ex.props), ex.props));
+
+const blocks = [
+  ...modes.map((m) => ({ id: `mode-${m.id}`, mode: m.id, dir: 'ltr' as const, title: `${m.id[0].toUpperCase()}${m.id.slice(1)} mode` })),
+  { id: 'rtl', mode: defaultMode, dir: 'rtl' as const, title: `Right to left (${defaultMode} mode)` },
+];
+const fmt = (n: number) => n.toLocaleString('en');
+const plural = (n: number, word: string) => `${fmt(n)} ${n === 1 ? word : word.endsWith('y') ? `${word.slice(0, -1)}ies` : `${word}s`}`;
+const cells = blocks.reduce((n, b) => n + examples.length + matrices.reduce((k, m) => k + (b.dir === 'rtl' ? m.rtlRows : m.rows).length * webStates(m).length, 0), 0);
+const title = `States matrix · ${spec.name}`;
+---
+<Bare title={title} description={`Every web state of ${spec.name} against its properties, in every mode and right to left.`}>
+  <main class="site-matrix-page" data-matrix-page={spec.id}>
+    <header>
+      <h1>{spec.name}: states matrix</h1>
+      <p class="site-lede">Every web state of {spec.name} against its properties, in every mode and right to left, drawn by the reference rendering: {plural(cells, 'rendering')}, each one a cell a visual regression test compares.</p>
+      <p><a href={componentHref(base, spec.id, 'web')} data-platform="web">Back to {spec.name}</a></p>
+      <p class="site-muted site-small">States are forced with <code>{spec.implementations.web.stateAttribute ?? 'data-state'}</code>, so each cell is exactly what the CSS defines, whatever the pointer. Rows vary every property that changes the rendering (enum options, booleans, content left out <code>-</code> or <code>set</code>, other values of a number): the row at rest and each value alone, plus the full cross product up to {fmt(MATRIX_ROW_CAP)} rows; above, the properties whose options combine in one component token path stay crossed in full and every other pair of values appears in at least one row. Right to left, the row at rest and each value alone. Values at rest are dimmed: a cell's key names only the others.</p>
+      {unvaried.length ? (
+        <div class="site-small">
+          <p class="site-muted">Not varied:</p>
+          <ul class="site-muted">{unvaried.map((u) => <li><code>{u.key}</code>: {u.reason}</li>)}</ul>
+        </div>
+      ) : null}
+    </header>
+    {blocks.map((b) => (
+      <section class="site-matrix-block" id={b.id} aria-labelledby={`${b.id}-title`} dir={b.dir} {...modeAttrs(b.mode)}>
+        <h2 id={`${b.id}-title`}>{b.title}</h2>
+        {matrices.map((m) => {
+          const rows = b.dir === 'rtl' ? m.rtlRows : m.rows;
+          const states = webStates(m);
+          return (
+            <div class="site-subsection">
+              <h3>{m.part ? <>Part <code>{m.part.id}</code>{m.part.component ? <span class="site-muted"> ({m.part.component})</span> : null}</> : spec.name}</h3>
+              <p class="site-muted site-small">
+                {plural(rows.length, 'row')} × {plural(states.length, 'state')}.{' '}
+                {b.dir === 'rtl' ? 'The row at rest and each value alone.' : m.coverage === 'full' ? `The full cross product of ${plural(m.axes.length, 'property')}.` : `The row at rest, each value alone, and every pair of values in at least one row (the full cross product would be ${fmt(m.product)} rows).`}
+                {b.dir === 'ltr' && m.crossed.length ? <> Crossed in full: {m.crossed.map((g, i) => <>{i ? ', ' : ''}{g.map((a, j) => <>{j ? ' × ' : ''}<code>{a.key}</code></>)}</>)}.</> : null}
+                {m.list ? <> One entry of <code>{m.list.id}</code> takes the state.</> : null}
+              </p>
+              <div class="site-matrix-wrap">
+                <table class="site-matrix">
+                  <thead>
+                    <tr>
+                      {m.axes.map((a) => <th scope="col">{a.key}</th>)}
+                      {states.map((s: any) => <th scope="col">{s.id}{scope(s) ? <span class="site-matrix__scope">{scope(s)}</span> : null}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((row) => (
+                      <tr>
+                        {m.axes.map((a, i) => <th scope="row" class:list={{ 'site-matrix__value--rest': row[i] === a.default }}>{a.values[row[i]].key}</th>)}
+                        {states.map((s: any) => <td set:html={cell(m, row, s.id, b.mode, b.dir)}></td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {elsewhere(m).length ? (
+                <p class="site-muted site-small">Not on the web: {elsewhere(m).map((s: any) => <span class="site-chip"><code>{s.id}</code> <span class="site-muted">{scopeLabel(s)}</span></span>)}</p>
+              ) : null}
+            </div>
+          );
+        })}
+        {examples.length ? (
+          <div class="site-subsection">
+            <h3>Examples</h3>
+            <p class="site-muted site-small">The web examples of the specification as they are: lists with several entries, parts drawn together.</p>
+            <div class="site-matrix-wrap">
+              <table class="site-matrix">
+                <thead><tr><th scope="col">example</th><th scope="col">default</th></tr></thead>
+                <tbody>
+                  {examples.map((ex: any) => (
+                    <tr>
+                      <th scope="row">{ex.id}</th>
+                      <td set:html={exampleCell(ex, b.mode, b.dir)}></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ) : null}
+      </section>
+    ))}
+  </main>
+</Bare>

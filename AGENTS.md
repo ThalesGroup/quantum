@@ -115,6 +115,7 @@ Claude Code lists them by itself and invokes them by name; another agent reads
 | `pnpm test` | Unit tests of the scripts' libraries (`scripts/test/`), of the Figma and Penpot plugins (`packages/figma/test/`, `packages/penpot/test/`) and of the Bootstrap and shadcn themes (`packages/bootstrap-theme/test/`, `packages/shadcn-theme/test/`). |
 | `pnpm check` | `tokens:build` + `validate` + `specs:check` + `test`. **Must pass before any change is considered done.** |
 | `pnpm impact [--base <ref>] [--files …]` | Every artifact linked to what changed (screens included), and whether it changed too. Fails when a component changed without a version bump ([agents/impact.md](agents/impact.md)). |
+| `pnpm visual [--base <ref>] [--components a,b] [--all] [--open]` | Local visual regression check, run before a pull request is marked ready (never in CI): builds the docs site of the base (closest of `origin/nextgen` and `origin/main`) and of the working tree, screenshots every cell of the matrix page (`/components/<id>/matrix`) of the components the changes can affect and reports changed, added and removed cells in `build/visual/report/`; no baseline is committed. Exit 1 on any difference; needs Chromium (`pnpm exec playwright install chromium`) ([scripts/AGENTS.md](scripts/AGENTS.md)). |
 | `pnpm commits:check [--base <ref>] [--message "<text>"]` | Check commit messages against Conventional Commits ([agents/git.md](agents/git.md)). |
 | `pnpm a11y:wcag` | Regenerate `packages/components/specs/a11y/wcag.json` from the W3C's machine-readable WCAG 2.2 (network). |
 | `pnpm new:component <id> --name "Name" --role <role>` | Scaffold the four artifacts for a new component and a starter Figma blueprint (to rewrite from the real CSS and template), build the tokens, register it in `packages/components/src/index.css`. |
@@ -127,6 +128,8 @@ Claude Code lists them by itself and invokes them by name; another agent reads
 - A change is the whole set of artifacts linked to it, screens included: spec → component
   tokens → `pnpm tokens:build` → CSS/template → Figma blueprint → docs → screens → framework
   themes, then `pnpm check` and `pnpm impact` ([agents/workflow.md](agents/workflow.md), [agents/impact.md](agents/impact.md)).
+- A pull request is marked ready for review only after `pnpm visual` shows no unintended
+  visual change ([agents/git.md](agents/git.md) "Pull requests").
 - Every stated decision goes through the decision loop in full and is recorded in the spec's
   `decisions[]`, one decision per commit ([agents/workflow.md](agents/workflow.md) "Decisions").
 - Accessibility targets WCAG 2.2 AA; every accessibility statement cites a trusted source you

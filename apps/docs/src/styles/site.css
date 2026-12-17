@@ -174,6 +174,8 @@ td.site-cite a { margin-inline-end: 0.75em; }
 .site-component-bar__shared { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: var(--body-size-sm); font-weight: var(--body-weight-medium); }
 .site-component-bar__shared a { text-decoration: none; }
 .site-component-bar__shared a[aria-current="page"] { color: var(--global-text-on-base-neutral-primary); text-decoration: underline; text-underline-offset: 0.3em; }
+.site-component-bar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.site-component-bar__link { font-size: var(--body-size-sm); font-weight: var(--body-weight-medium); }
 .site-coverage-panel { margin-top: 0.75rem; padding: 0.75rem 1rem; border: var(--stroke-width-sm) solid var(--global-border-level-edge-level-0); border-radius: var(--corner-radius-sm); background: var(--global-bg-level-1-default); }
 .site-coverage-panel[hidden] { display: none; }
 .site-coverage-panel__title { margin: 0 0 0.5rem; font-weight: var(--body-weight-medium); }
@@ -347,17 +349,41 @@ td.site-cite a { margin-inline-end: 0.75em; }
   .site-explorer__bar { flex-wrap: wrap; }
 }
 
-/* State matrix */
-.site-matrix-wrap { overflow-x: auto; border: var(--stroke-width-sm) solid var(--global-border-level-edge-level-0); border-radius: var(--corner-radius-sm); }
-/* The table takes the width of what it shows (scrolling in its wrapper) instead of squeezing a rendering to its longest word; each cell is capped so long texts still wrap. */
+/* States matrix (pages/components/[id]/matrix.astro): a page alone, one block per mode and one
+   right to left, each a table of renderings per part. */
+.site-matrix-page { max-width: none; padding: var(--space-32) var(--space-24); }
+.site-matrix-page > header { max-width: var(--site-content); margin-bottom: var(--space-32); }
+.site-matrix-page > header > p { margin: var(--space-8) 0 0; }
+/* Nothing moves, so two renderings of the page compare pixel for pixel. */
+.site-matrix-page *, .site-matrix-page *::before, .site-matrix-page *::after { animation: none !important; transition: none !important; caret-color: transparent; }
+/* A block in a mode (or right to left) draws its own surface, so the chrome around the cells takes that mode too. */
+.site-matrix-block { inline-size: max-content; min-inline-size: 100%; margin: 0 0 var(--space-48); padding: var(--space-24); border: var(--stroke-width-sm) solid var(--global-border-level-edge-level-0); border-radius: var(--corner-radius-sm); background: var(--global-bg-level-0-default); color: var(--global-text-on-base-neutral-primary); }
+.site-matrix-block > h2 { margin-top: 0; }
+/* The block is as wide as its widest table; its prose keeps a reading width. */
+.site-matrix-block p { max-inline-size: var(--site-content); }
+.site-matrix-block h3 { margin-top: var(--space-32); }
+/* No scroller of its own: a table wider than the window widens its block and the page scrolls, so
+   nothing clips a rendering (a screenshot of a cell inside a scroller would be cut at its edge). */
+.site-matrix-wrap { border: var(--stroke-width-sm) solid var(--global-border-level-edge-level-0); border-radius: var(--corner-radius-sm); }
+/* The table takes the width of what it shows instead of squeezing a rendering to its longest word. */
 .site-matrix { border-collapse: collapse; width: max-content; min-width: 100%; }
-.site-matrix th, .site-matrix td { border-bottom: var(--stroke-width-sm) solid var(--global-border-level-on-level-0); border-left: var(--stroke-width-sm) solid var(--global-border-level-on-level-0); padding: 0.85rem 1rem; text-align: center; vertical-align: middle; }
-.site-matrix tr > :first-child { border-left: 0; }
+.site-matrix th, .site-matrix td { border-bottom: var(--stroke-width-sm) solid var(--global-border-level-on-level-0); border-inline-start: var(--stroke-width-sm) solid var(--global-border-level-on-level-0); padding: var(--space-4) var(--space-8); text-align: center; vertical-align: middle; }
+.site-matrix tr > :first-child { border-inline-start: 0; }
 .site-matrix tbody tr:last-child > * { border-bottom: 0; }
 .site-matrix thead th { font-family: var(--mono-family); font-size: var(--mono-size-xs); font-weight: var(--mono-weight-regular); color: var(--global-text-on-base-neutral-tertiary); background: var(--global-bg-level-1-default); }
-.site-matrix tbody th { text-align: left; background: var(--global-bg-level-1-default); font-weight: var(--body-weight-medium); }
-.site-matrix td { background: var(--global-bg-level-0-default); }
-.site-matrix__cell { display: flex; justify-content: center; max-inline-size: 15rem; margin-inline: auto; }
+.site-matrix tbody th { text-align: start; background: var(--global-bg-level-1-default); font-family: var(--mono-family); font-size: var(--mono-size-xs); font-weight: var(--mono-weight-regular); white-space: nowrap; }
+/* Cells sit at the start and the top of their table cell: a cell's position depends only on the
+   widths of the columns before it and the heights of the rows above, never on a centred share of
+   a neighbour's growth, so one rendering that changes size moves no other by a fraction of a pixel. */
+.site-matrix td { background: var(--global-bg-level-0-default); text-align: start; vertical-align: top; }
+.site-matrix tbody th { vertical-align: top; padding-block-start: var(--space-20); }
+/* One rendering (on its fill when it sits on one) with room around it for focus rings and shadows:
+   its own width, text wrapping at a cap, never less than a minimum (the ::before strut) so a
+   full-width component has a width. What cannot wrap (a wide table) widens the cell past the cap:
+   min-content wins over the cap, so the cell always holds its whole rendering. */
+.site-matrix__cell { display: flow-root; inline-size: max-content; min-inline-size: min-content; max-inline-size: 24rem; padding: var(--space-16); text-align: start; }
+.site-matrix__cell::before { content: ''; display: block; inline-size: 12rem; block-size: 0; }
+.site-matrix__value--rest { color: var(--global-text-on-base-neutral-tertiary); }
 
 /* Playground */
 /* The side panels (props, token inspector) take the height of the row without setting it (contain: size) and scroll inside it:
