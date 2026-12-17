@@ -487,7 +487,7 @@ function fakeFigma({ fonts }) {
   const variables = [];
   const textStyles = [];
 
-  const node = (type, extra = {}) => ({
+  const node = (type, extra = {}) => limited({
     id: id(),
     type,
     name: '',
@@ -508,6 +508,21 @@ function fakeFigma({ fonts }) {
     setSharedPluginData() {},
     ...extra,
   });
+  // As Figma: a minimum or maximum size only on an auto layout frame or its child.
+  function limited(n) {
+    const values = {};
+    for (const field of ['minWidth', 'minHeight', 'maxWidth', 'maxHeight']) {
+      Object.defineProperty(n, field, {
+        get: () => values[field] ?? null,
+        set(v) {
+          const auto = (x) => x && x.layoutMode !== undefined && x.layoutMode !== 'NONE';
+          if (!auto(n) && !auto(n.parent)) throw new Error(`in set_${field}: Can only set ${field} on auto layout nodes and their children`);
+          values[field] = v;
+        },
+      });
+    }
+    return n;
+  }
   const text = () => {
     const t = node('TEXT', {
       textStyleId: '',
@@ -865,4 +880,17 @@ test('every text style token is a Figma text style bound to its members, and a t
   // Running it again updates the styles in place.
   await runPlugin(fake);
   assert.equal(fake.textStyles.length, plan.textStyles.length);
+});
+
+test('a frame without auto layout gets its bound minimum once in its parent: the vertical Divider\'s line', async () => {
+  const fake = fakeFigma({ fonts: FONTS });
+  const { logs } = await runPlugin(fake, ['divider']);
+  assert.deepEqual(logs, []);
+  const all = (n) => [n, ...n.children.flatMap(all)];
+  const lines = all(fake.figma.root.children.find((p) => p.name === 'Divider')).filter((n) => n.name === 'container' && n.bound.minHeight);
+  assert.ok(lines.length > 0);
+  for (const line of lines) {
+    assert.match(line.bound.minHeight, /^divider\/container\/min-height\//);
+    assert.equal(typeof line.minHeight, 'number');
+  }
 });

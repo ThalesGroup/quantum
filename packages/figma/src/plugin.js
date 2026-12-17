@@ -233,6 +233,13 @@ function solid(name) {
 var SIDES = ['strokeTopWeight', 'strokeRightWeight', 'strokeBottomWeight', 'strokeLeftWeight'];
 
 /** Paints, values computed from tokens (`set`) and bound fields (`bind`) of a node. */
+/** Fields Figma takes only on an auto layout frame or its child: set once the node is appended (applySizing). */
+var LAYOUT_LIMITS = ['minWidth', 'minHeight', 'maxWidth', 'maxHeight'];
+
+function isAutoLayout(node) {
+  return node.layoutMode !== undefined && node.layoutMode !== 'NONE';
+}
+
 function applyFields(node, spec) {
   if (spec.fills) node.fills = [solid(spec.fills)];
   else if (spec.type === 'frame' || spec.type === 'ellipse') node.fills = [];
@@ -247,7 +254,9 @@ function applyFields(node, spec) {
   // A vector's path is drawn at its size: resizing it would stretch the mark to its bounds.
   var sized = function (field) { return spec.type !== 'vector' || (field !== 'width' && field !== 'height'); };
   Object.keys(set).filter(sized).forEach(function (field) { setField(node, field, set[field]); });
-  Object.keys(bind).filter(sized).forEach(function (field) {
+  // A minimum or maximum on a frame without auto layout waits for its parent (applySizing).
+  var now = function (field) { return LAYOUT_LIMITS.indexOf(field) < 0 || isAutoLayout(node); };
+  Object.keys(bind).filter(sized).filter(now).forEach(function (field) {
     if (field !== 'fontFamily' && field !== 'fontWeight') setField(node, field, valueOf(bind[field]));
     bindVariable(node, field, bind[field]);
   });
@@ -278,6 +287,15 @@ function applySizing(node, spec, parent) {
   });
   // A maximum width holds in an auto layout frame or on its direct child: set once appended.
   if (spec.maxWidth !== undefined && (inLayout || autoLayout)) setField(node, 'maxWidth', spec.maxWidth);
+  // The bound minimums and maximums applyFields left for a frame without auto layout, now that it is in its parent.
+  var bind = spec.bind || {};
+  if (!autoLayout && spec.type !== 'vector') {
+    LAYOUT_LIMITS.filter(function (field) { return field in bind; }).forEach(function (field) {
+      if (!inLayout) return warn('Could not set ' + field + ' on ' + node.name + ': it is neither an auto layout frame nor its child.');
+      setField(node, field, valueOf(bind[field]));
+      bindVariable(node, field, bind[field]);
+    });
+  }
 }
 
 // ---------------------------------------------------------------------------
