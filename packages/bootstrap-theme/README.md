@@ -714,6 +714,8 @@ Error (.is-invalid), on `.radio.is-invalid`; Sass: written after the @use.
 | --- | --- | --- | --- |
 | `--bs-radio-border-color` | `radio-group.control.border-color.error` | `#C01619` / `#EE5248` |  |
 | `--bs-radio-bg` | `radio-group.control.background.error` | `#FEECEA` / `#2B0B08` |  |
+| `--bs-radio-checked-bg` | `radio-group.control.background.neutral.checked-error` | `#1F1F1F` / `#E4E4E4` |  |
+| `--bs-radio-checked-border-color` | `radio-group.control.border-color.error` | `#C01619` / `#EE5248` |  |
 
 Error (:user-invalid), on `[data-bs-validate] .radio:user-invalid`; Sass: written after the @use.
 
@@ -721,6 +723,8 @@ Error (:user-invalid), on `[data-bs-validate] .radio:user-invalid`; Sass: writte
 | --- | --- | --- | --- |
 | `--bs-radio-border-color` | `radio-group.control.border-color.error` | `#C01619` / `#EE5248` |  |
 | `--bs-radio-bg` | `radio-group.control.background.error` | `#FEECEA` / `#2B0B08` |  |
+| `--bs-radio-checked-bg` | `radio-group.control.background.neutral.checked-error` | `#1F1F1F` / `#E4E4E4` |  |
+| `--bs-radio-checked-border-color` | `radio-group.control.border-color.error` | `#C01619` / `#EE5248` |  |
 
 
 #### Switch
