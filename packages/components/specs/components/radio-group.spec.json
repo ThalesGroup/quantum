@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.23.0",
+  "version": "0.23.1",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -552,7 +552,7 @@
         ]
       },
       {
-        "text": "Legend, option labels and descriptions contrast at least 4.5:1 with the surface in every color mode and enabled state: 19.03:1 (primary text) and 12.78:1 (descriptions) in light mode, 11.28:1 and 8.86:1 in dark mode on the default surface; the error message 6.12:1 (light) and 7.06:1 (dark). Disabled text is inactive and exempt.",
+        "text": "Legend, option labels and descriptions contrast at least 4.5:1 with the surface in every color mode and enabled state: 19.03:1 (primary text) and 12.78:1 (descriptions) in light mode, 11.28:1 and 8.86:1 in dark mode on the default surface; the error message 6.12:1 (light) and 7.06:1 (dark), at least 5.79:1 and 5.30:1 on every surface level. Disabled text is inactive and exempt.",
         "refs": [
           "wcag:1.4.3"
         ]
@@ -586,13 +586,13 @@
         ]
       },
       {
-        "text": "Each option is one pointer target, including the radio, the gap, the label and the side of its description. Its hit region is at least 24 CSS pixels tall and at least 24 CSS pixels wide on the web. Adjacent option hit regions do not overlap.",
+        "text": "Each option is one pointer target, including its selection indicator and label. On the web the target includes the radio, the gap, the label and the side of its description, and its hit region is at least 24 by 24 CSS pixels. Adjacent option hit regions do not overlap.",
         "refs": [
           "wcag:2.5.8"
         ]
       },
       {
-        "text": "When no option is chosen in a required group, say so with aria-invalid on the radios and describe the error in text; the required attribute on the radios lets the browser enforce it.",
+        "text": "After validation, when no option is chosen in a required group, say so with aria-invalid on the radios and describe the error in text; the required attribute on the radios lets the browser enforce it.",
         "refs": [
           "wcag:3.3.1",
           "wcag-aria21",
@@ -648,14 +648,14 @@
         ]
       },
       {
-        "text": "Color transitions of the radios are removed when the user asks for reduced motion.",
+        "text": "On the web, color transitions of the radios are removed when the user asks for reduced motion.",
         "refs": [
           "wcag:2.3.3",
           "mdn-reduced-motion"
         ]
       },
       {
-        "text": "The severity icon is named after the severity (\"Error\") and is part of the description: at the start of the group's message it is inside the message, which every option's aria-describedby references. It is never the only cue: the message says what is wrong. The icon reaches 3:1 on every surface level (at the lowest: error 5.81:1 (light) and 5.30:1 (dark)).",
+        "text": "The severity icon is named after the severity (\"Error\") and is part of the description: at the start of the group's message it is inside the message, which every option's aria-describedby references. It is never the only cue: the message says what is wrong. The icon reaches 3:1 on every surface level (at the lowest: error 5.79:1 (light) and 5.30:1 (dark)).",
         "refs": [
           "accname-description",
           "wcag:1.1.1",
@@ -1332,6 +1332,9 @@
       "status": "active",
       "text": "In error an unchecked radio keeps the Forms subtle error fill and error border on hover as well as at rest; a checked radio keeps its intent's fill inside the error border. The message and severity icon use their on-base error roles.",
       "rationale": "Applies Forms forms-choice-error-intent and the Checkbox group's error-state-forms (#147 step 12) without a new question. The reference rendering already follows the rule, including both intents; Bootstrap's invalid radio variables are aligned with its neutral default. The error border contrasts 5.45:1 light and 5.14:1 dark with the empty error fill; checked fills contrast at least 5.45:1 light and 9.58:1 dark with surface levels.",
+      "supersedes": [
+        "error-fill"
+      ],
       "tokens": [
         "radio-group.control.background.*",
         "radio-group.control.border-color.error",
@@ -1369,6 +1372,9 @@
       "status": "active",
       "text": "A selected radio uses the accent fill, border and on-accent dot of its intent: neutral by default or brand when set deliberately. A radio in error keeps its intent's checked fill inside the error border.",
       "rationale": "Applies the Forms choice-accent and forms-choice-accent-family rules and the Checkbox group's intent-accent-family, intent-default-neutral and checked-border-family decisions (#147 step 10) without a new question. The group previously offered only brand; existing examples that do not set an intent now render neutral. The neutral fill has at least 15.32:1 light and 10.38:1 dark contrast against surface levels; brand has at least 5.45:1 and 9.58:1.",
+      "supersedes": [
+        "selection-control-colors"
+      ],
       "tokens": [
         "radio-group.control.background.*",
         "radio-group.control.border-color.*",
@@ -1721,7 +1727,7 @@
       "date": "2026-11-27",
       "version": "0.4.0",
       "area": "color",
-      "status": "active",
+      "status": "superseded",
       "text": "Every unchecked radio in error takes the subtle error fill (control.background.error = global.bg.subtle.functional.error.default) inside its error border, at rest and on hover alike; a checked radio keeps its brand fill, so checked still reads checked. On hover an empty box in error keeps its fill and its error border (before, hover turned its border back to the neutral one).",
       "rationale": "Decided by the team on 2026-11-26 (#105 step 2b, point b3, option B chosen over the recommended A, border only); it follows the Forms foundation's decision forms-choice-error-fill, where the options and their reasons are recorded. Measured: The error border on the fill 5.45:1 in light mode and 5.14:1 in dark mode (WCAG 1.4.11 asks 3:1), on the surface levels 0 to 3 unchanged (6.12 / 5.79 / 6.12 / 5.79:1 light, 4.97 / 4.55 / 4.16 / 3.73:1 dark); the fill against the surface 1.12 / 1.06 / 1.12 / 1.06:1 light and 1.03 / 1.12 / 1.23 / 1.37:1 dark, decoration, not the cue.",
       "tokens": [
@@ -1789,7 +1795,7 @@
       "date": "2026-10-03",
       "version": "0.1.0",
       "area": "color",
-      "status": "active",
+      "status": "superseded",
       "text": "The radio follows the Checkbox's selection control colors: accent neutral border on the default surface when unchecked (superseded by border-forms-family); accent brand fill with an on-accent brand dot when checked (superseded by intent-accent-family); hover tints the empty circle with the surface hover color; invalid takes the base error border (superseded by forms-severity); disabled the shared disabled colors.",
       "tokens": [
         "radio-group.control.background.*",
@@ -1828,6 +1834,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.23.1",
+      "date": "2026-12-18",
+      "note": "Correct the text and icon contrast minima, scope web target and motion guidance, and mark the earlier color decisions superseded."
+    },
     {
       "version": "0.23.0",
       "date": "2026-12-18",

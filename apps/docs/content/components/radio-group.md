@@ -167,8 +167,8 @@ This section explains the decisions behind it.
   Keyboard focus is visible; radio controls show the shared ring
   ([WCAG 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html),
   [WCAG 2.4.13 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)).
-- **Target size.** Each option has a pointer target at least 24 by 24 px, including the radio,
-  the space next to it and its label. Adjacent targets do not overlap
+- **Target size.** Each option has a pointer target at least 24 by 24 CSS pixels on the web.
+  Adjacent targets do not overlap
   ([WCAG 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).
 - **Text resizing.** Text wraps without clipping, including long words. On platforms where text
   size can be raised, radio circles and dots grow with their labels; the iOS and iPadOS list
@@ -198,6 +198,8 @@ This section explains the decisions behind it.
   ([MDN: :focus-visible](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible)),
   and the transition is switched off under
   [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion).
+- Each option's pointer target includes its radio, the space next to it, its label and the
+  side of its description.
 
 ### iOS
 
