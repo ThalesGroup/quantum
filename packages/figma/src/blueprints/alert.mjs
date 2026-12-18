@@ -2,11 +2,15 @@
  * Alert (packages/components/src/components/alert/alert.css): a horizontal auto layout, 360 px
  * wide (the web alert fills its container), the intent icon before a content column that fills
  * the rest and stacks the optional title (BOOLEAN "Show title") and the message, both wrapping.
- * The icon is the glyph the template gives each intent. Texts are the spec's info example.
+ * The icon is the glyph the template gives each intent, part of the component: an instance of the
+ * Material Symbols library, colored by the icon color on its `Vector` layer (#148 step 1c). Texts are
+ * the spec's info example.
  */
 import { INTENT_ICONS } from '../../../components/src/components/alert/alert.template.mjs';
 
 export default {
+  // The Icon placeholder stands in for a glyph the library does not give.
+  uses: ['icon'],
   booleans: { 'Show title': true },
   root: {
     type: 'frame',
@@ -23,10 +27,11 @@ export default {
     },
     children: [
       {
-        type: 'icon',
+        type: 'symbol',
         name: 'icon',
         glyph: (v) => INTENT_ICONS[v.props.intent],
-        bind: { fill: 'icon.color', size: 'icon.size', fontFamily: 'icon.font-family', fontWeight: 'icon.font-weight' },
+        bind: { size: 'icon.size' },
+        overrides: { Vector: { fill: 'icon.color' } },
       },
       {
         type: 'frame',
@@ -42,6 +47,6 @@ export default {
     ],
   },
   notDrawn: [
-    { slot: 'icon.fill, icon.grade, icon.optical-size', reason: 'Figma cannot bind a variable to a font variation axis.' },
+    { slot: 'icon.font-family, icon.font-weight, icon.fill, icon.grade, icon.optical-size', reason: 'The icon is an instance of the Material Symbols library: no icon font is drawn.' },
   ],
 };

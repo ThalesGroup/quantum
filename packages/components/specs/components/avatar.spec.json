@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "avatar",
   "name": "Avatar",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "status": "draft",
   "role": "presentation",
   "summary": "Represents a person or an entity with a picture, or their initials when there is none.",
@@ -410,6 +410,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.1.2",
+      "date": "2026-12-17",
+      "note": "Fix, no decision changed (#148 step 8): every typography token aliases a text style of the Typography foundation (text.*) instead of listing its five members: text.label.2xs.medium, text.label.sm.medium, text.label.xs.medium. The values, the CSS and the template are unchanged."
+    },
     {
       "version": "0.1.1",
       "date": "2026-11-06",

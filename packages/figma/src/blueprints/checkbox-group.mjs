@@ -18,7 +18,7 @@
  * `messageNode`, decision severity-icon).
  */
 import { TRANSITION, checkboxControl, optionRows } from './checkbox.mjs';
-import { messageNode, withMark, SEVERITY_ICON_AXES, ASTERISK, MARKED_FIELDS } from './text-field.mjs';
+import { messageNode, withMark, SEVERITY_ICON_FONT, ASTERISK, MARKED_FIELDS } from './text-field.mjs';
 
 /** States that the web forces on the whole group; the others apply to one option. */
 const GROUP_WIDE = new Set(['disabled']);
@@ -59,6 +59,8 @@ const options = (control, orientation, layout, firstLine) => ({
  * it the container's one gap separates them, the Radio group's.
  */
 export const group = (control, { firstLine = false, messageGap = false } = {}) => ({
+  // The severity icon's placeholder, where the library does not give the glyph.
+  uses: ['icon'],
   fixed: MARKED_FIELDS,
   booleans: { Mark: true, 'Show description': false, 'Show option descriptions': false },
   root: {
@@ -101,7 +103,7 @@ export const group = (control, { firstLine = false, messageGap = false } = {}) =
       ]),
     ],
   },
-  notDrawn: [TRANSITION, SEVERITY_ICON_AXES, ASTERISK, DESCRIPTION_END],
+  notDrawn: [TRANSITION, SEVERITY_ICON_FONT, ASTERISK, DESCRIPTION_END],
 });
 
 /** Auto layout spaces the heading and the options by one gap whether the description shows or not. */

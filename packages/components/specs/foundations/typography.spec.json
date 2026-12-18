@@ -2,10 +2,10 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "typography",
   "name": "Typography",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "status": "draft",
-  "summary": "The font families and their size and weight scales, plus the line heights and letter spacing components set their text with.",
-  "description": "Typography is three families (heading, body, mono) with their size and weight scales, plus line heights and letter spacing. Components and the docs site read them directly: a component's typography token is a composite of a family, a size, a weight, a line height and a letter spacing. There are no semantic text styles in between.",
+  "summary": "The font families and their size and weight scales, the line heights and letter spacing, and the text styles that compose them.",
+  "description": "Typography is three families (heading, body, mono) with their size and weight scales, plus line heights and letter spacing, composed into text styles (text.*): a text style is a typography composite of a family, a size, a weight, a line height and a letter spacing. Designers compose pages with the Display, Heading, Paragraph and Code styles; the Label, Label compact and Form styles are what the components' text is set with.",
   "tags": [
     "typography",
     "text",
@@ -16,7 +16,8 @@
     "body.*",
     "mono.*",
     "font.line-height.*",
-    "font.letter-spacing.*"
+    "font.letter-spacing.*",
+    "text.*"
   ],
   "rules": [
     {
@@ -26,8 +27,8 @@
     },
     {
       "id": "styles",
-      "name": "Composing text",
-      "text": "A component sets its text with a typography composite in its own tokens: family, size and weight from one family's scales, a line height and a letter spacing. It never mixes two families."
+      "name": "Text styles",
+      "text": "Text is set with a text style (text.*), a typography composite: family, size and weight from one family's scales, a line height and a letter spacing, never two families. Display and Heading 1 to 6 (heading family, semi-bold, tight line height) title pages and sections; Paragraph (body family, normal line height) is running text on the whole body scale; Code (mono family, normal line height) is code on the whole mono scale. Label (tight line height) is single-line text, Label compact the Button label, and Form the parts of the form controls, sized by the Forms family (form.*). A style is part of the set because designers use it, in pages or in components, not because a component does."
     },
     {
       "id": "control",
@@ -64,6 +65,15 @@
   ],
   "specimens": [
     {
+      "id": "text-styles",
+      "name": "Text styles",
+      "display": "typography",
+      "tokens": [
+        "text.*"
+      ],
+      "description": "Every text style, drawn with its five properties."
+    },
+    {
       "id": "families",
       "name": "Families",
       "display": "font-family",
@@ -81,7 +91,7 @@
       "tokens": [
         "heading.size.*"
       ],
-      "description": "The raw size scale of the heading family. The text styles use 3xs to sm today."
+      "description": "The raw size scale of the heading family. Display uses 2xl and Heading 1 to 6 use xl to 2xs."
     },
     {
       "id": "body-sizes",
@@ -247,6 +257,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.4.0",
+      "date": "2026-12-17",
+      "note": "New additions, decided by the team in #148 step 8: 41 text styles (text.*), typography composites of the scales: Display, Heading 1 to 6, Paragraph, Label, Label compact, Form and Code. Designers set text with them in pages and in components, and Figma draws each one as a text style. It reverses the removal of the semantic text styles in 0.2.0: a text style is now part of the set because designers use it, not only because a component does. No value changes."
+    },
     {
       "version": "0.3.3",
       "date": "2026-12-15",

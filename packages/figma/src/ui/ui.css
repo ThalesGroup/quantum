@@ -58,6 +58,10 @@ body {
   padding: var(--space-6) var(--space-10);
 }
 
+.qf-row[hidden] {
+  display: none;
+}
+
 .qf-row + .qf-row {
   border-top: var(--stroke-width-sm) solid var(--global-border-subtle-neutral-default);
 }

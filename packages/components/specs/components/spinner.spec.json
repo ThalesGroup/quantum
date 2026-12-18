@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "spinner",
   "name": "Spinner",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "status": "draft",
   "role": "status",
   "summary": "Says that something is loading when its length is unknown, as a turning ring with a label.",
@@ -353,6 +353,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.1.2",
+      "date": "2026-12-17",
+      "note": "Fix, no decision changed (#148 step 8): every typography token aliases a text style of the Typography foundation (text.*) instead of listing its five members: text.paragraph.sm.regular. The values, the CSS and the template are unchanged."
+    },
     {
       "version": "0.1.1",
       "date": "2026-11-06",

@@ -5,8 +5,7 @@
       "name": "Figma",
       "label": "figma",
       "exports": [
-        "@quantum-ds/tokens dist/figma/: variables to import (style-dictionary.config.mjs, format quantum/figma)",
-        "@quantum-ds/figma: the plugin drawing the components (packages/figma/, manifest api 1.0.0, documentAccess dynamic-page)"
+        "@quantum-ds/figma: the plugin creating the variables and drawing the components, the one way into Figma (packages/figma/, manifest api 1.0.0, documentAccess dynamic-page)"
       ],
       "reliesOn": [
         "Variables: collections, modes (one per collection on the Starter plan, formerly Free), scopes, web code syntax, aliases between collections, hiddenFromPublishing",
@@ -14,11 +13,15 @@
         "Binding variables to fields: padding, gap, corner radius, stroke weight (all sides and per side), width and height, min size, opacity (a FLOAT read as 0-100), typography members; fill and stroke colors through setBoundVariableForPaint",
         "A number variable bound to a line height is read as pixels: a unitless line height is set as a percentage instead",
         "No expression in a binding: a value computed from tokens (the focus ring's radius) is set without a variable",
-        "Component sets with VARIANT, TEXT and BOOLEAN properties, instances",
+        "Component sets with VARIANT, TEXT, BOOLEAN and INSTANCE_SWAP properties, instances, overrides kept on a swap where layer names match",
+        "Branches of a library file: a branch and its merge keep the ids, keys and shared plugin data of variables, component sets and variants modified in the branch, and of variables created there (#148 step 4; a component set or variant created in a branch not checked)",
+        "Updating a component set in place: appendChild of a new variant to a set, editComponentProperty and deleteComponentProperty keeping the other keys, swapComponent, unbinding with setBoundVariable(field, null), shared plugin data on variables, sets and variants",
+        "importComponentSetByKeyAsync: a component set of a published team library by its key alone, without the library enabled in the file (the Material Symbols library)",
+        "Vectors: vectorPaths (absolute M, L, Q, C, Z only), a default stroke on a new vector, SCALE constraints",
         "Auto layout (sizing, alignment, baseline) with inside strokes included in layout, as the web's border-box; focus rings as absolutely positioned frames with an outside stroke; the layout version a new frame gets (updated auto layout since July 2026)",
-        "Font loading by family and style (the icon font, Material Symbols Outlined, is not among Figma's fonts); no variable binds a font's variation axes",
+        "Font loading by family and style",
         "The plugin window (figma.showUI, theme colors, networkAccess)",
-        "Figma's own variable import of dist/figma/: DTCG JSON, one file per mode, color objects, number, fontFamily and string values, aliases written without $type"
+        "Plugin menu commands (manifest menu, figma.command): variables and components, or variables only"
       ],
       "sources": [
         {
@@ -54,12 +57,13 @@
       "reliesOn": [
         "The Tokens panel import: sets, themes, token types (spacing, sizing, borderRadius, borderWidth, fontSizes, number, opacity, typography…), references, $description, $metadata (tokenSetOrder, activeThemes, activeSets) and $themes",
         "A line height alone is a number token: lineHeights is taken only inside a typography token, where a lineHeight needs a fontSize",
-        "The plugin tokens API on the file's own tokens (not a connected library's): addToken (number and opacity values as text, font weights as numbers), token sets, themes and their activation, applyToken and applyToShapes, a token's property names (fontFamilies since 2.19, fontFamily before)",
+        "The plugin tokens API on the file's own tokens (not a connected library's): addToken (number and opacity values as text, font weights as numbers), token sets, themes and their activation, applyToken and applyToShapes, a token's property names",
         "Applying a token toggles it, off every shape of the call when one already has it",
         "Each token application resolves every token of the active sets (one Style Dictionary build): applications are batched",
         "Components with variants: combining boards as variants, variant properties set through the main's name (names and values up to 60 characters)",
         "Flex layout: padding, gap, sizing, alignment (no baseline), min size honoured inside a layout only",
         "Strokes on every side only (no per-side stroke), no partial ellipse, textDecoration takes 'none' and not null",
+        "Paths: SVG path data with several closed subpaths, filled, and scale constraints; no import of a component by key from a library (a Material Symbols glyph is a copy of the Icon placeholder)",
         "Writes on the active page only (openPage first), penpot.waitForLayoutUpdate, a clone keeping its values and applied tokens, shared plugin data marking a drawn component",
         "Fonts by family name from Penpot's catalog and the team's fonts",
         "The plugin manifest version 2 and its window (theme in the URL hash, messages to the parent window)"

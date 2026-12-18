@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "progress-bar",
   "name": "Progress bar",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "status": "draft",
   "role": "progressbar",
   "summary": "Shows how far a task has progressed, or that it is in progress when its length is unknown.",
@@ -478,6 +478,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.2.1",
+      "date": "2026-12-17",
+      "note": "Fix, no decision changed (#148 step 8): every typography token aliases a text style of the Typography foundation (text.*) instead of listing its five members: text.paragraph.sm.medium, text.paragraph.sm.regular. The values, the CSS and the template are unchanged."
+    },
     {
       "version": "0.2.0",
       "date": "2026-11-12",

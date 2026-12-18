@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.32.4",
+  "version": "0.32.5",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -2235,6 +2235,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.32.5",
+      "date": "2026-12-17",
+      "note": "Fix, no decision changed (#148 step 8): every typography token aliases a text style of the Typography foundation (text.*) instead of listing its five members: text.form.description.large, text.form.description.medium, text.form.description.small, text.form.label.large, text.form.label.medium, text.form.label.small, text.form.mark.large, text.form.mark.medium, text.form.mark.small, text.form.message.large, text.form.message.medium, text.form.message.small, text.label.md.regular, text.label.sm.regular. The values, the CSS and the template are unchanged."
+    },
     {
       "version": "0.32.4",
       "date": "2026-12-11",

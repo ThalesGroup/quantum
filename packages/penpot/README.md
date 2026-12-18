@@ -30,9 +30,12 @@ The package ships the plugin only: `dist/manifest.json`, `dist/plugin.js` (the p
 component and token it draws) and `dist/index.html` (its window). Served from anywhere else, the
 three files stay together: Penpot looks for the plugin and its window next to the manifest.
 
-Texts take Penpot's fonts, found by name: Inter comes from its Google Fonts catalog. Icons are
-glyphs of Material Symbols Outlined: if Penpot does not find it, upload it as a team font first,
-or icons are drawn as empty squares.
+Texts take Penpot's fonts, found by name: Inter comes from its Google Fonts catalog. No icon font
+is needed: every icon is a copy of the **Icon** component, a placeholder (a dashed square around a
+question mark) sized and colored by its slot, which you swap for any icon component. An icon that is
+part of a component (a chevron, a severity icon) is a copy of the placeholder too: Penpot cannot
+import a component of the Material Symbols Figma library. The slot colors the placeholder's path,
+named `Vector`; whether Penpot keeps that color when the copy is swapped is not checked yet.
 
 ## Development
 

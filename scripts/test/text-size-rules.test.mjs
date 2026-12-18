@@ -36,3 +36,16 @@ test('a missing token or a literal font size fails', () => {
   const literal = new Map([...same, typo('text-field.control.typography.medium', { value: 16, unit: 'px' })]);
   assert.equal(checkTextSizeRules(RULE, literal).length, 1);
 });
+
+test('a token that aliases a whole text style is compared by the style\'s font size', () => {
+  const tokens = new Map([
+    ...same,
+    typo('text.label-compact.sm.medium', '{body.size.sm}'),
+    typo('text.label.sm.regular', '{body.size.sm}'),
+    ['button.label.typography.small', { path: 'button.label.typography.small', value: '{text.label-compact.sm.medium}' }],
+    ['text-field.control.typography.small', { path: 'text-field.control.typography.small', value: '{text.label.sm.regular}' }],
+  ]);
+  assert.deepEqual(checkTextSizeRules(RULE, tokens), []);
+  tokens.set('text.label.sm.regular', typo('text.label.sm.regular', '{body.size.md}')[1]);
+  assert.equal(checkTextSizeRules(RULE, tokens).length, 1);
+});

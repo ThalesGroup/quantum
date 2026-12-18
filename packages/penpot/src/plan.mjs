@@ -67,7 +67,8 @@ const PROPERTIES = {
 /** A border on one side only (Figma's per-side stroke weight): its side. */
 const SIDES = { strokeTopWeight: 'top', strokeRightWeight: 'right', strokeBottomWeight: 'bottom', strokeLeftWeight: 'left' };
 
-const NODE_TYPES = { frame: 'board', text: 'text', icon: 'icon', ellipse: 'ellipse', vector: 'path', instance: 'instance' };
+// A glyph of the Material Symbols library (`symbol`) is a copy of the Icon placeholder: `APPROXIMATIONS.symbol`.
+const NODE_TYPES = { frame: 'board', text: 'text', ellipse: 'ellipse', vector: 'path', instance: 'instance', symbol: 'instance' };
 const DIRECTIONS = { HORIZONTAL: 'row', VERTICAL: 'column' };
 // upstream(penpot): no baseline alignment; the end of the cross axis comes closest for one-line texts.
 const ALIGN = { MIN: 'start', CENTER: 'center', MAX: 'end', SPACE_BETWEEN: 'space-between', BASELINE: 'end' };
@@ -85,12 +86,14 @@ export const UNBOUND = {
 
 /**
  * Why a part is drawn otherwise than in Figma, by kind.
- * upstream(penpot): no per-side stroke (plugin API 1.5), no partial ellipse; the baseline: `ALIGN`.
+ * upstream(penpot): no per-side stroke (plugin API 1.5), no partial ellipse, no import of a library
+ * component by key; the baseline: `ALIGN`.
  */
 export const APPROXIMATIONS = {
   baseline: 'Penpot has no baseline alignment: aligned to the end of the row',
   side: 'Penpot strokes every side (plugin API 1.5): a border on one side is a line along that side, bound to the border color and width',
   arc: 'Penpot has no partial ellipse: the arc is an open path, bound to the stroke color and width',
+  symbol: 'Penpot cannot import a component of the Material Symbols Figma library: the icon the component draws is a copy of the Icon placeholder, to swap for that icon',
 };
 
 /** A token path from a Figma variable name (`button/container/gap/medium`). */
@@ -220,6 +223,8 @@ export function penpotComponent(component, values, types) {
       approximations.add(APPROXIMATIONS.arc);
     }
     if (node.path) out.path = node.path;
+    // A shape that follows its board's size (an icon's glyph, when the icon is resized).
+    if (node.constraints) out.constraints = { horizontal: node.constraints.horizontal.toLowerCase(), vertical: node.constraints.vertical.toLowerCase() };
     if (node.strokeCap) out.strokeCap = node.strokeCap.toLowerCase();
     if (node.textDecoration === 'UNDERLINE') out.textDecoration = 'underline';
     if (node.visibleProperty) {
@@ -239,11 +244,6 @@ export function penpotComponent(component, values, types) {
         continue;
       }
       const path = valueOf(name);
-      if (node.type === 'icon' && field === 'lineHeight') {
-        // The glyph box is the icon size: one line of it.
-        set.lineHeight = 1;
-        continue;
-      }
       const property = typeof PROPERTIES[field] === 'function' ? PROPERTIES[field](out) : PROPERTIES[field];
       if (!property) throw new Error(`${component.id}: no Penpot property for the Figma field "${field}"`);
       const type = typeOf(path);
@@ -281,15 +281,24 @@ export function penpotComponent(component, values, types) {
     if (node.focusRing) {
       out.focusRing = { width: valueOf(node.focusRing.strokeWeight), offset: typeof node.focusRing.offset === 'number' ? node.focusRing.offset : valueOf(node.focusRing.offset), color: valueOf(node.focusRing.stroke) };
     }
-    for (const key of ['text', 'glyph']) if (node[key] !== undefined) out[key] = node[key];
+    if (node.text !== undefined) out.text = node.text;
     if (node.textProperty) {
       out.textProperty = node.textProperty;
       textLayers[node.textProperty] ??= node.name;
     }
-    if (node.type === 'instance') {
-      out.component = node.component;
-      out.variant = Object.fromEntries(Object.entries(node.variant).map(([k, v]) => [k, String(v)]));
+    if (node.type === 'instance' || node.type === 'symbol') {
+      // A library glyph, or one swapped into a copy, stays the Icon placeholder the copy shows.
+      if (node.type === 'symbol' || node.swaps) approximations.add(APPROXIMATIONS.symbol);
+      out.component = node.type === 'symbol' ? 'icon' : node.component;
+      out.variant = Object.fromEntries(Object.entries(node.variant ?? {}).map(([k, v]) => [k, String(v)]));
       if (node.texts) out.texts = node.texts;
+      // A layer of the copy (the placeholder's `Vector`) colored by a token of this component.
+      for (const [layer, paints] of Object.entries(node.overrides ?? {})) {
+        out.overrides ??= {};
+        out.overrides[layer] = {};
+        if (paints.fills) out.overrides[layer].fill = valueOf(paints.fills);
+        if (paints.strokes) out.overrides[layer].stroke = valueOf(paints.strokes);
+      }
     }
     if (node.children) out.children = node.children.map((c) => translate(c, false));
     return out;

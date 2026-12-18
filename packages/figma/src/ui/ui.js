@@ -16,7 +16,8 @@ const STATUS = {
   waiting: ['Waiting', 'neutral', 'subtle'],
   running: ['Drawing', 'brand', 'accent'],
   done: ['Drawn', 'success', 'subtle'],
-  kept: ['Kept', 'info', 'subtle'],
+  updated: ['Updated', 'success', 'subtle'],
+  current: ['Up to date', 'neutral', 'subtle'],
   failed: ['Failed', 'error', 'accent'],
 };
 
@@ -60,7 +61,12 @@ let drawnBefore = 0;
 window.onmessage = (event) => {
   const msg = event.data && event.data.pluginMessage;
   if (!msg) return;
-  if (msg.type === 'variables') {
+  if (msg.type === 'command' && msg.command === 'variables') {
+    // "Variables only": no component row, the summary and the count of every variable.
+    for (const el of document.querySelectorAll('.qf-row:not([data-key="variables"])')) el.hidden = true;
+    summary.textContent = `Every variable, ${msg.detail}`;
+    setStatus('variables', 'waiting', msg.detail);
+  } else if (msg.type === 'variables') {
     setStatus('variables', msg.status, msg.detail, msg.status === 'running' ? 'Creating' : 'Done');
     if (msg.status === 'running') setProgress('Creating the variables…', null);
   } else if (msg.type === 'component') {
@@ -70,12 +76,14 @@ window.onmessage = (event) => {
       setStatus(msg.id, 'running', variants);
       setProgress(`Drawing ${msg.name}…`, drawnBefore + msg.drawn, total);
     } else {
-      setStatus(msg.id, msg.status, msg.status === 'kept' ? 'already in the file' : msg.status === 'failed' ? msg.error : `${msg.total} variants`);
+      setStatus(msg.id, msg.status, msg.status === 'failed' ? msg.error : `${msg.total} variants`);
       drawnBefore += msg.total;
       setProgress(`${msg.name}: ${STATUS[msg.status][0].toLowerCase()}`, drawnBefore, total);
     }
   } else if (msg.type === 'finished') {
-    setProgress(msg.error ? 'Stopped' : 'Done', total, total || 1);
+    // "Variables only" draws no variant (total 0): a finished run still fills the bar.
+    const max = total || 1;
+    setProgress(msg.error ? 'Stopped' : 'Done', msg.error && !total ? 0 : max, max);
     summary.textContent = msg.summary;
     if (msg.warnings.length) {
       warnings.hidden = false;

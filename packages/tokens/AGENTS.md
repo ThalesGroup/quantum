@@ -12,7 +12,7 @@ Every `*.json` file under a tier directory is loaded, deep-merged and flattened;
 | Tier | Directory | May reference | Purpose |
 | --- | --- | --- | --- |
 | raw | `src/raw/` | other raw tokens | Hidden primitives from the Figma library: the color palettes (Colors / Base) and the palette switch. Never read by a component or the site. |
-| semantic | `src/semantic/`, `src/additions/semantic/` | raw, other semantic tokens | What components and the site read: the Figma library's mapped colors (`global.bg.accent.brand.hover`) and its Dimension, Effect and Typography scales (`space.12`, `corner-radius.xs`, `body.size.md`) in `src/semantic/`; the design system's few additions (`font.line-height.tight`, `duration.fast`, `font.icon.family`, `color.transparent`, `focus.ring.width`, `color.focus.ring`, the Forms family `form.*`: `form.control.background.error`, `form.gap.field`) in `src/additions/semantic/`. |
+| semantic | `src/semantic/`, `src/additions/semantic/` | raw, other semantic tokens | What components and the site read: the Figma library's mapped colors (`global.bg.accent.brand.hover`) and its Dimension, Effect and Typography scales (`space.12`, `corner-radius.xs`, `body.size.md`) in `src/semantic/`; the design system's few additions (`font.line-height.tight`, `duration.fast`, `font.icon.family`, `color.transparent`, `focus.ring.width`, `color.focus.ring`, the Forms family `form.*`: `form.control.background.error`, `form.gap.field`, the text styles `text.*`) in `src/additions/semantic/`. |
 | component | `src/components/<id>.tokens.json` | semantic | One file per component. Root group = component id. Never overridden per platform. |
 | overlay | `src/platforms/<id>/` | as the tier it overrides | Platform values of raw or semantic tokens (see below). |
 | mode | `src/modes/<id>/`, `src/additions/modes/<id>/` | raw | Values of semantic tokens in a mode other than the default (`dark`; see below). |
@@ -35,8 +35,9 @@ Every `*.json` file under a tier directory is loaded, deep-merged and flattened;
   `pnpm validate` enforces it. Which token applies to a given configuration
   follows from the path alone (see "Which token applies" below).
 - Component tokens alias semantic tokens **only**: a mapped color, a step of a Figma library scale
-  or an addition. There is no intermediate layer of sizes, radii or text styles: a component
-  picks scale steps in its own tokens. The one exception is the Forms family (`form.*`, Forms
+  or an addition. There is no intermediate layer of sizes or radii: a component
+  picks scale steps in its own tokens. Text is the exception: the text styles (`text.*`, Typography
+  foundation) are composites of the scales that designers set text with, in pages and components. The one exception is the Forms family (`form.*`, Forms
   foundation, decision `forms-token-family`): its font sizes per control size and its part gap
   are defaults every form control aliases, as its colors are, and a control overrides them in its
   own tokens. It covers that family only. If nothing fits, that is a decision to ask for (a new
@@ -68,7 +69,7 @@ Every `*.json` file under a tier directory is loaded, deep-merged and flattened;
 the 1.x package shipped, from the same sources and `tokens.config.json` (tiers, platforms, modes):
 `dist/tokens.css` (`:root`), `dist/tokens.scss`, `dist/tokens-es6.js` and `.d.ts` (the package entry
 point), `dist/variables-css.js` (CommonJS, so the package has no `"type": "module"`),
-`dist/resources.xml` (Android, with the `android` overlay), `dist/figma/` and `dist/tokens_studio/`
+`dist/resources.xml` (Android, with the `android` overlay), `dist/tokens_studio/`
 (one file per top-level group, plus `tokens.json`), `dist/penpot/tokens.json` and `dist/dtcg/` (the
 sources, with `quantum.resolver.json`: a DTCG resolver whose sets are the tiers and whose modifiers
 are the platforms and modes).
@@ -81,20 +82,22 @@ are the platforms and modes).
 - Every mode other than the default gets `-<mode>` files (`tokens-dark.css` under `.dark`,
   `tokens-dark.scss`, `tokens-es6-dark.js`, `resources-dark.xml`): every token whose resolved value
   differs in the mode, the component tokens aliasing a changed semantic token included, so that a
-  `.dark` subtree and a Sass build see them change. The design tools get, per mode, the groups the
-  mode overlay touches with their mode values (`figma/global-dark.tokens.json`, `tokens-dark.json`);
+  `.dark` subtree and a Sass build see them change. Tokens Studio gets, per mode, the groups the
+  mode overlay touches with their mode values (`tokens_studio/global-dark.tokens.json`, `tokens-dark.json`);
   Penpot gets one set and one theme per mode (`Mode/Dark` holds the overlay's tokens).
-- Design tools: Figma reads lengths as pixel numbers; Tokens Studio and Penpot get their own types,
+- Design tools: Tokens Studio and Penpot get their own types,
   taken from the DTCG type and the property the path names (`designToolType`: `corner-radius` and
   `border-radius` are `borderRadius`, `space`, `gap`, `padding` are `spacing`, `size`, `width`,
   `height` are `sizing`, `body.size` is `fontSizes`, `line-height` is `lineHeights` for Tokens Studio
   and `number` for Penpot, which skips a `lineHeights` token outside a typography…). A duration or an easing, which they have no type
   for, is left out, with every alias to it. A rule that works around a tool's limit carries an
   `upstream(<tool>): …` marker, read by the review of the tools' releases (`agents/design-tools.md`).
-- `package.json` → `files` leaves out `dist/figma/` and `dist/tokens_studio/` (not yet packaged, as in 1.x).
-- `dist/figma/` is a token export for Figma's own import. The Figma plugin of `@quantum-ds/figma`
-  (`packages/figma/`) does not read it: it creates the variables from the DTCG sources through
-  `scripts/lib/dtcg.mjs`, one collection per tier with aliases kept, and draws the components on them.
+- `package.json` → `files` leaves out `dist/tokens_studio/` (not yet packaged, as in 1.x).
+- There is no Figma format: the Figma plugin of `@quantum-ds/figma` (`packages/figma/`) is the one way
+  to get the tokens into Figma. It creates the variables from the DTCG sources through
+  `scripts/lib/dtcg.mjs`, one collection per tier with aliases, scopes and code syntax, named
+  collections and modes in order, which Figma's own variable import cannot carry (#148 step 1b); its "Variables only" command
+  creates them without drawing the components.
 - `dist/penpot/tokens.json` is what the Penpot plugin of `@quantum-ds/penpot` (`packages/penpot/`)
   writes into a Penpot file, kept to the tokens the components reach: a change of its sets, themes,
   types or values changes what the plugin draws (`pnpm test` runs it against that file).

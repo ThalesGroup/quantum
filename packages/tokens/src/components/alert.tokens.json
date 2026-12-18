@@ -117,13 +117,7 @@
       },
       "typography": {
         "$type": "typography",
-        "$value": {
-          "fontFamily": "{body.family}",
-          "fontSize": "{body.size.md}",
-          "fontWeight": "{body.weight.medium}",
-          "lineHeight": "{font.line-height.tight}",
-          "letterSpacing": "{font.letter-spacing.normal}"
-        }
+        "$value": "{text.label.md.medium}"
       }
     },
     "message": {
@@ -133,13 +127,7 @@
       },
       "typography": {
         "$type": "typography",
-        "$value": {
-          "fontFamily": "{body.family}",
-          "fontSize": "{body.size.md}",
-          "fontWeight": "{body.weight.regular}",
-          "lineHeight": "{font.line-height.normal}",
-          "letterSpacing": "{font.letter-spacing.normal}"
-        }
+        "$value": "{text.paragraph.md.regular}"
       }
     }
   }

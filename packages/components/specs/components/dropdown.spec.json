@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "dropdown",
   "name": "Dropdown",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "status": "draft",
   "role": "disclosure",
   "summary": "A button that opens a menu of related actions.",
@@ -1095,6 +1095,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.7.2",
+      "date": "2026-12-17",
+      "note": "Fix, no decision changed (#148 step 8): every typography token aliases a text style of the Typography foundation (text.*) instead of listing its five members: text.label.sm.medium. The values, the CSS and the template are unchanged."
+    },
     {
       "version": "0.7.1",
       "date": "2026-12-15",

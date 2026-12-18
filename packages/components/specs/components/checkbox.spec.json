@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.25.4",
+  "version": "0.25.5",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -1900,6 +1900,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.25.5",
+      "date": "2026-12-17",
+      "note": "Fix, no decision changed (#148 step 8): every typography token aliases a text style of the Typography foundation (text.*) instead of listing its five members: text.form.description.large, text.form.description.medium, text.form.description.small, text.form.message.large, text.form.message.medium, text.form.message.small, text.label.md.regular, text.label.sm.regular. The values, the CSS and the template are unchanged."
+    },
     {
       "version": "0.25.4",
       "date": "2026-12-11",

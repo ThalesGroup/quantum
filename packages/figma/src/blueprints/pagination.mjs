@@ -7,7 +7,9 @@
  * The State forces every link, as the root's data-state does on the web: the current page also
  * stays current (its state is property-triggered, so it holds beside the forced one), and the
  * disabled previous link stays disabled (a system state, which replaces the forced one: under
- * focus-visible it shows no ring, where the web draws one).
+ * focus-visible it shows no ring, where the web draws one). The chevrons are part of the component:
+ * instances of the Material Symbols library, colored by the link color on their `Vector` layer
+ * (#148 step 1c).
  */
 const link = (children) => ({
   type: 'frame',
@@ -29,10 +31,11 @@ const link = (children) => ({
 const label = (text) => ({ type: 'text', name: 'label', text, bind: { fill: 'link.color', typography: 'link.typography' } });
 
 const icon = (glyph) => ({
-  type: 'icon',
+  type: 'symbol',
   name: 'icon',
   glyph,
-  bind: { fill: 'link.color', size: 'icon.size', fontFamily: 'icon.font-family', fontWeight: 'icon.font-weight' },
+  bind: { size: 'icon.size' },
+  overrides: { Vector: { fill: 'link.color' } },
 });
 
 const item = (name, children, context) => ({ type: 'frame', name, layout: 'HORIZONTAL', ...(context ? { context } : {}), children: [link(children)] });
@@ -41,6 +44,8 @@ const item = (name, children, context) => ({ type: 'frame', name, layout: 'HORIZ
 const page = (text, current = false) => item('item', [label(text)], current ? () => ({ props: { pages: true } }) : null);
 
 export default {
+  // The Icon placeholder stands in for a glyph the library does not give.
+  uses: ['icon'],
   root: {
     type: 'frame',
     name: 'container',
@@ -66,6 +71,6 @@ export default {
   },
   notDrawn: [
     { slot: 'link.transition', reason: 'Figma variables have no duration or easing.' },
-    { slot: 'icon.fill, icon.grade, icon.optical-size', reason: 'Figma cannot bind a variable to a font variation axis.' },
+    { slot: 'icon.font-family, icon.font-weight, icon.fill, icon.grade, icon.optical-size', reason: 'The icon is an instance of the Material Symbols library: no icon font is drawn.' },
   ],
 };

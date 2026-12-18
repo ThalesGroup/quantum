@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "badge",
   "name": "Badge",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "status": "draft",
   "role": "presentation",
   "summary": "A short piece of text that qualifies the item next to it: a status, a count, a category.",
@@ -394,6 +394,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.1.5",
+      "date": "2026-12-17",
+      "note": "Fix, no decision changed (#148 step 8): every typography token aliases a text style of the Typography foundation (text.*) instead of listing its five members: text.label.sm.medium, text.label.xs.medium. The values, the CSS and the template are unchanged."
+    },
     {
       "version": "0.1.4",
       "date": "2026-12-15",

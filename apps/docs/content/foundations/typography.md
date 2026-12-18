@@ -1,7 +1,7 @@
 ---
 foundation: typography
 title: Typography
-summary: The font families and their size and weight scales, plus the line heights and letter spacing components set their text with.
+summary: The font families and their size and weight scales, the line heights and letter spacing, and the text styles that compose them.
 order: 2
 ---
 
@@ -9,16 +9,35 @@ order: 2
 
 Typography is a set of scales: three families (heading, body, mono), with a size and a weight
 scale for each, three line heights (compact 1, tight 1.2, normal 1.5) and the letter spacings
-(normal 0, and tight steps for the Button label). There are no text styles on top of them.
+(normal 0, and tight steps for the Button label). Text styles compose them: each one picks a
+family, a size, a weight, a line height and a letter spacing, and designers set text with it.
+
+## Text styles
+
+A text style (`text.*`) is a typography composite of the scales, which Figma draws as a text
+style. The set is built for what designers make, pages as much as components: a style is in
+it because designers use it, whether a component does or not.
+
+- **Display and Heading 1 to 6** title pages and sections: the heading family, semi-bold, the
+  tight line height, from 64 px (`heading.size.2xl`) down to 16 px (Heading 6,
+  `heading.size.2xs`, also the Card title).
+- **Paragraph** is running text, on the whole body scale (xl to xs), regular, with a medium
+  weight at the small size: the normal line height (1.5).
+- **Code** sets code samples on the whole mono scale, with the normal line height.
+- **Label** is single-line text (the tight line height): the sizes and weights the components'
+  labels, titles and options use.
+- **Label compact** is the Button label, set tighter (see below).
+- **Form** sets the parts of the form controls (label, mark, description, message) at each
+  control size, from the Forms family's font sizes (`form.*`), so they follow it when it changes.
 
 ## Setting text
 
-A component writes its typography as one composite in its own tokens: a family, a size and a
-weight from one family's scales, a line height and a letter spacing. The Accordion title,
-for instance, is `body.family`, `body.size.md`, `body.weight.medium`, `font.line-height.tight`
-and `font.letter-spacing.normal` at the medium size. Labels inside controls use the body family
-at medium weight and the tight line height, one body size per control size; running text uses
-the regular weight and the normal line height. Never mix two families in one composite.
+A component's typography token aliases one text style, never lists the five members itself:
+the Accordion title is `{text.label.md.medium}` at the medium size, the Card title
+`{text.heading.6}`. Labels inside controls use the body family at medium weight and the tight
+line height, one body size per control size; running text uses the regular weight and the
+normal line height. When no style fits, the missing style is a decision for the team, as any
+new semantic role.
 
 The Button label is set tighter: the compact line height (1) and a slightly
 negative letter spacing (`font.letter-spacing.tight.*`: −2 % of the text size at the two
@@ -51,8 +70,8 @@ weights and line heights.
 ## Scales
 
 The Overview draws every raw size and weight in its own family, and every line height and
-letter spacing. Not every step is used today: the larger heading sizes are there for display
-text a product may need.
+letter spacing. The text styles use most steps; `heading.size.3xl` (equal to 2xl), `3xs` and `4xs` are
+there for text a product may need beyond them.
 
 Sizes are written in px, the unit of the token format: iOS reads them as points and Android as
 density-independent pixels.

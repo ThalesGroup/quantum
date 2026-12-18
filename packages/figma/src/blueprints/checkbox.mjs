@@ -28,7 +28,7 @@
  * The group blueprints (checkbox-group, radio-group) build on the helpers exported here.
  */
 
-import { messageNode, withMark, SEVERITY_ICON_AXES, ASTERISK, MARKED_FIELDS } from './text-field.mjs';
+import { messageNode, withMark, SEVERITY_ICON_FONT, ASTERISK, MARKED_FIELDS } from './text-field.mjs';
 
 /** Center lines of the CSS check, in a 24 x 24 box the size of the control, for the medium box (20 px) and its
  *  1.2 px stroke (control.mark-width, the same at every size: the small's center lines differ by under 0.1 px). */
@@ -171,6 +171,7 @@ export const TRANSITION = { slot: 'control.transition', reason: 'Figma variables
 export const TARGET = { slot: 'container.min-height', reason: 'The pointer target is not drawn: the component draws its row at its own height (17 / 20 / 24 px); on the web its hit region, the label\'s ::after, reaches 24 px around the row (decision touch-target-hit-region), and on iOS and Android the hit region is the native row\'s.' };
 
 export default {
+  uses: ['icon'],
   fixed: MARKED_FIELDS,
   booleans: { Mark: true, 'Show description': false },
   root: {
@@ -207,5 +208,5 @@ export default {
       },
     ],
   },
-  notDrawn: [TRANSITION, SEVERITY_ICON_AXES, ASTERISK, TARGET],
+  notDrawn: [TRANSITION, SEVERITY_ICON_FONT, ASTERISK, TARGET],
 };

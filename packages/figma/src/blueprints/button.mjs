@@ -1,8 +1,10 @@
 /**
  * Button (packages/components/src/components/button/button.css): a horizontal auto layout, the
  * label between an optional icon on each side. Each icon slot is a variant axis because the
- * padding of a side depends on whether it holds an icon (spec layout.notes); its glyph is a text
- * property. Icons inherit the label color.
+ * padding of a side depends on whether it holds an icon (spec layout.notes). Each icon is an instance
+ * of the Icon placeholder, exposed as an instance swap property (`Leading icon swap`), sized by the
+ * Button's icon size and colored with its label color, set on the placeholder's `Vector` layer
+ * (#148 step 1c).
  */
 const LEADING = 'Leading icon';
 const TRAILING = 'Trailing icon';
@@ -15,16 +17,20 @@ const padding = (side) => (v) => {
   return start || end ? 'container.padding-inline.label-side' : 'container.padding-inline';
 };
 
-const icon = (position, axis, glyph) => ({
-  type: 'icon',
+const icon = (position, axis) => ({
+  type: 'instance',
   name: `icon-${position}`,
   when: (v) => v.axes[axis],
-  glyph,
-  property: `${axis} glyph`,
-  bind: { fill: 'label.color', size: 'icon.size', fontFamily: 'icon.font-family', fontWeight: 'icon.font-weight' },
+  component: 'icon',
+  // The Icon placeholder, the default of the swap property; the slot sets its size.
+  variant: () => ({}),
+  swap: `${axis} swap`,
+  bind: { size: 'icon.size' },
+  overrides: { Vector: { fill: 'label.color' } },
 });
 
 export default {
+  uses: ['icon'],
   axes: [
     { name: LEADING, values: [false, true] },
     { name: TRAILING, values: [false, true] },
@@ -46,13 +52,13 @@ export default {
     },
     focusRing: 'container',
     children: [
-      icon('start', LEADING, 'add'),
+      icon('start', LEADING),
       { type: 'text', name: 'label', text: 'Button', property: 'Label', bind: { fill: 'label.color', typography: 'label.typography' } },
-      icon('end', TRAILING, 'arrow_forward'),
+      icon('end', TRAILING),
     ],
   },
   notDrawn: [
     { slot: 'container.transition', reason: 'Figma variables have no duration or easing.' },
-    { slot: 'icon.fill, icon.grade, icon.optical-size', reason: 'Figma cannot bind a variable to a font variation axis.' },
+    { slot: 'icon.font-family, icon.font-weight, icon.fill, icon.grade, icon.optical-size', reason: 'An icon is an instance of the Icon placeholder, swapped for any icon: no icon font is drawn.' },
   ],
 };

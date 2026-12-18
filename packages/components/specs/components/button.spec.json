@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "button",
   "name": "Button",
-  "version": "0.30.3",
+  "version": "0.30.4",
   "status": "draft",
   "role": "button",
   "summary": "Triggers an action or event when activated.",
@@ -1423,6 +1423,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.30.4",
+      "date": "2026-12-17",
+      "note": "Fix, no decision changed (#148 step 8): every typography token aliases a text style of the Typography foundation (text.*) instead of listing its five members: text.label-compact.md.medium, text.label-compact.sm.medium, text.label-compact.xs.medium. The values, the CSS and the template are unchanged."
+    },
     {
       "version": "0.30.3",
       "date": "2026-12-15",

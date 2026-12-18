@@ -14,7 +14,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
 const loaded = loadAll(path.join(ROOT, PATHS.tokens));
 const tokenFile = JSON.parse(fs.readFileSync(path.join(ROOT, FILES.penpotTokens), 'utf8'));
 const specOf = (id) => JSON.parse(fs.readFileSync(path.join(ROOT, artifacts(id).spec), 'utf8'));
-const planOf = (ids) => penpotPlan(loaded, ids.map(specOf), BLUEPRINTS, tokenFile);
+// A component is planned with the components its copies use (`uses`), as `pnpm penpot:export` does.
+const closure = (list) => [...new Set(list.flatMap((id) => [...closure(BLUEPRINTS[id].uses ?? []), id]))];
+const planOf = (ids) => penpotPlan(loaded, closure(ids).map(specOf), BLUEPRINTS, tokenFile);
 
 test('hexColor and referencesOf read colors and references as Penpot writes them', () => {
   assert.deepEqual(hexColor({ r: 1, g: 0.5, b: 0, a: 0.1 }), { color: '#FF8000', opacity: 0.1 });
@@ -74,7 +76,10 @@ test('a slot a blueprint does not draw has no Penpot token, unless a drawn token
   // #147 point 8.7: the Checkbox group's drawn options gaps alias form.options.gap and form.options.gap-inline, which adds 2; the described gap and the message gap are not drawn.
   // #147 point 10.1: the neutral intent of the Checkbox (8 tokens) and the Checkbox group (4) adds 12.
   // #147 step 22: the Checkbox group draws its message gap (message.margin-block-start, referencing form.options.message-gap), which adds 2.
-  assert.equal(names.size, 1461);
+  // #148 step 8: the component typographies reference the text styles (text.*): the 28 styles they reach add 28.
+  // #148 step 1c: every icon is a copy of the Icon placeholder: the font family and weight of the Icon and of the 19
+  // other icon parts (40) and of the icon font (font.icon.family, font.icon.weight.light: 2) are left out.
+  assert.equal(names.size, 1447);
 });
 
 test('penpotTokens gives a number as text where Penpot\'s plugin API takes only text', () => {
@@ -124,7 +129,9 @@ test('every component plan binds tokens Penpot holds, to properties their type c
 
 test('the Button plan binds, in each variant, the tokens the web reads', () => {
   const plan = planOf(['button']);
-  const [button] = plan.components;
+  // The Icon first: the Button's icons are copies of it.
+  assert.deepEqual(plan.components.map((c) => c.id), ['icon', 'button']);
+  const button = plan.components[1];
   const figma = figmaComponent(loaded, specOf('button'), BLUEPRINTS.button);
   assert.equal(button.variants.length, figma.variants.length);
   const first = button.variants[0];
@@ -142,17 +149,20 @@ test('the Button plan binds, in each variant, the tokens the web reads', () => {
   assert.deepEqual(plan.values['button.container.background.accent.neutral.default'], { color: '#1F1F1F', opacity: 1 });
 
   const leading = button.variants.find((v) => v.props['Leading icon'] === 'true' && v.props.Size === 'small' && v.props.State === 'default' && v.props['Trailing icon'] === 'false');
+  // A copy of the Icon placeholder, sized by the Button, its `Vector` layer colored by the label (#148 step 1c).
   const icon = leading.root.children[0];
-  assert.deepEqual([icon.type, icon.name, icon.glyph, icon.bind.width, icon.bind.fontFamilies], ['icon', 'icon-start', 'add', 'button.icon.size.small', 'button.icon.font-family']);
-  // A sizing token cannot set a font size in Penpot: the glyph's size is its value.
-  assert.equal(icon.set.fontSize, plan.values['button.icon.size.small']);
-  assert.deepEqual(button.unbound.map((u) => u.reason).sort(), [UNBOUND.rootMin, UNBOUND.type('sizing', 'fontSize')].sort());
+  assert.deepEqual([icon.type, icon.name, icon.component, icon.variant, icon.bind.width, icon.bind.height], ['instance', 'icon-start', 'icon', {}, 'button.icon.size.small', 'button.icon.size.small']);
+  assert.deepEqual(icon.overrides, { Vector: { fill: 'button.label.color.subtle.neutral.default' } });
+  assert.deepEqual(button.unbound.map((u) => u.reason), [UNBOUND.rootMin]);
 
   const focus = button.variants.find((v) => v.props.State === 'focus-visible');
   assert.deepEqual(focus.root.focusRing, { width: 'button.container.outline-width.focus-visible', offset: 'button.container.outline-offset.focus-visible', color: 'button.container.outline-color.focus-visible' });
   assert.equal(first.root.focusRing, undefined);
   assert.deepEqual(button.properties.map((p) => p.name), ['Emphasis', 'Intent', 'Size', 'Leading icon', 'Trailing icon', 'State']);
-  assert.deepEqual(button.textLayers, { 'Leading icon glyph': 'icon-start', Label: 'label', 'Trailing icon glyph': 'icon-end' });
+  assert.deepEqual(button.textLayers, { Label: 'label' });
+  // The Icon: one variant, its glyph a filled path that scales with its board.
+  const [glyph] = plan.components[0].variants[0].root.children;
+  assert.deepEqual([glyph.type, glyph.name, glyph.fill, glyph.constraints], ['path', 'Vector', 'icon.container.color.neutral', { horizontal: 'scale', vertical: 'scale' }]);
 });
 
 test('penpotComponent turns a one-sided border, an arc and a hidden part into what Penpot draws', () => {
@@ -170,7 +180,8 @@ test('penpotComponent turns a one-sided border, an arc and a hidden part into wh
   walk(byId['checkbox-group'].variants[0].root, (n) => n.visibleProperty && hidden.push([n.visibleProperty, n.hidden]));
   assert.ok(hidden.some(([p, h]) => p === 'Show description' && h === true));
   walk(byId.alert.variants[0].root, (n) => n.visibleProperty === 'Show title' && assert.equal(n.hidden, false));
-  assert.deepEqual(byId.accordion.approximations, [APPROXIMATIONS.side]);
+  // The chevron is a glyph of the Material Symbols library, which Penpot cannot import (#148 step 1c).
+  assert.deepEqual(byId.accordion.approximations, [APPROXIMATIONS.side, APPROXIMATIONS.symbol]);
 });
 
 // ---------------------------------------------------------------------------
@@ -236,7 +247,7 @@ const number = (v) => typeof v === 'number' && Number.isFinite(v);
 const numeric = (v) => typeof v === 'string' && Number.isFinite(Number(v));
 
 /** A small stand-in of the Penpot plugin API: enough of it, with its checks, to run the plugin. */
-function fakePenpot({ fonts, before219 = false, formula = true }) {
+function fakePenpot({ fonts, formula = true }) {
   let next = 0;
   const id = () => `id-${++next}`;
   const messages = [];
@@ -375,7 +386,8 @@ function fakePenpot({ fonts, before219 = false, formula = true }) {
       verticalAlign: oneOf('top', 'center', 'bottom'),
       constraintsHorizontal: oneOf('left', 'right', 'leftright', 'center', 'scale'),
       constraintsVertical: oneOf('top', 'bottom', 'topbottom', 'center', 'scale'),
-      d: (v) => typeof v === 'string' && /^M [-\d. ]+([LA] [-\d. ]+)*$/.test(v),
+      // SVG path data: subpaths, open or closed (Z), as the plugin writes them.
+      d: (v) => typeof v === 'string' && /^(M [-\d. ]+([LAQC] [-\d. ]+)*( Z)?)( M [-\d. ]+([LAQC] [-\d. ]+)*( Z)?)*$/.test(v),
       characters: (v) => typeof v === 'string' && v.length > 0,
     });
     current.shapes.push(s);
@@ -393,24 +405,19 @@ function fakePenpot({ fonts, before219 = false, formula = true }) {
     changes.resolutions += 1;
     shapes.forEach((s) => onCurrentPage(s, 'applyToken'));
     if (!token || !catalog.sets.some((set) => set.tokens.includes(token))) throw new Error('not a token of the catalog');
-    const props = properties.map((p) => {
-      // Before Penpot 2.19, a font family token was applied to `fontFamily`, and `fontFamilies` refused.
-      if (before219 && p === 'fontFamilies') throw new Error('unknown token property fontFamilies');
-      return before219 && p === 'fontFamily' ? 'fontFamilies' : p;
-    });
     for (const s of shapes) {
-      for (const p of props) {
+      for (const p of properties) {
         if (!DRIVES[token.type].includes(p)) throw new Error(`a ${token.type} token cannot be applied to ${p}`);
         if (!TAKES(s).includes(p)) throw new Error(`a ${s.type}${s.flex ? ' with a layout' : ''} takes no ${p} token`);
         if ((p === 'strokeColor' || p === 'strokeWidth') && !s.strokes.length) throw new Error(`${p} without a stroke`);
       }
     }
-    if (shapes.some((s) => props.some((p) => s.tokens[p] === token.name))) {
-      shapes.forEach((s) => props.forEach((p) => { if (s.tokens[p] === token.name) delete s.tokens[p]; }));
+    if (shapes.some((s) => properties.some((p) => s.tokens[p] === token.name))) {
+      shapes.forEach((s) => properties.forEach((p) => { if (s.tokens[p] === token.name) delete s.tokens[p]; }));
       return;
     }
     for (const s of shapes) {
-      for (const p of props) {
+      for (const p of properties) {
         s.tokens[p] = token.name;
         // Penpot writes the token's value, resolved in the active sets, into the property.
         quietly(() => applyValue(s, p, resolve(token.name)));
@@ -698,14 +705,16 @@ function runPlugin(fake, ids = ['button']) {
   return fake.penpot.closed.then(() => ({ logs, plan, summary: fake.penpot.messages.at(-1).summary }));
 }
 
-const FONTS = { Inter: [400, 500, 600], 'Material Symbols Outlined': [300, 400] };
+const FONTS = { Inter: [400, 500, 600] };
 const containersOf = (fake, name) => fake.file.pages.find((p) => p.name === name).shapes.filter((s) => s.isVariantContainer());
 
 test('the plugin writes the tokens and draws the Button bound to them', async () => {
   const fake = fakePenpot({ fonts: FONTS });
   const { logs, plan, summary } = await runPlugin(fake);
   assert.deepEqual(logs, []);
-  assert.equal(summary, `1 component drawn (${plan.components[0].variants.length} variants), ${plan.tokens.tokens.length} tokens.`);
+  // The Icon, then the Button, whose icons are copies of it.
+  const button = plan.components[1];
+  assert.equal(summary, `2 components drawn (${1 + button.variants.length} variants), ${plan.tokens.tokens.length} tokens.`);
   assert.deepEqual(fake.catalog.sets.map((s) => s.name), ['Foundation', 'Component', 'Mode/Light', 'Mode/Dark']);
   assert.equal(fake.catalog.sets.reduce((n, s) => n + s.tokens.length, 0), plan.tokens.tokens.length);
   assert.deepEqual(fake.catalog.themes.map((t) => [t.name, t.active, t.activeSets.map((s) => s.name)]), [
@@ -717,15 +726,15 @@ test('the plugin writes the tokens and draws the Button bound to them', async ()
 
   const [container] = containersOf(fake, 'Button');
   assert.equal(container.name, 'Button');
-  assert.equal(container.pluginData['quantum/component'], JSON.stringify({ id: 'button', version: plan.components[0].version }));
+  assert.equal(container.pluginData['quantum/component'], JSON.stringify({ id: 'button', version: button.version }));
   assert.deepEqual(container.variants.properties, ['Emphasis', 'Intent', 'Size', 'Leading icon', 'Trailing icon', 'State']);
   const variants = container.variants.variantComponents();
   assert.equal(variants.length, 720);
-  assert.deepEqual(variants[0].variantProps, plan.components[0].variants[0].props);
+  assert.deepEqual(variants[0].variantProps, button.variants[0].props);
   assert.equal(new Set(variants.map((c) => JSON.stringify(c.variantProps))).size, 720);
 
   const first = container.children[0];
-  assert.equal(first.name, plan.components[0].variants[0].name);
+  assert.equal(first.name, button.variants[0].name);
   assert.deepEqual([first.flex.dir, first.flex.justifyContent, first.flex.alignItems], ['row', 'center', 'center']);
   assert.equal(first.tokens.fill, 'button.container.background.subtle.neutral.default');
   assert.equal(first.tokens.paddingLeft, 'button.container.padding-inline.medium');
@@ -740,8 +749,13 @@ test('the plugin writes the tokens and draws the Button bound to them', async ()
   const focus = container.children.find((n) => n.name.endsWith('State=focus-visible'));
   const ring = focus.children.find((n) => n.name === 'focus-ring');
   assert.deepEqual([ring.layoutChild.absolute, ring.strokes[0].strokeAlignment, ring.tokens.strokeWidth, ring.tokens.strokeColor], [true, 'outer', 'button.container.outline-width.focus-visible', 'button.container.outline-color.focus-visible']);
+  // The leading icon: a copy of the Icon, sized by the Button's token, its `Vector` colored by the label's.
   const icon = container.children.find((n) => n.name.includes('Leading icon=true')).children[0];
-  assert.deepEqual([icon.type, icon.characters, icon.fontFamily, icon.tokens.width, icon.tokens.fontFamilies], ['text', 'add', 'Material Symbols Outlined', 'button.icon.size.medium', 'button.icon.font-family']);
+  assert.equal(icon.component.variants, containersOf(fake, 'Icon')[0].variants);
+  assert.equal(icon.tokens.width, 'button.icon.size.medium');
+  const vector = icon.children[0].name === 'Vector' ? icon.children[0] : icon.children[0].children[0];
+  assert.equal(vector.name, 'Vector');
+  assert.equal(vector.tokens.fill, 'button.label.color.subtle.neutral.default');
 });
 
 test('the plugin updates the tokens in place and leaves an existing component alone', async () => {
@@ -753,8 +767,8 @@ test('the plugin updates the tokens in place and leaves an existing component al
   const { summary, logs } = await runPlugin(fake);
   assert.equal(fake.catalog.sets.reduce((n, s) => n + s.tokens.length, 0), count);
   assert.equal(fake.catalog.themes.length, 2);
-  assert.match(summary, /no component drawn, 1 kept/);
-  assert.match(logs[0], /"Button" already exists on the page "Button": kept as it is/);
+  assert.match(summary, /no component drawn, 2 kept/);
+  assert.ok(logs.some((l) => /"Button" already exists on the page "Button": kept as it is/.test(l)));
   assert.equal(containersOf(fake, 'Button').length, 1);
 });
 
@@ -773,22 +787,18 @@ test('the plugin keeps the tokens Penpot\'s Tokens panel imported from the token
   assert.equal(typeof lineHeight.value, 'number');
 });
 
-test('without the icon font, the plugin draws placeholder icons and says so', async () => {
-  const fake = fakePenpot({ fonts: { Inter: FONTS.Inter } });
-  const { summary, logs } = await runPlugin(fake);
-  assert.match(summary, /1 warning/);
-  assert.match(logs[0], /The font "Material Symbols Outlined" is not among Penpot's fonts/);
-  const [container] = containersOf(fake, 'Button');
-  const icon = container.children.find((n) => n.name.includes('Leading icon=true')).children[0];
-  assert.deepEqual([icon.type, icon.tokens.strokeColor, icon.tokens.width], ['board', 'button.label.color.subtle.neutral.default', 'button.icon.size.medium']);
-});
-
-test('on Penpot 2.18, the plugin applies a font family token under its former property name', async () => {
-  const fake = fakePenpot({ fonts: FONTS, before219: true });
-  const { logs } = await runPlugin(fake);
+test('the components need no icon font: an icon is a copy of the Icon placeholder (#148 step 1c)', async () => {
+  assert.ok(!('Material Symbols Outlined' in FONTS));
+  const fake = fakePenpot({ fonts: FONTS });
+  // A content icon (the Icon Button's) and a glyph of the component (the Accordion's chevron).
+  const { summary, logs } = await runPlugin(fake, ['icon-button', 'accordion']);
   assert.deepEqual(logs, []);
-  const icon = containersOf(fake, 'Button')[0].children.find((n) => n.name.includes('Leading icon=true')).children[0];
-  assert.equal(icon.tokens.fontFamilies, 'button.icon.font-family');
+  assert.doesNotMatch(summary, /warning|failed/);
+  const [accordion] = containersOf(fake, 'Accordion');
+  const find = (s, name) => (s.name === name ? s : (s.children ?? []).map((c) => find(c, name)).find(Boolean));
+  const chevron = find(accordion.children[0], 'indicator');
+  assert.equal(chevron.component.variants, containersOf(fake, 'Icon')[0].variants);
+  assert.equal(find(chevron, 'Vector').tokens.fill, 'accordion.title.color');
 });
 
 test('the plugin draws every component, copies of the components they use included', async () => {
@@ -810,7 +820,7 @@ test('the plugin draws every component, copies of the components they use includ
       if (spec.type !== 'path' || !['width', 'height'].includes(property)) assert.equal(shape.tokens[property], name, `${where} ${property}`);
     }
     if (spec.typography) assert.equal(shape.tokens.typography, spec.typography, where);
-    if (spec.text ?? spec.glyph) assert.equal(shape.characters, spec.text ?? spec.glyph, where);
+    if (spec.text) assert.equal(shape.characters, spec.text, where);
     if (spec.type === 'text') assert.equal(shape.textDecoration ?? 'none', spec.textDecoration ?? 'none', where);
     assert.equal(shape.hidden, !!spec.hidden, where);
     (spec.children ?? []).forEach((child, i) => check(id, shape.children[i], child));
@@ -846,10 +856,12 @@ test('the plugin reports its progress to its window, then waits for Close', asyn
   const tokensDone = messages.findIndex((m) => m.type === 'tokens' && m.status === 'done');
   assert.ok(messages.slice(1, tokensDone).every((m) => m.type === 'tokens' && m.done > 0), 'progress while writing the tokens');
   const button = messages.filter((m) => m.type === 'component');
+  // The Icon, then the Button.
+  assert.deepEqual([button[0].id, button.at(-1).id], ['icon', 'button']);
   assert.deepEqual([button[0].status, button[0].drawn], ['running', 0]);
   assert.ok(button.some((m) => m.status === 'running' && m.phase === 'drawing' && m.drawn > 0), 'progress while drawing');
   assert.ok(button.some((m) => m.phase === 'combining'), 'then while combining');
-  assert.deepEqual([button.at(-1).status, button.at(-1).drawn, button.at(-1).total], ['done', plan.components[0].variants.length, plan.components[0].variants.length]);
+  assert.deepEqual([button.at(-1).status, button.at(-1).drawn, button.at(-1).total], ['done', plan.components[1].variants.length, plan.components[1].variants.length]);
   assert.equal(messages.at(-1).type, 'finished');
   assert.deepEqual(messages.at(-1).warnings, []);
 });
@@ -866,10 +878,11 @@ test('a component that cannot be drawn fails alone; the others are drawn', async
 test('the plugin window is built with the design system', () => {
   const plan = planOf(['button', 'badge']);
   const html = renderUi(plan, { fonts: '', css: '' });
-  for (const c of ['tokens', 'button', 'badge']) assert.match(html, new RegExp(`class="qf-row" data-key="${c}"`));
+  // The Icon too, which the Button's icons copy.
+  for (const c of ['tokens', 'icon', 'button', 'badge']) assert.match(html, new RegExp(`class="qf-row" data-key="${c}"`));
   assert.match(html, /class="ds-progress-bar"/);
   assert.match(html, /<button [^>]*class="ds-button"[^>]*id="qf-close"|<button [^>]*id="qf-close"[^>]*class="ds-button/);
-  assert.equal((html.match(/class="ds-badge"/g) ?? []).length, 3);
+  assert.equal((html.match(/class="ds-badge"/g) ?? []).length, 4);
   assert.match(html, /parent\.postMessage\(\{ type: 'ready' \}, '\*'\)/);
 });
 
@@ -888,7 +901,7 @@ test('the fields\' label row wraps in Penpot, the label up to the field\'s width
   const fake = fakePenpot({ fonts: FONTS });
   const { logs, plan } = await runPlugin(fake, ['search-field']);
   assert.deepEqual(logs, []);
-  const component = plan.components[0];
+  const component = plan.components.find((c) => c.id === 'search-field');
   const find = (node, name) => (node.children ?? []).reduce((hit, c) => hit ?? (c.name === name ? c : find(c, name)), undefined);
   assert.equal(find(component.variants[0].root, 'label-row').wrap, true);
   assert.equal(find(component.variants[0].root, 'label').set.layoutItemMaxW, 240);

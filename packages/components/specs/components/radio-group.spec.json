@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -1213,6 +1213,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.10.2",
+      "date": "2026-12-17",
+      "note": "Fix, no decision changed (#148 step 8): every typography token aliases a text style of the Typography foundation (text.*) instead of listing its five members: text.form.description.medium, text.form.description.small, text.form.label.medium, text.form.label.small, text.form.mark.medium, text.form.mark.small, text.form.message.medium, text.form.message.small, text.label.sm.regular, text.label.xs.regular, text.paragraph.md.regular, text.paragraph.sm.regular. The values, the CSS and the template are unchanged."
+    },
     {
       "version": "0.10.1",
       "date": "2026-12-11",
