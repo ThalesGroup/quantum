@@ -12,6 +12,10 @@ people check exactly one of them. Checking an option unchecks the previous one, 
 always has at most one answer. The group is the component: the options are its repeated part,
 each with a label, an optional description, a value and its own disabled state.
 
+By default no option is selected. A product may preselect a safe default. Once a person
+chooses a radio, selecting it again does not clear it: offer an explicit **None** option
+when returning to no preference is needed.
+
 This page applies to every platform. Where a platform differs, the difference sits under a
 sub-heading named after it (Web, iOS, Android, Desktop); everything else holds everywhere.
 On iOS and iPadOS the choice uses a platform-style list rather than the radio's circle and dot;
@@ -136,6 +140,11 @@ This section explains the decisions behind it.
   [WCAG 1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html),
   [WAI tutorial: Labeling controls](https://www.w3.org/WAI/tutorials/forms/labels/),
   [APG: describing with aria-describedby](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/#describing_with_aria-describedby)).
+- **An initial choice.** A group may start with no option selected. On the web, a required
+  group must have a selection to pass form validation; an optional group with no selection
+  contributes no value to the form
+  ([WAI radio group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/),
+  [MDN radio inputs](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio)).
 - **The radio is the boundary.** On platforms using radios, its border, fill and dot need 3:1 against adjacent colors in
   both modes. The unchecked border uses the same Forms family color as other fields
   ([WCAG 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html#boundaries)).
