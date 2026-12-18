@@ -57,6 +57,12 @@ Every `*.json` file under a tier directory is loaded, deep-merged and flattened;
   `fontWeight`, `lineHeight`, `letterSpacing`. A component token holds the composite, each
   member aliasing a scale step (`{"fontFamily": "{body.family}", "fontSize": "{body.size.md}",
   …}`); the build expands it into five CSS variables.
+- Ratios stay decimal: opacity (`opacity.10` is `0.1`), line height (`font.line-height.normal`
+  is `1.5`, a multiplier of the font size) and easing (`easing.standard` is `[0.2, 0, 0, 1]`, the
+  control points of a cubic Bézier curve) are numbers without a unit, decimal by nature. Making
+  them integers changes their model, not their notation: an opacity in percent, which the DTCG
+  `number` type has no form for; a line height in px per font size, one value becoming a table and
+  the rendering changing where the product is not whole (`12 × 1.2 = 14.4`). Keep them as they are.
 - After any change: `pnpm tokens:build` (the site and `pnpm validate` read `dist/`). Never commit
   `dist/` nor edit it by hand.
 - Every raw and semantic token reaches a Foundations page: a foundation owns it or one of its
