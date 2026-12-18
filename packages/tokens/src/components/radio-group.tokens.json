@@ -89,9 +89,9 @@
       },
       "border-color": {
         "$type": "color",
-        "$description": "The border at rest keeps global.border.accent.neutral.default, an override of the Forms family's default (form.control.border-color.default, the field family's base neutral border) until this control's own refinement (decision form-family-aliases).",
-        "default": { "$value": "{global.border.accent.neutral.default}" },
-        "hover": { "$value": "{global.border.accent.neutral.default}" },
+        "$description": "The unchecked border at rest and on hover uses the Forms family's default border; hover changes the fill, not the border.",
+        "default": { "$value": "{form.control.border-color.default}" },
+        "hover": { "$value": "{form.control.border-color.default}" },
         "checked": { "$value": "{global.border.accent.brand.default}" },
         "error": { "$value": "{form.control.border-color.error}" },
         "disabled": { "$value": "{global.border.state.disabled.default}" }

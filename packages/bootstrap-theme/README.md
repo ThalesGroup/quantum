@@ -691,7 +691,7 @@ Error (:user-invalid), on `[data-bs-validate] .check:user-invalid`; Sass: writte
 | --- | --- | --- | --- |
 | `--bs-radio-size` | `radio-group.control.size.medium` | `1.25rem` |  |
 | `--bs-radio-bg` | `radio-group.control.background.default` | `#FDFDFD` / `#191919` |  |
-| `--bs-radio-border-color` | `radio-group.control.border-color.default` | `#313131` / `#CFCFCF` |  |
+| `--bs-radio-border-color` | `radio-group.control.border-color.default` | `#8C8C8C` / `#9C9C9C` |  |
 | `--bs-radio-checked-bg` | `radio-group.control.background.checked` | `#175DD6` / `#9EE7FA` |  |
 | `--bs-radio-checked-border-color` | `radio-group.control.border-color.checked` | `#1148A9` / `#53D6F2` |  |
 | `--bs-radio-disabled-bg` | `radio-group.control.background.disabled` | `#B5B5B51a` / `#7676764d` |  |

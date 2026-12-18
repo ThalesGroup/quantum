@@ -129,8 +129,8 @@ This section explains the decisions behind it.
   [WAI tutorial: Labeling controls](https://www.w3.org/WAI/tutorials/forms/labels/),
   [APG: describing with aria-describedby](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/#describing_with_aria-describedby)).
 - **The radio is the boundary.** Its border, fill and dot need 3:1 against adjacent colors in
-  both modes, which is why the unchecked border is the dark accent neutral border and not a
-  light grey ([WCAG 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html#boundaries)).
+  both modes. The unchecked border uses the same Forms family color as other fields
+  ([WCAG 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html#boundaries)).
   Text needs 4.5:1 ([WCAG 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html));
   the error text passes on every surface (5.79:1 on the level 1 surface in light mode, the lowest).
 - **Never color alone.** The dot shows the choice; the error is text, not only red borders
