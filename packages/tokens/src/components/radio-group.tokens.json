@@ -114,7 +114,7 @@
         "disabled": { "$value": "{global.icon.state.disabled.default}" }
       },
       "outline-width": { "$type": "dimension", "focus-visible": { "$value": "{focus.ring.width}" } },
-      "outline-offset": { "$type": "dimension", "focus-visible": { "$value": "{focus.ring.offset}" } },
+      "outline-offset": { "$type": "dimension", "focus-visible": { "$value": "{space.2}" } },
       "outline-color": { "$type": "color", "focus-visible": { "$value": "{color.focus.ring}" } },
       "transition": {
         "duration": { "$type": "duration", "$value": "{duration.fast}" },

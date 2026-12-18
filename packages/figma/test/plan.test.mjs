@@ -466,6 +466,17 @@ test('a checked box in error binds the token for both states, the fill of its in
   }
 });
 
+test('the Radio group draws its focus ring 2 px from the control for both intents and severities', () => {
+  const plan = figmaComponent(loaded, specOf('radio-group'), BLUEPRINTS['radio-group']);
+  const findRing = (node) => node.focusRing ?? (node.children ?? []).map(findRing).find(Boolean);
+  const offset = 'radio-group/control/outline-offset/focus-visible';
+  assert.equal(plan.values[offset], 2);
+  for (const intent of ['neutral', 'brand']) for (const severity of ['none', 'error']) {
+    const variant = plan.variants.find((v) => v.name.includes(`Intent=${intent},`) && v.name.includes(`Severity=${severity},`) && v.name.endsWith('State=focus-visible'));
+    assert.equal(findRing(variant.root).offset, offset);
+  }
+});
+
 test('the fields draw the required mark with a BOOLEAN and a TEXT, markedFields out of the variant axes, never the asterisk', () => {
   const counts = { 'text-field': 720, 'number-field': 720, textarea: 360, 'search-field': 288 };
   for (const [id, count] of Object.entries(counts)) {

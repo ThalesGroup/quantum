@@ -681,6 +681,12 @@ export default {
       tokens: { '--bs-radio-size': 'radio-group.control.size.large' },
     },
     {
+      id: 'radio-focus', section: 'Radio group', component: 'radio-group', title: 'Focus ring offset', tier: 'component',
+      selector: '.radio:focus-visible',
+      why: 'Quantum draws the ring 2 px from the radio, as for the Checkbox (Focus rule choice-controls).',
+      tokens: { '--bs-focus-ring-offset': 'radio-group.control.outline-offset.focus-visible' },
+    },
+    {
       id: 'radio-error', section: 'Radio group', component: 'radio-group', title: 'Error (.is-invalid)', tier: 'component',
       selector: '.radio.is-invalid',
       tokens: {

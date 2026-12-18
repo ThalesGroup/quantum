@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "focus",
   "name": "Focus ring",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "status": "draft",
   "summary": "The one visible focus indicator every focusable component shows on keyboard focus.",
   "description": "People who move through an interface with a keyboard, a switch or another assistive input need to see which component will receive their next action. The focus ring is the system's single answer: the same solid ring, in the same color, at the same distance, around every focusable component, on every surface and in every mode. Components do not design their own focus indicator; they draw this one from their focus-visible tokens, which alias the tokens below.",
@@ -73,7 +73,7 @@
     {
       "id": "choice-controls",
       "name": "Choice controls in a list",
-      "text": "The Checkbox and the Checkbox group draw the ring 2 px from the box (space.2) instead of at the focus offset, with the ring width and the focus color: their options are 4 px apart, narrower than the focus offset plus the ring width, so the ring at the focus offset would cross the neighbouring boxes. 2 px of surface still separates the ring from the box. The Radio group follows in its refinement.",
+      "text": "The Checkbox, Checkbox group and Radio group draw the ring 2 px from the control (space.2) instead of at the focus offset, with the ring width and the focus color: their options are 4 px apart, narrower than the focus offset plus the ring width, so the ring at the focus offset would cross the neighbouring controls. 2 px of surface still separates the ring from the control.",
       "tokens": [
         "focus.ring.width",
         "color.focus.ring"
@@ -81,7 +81,8 @@
       "exempts": {
         "components": [
           "checkbox",
-          "checkbox-group"
+          "checkbox-group",
+          "radio-group"
         ],
         "tokens": [
           "focus.ring.offset"
@@ -289,6 +290,18 @@
   ],
   "decisions": [
     {
+      "id": "radio-choice-ring-offset",
+      "date": "2026-12-18",
+      "version": "0.4.2",
+      "area": "dimension",
+      "status": "active",
+      "text": "The Radio group follows choice-ring-offset: it draws the focus ring 2 px from each radio and is exempt from focus.ring.offset.",
+      "rationale": "Applies the existing choice-controls rule in the Radio group's refinement (#158 step 15), without a new question.",
+      "tokens": [
+        "focus.ring.offset"
+      ]
+    },
+    {
       "id": "choice-ring-offset",
       "date": "2026-12-10",
       "version": "0.4.0",
@@ -358,6 +371,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.4.2",
+      "date": "2026-12-18",
+      "note": "The Radio group follows choice-ring-offset and is exempt from focus.ring.offset (decision radio-choice-ring-offset)."
+    },
     {
       "version": "0.4.1",
       "date": "2026-12-15",

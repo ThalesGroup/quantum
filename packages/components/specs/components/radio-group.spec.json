@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.18.4",
+  "version": "0.19.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -1066,6 +1066,25 @@
   ],
   "decisions": [
     {
+      "id": "focus-ring-offset",
+      "date": "2026-12-18",
+      "version": "0.19.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "The focus ring keeps the shared width and color and sits 2 px from the radio, on both intents and in error.",
+      "rationale": "Applies the Focus choice-controls rule and the Checkbox group's focus-ring-offset (#147 step 14) without a new question. The 2 px offset keeps surface between the ring and circle while reducing overlap with nearby options.",
+      "tokens": [
+        "radio-group.control.outline-width.focus-visible",
+        "radio-group.control.outline-offset.focus-visible",
+        "radio-group.control.outline-color.focus-visible"
+      ],
+      "refs": [
+        "wcag:2.4.7",
+        "wcag:2.4.13",
+        "wcag:1.4.11"
+      ]
+    },
+    {
       "id": "text-colors-forms-family",
       "date": "2026-12-18",
       "version": "0.18.4",
@@ -1607,6 +1626,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.19.0",
+      "date": "2026-12-18",
+      "note": "Decision focus-ring-offset: draw the shared focus ring 2 px from the radio, as the Focus choice-controls rule specifies."
+    },
     {
       "version": "0.18.4",
       "date": "2026-12-18",
