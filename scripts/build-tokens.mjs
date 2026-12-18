@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadAll, checkReferences, checkPlatforms, checkModes, planOutputs } from './lib/dtcg.mjs';
+import { loadAll, checkReferences, checkPlatforms, checkModes, checkColors, planOutputs } from './lib/dtcg.mjs';
 import { checkSyntax, planSyntaxOutputs } from './lib/syntax-theme.mjs';
 import { PATHS } from './lib/paths.mjs';
 
@@ -20,7 +20,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const tokensDir = path.join(root, PATHS.tokens);
 
 const loaded = loadAll(tokensDir);
-const problems = [...checkReferences(loaded), ...checkPlatforms(loaded), ...checkModes(loaded), ...checkSyntax(loaded)];
+const problems = [...checkReferences(loaded), ...checkPlatforms(loaded), ...checkModes(loaded), ...checkColors(loaded), ...checkSyntax(loaded)];
 if (problems.length) {
   console.error('Token problems:');
   for (const p of problems) console.error(`  - ${[p.platform, p.mode].filter(Boolean).map((x) => `[${x}] `).join('')}${p.token} (${p.file}): ${p.message}`);

@@ -289,6 +289,48 @@ export function checkPlatforms(loaded) {
   return problems;
 }
 
+/** Decimals kept by a color: sRGB components to five (the fewest that keep every hex), alpha to four. */
+export const COLOR_DECIMALS = { components: 5, alpha: 4 };
+
+/**
+ * Problems of one literal color value (DTCG 2025 object): float32 noise (more decimals than
+ * COLOR_DECIMALS) and, in sRGB, a `hex` fallback its components do not give. Outputs read either
+ * the hex (CSS, opaque colors elsewhere) or the components (translucent colors, contrast), so the
+ * two must agree.
+ */
+export function colorProblems(value) {
+  if (!value || typeof value !== 'object' || !Array.isArray(value.components)) return [];
+  const problems = [];
+  const noisy = (n, digits) => typeof n === 'number' && Number(n.toFixed(digits)) !== n;
+  if (value.components.some((c) => noisy(c, COLOR_DECIMALS.components))) problems.push(`components ${JSON.stringify(value.components)} carry more than ${COLOR_DECIMALS.components} decimals`);
+  if (noisy(value.alpha, COLOR_DECIMALS.alpha)) problems.push(`alpha ${value.alpha} carries more than ${COLOR_DECIMALS.alpha} decimals`);
+  if (typeof value.hex === 'string' && (value.colorSpace ?? 'srgb') === 'srgb' && value.components.every((c) => typeof c === 'number')) {
+    const expected = `#${value.components.map((c) => Math.round(c * 255).toString(16).padStart(2, '0')).join('')}`.toUpperCase();
+    if (value.hex.toUpperCase() !== expected) problems.push(`hex ${value.hex} differs from its components, which give ${expected}`);
+  }
+  return problems;
+}
+
+/** colorProblems of every literal color, composites included, in the tiers, the platform overlays and the modes. */
+export function checkColors(loaded) {
+  const problems = [];
+  const walk = (value, report) => {
+    if (Array.isArray(value)) return value.forEach((v) => walk(v, report));
+    if (!value || typeof value !== 'object') return;
+    if (Array.isArray(value.components)) return colorProblems(value).forEach(report);
+    Object.values(value).forEach((v) => walk(v, report));
+  };
+  const sets = [
+    [loaded.all, {}],
+    ...(loaded.platforms ?? []).map((p) => [p.tokens, { platform: p.id }]),
+    ...(loaded.modes ?? []).map((m) => [m.tokens, { mode: m.id }]),
+  ];
+  for (const [tokens, where] of sets) {
+    for (const t of tokens) walk(t.value, (message) => problems.push({ ...where, token: t.path, file: t.file, message }));
+  }
+  return problems;
+}
+
 /**
  * Render an index as one resolved DTCG tree: every token keeps its path, `$type` and
  * `$description`; `$value` has aliases followed; `$extensions["io.quantum"]` records the tier,

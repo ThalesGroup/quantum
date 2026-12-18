@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatScalar, tierFromTrees, indexTiers, checkReferences, cssDeclarations, resolveValue, renderCss, platformFromTrees, applyPlatform, checkPlatforms, renderResolvedTree, EXT, modeFromTrees, applyMode, checkModes, resolveContext, planOutputs, withoutDescriptions, differsOnlyInDescriptions } from '../lib/dtcg.mjs';
+import { formatScalar, tierFromTrees, indexTiers, checkReferences, cssDeclarations, resolveValue, renderCss, platformFromTrees, applyPlatform, checkPlatforms, renderResolvedTree, EXT, modeFromTrees, applyMode, checkModes, checkColors, colorProblems, resolveContext, planOutputs, withoutDescriptions, differsOnlyInDescriptions } from '../lib/dtcg.mjs';
 
 const config = {
   tiers: [
@@ -193,4 +193,24 @@ test('a token file that changes only its descriptions changes no decision', () =
   assert.equal(differsOnlyInDescriptions(before, value), false);
   assert.equal(differsOnlyInDescriptions(before, before), false, 'no change at all is not a prose change');
   assert.equal(differsOnlyInDescriptions(before, '{ broken'), false);
+});
+
+test('colorProblems refuses float32 noise and a hex its components do not give', () => {
+  assert.deepEqual(colorProblems({ colorSpace: 'srgb', components: [0.91766, 0.91766, 0.91766], alpha: 0.1, hex: '#EAEAEA' }), []);
+  assert.deepEqual(colorProblems({ colorSpace: 'srgb', components: [0.63414, 0.76402, 0.93923], alpha: 1, hex: '#A2C3F0' }), []);
+  assert.match(colorProblems({ colorSpace: 'srgb', components: [0.917655348777771, 0.9, 0.9], hex: '#EAE6E6' })[0], /more than 5 decimals/);
+  assert.match(colorProblems({ colorSpace: 'srgb', components: [0.9, 0.9, 0.9], alpha: 0.10000000149011612, hex: '#E6E6E6' })[0], /alpha .* more than 4 decimals/);
+  assert.match(colorProblems({ colorSpace: 'srgb', components: [0.6341, 0.764, 0.9392], hex: '#A2C3F0' })[0], /differs from its components, which give #A2C3EF/, 'four decimals turn ai.300 into another hex');
+  assert.deepEqual(colorProblems({ colorSpace: 'display-p3', components: [0, 0.5, 1], hex: '#000000' }), [], 'only an sRGB hex is compared');
+  assert.deepEqual(colorProblems('#2563eb'), []);
+});
+
+test('checkColors reads every tier, composite, platform overlay and mode', () => {
+  const noisy = { colorSpace: 'srgb', components: [0.1, 0.1, 0.1], alpha: 0.30000001192092896, hex: '#1A1A1A' };
+  const shadow = { shadow: { $type: 'shadow', 1: { $value: { color: noisy, offsetX: '0px', offsetY: '1px', blur: '2px', spread: '0px' } } } };
+  const loaded = { ...indexTiers(config, [tierFromTrees('raw', [raw]), tierFromTrees('semantic', [semantic, shadow]), tierFromTrees('component', [component])]) };
+  assert.deepEqual(checkColors(load()), []);
+  assert.deepEqual(checkColors(loaded).map((p) => p.token), ['shadow.1']);
+  const dark = modeFromTrees('dark', [{ color: { blue: { 600: { $type: 'color', $value: noisy } } } }]);
+  assert.deepEqual(checkColors({ ...load(), modes: [dark] }).map((p) => [p.mode, p.token]), [['dark', 'color.blue.600']]);
 });
