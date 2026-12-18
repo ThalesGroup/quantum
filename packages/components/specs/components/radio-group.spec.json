@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.17.1",
+  "version": "0.17.2",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -1030,6 +1030,20 @@
   ],
   "decisions": [
     {
+      "id": "dot-size-proportional",
+      "date": "2026-12-18",
+      "version": "0.17.2",
+      "area": "size",
+      "status": "active",
+      "text": "The selected radio's dot has a diameter of 0.4 times the circle's diameter at each size: 6.4 px at small, 8 px at medium and 9.6 px at large.",
+      "rationale": "Decided on 2026-12-18 (#158 step 9b): yes, keep the existing proportion so the dot scales with the circle. The Figma prototype draws an 8 px dot in an 18 px circle; the medium radio has the same 8 px dot in a 20 px circle. No rendering, token or implementation change.",
+      "tokens": [
+        "radio-group.control.size.small",
+        "radio-group.control.size.medium",
+        "radio-group.control.size.large"
+      ]
+    },
+    {
       "id": "checked-filled-circle",
       "date": "2026-12-18",
       "version": "0.17.1",
@@ -1465,6 +1479,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.17.2",
+      "date": "2026-12-18",
+      "note": "Decision dot-size-proportional: keep the dot at 0.4 times the circle diameter for every size; no rendering change."
+    },
     {
       "version": "0.17.1",
       "date": "2026-12-18",
