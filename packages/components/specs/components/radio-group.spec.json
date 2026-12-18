@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.22.1",
+  "version": "0.23.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -522,7 +522,7 @@
         ]
       },
       {
-        "text": "Use native input type=radio elements sharing one name inside a fieldset whose legend names the choice: the fieldset exposes the group role and its name, each radio its role and checked state, and the browser keeps one option checked. Never add aria-checked to a native radio.",
+        "text": "Use native input type=radio elements sharing one name inside a fieldset whose legend names the choice: the fieldset exposes the group role and its name, each radio its role and checked state, and the browser keeps at most one option checked. Never add aria-checked to a native radio.",
         "refs": [
           "html-aria-fieldset",
           "html-aria-input-radio",
@@ -695,6 +695,11 @@
       }
     ],
     "references": [
+      {
+        "id": "mdn-radio",
+        "title": "MDN: Radio buttons, value and validation",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio"
+      },
       {
         "id": "understanding-resize-text",
         "title": "Understanding 1.4.4 Resize Text: intent",
@@ -1189,6 +1194,20 @@
     "switch"
   ],
   "decisions": [
+    {
+      "id": "defaults-no-selection",
+      "date": "2026-12-18",
+      "version": "0.23.0",
+      "area": "variant",
+      "status": "active",
+      "text": "By default no option is selected; a product may explicitly select a safe default. Where radios are used, the group is vertical, medium and neutral by default; iOS and iPadOS use their platform selection list. A required group needs a selection before submission; when no selection is made in an optional web form, no value for the group is submitted. Once chosen, a radio cannot be deselected by activating it again; provide an explicit none option when people must be able to return to no preference.",
+      "rationale": "Decided with Julien and Edgar in step 21: keep the current defaults and avoid recording a choice the person did not make, while allowing a deliberate safe default. WAI's radio pattern permits an initially unchecked group; MDN recommends a checked default in many forms, but documents both required validation and submission without a selection.",
+      "refs": [
+        "apg-radio",
+        "html-radio-group",
+        "mdn-radio"
+      ]
+    },
     {
       "id": "figma-variants-mapping",
       "date": "2026-12-18",
@@ -1809,6 +1828,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.23.0",
+      "date": "2026-12-18",
+      "note": "Record the default configuration and initially unselected state, including optional and required form behavior."
+    },
     {
       "version": "0.22.1",
       "date": "2026-12-18",
