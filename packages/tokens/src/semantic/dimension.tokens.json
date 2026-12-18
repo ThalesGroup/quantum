@@ -58,8 +58,8 @@
   },
   "stroke-width": {
     "none": {"$type":"dimension","$value":{"value":0,"unit":"px"}},
-    "sm": {"$type":"dimension","$value":{"value":0.6,"unit":"px"}},
-    "md": {"$type":"dimension","$value":{"value":1.2,"unit":"px"}},
-    "lg": {"$type":"dimension","$value":{"value":2.4,"unit":"px"}}
+    "sm": {"$type":"dimension","$value":{"value":0.5,"unit":"px"}},
+    "md": {"$type":"dimension","$value":{"value":1,"unit":"px"}},
+    "lg": {"$type":"dimension","$value":{"value":2,"unit":"px"}}
   }
 }

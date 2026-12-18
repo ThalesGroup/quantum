@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "badge",
   "name": "Badge",
-  "version": "0.1.5",
+  "version": "0.2.0",
   "status": "draft",
   "role": "presentation",
   "summary": "A short piece of text that qualifies the item next to it: a status, a count, a category.",
@@ -353,6 +353,25 @@
   ],
   "decisions": [
     {
+      "id": "pill-sizes-whole-strokes",
+      "date": "2026-12-18",
+      "version": "0.2.0",
+      "area": "size",
+      "status": "active",
+      "text": "A badge is a fully rounded pill with a 0.5 px border, 20 px high with 6 px inline padding and 12 px medium text (small) or 24 px high with 8 px padding and 14 px text (medium, the default).",
+      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "supersedes": [
+        "pill-sizes"
+      ],
+      "tokens": [
+        "badge.container.min-height.*",
+        "badge.container.padding-inline.*",
+        "badge.container.border-radius",
+        "badge.container.border-width",
+        "badge.label.typography.*"
+      ]
+    },
+    {
       "id": "emphasis-and-intent",
       "date": "2026-10-03",
       "version": "0.1.0",
@@ -370,7 +389,7 @@
       "date": "2026-10-03",
       "version": "0.1.0",
       "area": "size",
-      "status": "active",
+      "status": "superseded",
       "text": "A badge is a fully rounded pill with a 0.6 px border, 20 px high with 6 px inline padding and 12 px medium text (small) or 24 px high with 8 px padding and 14 px text (medium, the default).",
       "tokens": [
         "badge.container.min-height.*",
@@ -394,6 +413,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-18",
+      "note": "Decision pill-sizes-whole-strokes: the stroke scale is 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates pill-sizes with these widths. Every stroke-width.* and focus.ring.width the component aliases moves with it."
+    },
     {
       "version": "0.1.5",
       "date": "2026-12-17",

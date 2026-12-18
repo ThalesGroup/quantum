@@ -22,7 +22,7 @@
         "large": { "$value": "{corner-radius.xs}" }
       },
       "border-width": { "$type": "dimension", "$value": "{stroke-width.md}" },
-      "mark-width": { "$type": "dimension", "$value": "{stroke-width.md}", "$description": "The stroke of the mark, the check and the indeterminate bar alike, at every size: the box border's width (stroke-width.md, 1.2 px), a light mark (decision mark-one-stroke)." },
+      "mark-width": { "$type": "dimension", "$value": "{stroke-width.md}", "$description": "The stroke of the mark, the check and the indeterminate bar alike, at every size: the box border's width (stroke-width.md, 1 px), a light mark (decision mark-one-stroke)." },
       "background": {
         "$type": "color",
         "default": { "$value": "{form.control.background.default}" },

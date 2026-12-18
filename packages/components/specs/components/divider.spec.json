@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "divider",
   "name": "Divider",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "status": "draft",
   "role": "presentation",
   "summary": "A thin line that separates two groups of content.",
@@ -189,11 +189,27 @@
   ],
   "decisions": [
     {
+      "id": "hairline-whole-strokes",
+      "date": "2026-12-18",
+      "version": "0.2.0",
+      "area": "color",
+      "status": "active",
+      "text": "The divider is a 0.5 px line (stroke-width.sm) in the fourth neutral base border color (global.border.base.neutral.4), in every mode.",
+      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "supersedes": [
+        "hairline"
+      ],
+      "tokens": [
+        "divider.container.color",
+        "divider.container.border-width"
+      ]
+    },
+    {
       "id": "hairline",
       "date": "2026-10-03",
       "version": "0.1.0",
       "area": "color",
-      "status": "active",
+      "status": "superseded",
       "text": "The divider is a 0.6 px line (stroke-width.sm) in the fourth neutral base border color (global.border.base.neutral.4), in every mode.",
       "rationale": "The Figma library's level edge borders are made for the edges of surfaces; the base neutral border is visible on the default surface without competing with text.",
       "tokens": [
@@ -229,6 +245,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-18",
+      "note": "Decision hairline-whole-strokes: the stroke scale is 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates hairline with these widths. Every stroke-width.* and focus.ring.width the component aliases moves with it."
+    },
     {
       "version": "0.1.1",
       "date": "2026-11-06",

@@ -30,8 +30,8 @@ sub-heading named after it (Web, iOS, Android, Desktop); everything else holds e
 
 Sizes follow the Text field (small, medium, large; medium when none is set), their touch targets on iOS and Android included. States are default, hover, focus visible,
 error, warning, success and disabled, as the Text field's: a severity fills the box with its subtle
-background, on hover too, draws an outline in its color flush over the border (1.2 px at rest,
-2.4 px with focus) and shows the message under the description, in its color. The Search field has
+background, on hover too, draws an outline in its color flush over the border (1 px at rest,
+2 px with focus) and shows the message under the description, in its color. The Search field has
 no read-only state. When people raise the text size the box grows as the
 Text field's does, keeping the Button's minimum space above and below the text; the glyph keeps
 its size, so the search text keeps its room, while the severity icon grows with its text. The label,
@@ -86,8 +86,8 @@ This section explains the decisions behind it.
   [WAI tutorial: placeholder text](https://www.w3.org/WAI/tutorials/forms/instructions/#placeholder-text)).
 - **Severities, said in text.** A severity's color is never the only sign: the message says what is
   wrong, what to check or what was confirmed, and the severity icon is named after the severity, so
-  the description reads "Error" and then the message. The severity outline (1.2 px) and the focus
-  outline (2.4 px) differ by width, in forced colors too
+  the description reads "Error" and then the message. The severity outline (1 px) and the focus
+  outline (2 px) differ by width, in forced colors too
   ([WCAG 3.3.1 Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html),
   [WCAG 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html),
   [F78](https://www.w3.org/WAI/WCAG22/Techniques/failures/F78),

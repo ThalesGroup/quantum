@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "shape",
   "name": "Shape",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "status": "draft",
   "summary": "Corner radii and stroke widths: how round components are and how thick their borders are.",
   "description": "Two scales shape every component: corner radius, from sharp to fully round, and stroke width, from none to the strong focus stroke. Components and the docs site read them directly, each component choosing its radius and border width in its own tokens.",
@@ -29,7 +29,7 @@
     {
       "id": "components",
       "name": "Components pick from the scales",
-      "text": "A component chooses its corner radius and border width from these scales in its own tokens: the controls take corner-radius.2xs (2 px) at extra small and small and corner-radius.xs (4 px) at medium and large, the Dropdown menu corner-radius.sm, and every border stroke-width.sm (0.6 px)."
+      "text": "A component chooses its corner radius and border width from these scales in its own tokens: the controls take corner-radius.2xs (2 px) at extra small and small and corner-radius.xs (4 px) at medium and large, the Dropdown menu corner-radius.sm, and every border stroke-width.sm (0.5 px)."
     },
     {
       "id": "same-box",
@@ -39,7 +39,7 @@
     {
       "id": "sub-pixel",
       "name": "Sub-pixel widths",
-      "text": "Browsers snap border and outline widths to whole device pixels, so the sub-pixel strokes render thinner or thicker than written depending on the screen density.",
+      "text": "Browsers snap border and outline widths to whole device pixels: the sm stroke (0.5 px) draws one device pixel or more depending on the screen density and the browser, while md (1 px) and lg (2 px) are whole CSS pixels.",
       "platforms": [
         "web"
       ]
@@ -147,7 +147,26 @@
       }
     }
   ],
+  "decisions": [
+    {
+      "id": "stroke-scale-whole",
+      "date": "2026-12-18",
+      "version": "0.3.0",
+      "area": "dimension",
+      "status": "active",
+      "text": "The stroke scale is sm 0.5 px, md 1 px and lg 2 px: md and lg are whole pixels, drawn with sharp edges at every density and on every platform, and sm stays the hairline, half of md, keeping the doubling from step to step.",
+      "rationale": "Decided by the team on 2026-12-18 (#159 step 4) among options: A, keep 0.6 / 1.2 / 2.4 px; B, 0.5 / 1 / 2 px (chosen). Measured with Playwright at 1x, 2x and 3x: Chromium draws A and B the same at every density; WebKit draws them the same at 1x and 2x, and at 3x the lg step 6 device pixels instead of 7; iOS and Android, which do not snap strokes, draw md and lg on whole device pixels at 2x and 3x instead of fractions. 1 / 1 / 2 px was discussed and not kept: sm and md would be the same, and the borders thicker in Safari and on iOS and Android.",
+      "tokens": [
+        "stroke-width.*"
+      ]
+    }
+  ],
   "changelog": [
+    {
+      "version": "0.3.0",
+      "date": "2026-12-18",
+      "note": "Decision stroke-scale-whole: the stroke scale is 0.5 / 1 / 2 px (#159 step 4). Every component aliasing stroke-width.* or focus.ring.width restates the decisions that give these widths."
+    },
     {
       "version": "0.2.1",
       "date": "2026-12-15",

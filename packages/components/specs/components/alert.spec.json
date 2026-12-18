@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "alert",
   "name": "Alert",
-  "version": "0.2.4",
+  "version": "0.3.0",
   "status": "draft",
   "role": "alert",
   "summary": "A brief, important message that draws attention without interrupting the task.",
@@ -340,6 +340,27 @@
   ],
   "decisions": [
     {
+      "id": "box-whole-strokes",
+      "date": "2026-12-18",
+      "version": "0.3.0",
+      "area": "dimension",
+      "status": "active",
+      "text": "The box has 16 px of padding, 12 px between the icon and the text, 4 px between title and message, a 0.5 px border and 8 px corners; the title is 16 px medium, the message 16 px regular.",
+      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "supersedes": [
+        "box"
+      ],
+      "tokens": [
+        "alert.container.padding",
+        "alert.container.gap",
+        "alert.content.gap",
+        "alert.container.border-width",
+        "alert.container.border-radius",
+        "alert.title.typography",
+        "alert.message.typography"
+      ]
+    },
+    {
       "id": "intents",
       "date": "2026-10-03",
       "version": "0.1.0",
@@ -375,7 +396,7 @@
       "date": "2026-10-03",
       "version": "0.1.0",
       "area": "dimension",
-      "status": "active",
+      "status": "superseded",
       "text": "The box has 16 px of padding, 12 px between the icon and the text, 4 px between title and message, a 0.6 px border and 8 px corners; the title is 16 px medium, the message 16 px regular.",
       "tokens": [
         "alert.container.padding",
@@ -400,6 +421,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.3.0",
+      "date": "2026-12-18",
+      "note": "Decision box-whole-strokes: the stroke scale is 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates box with these widths. Every stroke-width.* and focus.ring.width the component aliases moves with it."
+    },
     {
       "version": "0.2.4",
       "date": "2026-12-17",
