@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -1024,6 +1024,18 @@
   ],
   "decisions": [
     {
+      "id": "circle-label-gap",
+      "date": "2026-12-18",
+      "version": "0.12.0",
+      "area": "layout",
+      "status": "active",
+      "text": "The option label stays 8 px from the drawn radio at every size, using radio-group.option.column-gap (space.8), as for the Checkbox group.",
+      "rationale": "Applies the Checkbox group's box-label-gap decision (#147 step 8, point 8.1) without a new question. The Figma prototype places the label 9 px from its drawn 18 px circle, because the circle is centred in a 20 px slot. Measured in Chromium on the web: the gap remains 8 px at small, medium and large, in both left-to-right and right-to-left layouts. No token or rendering change.",
+      "tokens": [
+        "radio-group.option.column-gap"
+      ]
+    },
+    {
       "id": "large-size",
       "date": "2026-12-18",
       "version": "0.11.0",
@@ -1270,6 +1282,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.12.0",
+      "date": "2026-12-18",
+      "note": "Decision circle-label-gap: retain the 8 px gap from the drawn radio to its option label, following the Checkbox group's box-label-gap decision; no rendering change."
+    },
     {
       "version": "0.11.0",
       "date": "2026-12-18",
