@@ -4,7 +4,10 @@
  * writes this file as packages/figma/dist/code.js, next to its manifest.
  *
  * 1. Variables: finds or creates one collection per token tier and one variable per token, then
- *    sets every value (literal or alias) in every mode. Running it again updates them in place.
+ *    sets every value (literal or alias) in every mode. Running it again updates them in place:
+ *    each variable is tagged with its token path and found by that tag first, then by its name, so
+ *    it keeps its id (and the bindings of every layer) even when renamed by hand; a variable of the
+ *    Quantum collections that no token produces any more is reported, and left as it is (#148 step 2).
  * 2. Components: on a page named after each component, draws every variant's node tree, sets each
  *    value from the plan, binds it to its variable, and combines the variants into a component set
  *    with its text and boolean properties. A component set that already exists is kept as it is
@@ -49,7 +52,28 @@ var PROGRESS_EVERY = 8;
 // Variables
 // ---------------------------------------------------------------------------
 
-async function syncVariables(plan) {
+/** The shared plugin data key that tags a variable with its token path (#148 step 2). */
+var TOKEN_TAG = 'token';
+
+/** The token path a variable stands for (`button.container.gap.medium`): its plan name, dotted. */
+function tokenPathOf(name) {
+  return name.split('/').join('.');
+}
+
+function tagOf(variable) {
+  try {
+    return variable.getSharedPluginData('quantum', TOKEN_TAG);
+  } catch (e) {
+    return '';
+  }
+}
+
+/**
+ * Creates or updates the plan's collections and variables. `every` lists the name of every variable
+ * the tokens produce (`PLAN.variables`, whatever the command syncs): a variable of these collections
+ * that is none of them, by tag or by name, is an orphan, reported and left as it is.
+ */
+async function syncVariables(plan, every) {
   var existingCollections = await figma.variables.getLocalVariableCollectionsAsync();
   var existingVariables = await figma.variables.getLocalVariablesAsync();
   var collections = {};
@@ -85,17 +109,50 @@ async function syncVariables(plan) {
     collections[spec.key] = { collection: collection, modeIds: modeIds };
   });
 
+  // A variable found by its tag first (its token path), in its collection, then by its name.
+  var byTag = {};
+  existingVariables.forEach(function (v) {
+    var tag = tagOf(v);
+    if (tag) byTag[v.variableCollectionId + ' ' + tag] = v;
+  });
+
   // Every variable first, so that any alias finds its target.
   var byName = {};
   plan.variables.forEach(function (spec) {
     var target = collections[spec.collection].collection;
-    var variable = existingVariables.find(function (v) { return v.variableCollectionId === target.id && v.name === spec.name; });
+    var path = tokenPathOf(spec.name);
+    var variable = byTag[target.id + ' ' + path] || existingVariables.find(function (v) { return v.variableCollectionId === target.id && v.name === spec.name; });
     if (variable && variable.resolvedType !== spec.type) {
       warn('Variable "' + spec.name + '" exists as ' + variable.resolvedType + ', expected ' + spec.type + ': left as it is.');
       return;
     }
-    byName[spec.name] = variable || figma.variables.createVariable(spec.name, target, spec.type);
+    if (variable && variable.name !== spec.name) {
+      // Renamed by hand: the repository names it (the name is the code syntax designers read in Dev Mode too).
+      var former = variable.name;
+      try {
+        variable.name = spec.name;
+        warn('Variable "' + former + '" renamed back to "' + spec.name + '", its token\'s name.');
+      } catch (e) {
+        warn('Variable "' + former + '" could not be renamed back to "' + spec.name + '": ' + e.message);
+      }
+    }
+    variable = variable || figma.variables.createVariable(spec.name, target, spec.type);
+    variable.setSharedPluginData('quantum', TOKEN_TAG, path);
+    byName[spec.name] = variable;
   });
+
+  // Orphans: in a Quantum collection, produced by no token any more (deleted or renamed in the repository).
+  var produced = {};
+  every.forEach(function (name) { produced[tokenPathOf(name)] = true; });
+  var ours = {};
+  Object.keys(collections).forEach(function (key) { ours[collections[key].collection.id] = true; });
+  var orphans = existingVariables.filter(function (v) {
+    return ours[v.variableCollectionId] && !produced[tagOf(v) || tokenPathOf(v.name)];
+  }).map(function (v) { return v.name; });
+  if (orphans.length) {
+    console.warn('Quantum: variables no token produces any more, left as they are:\n' + orphans.join('\n'));
+    warn(plural(orphans.length, 'variable') + ' of the Quantum collections ' + (orphans.length === 1 ? 'matches' : 'match') + ' no token any more, left as ' + (orphans.length === 1 ? 'it is' : 'they are') + ' (delete ' + (orphans.length === 1 ? 'it' : 'them') + ' once nothing uses ' + (orphans.length === 1 ? 'it' : 'them') + '): ' + orphans.slice(0, 5).join(', ') + (orphans.length > 5 ? '…' : '') + '.');
+  }
 
   plan.variables.forEach(function (spec) {
     var variable = byName[spec.name];
@@ -750,7 +807,7 @@ async function main() {
   if (variablesOnly) post({ type: 'command', command: 'variables', detail: detail });
   post({ type: 'variables', status: 'running' });
   await tick();
-  variables = await syncVariables(vars);
+  variables = await syncVariables(vars, PLAN.variables.variables.map(function (v) { return v.name; }));
   try {
     await figma.loadFontAsync(FALLBACK_FONT);
   } catch (e) {

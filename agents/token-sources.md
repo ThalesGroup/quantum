@@ -120,8 +120,14 @@ Without ids it draws every component; with ids, those and the components their i
   typography token gives one variable per member (`button/label/typography/medium/font-size`),
   aliases stay aliases, and the web code syntax is the token's CSS variable. These are the
   repository's tokens, not the Figma library's own collections: the plugin never edits those.
-  Running it again updates the values in place. The web values are exported: platform overlays
-  are not.
+  Running it again updates the values in place, so a variable keeps its id and every layer stays
+  bound to it (#148 step 2): each variable is tagged with its token path (shared plugin data
+  `quantum`/`token`, `button.container.gap.medium`) and found by that tag first, then by its name;
+  one renamed by hand is found and given its token's name again, with a warning (the repository
+  names it, and the name is what Dev Mode shows). A variable of the Quantum collections that no token
+  produces any more (a token deleted or renamed in the repository) is reported in the window and
+  the console, and left as it is: the designers delete it once nothing uses it. The web values are
+  exported: platform overlays are not.
 - **Text styles** (#148 step 8). Every text style token (`text.*`, Typography foundation) is a
   Figma text style, drawn by a component or not, since designers set text with them in pages
   too: named after its path in folders (`text.label-compact.md.medium` is `Label compact/md/Medium`),

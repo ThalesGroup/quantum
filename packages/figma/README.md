@@ -28,6 +28,11 @@ Typography foundation (`Display`, `Heading/1`, `Paragraph/md/Regular`, `Code/md`
 **Variables and components** draws each component on its own page, its texts set with those
 styles, creating only the variables the components and the text styles bind. A component set that already exists is kept: delete it to draw it again.
 
+Running the plugin again updates the variables in place: each one keeps its id, so the layers
+bound to it stay bound, even when it was renamed by hand (it gets its token's name back, with a
+warning). A variable of the Quantum collections that no token produces any more is listed in the
+warnings and left as it is: delete it once nothing uses it.
+
 The package ships the plugin only: `dist/manifest.json`, `dist/code.js` (the plugin, with every
 component and variable it draws) and `dist/ui.html` (its window).
 

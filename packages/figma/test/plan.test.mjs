@@ -706,9 +706,14 @@ function fakeFigma({ fonts, library = true }) {
         if (typeof collection !== 'object') throw new Error('pass the collection, not its id');
         if (variables.some((v) => v.variableCollectionId === collection.id && v.name === name)) throw new Error(`duplicate variable ${name}`);
         let scopes = ['ALL_SCOPES'];
+        const data = {};
         const v = {
           id: id(),
+          // As Figma: a key, stable over the variable's lifetime, that a file using the published library imports it by.
+          key: `key-${id()}`,
           name,
+          getSharedPluginData: (namespace, key) => data[`${namespace}/${key}`] ?? '',
+          setSharedPluginData: (namespace, key, value) => { data[`${namespace}/${key}`] = value; },
           resolvedType: type,
           variableCollectionId: collection.id,
           valuesByMode: {},
@@ -822,6 +827,39 @@ test('the plugin updates the variables in place and leaves an existing component
   assert.equal(fake.variables.length, count);
   assert.match(message, /no component drawn, 2 kept/);
   assert.equal(fake.figma.root.children.find((p) => p.name === 'Button').children.length, 1);
+});
+
+test('a variable is tagged with its token path and found by it, even renamed by hand (#148 step 2)', async () => {
+  const fake = fakeFigma({ fonts: FONTS });
+  await runPlugin(fake, ['badge'], { command: 'variables', every: true });
+  const byName = () => new Map(fake.variables.map((v) => [v.name, v]));
+  assert.ok(fake.variables.every((v) => v.getSharedPluginData('quantum', 'token') === v.name.split('/').join('.')));
+  const gap = byName().get('badge/container/background/accent/neutral');
+  const id = gap.id;
+  gap.name = 'my gap';
+  const count = fake.variables.length;
+  const { logs } = await runPlugin(fake, ['badge'], { command: 'variables', every: true });
+  // The same variable, so every layer bound to it stays bound; the repository names it again.
+  assert.equal(fake.variables.length, count);
+  assert.equal(byName().get('badge/container/background/accent/neutral').id, id);
+  assert.ok(!byName().has('my gap'));
+  assert.deepEqual(logs, ['Quantum: Variable "my gap" renamed back to "badge/container/background/accent/neutral", its token\'s name.']);
+});
+
+test('a variable of the Quantum collections that no token produces is reported and left as it is (#148 step 2)', async () => {
+  const fake = fakeFigma({ fonts: FONTS });
+  await runPlugin(fake, ['badge'], { command: 'variables', every: true });
+  const component = fake.collections.find((c) => c.name === 'Quantum / 3. Component');
+  // A token deleted from the repository, tagged by an earlier run; one never tagged; one in a project's own collection.
+  const gone = fake.figma.variables.createVariable('badge/container/old-gap', component, 'FLOAT');
+  gone.setSharedPluginData('quantum', 'token', 'badge.container.old-gap');
+  fake.figma.variables.createVariable('badge/container/older-gap', component, 'FLOAT');
+  fake.figma.variables.createVariable('brand/primary', fake.figma.variables.createVariableCollection('Project'), 'COLOR');
+  const { message, logs } = await runPlugin(fake, ['badge'], { command: 'variables', every: true });
+  assert.match(message, /1 warning/);
+  assert.equal(logs[0], 'Quantum: variables no token produces any more, left as they are:\nbadge/container/old-gap\nbadge/container/older-gap');
+  assert.equal(logs[1], 'Quantum: 2 variables of the Quantum collections match no token any more, left as they are (delete them once nothing uses them): badge/container/old-gap, badge/container/older-gap.');
+  assert.ok(fake.variables.some((v) => v.name === 'badge/container/old-gap'));
 });
 
 test('the components need no icon font: their icons are instances (#148 step 1c)', async () => {
