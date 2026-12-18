@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -50,7 +50,7 @@
       "role": "container",
       "required": true,
       "repeatable": true,
-      "description": "One option: its radio, label and description on a grid. Takes the states of the control it holds.",
+      "description": "One option: its selection indicator, label and description. Takes the option's states.",
       "properties": [
         {
           "id": "label",
@@ -58,7 +58,7 @@
           "type": "string",
           "required": true,
           "bindsTo": "option-label",
-          "description": "Name of the option. Provides the radio's accessible name."
+          "description": "Name of the option. Provides its accessible name."
         },
         {
           "id": "value",
@@ -71,7 +71,7 @@
           "name": "Description",
           "type": "string",
           "bindsTo": "option-description",
-          "description": "Help text under the option's label, exposed as the radio's description."
+          "description": "Help text under the option's label, exposed as the option's description."
         },
         {
           "id": "checked",
@@ -94,14 +94,14 @@
       "role": "indicator",
       "required": true,
       "parent": "option",
-      "description": "The radio: the native radio button, drawn by the component. Receives focus, holds the checked state and shows it with a dot."
+      "description": "The option's selection indicator: a radio with a dot where the platform uses radios, or a checkmark on the selected row on iOS and iPadOS. The option exposes its selected state."
     },
     {
       "id": "option-label",
       "role": "label",
       "required": true,
       "parent": "option",
-      "description": "Text naming the option; activating it checks the radio."
+      "description": "Text naming the option; activating the option selects it."
     },
     {
       "id": "option-description",
@@ -311,7 +311,7 @@
         },
         {
           "value": "error",
-          "description": "Validation failed on the group: every radio takes the error border, the message says what to do and every option is exposed as in error (aria-invalid on the web)."
+          "description": "Validation failed on the group: the message says what to do and every option is exposed as in error (aria-invalid on the web). Radio controls use the error border."
         }
       ]
     },
@@ -330,7 +330,7 @@
       "parts": [
         "option"
       ],
-      "description": "Resting, unchecked: an outlined empty circle."
+      "description": "Resting, unchecked: an outlined empty circle on platforms that use radios, or an unmarked row on iOS and iPadOS."
     },
     {
       "id": "hover",
@@ -341,7 +341,7 @@
       "parts": [
         "option"
       ],
-      "description": "Pointer over the radio or its label. The empty circle takes a light tint; a checked radio does not change. Needs a pointing device: touch has no hover."
+      "description": "Pointer over an option. On radio controls the empty circle takes a light tint; a checked radio does not change. Needs a pointing device: touch has no hover."
     },
     {
       "id": "focus-visible",
@@ -352,7 +352,7 @@
       "parts": [
         "option"
       ],
-      "description": "Keyboard focus on a radio. Shows the shared focus ring outside it; pointer focus shows none."
+      "description": "Keyboard focus on an option. Radio controls show the shared focus ring outside the radio; the web shows no ring for pointer focus."
     },
     {
       "id": "checked",
@@ -361,7 +361,7 @@
       "parts": [
         "option"
       ],
-      "description": "The chosen option (the entry's checked property): the circle fills with the accent color of its intent and shows a dot."
+      "description": "The chosen option (the entry's checked property): the radio circle fills with the accent color and shows a dot, or the iOS and iPadOS row shows a checkmark."
     },
     {
       "id": "error",
@@ -371,7 +371,7 @@
       "parts": [
         "option"
       ],
-      "description": "Severity error on the group: every radio border takes the error color, every unchecked radio the subtle error fill (a checked radio keeps the fill of its intent), and the message is shown."
+      "description": "Severity error on the group: the message is shown. Radio controls take the error border; unchecked radios use the subtle error fill and checked radios keep the fill of their intent."
     },
     {
       "id": "disabled",
@@ -380,7 +380,7 @@
       "parts": [
         "option"
       ],
-      "description": "Non-interactive, for the whole group or for one option (the entry's disabled property): radio, label and description drop to the shared disabled colors."
+      "description": "Non-interactive, for the whole group or one option (the entry's disabled property): the option is visibly disabled and cannot be chosen."
     }
   ],
   "layout": {
@@ -392,13 +392,13 @@
     "notes": [
       "The description sits 2 px under the legend; the heading stands 6 px above the options, and the message 8 px below them.",
       "Options stack 4 px apart, or 6 px when any has a description. In a row they stand 16 px apart; wrapped lines use the column gap.",
-      "Within an option, the contained radio sits before the label, centered on its first line; the option's description sits 2 px under its label."
+      "Where radios are used, the contained radio sits before the label, centered on its first line; the option's description sits 2 px under its label. On iOS and iPadOS the selected list row shows a checkmark."
     ]
   },
   "accessibility": {
     "ariaRole": "group",
     "name": {
-      "text": "The group is named by its legend (the fieldset's first legend element on the web). Each option is named by its own label, associated as its label element; descriptions and the message are exposed as descriptions of the radios, not as part of their names.",
+      "text": "The group is named by its legend (the fieldset's first legend element on the web). Each option is named by its own label; descriptions and the message are exposed as descriptions of the options, not as part of their names.",
       "refs": [
         "html-aam-fieldset-name",
         "apg-naming-legends",
@@ -483,12 +483,24 @@
         ]
       },
       {
-        "text": "Expose the group, its name, each option's name and the checked state through the platform's native radio controls and grouping, so assistive technology receives them without extra work.",
+        "text": "Expose the group, its name, each option's name and its selected state to assistive technology through the platform's controls and grouping.",
         "refs": [
           "wcag:4.1.2",
           "apg-radio",
           "apg-radio-roles",
           "compose-interactive-elements"
+        ]
+      },
+      {
+        "text": "On iOS and iPadOS, present an exclusive list of rows with a checkmark on the selected option. Update the selection and checkmark together when a row is activated, expose the selected state to accessibility services, and support Full Keyboard Access. The checkmark is an indicator, not a separate touch target.",
+        "refs": [
+          "hig-lists",
+          "uikit-selection-lists",
+          "uikit-selected-trait",
+          "hig-keyboards"
+        ],
+        "platforms": [
+          "ios"
         ]
       },
       {
@@ -515,7 +527,7 @@
         ]
       },
       {
-        "text": "Never rely on color alone: the chosen option is shown by its dot, an error is stated in text, not only by the red borders.",
+        "text": "Never rely on color alone: the chosen option is shown by a dot or checkmark, and an error is stated in text, not only by color.",
         "refs": [
           "wcag:1.4.1",
           "wcag-f81"
@@ -532,10 +544,15 @@
         "refs": [
           "wcag:1.4.11",
           "understanding-non-text-contrast-boundaries"
+        ],
+        "platforms": [
+          "web",
+          "android",
+          "desktop"
         ]
       },
       {
-        "text": "A visible focus indicator appears on the focused radio, drawn outside it.",
+        "text": "A visible focus indicator appears on the focused option.",
         "refs": [
           "wcag:2.4.7",
           "wcag:2.4.13"
@@ -660,6 +677,21 @@
       }
     ],
     "references": [
+      {
+        "id": "hig-lists",
+        "title": "Apple HIG: Lists and tables",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables"
+      },
+      {
+        "id": "uikit-selection-lists",
+        "title": "UIKit: Handling row selection in a table view",
+        "url": "https://developer.apple.com/documentation/uikit/handling-row-selection-in-a-table-view"
+      },
+      {
+        "id": "uikit-selected-trait",
+        "title": "UIKit: selected accessibility trait",
+        "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/selected"
+      },
       {
         "id": "hig-keyboards",
         "title": "Apple HIG: Keyboards, best practices",
@@ -1124,6 +1156,24 @@
     "switch"
   ],
   "decisions": [
+    {
+      "id": "ios-platform-selection-list",
+      "date": "2026-12-18",
+      "version": "0.21.0",
+      "area": "platform",
+      "status": "active",
+      "text": "On iOS and iPadOS, use a platform-style exclusive selection list: the selected row has a checkmark instead of a radio circle and dot. Each option remains a single target and exposes its selected state. Other platforms keep their radio controls.",
+      "rationale": "Decided with Julien and Edgar in step 18: follow the platform on iOS and iPadOS rather than drawing the same radio as the other platforms.",
+      "platforms": [
+        "ios"
+      ],
+      "refs": [
+        "hig-lists",
+        "uikit-selection-lists",
+        "uikit-selected-trait",
+        "hig-keyboards"
+      ]
+    },
     {
       "id": "keyboard-on-every-platform",
       "date": "2026-12-18",
@@ -1702,6 +1752,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.21.0",
+      "date": "2026-12-18",
+      "note": "Decision ios-platform-selection-list: specify an exclusive list with a checkmark and accessible selected state on iOS and iPadOS. The web reference rendering and tokens are unchanged."
+    },
     {
       "version": "0.20.0",
       "date": "2026-12-18",
