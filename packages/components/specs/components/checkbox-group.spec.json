@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.32.5",
+  "version": "0.33.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -1418,6 +1418,61 @@
   ],
   "decisions": [
     {
+      "id": "focus-ring-offset-whole-strokes",
+      "date": "2026-12-18",
+      "version": "0.33.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "The focus ring stays the Focus foundation's width (focus.ring.width, 2 px) and color (color.focus.ring), on both intents, checked or not, and in error, but sits 2 px from the box (space.2, checkbox-group.control.outline-offset.focus-visible) instead of the foundation's 4 px, so it fits in the 4 px between two options, as the Checkbox does (Focus rule choice-controls). The Figma prototype draws a 1 px #497EDE ring ending 2 px from its 16 px box (drawn inside a 20 px rectangle, radius 3): a departure recorded here, nothing is reported back.",
+      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "supersedes": [
+        "focus-ring-offset"
+      ],
+      "tokens": [
+        "checkbox-group.control.outline-offset.focus-visible",
+        "checkbox-group.control.outline-width.focus-visible",
+        "checkbox-group.control.outline-color.focus-visible"
+      ],
+      "refs": [
+        "wcag:2.4.7",
+        "wcag:1.4.11",
+        "wcag:2.4.13"
+      ]
+    },
+    {
+      "id": "mark-one-stroke-whole-strokes",
+      "date": "2026-12-18",
+      "version": "0.33.0",
+      "area": "dimension",
+      "status": "active",
+      "text": "The option boxes draw the Checkbox's check with its one stroke at every size (decision mark-one-stroke, mirrored): 1 px, checkbox-group.control.mark-width aliasing stroke-width.md, the box border's width; the check's geometry stays a fraction of the box. The Figma prototype's glyph is a departure recorded on the Checkbox.",
+      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "supersedes": [
+        "mark-one-stroke"
+      ],
+      "tokens": [
+        "checkbox-group.control.mark-width"
+      ]
+    },
+    {
+      "id": "sizes-whole-strokes",
+      "date": "2026-12-18",
+      "version": "0.33.0",
+      "area": "size",
+      "status": "active",
+      "text": "Two sizes as the Checkbox: small (16 px box, 2 px corners, 14 px label) and medium (20 px box, 4 px corners, 16 px label, the default); the box border is 1 px.",
+      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "supersedes": [
+        "sizes"
+      ],
+      "tokens": [
+        "checkbox-group.control.size.*",
+        "checkbox-group.control.border-radius.*",
+        "checkbox-group.control.border-width",
+        "checkbox-group.option-label.typography.*"
+      ]
+    },
+    {
       "id": "defaults",
       "date": "2026-12-10",
       "version": "0.32.2",
@@ -1530,7 +1585,7 @@
       "date": "2026-12-10",
       "version": "0.28.0",
       "area": "accessibility",
-      "status": "active",
+      "status": "superseded",
       "text": "The focus ring stays the Focus foundation's width (focus.ring.width, 2.4 px) and color (color.focus.ring), on both intents, checked or not, and in error, but sits 2 px from the box (space.2, checkbox-group.control.outline-offset.focus-visible) instead of the foundation's 4 px, so it fits in the 4 px between two options, as the Checkbox does (Focus rule choice-controls). The Figma prototype draws a 1.2 px #497EDE ring ending 2 px from its 16 px box (drawn inside a 20 px rectangle, radius 3): a departure recorded here, nothing is reported back.",
       "rationale": "Decided by the team on 2026-12-10 (#147 step 14). Asked as A (keep the foundation's 4 px) / B (1 px, space.1, recommended); the Driver asked for 2 px instead (C, chosen: « Mets l'anneau à 2 px de la case »). Set aside: the prototype's 1.2 px ring (declined for every component, focus-ring-strong); a wider gap between options (undoes point 8.4); a ring around the whole option (crosses the neighbours the same); a new focus offset token (space.2 carries 2 px). Measured with a real keyboard Tab (:focus-visible), Chromium 159 and WebKit 27.2 alike, light and dark, both intents, in a column, a wrapped row, in error and alone: the browsers draw the 2.4 px ring 2 px wide, so it ends 4 px from the box; between two options (4 px apart, point 8.4) it stops at the next and the previous box's edge at medium and large and 1 px before it at small, where the 4 px ring of the foundation crossed them by 2 px (1 px at small), painted under the box below and over the box above; the label stays 4 px clear (2 px before). The ring against the surface is unchanged, 5.45:1 light and 9.58:1 dark at the lowest (WCAG 1.4.11), with 2 px of surface between it and the box, so it still reads as a ring on a checked box of either intent (brand fill: the ring's own color; neutral fill: 2.80:1 light, 1.08:1 dark). WCAG 2.4.7 asks for a visible indicator, no thickness or offset; 2.4.11 is about author content hiding the focused component, not a ring meeting a neighbour; the 2.4 px ring keeps the 2 px perimeter of 2.4.13 (AAA), whose Understanding allows an offset without requiring one. The Radio group, whose options are 4 px apart too, follows in its refinement (#132).",
       "tokens": [
@@ -1974,7 +2029,7 @@
       "date": "2026-12-09",
       "version": "0.13.0",
       "area": "dimension",
-      "status": "active",
+      "status": "superseded",
       "text": "The option boxes draw the Checkbox's check with its one stroke at every size (decision mark-one-stroke, mirrored): 1.2 px, checkbox-group.control.mark-width aliasing stroke-width.md, the box border's width; the check's geometry stays a fraction of the box. The Figma prototype's glyph is a departure recorded on the Checkbox.",
       "rationale": "The group mirrors the Checkbox (group-mirrors-checkbox), so the Checkbox's answer holds for its options; the new token is compared by the mirror check. The group has no indeterminate state. Decided in #147 step 4.",
       "tokens": [
@@ -2224,7 +2279,7 @@
       "date": "2026-10-03",
       "version": "0.1.0",
       "area": "size",
-      "status": "active",
+      "status": "superseded",
       "text": "Two sizes as the Checkbox: small (16 px box, 2 px corners, 14 px label) and medium (20 px box, 4 px corners, 16 px label, the default); the box border is 1.2 px.",
       "tokens": [
         "checkbox-group.control.size.*",
@@ -2235,6 +2290,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.33.0",
+      "date": "2026-12-18",
+      "note": "Decisions focus-ring-offset-whole-strokes, mark-one-stroke-whole-strokes, sizes-whole-strokes: the stroke scale is 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole, #159 step 4); they restate focus-ring-offset, mark-one-stroke, sizes with these widths. Every stroke-width.* and focus.ring.width the component aliases moves with it."
+    },
     {
       "version": "0.32.5",
       "date": "2026-12-17",

@@ -27,11 +27,16 @@ that radius (Focus ring foundation).
 
 ## Stroke
 
-Every border today, on controls, dividers and the outline of surfaces, is the hairline
-`stroke-width.sm` (0.6 px), at every size.
+The borders of buttons, fields, dividers and the outline of surfaces are the hairline
+`stroke-width.sm` (0.5 px), at every size.
 
-The medium stroke (an emphasis border) is unused today; the strong
-one is the focus ring's.
+The medium stroke (`stroke-width.md`, 1 px, an emphasis border) draws the borders of the choice
+controls (Checkbox, Radio, Switch), the rim of the Slider thumb, the severity outline of the
+fields and the small Spinner; the strong one (`stroke-width.lg`, 2 px) is the focus ring's and
+the larger Spinners'.
+
+The medium and strong strokes are whole pixels, so they draw sharp edges at every screen
+density; the hairline is half of the medium.
 
 A component keeps the same border width in every variant. A variant that shows no border, such
 as the ghost button, draws a transparent one: switching variants or states never moves the
@@ -39,9 +44,9 @@ content by a pixel.
 
 ### Web
 
-Browsers snap border and outline widths to whole device pixels, so the sub-pixel strokes (0.6
-and 1.2 px) look thinner or thicker than written depending on the screen density. Review
-borders on both a standard and a high-density screen.
+Browsers snap border and outline widths to whole device pixels, so the hairline (0.5 px) draws
+one device pixel or more depending on the screen density and the browser. Review borders on
+both a standard and a high-density screen.
 
 ## Accessibility
 

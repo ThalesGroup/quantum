@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.25.5",
+  "version": "0.26.0",
   "status": "draft",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
@@ -1184,6 +1184,83 @@
   ],
   "decisions": [
     {
+      "id": "focus-ring-offset-whole-strokes",
+      "date": "2026-12-18",
+      "version": "0.26.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "The focus ring stays the Focus foundation's width (focus.ring.width, 2 px) and color (color.focus.ring), on both intents, checked or not, and in error, but sits 2 px from the box (space.2, checkbox.control.outline-offset.focus-visible) instead of the foundation's 4 px, so it fits in the 4 px between two options of a Checkbox group, as the Checkbox group does (Focus rule choice-controls). The Figma prototype draws a 1 px #497EDE ring ending 2 px from its 16 px box (drawn inside a 20 px rectangle, radius 3): a departure recorded here, nothing is reported back.",
+      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "supersedes": [
+        "focus-ring-offset"
+      ],
+      "tokens": [
+        "checkbox.control.outline-offset.focus-visible",
+        "checkbox.control.outline-width.focus-visible",
+        "checkbox.control.outline-color.focus-visible"
+      ],
+      "refs": [
+        "wcag:2.4.7",
+        "wcag:1.4.11",
+        "wcag:2.4.13"
+      ]
+    },
+    {
+      "id": "large-size-whole-strokes",
+      "date": "2026-12-18",
+      "version": "0.26.0",
+      "area": "size",
+      "status": "active",
+      "text": "Three sizes: small, a 16 px box (size.2) with a 14 px label; medium, a 20 px box (size.3) with a 16 px label, the default; and large, a 24 px box (size.4) with the large field's text: label 16 px (body.size.md), description 14 px (form.description.font-size.large), message 16 px (form.message.font-size.large), corners 4 px (corner-radius.xs, the Shape foundation's rule components for controls at large) and the mark's 1 px stroke, as at every size. The box takes the Text field's icon size at each size (16, 20, 24 px) and the text the Forms family's sizes per control size (forms-text-sizes), as the Text field and the Select, which have the same three sizes. A Checkbox takes the size of the fields and Buttons around it: large next to large ones (a sign-in form, a search page). The 24 px box is taller than the label's 19.2 px line: centred on the first line (box-first-line-web), it overhangs it by 2 px above and below. The Figma prototype draws the small only. The medium's description (14 px, an override of the family's 12 px) is asked in point 6.1. The Radio group and the Switch keep two sizes until their own refinements (#132).",
+      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "supersedes": [
+        "large-size"
+      ],
+      "tokens": [
+        "checkbox.control.size.*",
+        "checkbox.control.border-radius.*",
+        "checkbox.label.typography.*",
+        "checkbox.mark.typography.*",
+        "checkbox.description.typography.*",
+        "checkbox.message.typography.*",
+        "checkbox.asterisk.margin-inline-start.*"
+      ]
+    },
+    {
+      "id": "mark-one-stroke-whole-strokes",
+      "date": "2026-12-18",
+      "version": "0.26.0",
+      "area": "dimension",
+      "status": "active",
+      "text": "The mark is drawn with one stroke at every size, the check and the indeterminate bar alike: 1 px (checkbox.control.mark-width aliasing stroke-width.md, the box border's own width), on every platform. Its geometry stays a fraction of the box (the check's legs 0.3 and 0.55 of the size, rotated 45 degrees; the bar half the box), drawn by the component, script-free and without a font, in the mark's color token. Before, the stroke was 0.12 of the box (1.92 px small, 2.40 px medium). The Figma prototype draws Material Symbols glyphs (done, remove; its 20 px variant at 0.8 in the 16 px box: a check of 9.01 x 6.62 px and a bar 0.87 px thick): a departure in the drawing, recorded here, nothing is reported back; the weight is now close to the prototype's.",
+      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "supersedes": [
+        "mark-one-stroke"
+      ],
+      "tokens": [
+        "checkbox.control.mark-width"
+      ]
+    },
+    {
+      "id": "sizes-whole-strokes",
+      "date": "2026-12-18",
+      "version": "0.26.0",
+      "area": "size",
+      "status": "active",
+      "text": "Two sizes: small (16 px box, 14 px label) and medium (20 px box, 16 px label, the default), from the Figma library's size and body scales; the box border is 1 px (stroke-width.md) and its corners 2 px (small) or 4 px (medium).",
+      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "supersedes": [
+        "sizes"
+      ],
+      "tokens": [
+        "checkbox.control.size.*",
+        "checkbox.control.border-radius.*",
+        "checkbox.control.border-width",
+        "checkbox.label.typography.*",
+        "checkbox.description.typography.*"
+      ]
+    },
+    {
       "id": "defaults",
       "date": "2026-12-10",
       "version": "0.25.2",
@@ -1295,7 +1372,7 @@
       "date": "2026-12-10",
       "version": "0.21.0",
       "area": "accessibility",
-      "status": "active",
+      "status": "superseded",
       "text": "The focus ring stays the Focus foundation's width (focus.ring.width, 2.4 px) and color (color.focus.ring), on both intents, checked or not, and in error, but sits 2 px from the box (space.2, checkbox.control.outline-offset.focus-visible) instead of the foundation's 4 px, so it fits in the 4 px between two options of a Checkbox group, as the Checkbox group does (Focus rule choice-controls). The Figma prototype draws a 1.2 px #497EDE ring ending 2 px from its 16 px box (drawn inside a 20 px rectangle, radius 3): a departure recorded here, nothing is reported back.",
       "rationale": "Decided by the team on 2026-12-10 (#147 step 14). Asked as A (keep the foundation's 4 px) / B (1 px, space.1, recommended); the Driver asked for 2 px instead (C, chosen: « Mets l'anneau à 2 px de la case »). Set aside: the prototype's 1.2 px ring (declined for every component, focus-ring-strong); a wider gap between options (undoes point 8.4); a ring around the whole option (crosses the neighbours the same); a new focus offset token (space.2 carries 2 px). Measured with a real keyboard Tab (:focus-visible), Chromium 159 and WebKit 27.2 alike, light and dark, both intents, in a column, a wrapped row, in error and alone: the browsers draw the 2.4 px ring 2 px wide, so it ends 4 px from the box; between two options (4 px apart, point 8.4) it stops at the next and the previous box's edge at medium and large and 1 px before it at small, where the 4 px ring of the foundation crossed them by 2 px (1 px at small), painted under the box below and over the box above; the label stays 4 px clear (2 px before). The ring against the surface is unchanged, 5.45:1 light and 9.58:1 dark at the lowest (WCAG 1.4.11), with 2 px of surface between it and the box, so it still reads as a ring on a checked box of either intent (brand fill: the ring's own color; neutral fill: 2.80:1 light, 1.08:1 dark). WCAG 2.4.7 asks for a visible indicator, no thickness or offset; 2.4.11 is about author content hiding the focused component, not a ring meeting a neighbour; the 2.4 px ring keeps the 2 px perimeter of 2.4.13 (AAA), whose Understanding allows an offset without requiring one. The Radio group, whose options are 4 px apart too, follows in its refinement (#132).",
       "tokens": [
@@ -1580,7 +1657,7 @@
       "date": "2026-12-09",
       "version": "0.13.0",
       "area": "size",
-      "status": "active",
+      "status": "superseded",
       "text": "Three sizes: small, a 16 px box (size.2) with a 14 px label; medium, a 20 px box (size.3) with a 16 px label, the default; and large, a 24 px box (size.4) with the large field's text: label 16 px (body.size.md), description 14 px (form.description.font-size.large), message 16 px (form.message.font-size.large), corners 4 px (corner-radius.xs, the Shape foundation's rule components for controls at large) and the mark's 1.2 px stroke, as at every size. The box takes the Text field's icon size at each size (16, 20, 24 px) and the text the Forms family's sizes per control size (forms-text-sizes), as the Text field and the Select, which have the same three sizes. A Checkbox takes the size of the fields and Buttons around it: large next to large ones (a sign-in form, a search page). The 24 px box is taller than the label's 19.2 px line: centred on the first line (box-first-line-web), it overhangs it by 2.4 px above and below. The Figma prototype draws the small only. The medium's description (14 px, an override of the family's 12 px) is asked in point 6.1. The Radio group and the Switch keep two sizes until their own refinements (#132).",
       "rationale": "Decided by the team on 2026-12-09 (#147 step 2, point 2b, added at the Driver's request before point 6.1: \"pourquoi tu n'as pas introduit de size large ... Dans un form large, on aurait un text input large, un bouton large, quid des checkboxes, radio buttons\"), B as recommended, among: A, keep two sizes, a large form taking the medium, whose text is already the large field's (rejected); B, a large size (chosen). Step 2 had set a large box aside in one line without asking it. Measured with Playwright, Inter loaded, in Chromium 159 and WebKit 27.2 at 2x, the same in both and in both modes, in a sign-in form with large Text fields and a large Button (44 px high): box 24 px, corners 4 px, label 16 px on a 19.2 px line, description 14 px, the box centred on the first line (0.01 px off); in a group with today's 4 px gap the large boxes stand 1.6 px apart (3.6 px at medium), a 25.6 px pitch, the gap being point 8.1. Set aside: a 32 px box (size.5, no sibling control of that size), an 18 px label (the Forms family's large label is 16 px). No semantic token added: size.4 and the family's large sizes exist. Bootstrap's .check-lg (1.5rem) maps the large.",
       "tokens": [
@@ -1675,7 +1752,7 @@
       "date": "2026-12-09",
       "version": "0.11.0",
       "area": "dimension",
-      "status": "active",
+      "status": "superseded",
       "text": "The mark is drawn with one stroke at every size, the check and the indeterminate bar alike: 1.2 px (checkbox.control.mark-width aliasing stroke-width.md, the box border's own width), on every platform. Its geometry stays a fraction of the box (the check's legs 0.3 and 0.55 of the size, rotated 45 degrees; the bar half the box), drawn by the component, script-free and without a font, in the mark's color token. Before, the stroke was 0.12 of the box (1.92 px small, 2.40 px medium). The Figma prototype draws Material Symbols glyphs (done, remove; its 20 px variant at 0.8 in the 16 px box: a check of 9.01 x 6.62 px and a bar 0.87 px thick): a departure in the drawing, recorded here, nothing is reported back; the weight is now close to the prototype's.",
       "rationale": "A light mark, the weight of the box's border and close to the prototype, chosen by the team over the measured trade-off. On the web a border is snapped to whole device pixels: 1.2 px renders 1 px at 1x and at 2x, at both sizes (crisp, the bar at the mark's full color). The check's diagonal legs are anti-aliased: in Chromium at 1x, 30 % (small) and 48 % (medium) of its drawn pixels reach 3:1 against the fill (55 % and 65 % at 2x). WCAG 1.4.11 is met, the mark's color being unchanged (5.72:1 light, 13.05:1 dark at the lowest, the colors are step 10); the Understanding document's advice to avoid particularly thin lines (not normative) was weighed. In forced colors the mark's borders take the system color with the box's, both stay (Chromium, forced colors emulated). Also asked: keep 0.12 of the box (renders 1 px small, 2 px medium at 1x); one stroke of 2.4 px (stroke-width.lg, 2 px rendered everywhere); the icon font's check and remove glyphs (the Iconography foundation's font: hidden until the font loads, and in forced colors its text backplate hid the box's border). Set aside: an optically equal stroke per size (no whole-pixel pair but 4 / 5 px), the prototype's 0.87 px, a filled square for the mixed state. Platforms read: Material 3 draws a path with a 2 dp stroke for the check and the indeterminate line (Compose Checkbox.kt); Fluent 2 and WinUI use icon glyphs; Apple's Toggles page gives a checkmark and a dash, no geometry. Decided in #147 step 4.",
       "tokens": [
@@ -1875,7 +1952,7 @@
       "date": "2026-10-03",
       "version": "0.1.0",
       "area": "size",
-      "status": "active",
+      "status": "superseded",
       "text": "Two sizes: small (16 px box, 14 px label) and medium (20 px box, 16 px label, the default), from the Figma library's size and body scales; the box border is 1.2 px (stroke-width.md) and its corners 2 px (small) or 4 px (medium).",
       "tokens": [
         "checkbox.control.size.*",
@@ -1900,6 +1977,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.26.0",
+      "date": "2026-12-18",
+      "note": "Decisions focus-ring-offset-whole-strokes, large-size-whole-strokes, mark-one-stroke-whole-strokes, sizes-whole-strokes: the stroke scale is 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole, #159 step 4); they restate focus-ring-offset, large-size, mark-one-stroke, sizes with these widths. Every stroke-width.* and focus.ring.width the component aliases moves with it."
+    },
     {
       "version": "0.25.5",
       "date": "2026-12-17",

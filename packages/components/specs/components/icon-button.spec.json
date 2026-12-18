@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "icon-button",
   "name": "Icon button",
-  "version": "0.15.2",
+  "version": "0.15.3",
   "status": "draft",
   "role": "button",
   "summary": "Triggers an action with an icon alone; its label is given to assistive technology.",
@@ -405,7 +405,7 @@
         ]
       },
       {
-        "text": "The focus ring is 2.4 px thick and drawn outside the border, so it covers at least the area of a 2 CSS pixel thick perimeter of the button at 3:1 or more, as WCAG 2.4.13 Focus Appearance asks (AAA, adopted as extra quality).",
+        "text": "The focus ring is 2 px thick and drawn outside the border, so it covers at least the area of a 2 CSS pixel thick perimeter of the button at 3:1 or more, as WCAG 2.4.13 Focus Appearance asks (AAA, adopted as extra quality).",
         "refs": [
           "wcag:2.4.13"
         ]
@@ -1176,6 +1176,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.15.3",
+      "date": "2026-12-18",
+      "note": "Fix, no decision changed: the stroke scale is 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole, #159 step 4); every stroke-width.* and focus.ring.width the component aliases moves with it."
+    },
     {
       "version": "0.15.2",
       "date": "2026-12-15",

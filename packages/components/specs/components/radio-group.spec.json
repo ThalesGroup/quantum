@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.10.2",
+  "version": "0.11.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -991,6 +991,25 @@
   ],
   "decisions": [
     {
+      "id": "sizes-whole-strokes",
+      "date": "2026-12-18",
+      "version": "0.11.0",
+      "area": "size",
+      "status": "active",
+      "text": "Two sizes: small (16 px radio, 14 px label) and medium (20 px radio, 16 px label, the default), as the Checkbox; the radio border is 1 px (stroke-width.md) and fully round.",
+      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "supersedes": [
+        "sizes"
+      ],
+      "tokens": [
+        "radio-group.control.size.*",
+        "radio-group.control.border-width",
+        "radio-group.control.border-radius",
+        "radio-group.option-label.typography.*",
+        "radio-group.option-description.typography.*"
+      ]
+    },
+    {
       "id": "description-gaps",
       "date": "2026-12-09",
       "version": "0.10.0",
@@ -1201,7 +1220,7 @@
       "date": "2026-10-03",
       "version": "0.1.0",
       "area": "size",
-      "status": "active",
+      "status": "superseded",
       "text": "Two sizes: small (16 px radio, 14 px label) and medium (20 px radio, 16 px label, the default), as the Checkbox; the radio border is 1.2 px (stroke-width.md) and fully round.",
       "tokens": [
         "radio-group.control.size.*",
@@ -1213,6 +1232,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.11.0",
+      "date": "2026-12-18",
+      "note": "Decision sizes-whole-strokes: the stroke scale is 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates sizes with these widths. Every stroke-width.* and focus.ring.width the component aliases moves with it."
+    },
     {
       "version": "0.10.2",
       "date": "2026-12-17",
