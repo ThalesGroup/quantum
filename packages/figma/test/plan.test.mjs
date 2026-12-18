@@ -961,7 +961,6 @@ test('every component updated in place keeps the ids of its layers, with no new 
   const fake = fakeFigma({ fonts: FONTS });
   const ids = Object.keys(BLUEPRINTS);
   const first = await runPlugin(fake, ids);
-  const drawing = fake.writes.count;
   const sets = () => fake.figma.root.children.flatMap((p) => p.children.filter((n) => n.type === 'COMPONENT_SET'));
   const before = Object.fromEntries(sets().map((set) => [set.name, idsOf(set)]));
   fake.writes.count = 0;
@@ -969,7 +968,6 @@ test('every component updated in place keeps the ids of its layers, with no new 
   const second = await runPlugin(fake, ids, { fingerprints: false });
   // The stand-in library is imported again on each run (in Figma, its remote sets): its nodes aside, nothing differs.
   const ours = Object.entries(fake.writes.by).filter(([field]) => !/^(COMPONENT|VECTOR)\.(name|variantProperties|width|height|parent)$/.test(field) || !field);
-  console.log(`writes, every component: drawing ${drawing}, update in place ${fake.writes.count} (the stand-in library's aside: ${ours.length})`);
   assert.deepEqual(ours, []);
   assert.match(second.message, /^Quantum: \d+ components updated/);
   assert.deepEqual(second.logs.filter((m) => !first.logs.includes(m)), []);
