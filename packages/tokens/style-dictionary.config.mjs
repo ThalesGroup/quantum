@@ -94,7 +94,7 @@ const GENERIC_FAMILIES = /^(serif|sans-serif|monospace|system-ui|ui-monospace|ui
 const quoteFont = (f) => (/[^a-zA-Z0-9-]/.test(f) && !GENERIC_FAMILIES.test(f) ? `"${f}"` : f);
 
 const channel = (c) => Math.round((c === 'none' ? 0 : c) * 255);
-/** Alpha channel, rounded: the sources hold float32 noise (0.10000000149011612). */
+/** Alpha channel, at most four decimals (the token build refuses more, `checkColors`). */
 const alphaOf = (v) => (v.alpha === undefined ? 1 : +v.alpha.toFixed(4));
 
 function colorString(v) {

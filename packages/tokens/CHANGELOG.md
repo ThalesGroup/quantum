@@ -28,6 +28,10 @@ The tokens are rewritten for the next major version of Quantum. The package is b
 
 - `global.bg.code.surface`, the background of a block of code, from the Figma library: it aliases the translucent `global.bg.subtle.neutral.default` in both modes. `dist/shiki-theme.json` paints its editor background with it. In dark mode, `global.text.code.comment` moves from `dark-switch.base.300` to `dark-switch.base.200` so comments reach 4.5:1 on it over every surface level (see the Code foundation 0.3.0 changelog).
 
+### Fixes
+
+- The colors no longer carry float32 noise (`"alpha": 0.10000000149011612` is `0.1`): sRGB components have five decimals, the fewest that keep every hex, and alpha four. Every hex stays the same. The 70 % colors were `b2` (69.8 %) in `dist/css/`, against `B3` (70.2 %) in `dist/resources*.xml` and `0.7` everywhere else: they are `b3` in `dist/css/` too. The token build refuses a color with more decimals, or a hex its components do not give.
+
 ## 1.10.0
 
 ### Added

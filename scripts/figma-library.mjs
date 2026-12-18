@@ -21,6 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PATHS } from './lib/paths.mjs';
+import { COLOR_DECIMALS } from './lib/dtcg.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, PATHS.rawContent);
@@ -79,7 +80,20 @@ const validName = (name) => validPath(name.split(/[/.]/));
 
 /** Figma stores every length as a unitless float32 number: the dimension groups get px, rounded. */
 const DIMENSION_GROUPS = new Set(['space', 'size', 'corner-radius', 'stroke-width', 'blur']);
-const round = (n) => Number(Number(n).toFixed(4));
+const round = (n, digits = 4) => Number(Number(n).toFixed(digits));
+
+/**
+ * A color without float32 noise (`0.10000000149011612` is Figma's 10 %): sRGB components rounded to
+ * five decimals, the fewest that keep every hex (four turn `ai.300` from `#A2C3F0` into `#A2C3EF`),
+ * alpha to four. `pnpm tokens:build` refuses a color with more decimals or a hex its components
+ * do not give (`checkColors` in scripts/lib/dtcg.mjs).
+ */
+export function roundColor(value) {
+  if (!value || typeof value !== 'object' || !Array.isArray(value.components)) return value;
+  const out = { ...value, components: value.components.map((c) => (typeof c === 'number' ? round(c, COLOR_DECIMALS.components) : c)) };
+  if (typeof value.alpha === 'number') out.alpha = round(value.alpha, COLOR_DECIMALS.alpha);
+  return out;
+}
 
 export function convert(token, segments, known) {
   const ext = token.$extensions ?? {};
@@ -105,6 +119,8 @@ export function convert(token, segments, known) {
     type = 'fontWeight';
   } else if (type === 'string' && /^(heading|body|mono)\.family$/.test(p)) {
     type = 'fontFamily';
+  } else if (type === 'color') {
+    value = roundColor(value);
   }
 
   if (typeof value === 'string' && /^\{.+\}$/.test(value)) {
@@ -132,8 +148,8 @@ export function convert(token, segments, known) {
 const read = (file) => JSON.parse(fs.readFileSync(path.join(SRC, file), 'utf8'));
 
 /**
- * Whether two values are the same. A color is its hex and its alpha: the export rounds its
- * components to four decimals, the recreated tokens keep Figma's float32 ones.
+ * Whether two values are the same. A color is its hex and its alpha: the export writes its
+ * components from the hex at four decimals, the tokens keep Figma's own values at five.
  */
 const sameValue = (a, b) => {
   const key = (v) => (v && typeof v === 'object' && 'hex' in v ? `${String(v.hex).toUpperCase()}@${round(v.alpha ?? 1)}` : JSON.stringify(v));

@@ -230,7 +230,7 @@ Foregrounds, on root; Sass `$theme-fgs`. Quantum has three text steps and a disa
 | `--bs-fg-1` | `global.text.on-base.neutral.primary` | `#0E0E0E` / `#CFCFCF` |  |
 | `--bs-fg-2` | `global.text.on-base.neutral.secondary` | `#313131` / `#B8B8B8` |  |
 | `--bs-fg-3` | `global.text.on-base.neutral.tertiary` | `#616161` / `#9C9C9C` |  |
-| `--bs-fg-4` | `global.text.state.disabled.default` | `#8C8C8C` / `#9C9C9Cb2` |  |
+| `--bs-fg-4` | `global.text.state.disabled.default` | `#8C8C8C` / `#9C9C9Cb3` |  |
 
 
 #### Borders
@@ -453,32 +453,32 @@ Solid disabled (accent), on `.btn-solid:disabled, .btn-solid.disabled, .btn-soli
 | Bootstrap | ← Quantum | Light / dark | Why |
 | --- | --- | --- | --- |
 | `--bs-btn-disabled-bg` | `button.container.background.accent.disabled` | `#B5B5B51a` / `#7676764d` |  |
-| `--bs-btn-disabled-color` | `button.label.color.accent.disabled` | `#8C8C8C` / `#9C9C9Cb2` |  |
-| `--bs-btn-disabled-border-color` | `button.container.border-color.accent.disabled` | `#B5B5B566` / `#363636b2` |  |
+| `--bs-btn-disabled-color` | `button.label.color.accent.disabled` | `#8C8C8C` / `#9C9C9Cb3` |  |
+| `--bs-btn-disabled-border-color` | `button.container.border-color.accent.disabled` | `#B5B5B566` / `#363636b3` |  |
 
 Outline disabled (subtle), on `.btn-outline:disabled, .btn-outline.disabled, .btn-outline.btn-check:has(input:disabled)`; Sass: written after the @use. Quantum has no outline emphasis: the bordered subtle emphasis is the nearest.
 
 | Bootstrap | ← Quantum | Light / dark | Why |
 | --- | --- | --- | --- |
 | `--bs-btn-disabled-bg` | `button.container.background.subtle.disabled` | `#B5B5B51a` / `#7676764d` |  |
-| `--bs-btn-disabled-color` | `button.label.color.subtle.disabled` | `#8C8C8C` / `#9C9C9Cb2` |  |
-| `--bs-btn-disabled-border-color` | `button.container.border-color.subtle.disabled` | `#B5B5B566` / `#363636b2` |  |
+| `--bs-btn-disabled-color` | `button.label.color.subtle.disabled` | `#8C8C8C` / `#9C9C9Cb3` |  |
+| `--bs-btn-disabled-border-color` | `button.container.border-color.subtle.disabled` | `#B5B5B566` / `#363636b3` |  |
 
 Subtle disabled, on `.btn-subtle:disabled, .btn-subtle.disabled, .btn-subtle.btn-check:has(input:disabled)`; Sass: written after the @use.
 
 | Bootstrap | ← Quantum | Light / dark | Why |
 | --- | --- | --- | --- |
 | `--bs-btn-disabled-bg` | `button.container.background.subtle.disabled` | `#B5B5B51a` / `#7676764d` |  |
-| `--bs-btn-disabled-color` | `button.label.color.subtle.disabled` | `#8C8C8C` / `#9C9C9Cb2` |  |
-| `--bs-btn-disabled-border-color` | `button.container.border-color.subtle.disabled` | `#B5B5B566` / `#363636b2` |  |
+| `--bs-btn-disabled-color` | `button.label.color.subtle.disabled` | `#8C8C8C` / `#9C9C9Cb3` |  |
+| `--bs-btn-disabled-border-color` | `button.container.border-color.subtle.disabled` | `#B5B5B566` / `#363636b3` |  |
 
 Text disabled (ghost), on `.btn-text:disabled, .btn-text.disabled, .btn-text.btn-check:has(input:disabled)`; Sass: written after the @use.
 
 | Bootstrap | ← Quantum | Light / dark | Why |
 | --- | --- | --- | --- |
 | `--bs-btn-disabled-bg` | `button.container.background.ghost.disabled` | `#B5B5B51a` / `#7676764d` |  |
-| `--bs-btn-disabled-color` | `button.label.color.ghost.disabled` | `#8C8C8C` / `#9C9C9Cb2` |  |
-| `--bs-btn-disabled-border-color` | `button.container.border-color.ghost.disabled` | `#B5B5B566` / `#363636b2` |  |
+| `--bs-btn-disabled-color` | `button.label.color.ghost.disabled` | `#8C8C8C` / `#9C9C9Cb3` |  |
+| `--bs-btn-disabled-border-color` | `button.container.border-color.ghost.disabled` | `#B5B5B566` / `#363636b3` |  |
 
 
 #### Text field
@@ -501,9 +501,9 @@ Text disabled (ghost), on `.btn-text:disabled, .btn-text.disabled, .btn-text.btn
 | `--bs-control-transition-duration` | `text-field.control.transition.duration` | `150ms` |  |
 | `--bs-control-transition-timing` | `text-field.control.transition.easing` | `cubic-bezier(0.2, 0, 0, 1)` |  |
 | `--bs-control-placeholder-color` | `text-field.control.placeholder-color.default` | `#616161` / `#9C9C9C` |  |
-| `--bs-control-disabled-color` | `text-field.control.color.disabled` | `#8C8C8C` / `#9C9C9Cb2` |  |
+| `--bs-control-disabled-color` | `text-field.control.color.disabled` | `#8C8C8C` / `#9C9C9Cb3` |  |
 | `--bs-control-disabled-bg` | `text-field.control.background.disabled` | `#B5B5B51a` / `#7676764d` |  |
-| `--bs-control-disabled-border-color` | `text-field.control.border-color.disabled` | `#B5B5B566` / `#363636b2` |  |
+| `--bs-control-disabled-border-color` | `text-field.control.border-color.disabled` | `#B5B5B566` / `#363636b3` |  |
 
 .form-control-sm (small), on `.form-control-sm`; Sass: written after the @use.
 
@@ -736,7 +736,7 @@ Error (:user-invalid), on `[data-bs-validate] .radio:user-invalid`; Sass: writte
 | `--bs-switch-checked-border-color` | `switch.control.border-color.checked` | `#1148A9` / `#53D6F2` |  |
 | `--bs-switch-checked-indicator-bg` | `switch.thumb.background.checked` | `#FBFCFD` / `#09191D` |  |
 | `--bs-switch-disabled-bg` | `switch.control.background.disabled` | `#B5B5B51a` / `#7676764d` |  |
-| `--bs-switch-disabled-indicator-bg` | `switch.thumb.background.disabled` | `#8C8C8C` / `#9C9C9Cb2` |  |
+| `--bs-switch-disabled-indicator-bg` | `switch.thumb.background.disabled` | `#8C8C8C` / `#9C9C9Cb3` |  |
 
 .switch-sm (small), on `.switch-sm`; Sass: written after the @use.
 
@@ -761,7 +761,7 @@ Error (:user-invalid), on `[data-bs-validate] .radio:user-invalid`; Sass: writte
 | `--bs-range-thumb-width` | `slider.thumb.size.medium` | `1.25rem` |  |
 | `--bs-range-thumb-border` | `{slider.thumb.border-width} solid {slider.thumb.border-color.default}` | `1.2px solid #FDFDFD` / `1.2px solid #191919` |  |
 | `--bs-range-thumb-border-radius` | `slider.thumb.border-radius` | `9999px` |  |
-| `--bs-range-thumb-disabled-bg` | `slider.thumb.background.disabled` | `#8C8C8C` / `#9C9C9Cb2` |  |
+| `--bs-range-thumb-disabled-bg` | `slider.thumb.background.disabled` | `#8C8C8C` / `#9C9C9Cb3` |  |
 | `--bs-range-thumb-box-shadow` | `none` (rule `effects.shadow`) | `none` | No shadow is drawn in Quantum. |
 | `--bs-range-thumb-transition-duration` | `slider.control.transition.duration` | `150ms` |  |
 | `--bs-range-thumb-transition-timing` | `slider.control.transition.easing` | `cubic-bezier(0.2, 0, 0, 1)` |  |
@@ -896,7 +896,7 @@ Error (:user-invalid), on `[data-bs-validate] .radio:user-invalid`; Sass: writte
 | `--bs-pagination-active-color` | `pagination.link.color.current` | `#FDFDFD` / `#191919` |  |
 | `--bs-pagination-active-bg` | `pagination.link.background.current` | `#1F1F1F` / `#E4E4E4` |  |
 | `--bs-pagination-active-border-color` | `pagination.link.background.current` | `#1F1F1F` / `#E4E4E4` |  |
-| `--bs-pagination-disabled-color` | `pagination.link.color.disabled` | `#8C8C8C` / `#9C9C9Cb2` |  |
+| `--bs-pagination-disabled-color` | `pagination.link.color.disabled` | `#8C8C8C` / `#9C9C9Cb3` |  |
 | `--bs-pagination-disabled-bg` | `pagination.link.background.disabled` | `color(srgb 0 0 0 / 0)` |  |
 
 .pagination-sm (small), on `.pagination-sm`; Sass: written after the @use.
@@ -959,7 +959,7 @@ Error (:user-invalid), on `[data-bs-validate] .radio:user-invalid`; Sass: writte
 | `--bs-menu-item-hover-bg` | `dropdown.item.background.neutral.hover` | `#B5B5B51a` / `#7676761a` |  |
 | `--bs-menu-item-active-color` | `dropdown.item-label.color.neutral.active` | `#313131` / `#DFDFDF` |  |
 | `--bs-menu-item-active-bg` | `dropdown.item.background.neutral.active` | `#B5B5B526` / `#7676764d` |  |
-| `--bs-menu-item-disabled-color` | `dropdown.item-label.color.disabled` | `#8C8C8C` / `#9C9C9Cb2` |  |
+| `--bs-menu-item-disabled-color` | `dropdown.item-label.color.disabled` | `#8C8C8C` / `#9C9C9Cb3` |  |
 | `--bs-menu-item-gap` | `dropdown.item.gap` | `0.5rem` |  |
 | `--bs-menu-item-padding-x` | `dropdown.item.padding-inline` | `0.5rem` |  |
 | `--bs-menu-item-border-radius` | `dropdown.item.border-radius` | `0.125rem` |  |

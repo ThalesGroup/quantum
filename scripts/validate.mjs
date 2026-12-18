@@ -16,7 +16,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { loadAll, checkReferences, checkPlatforms, checkModes, cssVarName, cssDeclarations, isAlias } from './lib/dtcg.mjs';
+import { loadAll, checkReferences, checkPlatforms, checkModes, checkColors, cssVarName, cssDeclarations, isAlias } from './lib/dtcg.mjs';
 import { loadA11y, checkRegistry, checkSpecA11y, checkCitations, checkDocsA11y, visibleTextContent } from './lib/a11y.mjs';
 import { allContexts, evaluateContrast, formatRatio } from './lib/contrast.mjs';
 import { checkSiteCss, checkSiteMarkup } from './lib/site-check.mjs';
@@ -85,6 +85,7 @@ try {
   for (const p of checkReferences(loaded)) error(`${PATHS.tokens}/${p.file} ${p.token}`, p.message);
   for (const p of checkPlatforms(loaded)) error(`${PATHS.tokens}/${p.file} [${p.platform}] ${p.token}`, p.message);
   for (const p of checkModes(loaded)) error(`${PATHS.tokens}/${p.file} ${[p.platform, p.mode].filter(Boolean).map((x) => `[${x}]`).join('')} ${p.token}`, p.message);
+  for (const p of checkColors(loaded)) error(`${PATHS.tokens}/${p.file} ${[p.platform, p.mode].filter(Boolean).map((x) => `[${x}]`).join('')} ${p.token}`, p.message);
   for (const m of loaded.modes) if (!m.default && m.tokens.length === 0) warn(FILES.tokensConfig, `mode "${m.id}" declares an overlay but overrides nothing`);
   for (const t of loaded.all) {
     if (!t.type) warn(`${PATHS.tokens}/${t.file} ${t.path}`, 'has no $type (own or inherited)');

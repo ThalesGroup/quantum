@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validKey, validPath, COLLECTIONS, knownPaths, recreate, convert, available } from '../figma-library.mjs';
+import { validKey, validPath, COLLECTIONS, knownPaths, recreate, convert, roundColor, available } from '../figma-library.mjs';
+import { colorProblems } from '../lib/dtcg.mjs';
 import { PATHS } from '../lib/paths.mjs';
 
 const byOut = (out) => COLLECTIONS.find((c) => c.out === out);
@@ -94,4 +95,17 @@ test('each recreated file says what it holds, as the repository file does, never
     assert.ok(c.about && !/Figma|recreat|export/i.test(c.about), c.out);
     assert.equal(JSON.parse(fs.readFileSync(c.out, 'utf8')).$description, c.about, c.out);
   }
+});
+
+test('colors lose their float32 noise and keep their hex', () => {
+  const noisy = { colorSpace: 'srgb', components: [0.6341426372528076, 0.7640153765678406, 0.9392267465591431], alpha: 0.10000000149011612, hex: '#A2C3F0' };
+  const clean = roundColor(noisy);
+  assert.deepEqual(clean, { colorSpace: 'srgb', components: [0.63414, 0.76402, 0.93923], alpha: 0.1, hex: '#A2C3F0' });
+  assert.deepEqual(colorProblems(clean), []);
+  const [, out] = convert({ $type: 'color', $value: noisy }, ['ai', '300'], new Set());
+  assert.deepEqual(out.$value, clean);
+});
+
+test('every recreated color is free of noise and agrees with its hex', needsExport, () => {
+  for (const c of COLLECTIONS) for (const [p, t] of recreate(c)) if (t.$type === 'color') assert.deepEqual(colorProblems(t.$value), [], p);
 });

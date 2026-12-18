@@ -103,9 +103,9 @@
       },
       "subtle": {
         "neutral": {
-          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.7098863124847412,0.7098863124847412,0.7098863124847412],"alpha":0.10000000149011612,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.10, written as the resulting color (DTCG cannot compose two tokens)"},
-          "hover": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.7098863124847412,0.7098863124847412,0.7098863124847412],"alpha":0.15000000596046448,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.15, written as the resulting color (DTCG cannot compose two tokens)"},
-          "active": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.7098863124847412,0.7098863124847412,0.7098863124847412],"alpha":0.20000000298023224,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.20, written as the resulting color (DTCG cannot compose two tokens)"}
+          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.70989,0.70989,0.70989],"alpha":0.1,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.10, written as the resulting color (DTCG cannot compose two tokens)"},
+          "hover": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.70989,0.70989,0.70989],"alpha":0.15,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.15, written as the resulting color (DTCG cannot compose two tokens)"},
+          "active": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.70989,0.70989,0.70989],"alpha":0.2,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.20, written as the resulting color (DTCG cannot compose two tokens)"}
         },
         "brand": {
           "default": {"$type":"color","$value":"{brand.palettes.core.light.50}"},
@@ -169,20 +169,20 @@
       },
       "transparency": {
         "fade": {
-          "none": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.0, written as the resulting color (DTCG cannot compose two tokens)"},
-          "thin": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0.10000000149011612,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.10, written as the resulting color (DTCG cannot compose two tokens)"},
-          "light": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0.20000000298023224,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.20, written as the resulting color (DTCG cannot compose two tokens)"},
-          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0.30000001192092896,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.30, written as the resulting color (DTCG cannot compose two tokens)"},
-          "strong": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0.5,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.50, written as the resulting color (DTCG cannot compose two tokens)"},
-          "blackout": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.917655348777771,0.917655348777771,0.917655348777771],"alpha":0.699999988079071,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.70, written as the resulting color (DTCG cannot compose two tokens)"}
+          "none": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.91766,0.91766,0.91766],"alpha":0,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.0, written as the resulting color (DTCG cannot compose two tokens)"},
+          "thin": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.91766,0.91766,0.91766],"alpha":0.1,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.10, written as the resulting color (DTCG cannot compose two tokens)"},
+          "light": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.91766,0.91766,0.91766],"alpha":0.2,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.20, written as the resulting color (DTCG cannot compose two tokens)"},
+          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.91766,0.91766,0.91766],"alpha":0.3,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.30, written as the resulting color (DTCG cannot compose two tokens)"},
+          "strong": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.91766,0.91766,0.91766],"alpha":0.5,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.50, written as the resulting color (DTCG cannot compose two tokens)"},
+          "blackout": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.91766,0.91766,0.91766],"alpha":0.7,"hex":"#EAEAEA"},"$description":"light-switch.base.100 at opacity.70, written as the resulting color (DTCG cannot compose two tokens)"}
         },
         "overlay": {
-          "none": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.0, written as the resulting color (DTCG cannot compose two tokens)"},
-          "thin": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0.10000000149011612,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.10, written as the resulting color (DTCG cannot compose two tokens)"},
-          "light": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0.20000000298023224,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.20, written as the resulting color (DTCG cannot compose two tokens)"},
-          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0.30000001192092896,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.30, written as the resulting color (DTCG cannot compose two tokens)"},
-          "strong": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0.5,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.50, written as the resulting color (DTCG cannot compose two tokens)"},
-          "blackout": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19212526082992554,0.19212526082992554,0.19212526082992554],"alpha":0.699999988079071,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.70, written as the resulting color (DTCG cannot compose two tokens)"}
+          "none": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19213,0.19213,0.19213],"alpha":0,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.0, written as the resulting color (DTCG cannot compose two tokens)"},
+          "thin": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19213,0.19213,0.19213],"alpha":0.1,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.10, written as the resulting color (DTCG cannot compose two tokens)"},
+          "light": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19213,0.19213,0.19213],"alpha":0.2,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.20, written as the resulting color (DTCG cannot compose two tokens)"},
+          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19213,0.19213,0.19213],"alpha":0.3,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.30, written as the resulting color (DTCG cannot compose two tokens)"},
+          "strong": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19213,0.19213,0.19213],"alpha":0.5,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.50, written as the resulting color (DTCG cannot compose two tokens)"},
+          "blackout": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.19213,0.19213,0.19213],"alpha":0.7,"hex":"#313131"},"$description":"light-switch.base.800 at opacity.70, written as the resulting color (DTCG cannot compose two tokens)"}
         }
       },
       "code": {
@@ -190,10 +190,10 @@
       },
       "state": {
         "skeleton": {
-          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.8667503595352173,0.8667503595352173,0.8667503595352173],"alpha":0.4000000059604645,"hex":"#DDDDDD"},"$description":"light-switch.base.200 at opacity.40, written as the resulting color (DTCG cannot compose two tokens)"}
+          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.86675,0.86675,0.86675],"alpha":0.4,"hex":"#DDDDDD"},"$description":"light-switch.base.200 at opacity.40, written as the resulting color (DTCG cannot compose two tokens)"}
         },
         "disabled": {
-          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.7098863124847412,0.7098863124847412,0.7098863124847412],"alpha":0.10000000149011612,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.10, written as the resulting color (DTCG cannot compose two tokens)"}
+          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.70989,0.70989,0.70989],"alpha":0.1,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.10, written as the resulting color (DTCG cannot compose two tokens)"}
         }
       }
     },
@@ -696,18 +696,18 @@
       },
       "state": {
         "disabled": {
-          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.7098863124847412,0.7098863124847412,0.7098863124847412],"alpha":0.4000000059604645,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.40, written as the resulting color (DTCG cannot compose two tokens)"}
+          "default": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.70989,0.70989,0.70989],"alpha":0.4,"hex":"#B5B5B5"},"$description":"light-switch.base.400 at opacity.40, written as the resulting color (DTCG cannot compose two tokens)"}
         }
       }
     }
   },
   "effect": {
     "shadow": {
-      "1": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12153598666191101,0.12153598666191101,0.12153598666191101],"alpha":0.009999999776482582,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.1, written as the resulting color (DTCG cannot compose two tokens)"},
-      "2": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12153598666191101,0.12153598666191101,0.12153598666191101],"alpha":0.019999999552965164,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.2, written as the resulting color (DTCG cannot compose two tokens)"},
-      "3": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12153598666191101,0.12153598666191101,0.12153598666191101],"alpha":0.029999999329447746,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.3, written as the resulting color (DTCG cannot compose two tokens)"},
-      "4": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12153598666191101,0.12153598666191101,0.12153598666191101],"alpha":0.03999999910593033,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.4, written as the resulting color (DTCG cannot compose two tokens)"},
-      "5": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12153598666191101,0.12153598666191101,0.12153598666191101],"alpha":0.05000000074505806,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.5, written as the resulting color (DTCG cannot compose two tokens)"}
+      "1": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12154,0.12154,0.12154],"alpha":0.01,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.1, written as the resulting color (DTCG cannot compose two tokens)"},
+      "2": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12154,0.12154,0.12154],"alpha":0.02,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.2, written as the resulting color (DTCG cannot compose two tokens)"},
+      "3": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12154,0.12154,0.12154],"alpha":0.03,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.3, written as the resulting color (DTCG cannot compose two tokens)"},
+      "4": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12154,0.12154,0.12154],"alpha":0.04,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.4, written as the resulting color (DTCG cannot compose two tokens)"},
+      "5": {"$type":"color","$value":{"colorSpace":"srgb","components":[0.12154,0.12154,0.12154],"alpha":0.05,"hex":"#1F1F1F"},"$description":"light-switch.base.900 at opacity.5, written as the resulting color (DTCG cannot compose two tokens)"}
     }
   },
   "brand-identity": {
