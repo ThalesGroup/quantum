@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadAll } from '../../scripts/lib/dtcg.mjs';
-import { MANIFEST, pluginPlan, withEveryVariable } from './src/plan.mjs';
+import { MANIFEST, pluginPlan, withEveryVariable, withFingerprints } from './src/plan.mjs';
 import { BLUEPRINTS } from './src/blueprints/index.mjs';
 import { renderUi, UI_COMPONENTS } from './src/ui/ui.mjs';
 import { PATHS, FILES, artifacts } from '../../scripts/lib/paths.mjs';
@@ -44,8 +44,8 @@ function main() {
   wanted.forEach(add);
   const loaded = loadAll(path.join(ROOT, PATHS.tokens));
   const specs = [...drawn].map((id) => JSON.parse(fs.readFileSync(path.join(ROOT, artifacts(id).spec), 'utf8')));
-  const plan = withEveryVariable(loaded, pluginPlan(loaded, specs, BLUEPRINTS));
   const plugin = fs.readFileSync(path.join(ROOT, PATHS.figma, 'src/plugin.js'), 'utf8');
+  const plan = withFingerprints(withEveryVariable(loaded, pluginPlan(loaded, specs, BLUEPRINTS)), plugin);
   const read = (file) => {
     const full = path.join(ROOT, file);
     if (!fs.existsSync(full)) {

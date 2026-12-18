@@ -17,6 +17,7 @@ const STATUS = {
   running: ['Drawing', 'brand', 'accent'],
   done: ['Drawn', 'success', 'subtle'],
   updated: ['Updated', 'success', 'subtle'],
+  current: ['Up to date', 'neutral', 'subtle'],
   failed: ['Failed', 'error', 'accent'],
 };
 

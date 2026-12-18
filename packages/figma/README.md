@@ -32,7 +32,9 @@ Running the plugin again updates everything in place. A variable keeps its id, s
 bound to it stay bound, even when it was renamed by hand (it gets its token's name back, with a
 warning). A component set keeps its id, and so do its variants and their layers: the instances
 in your designs keep their main component, the overrides you made on them and the values of its
-properties. A variable of the Quantum collections that no token produces any more, and a variant
+properties. A component the design system has not changed since the last run is left as it is
+("Up to date"), and an update writes only what differs, so a re-run is quick. A variable of the
+Quantum collections that no token produces any more, and a variant
 the design system no longer has, are listed in the warnings and left as they are: delete them
 once nothing uses them.
 

@@ -253,9 +253,44 @@ function valueOf(name) {
   return PLAN.values[name];
 }
 
+/**
+ * Writes a field only when its value differs (#148 step 3): every write to a component already in
+ * the file costs Figma a layout and an update of its instances, so a run that changes nothing must
+ * write nothing.
+ */
+function same(a, b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
+function assign(node, field, value) {
+  if (!same(node[field], value)) node[field] = value;
+}
+
+/** A paint as compared: its type, then its variable or its color and opacity. */
+function paintKey(p) {
+  var bound = p.boundVariables && p.boundVariables.color;
+  return p.type + ' ' + (bound ? bound.id : JSON.stringify(p.color) + ' ' + (p.opacity === undefined ? 1 : p.opacity)) + (p.visible === false ? ' hidden' : '');
+}
+
+function setPaints(node, field, paints) {
+  var current = node[field];
+  if (current && current !== figma.mixed && current.length === paints.length && current.every(function (p, i) { return paintKey(p) === paintKey(paints[i]); })) return;
+  node[field] = paints;
+}
+
+/** The variable bound to a field, or null; a text's typography field holds one per range. */
+function boundId(node, field) {
+  var bound = node.boundVariables && node.boundVariables[field];
+  if (Array.isArray(bound)) bound = bound.length === 1 ? bound[0] : null;
+  return bound ? bound.id : null;
+}
+
 function bindVariable(node, field, name) {
   var variable = variables[name];
   if (!variable) return warn('No variable "' + name + '" for ' + field + '.');
+  if (boundId(node, field) === variable.id) return;
   try {
     node.setBoundVariable(field, variable);
   } catch (e) {
@@ -266,13 +301,21 @@ function bindVariable(node, field, name) {
 /** Sets a field to a value (width and height through resize). */
 function setField(node, field, value) {
   try {
-    if (field === 'width') node.resize(value, node.height);
-    else if (field === 'height') node.resize(node.width, value);
-    else if (field === 'lineHeight') node.lineHeight = { unit: 'PIXELS', value: value };
-    else if (field === 'letterSpacing') node.letterSpacing = { unit: 'PIXELS', value: value };
-    // An opacity variable holds a percentage, as Figma reads it; the layer property is 0-1.
-    else if (field === 'opacity') node.opacity = value / 100;
-    else node[field] = value;
+    var pixels = function (v) { return v && v.unit === 'PIXELS' && v.value === value; };
+    if (field === 'width') {
+      if (node.width !== value) node.resize(value, node.height);
+    } else if (field === 'height') {
+      if (node.height !== value) node.resize(node.width, value);
+    } else if (field === 'lineHeight') {
+      if (!pixels(node.lineHeight)) node.lineHeight = { unit: 'PIXELS', value: value };
+    } else if (field === 'letterSpacing') {
+      if (!pixels(node.letterSpacing)) node.letterSpacing = { unit: 'PIXELS', value: value };
+    } else if (field === 'opacity') {
+      // An opacity variable holds a percentage, as Figma reads it; the layer property is 0-1.
+      assign(node, 'opacity', value / 100);
+    } else {
+      assign(node, field, value);
+    }
   } catch (e) {
     warn('Could not set ' + field + ' on ' + node.name + ': ' + e.message);
   }
@@ -300,15 +343,16 @@ function isAutoLayout(node) {
 }
 
 function applyFields(node, spec) {
-  if (spec.fills) node.fills = [solid(spec.fills)];
-  else if (spec.type === 'frame' || spec.type === 'ellipse') node.fills = [];
-  if (spec.strokes) {
-    node.strokes = [solid(spec.strokes)];
-    node.strokeAlign = spec.type === 'vector' ? 'CENTER' : 'INSIDE';
+  if (spec.fills) setPaints(node, 'fills', [solid(spec.fills)]);
+  else if (spec.type === 'frame' || (spec.type === 'ellipse' && !(spec.arc && spec.strokes))) setPaints(node, 'fills', []);
+  // An arc's stroke is drawn as its fill (drawShape).
+  if (spec.strokes && !spec.arc) {
+    setPaints(node, 'strokes', [solid(spec.strokes)]);
+    assign(node, 'strokeAlign', spec.type === 'vector' ? 'CENTER' : 'INSIDE');
   }
   var bind = spec.bind || {};
   // A border on some sides only: the others are 0.
-  if (SIDES.some(function (s) { return s in bind; })) SIDES.forEach(function (s) { setField(node, s, 0); });
+  if (SIDES.some(function (s) { return s in bind; })) SIDES.forEach(function (s) { if (!(s in bind)) setField(node, s, 0); });
   var set = spec.set || {};
   // A vector's path is drawn at its size: resizing it would stretch the mark to its bounds.
   var sized = function (field) { return spec.type !== 'vector' || (field !== 'width' && field !== 'height'); };
@@ -321,8 +365,8 @@ function applyFields(node, spec) {
   });
   // A bound size stays the size: an auto layout frame would otherwise hug its children.
   if (node.layoutMode !== undefined && node.layoutMode !== 'NONE') {
-    if (bind.width) node.layoutSizingHorizontal = 'FIXED';
-    if (bind.height) node.layoutSizingVertical = 'FIXED';
+    if (bind.width) assign(node, 'layoutSizingHorizontal', 'FIXED');
+    if (bind.height) assign(node, 'layoutSizingVertical', 'FIXED');
   }
 }
 
@@ -336,9 +380,9 @@ function applySizing(node, spec, parent) {
     try {
       if (typeof want === 'number') {
         setField(node, pair[0], want);
-        if (inLayout || autoLayout) node[pair[1]] = 'FIXED';
+        if (inLayout || autoLayout) assign(node, pair[1], 'FIXED');
       } else if (want !== 'FILL' || inLayout) {
-        node[pair[1]] = want;
+        assign(node, pair[1], want);
       }
     } catch (e) {
       warn('Could not size ' + node.name + ' (' + pair[0] + ' ' + want + '): ' + e.message);
@@ -366,9 +410,9 @@ var textStyles = {};
 
 /** Sets a text style's or a text's typography fields (`t`, from the plan), each bound to its variable when its font loaded. */
 function applyTypography(node, t, font) {
-  if (t.lineHeight) node.lineHeight = t.lineHeight;
-  node.fontSize = valueOf(t.fontSize);
-  if (t.letterSpacing) node.letterSpacing = { unit: 'PIXELS', value: valueOf(t.letterSpacing) };
+  if (t.lineHeight) assign(node, 'lineHeight', t.lineHeight);
+  assign(node, 'fontSize', valueOf(t.fontSize));
+  if (t.letterSpacing) setField(node, 'letterSpacing', valueOf(t.letterSpacing));
   ['fontSize', 'letterSpacing', 'fontFamily', 'fontWeight'].forEach(function (field) {
     if (t[field] && (font || field === 'fontSize' || field === 'letterSpacing')) bindVariable(node, field, t[field]);
   });
@@ -386,8 +430,9 @@ async function syncTextStyles(styles) {
       style.name = spec.name;
     }
     try {
-      style.fontName = font || FALLBACK_FONT;
-      style.description = spec.description;
+      var fontName = font || FALLBACK_FONT;
+      if (!style.fontName || style.fontName.family !== fontName.family || style.fontName.style !== fontName.style) style.fontName = fontName;
+      assign(style, 'description', spec.description);
       applyTypography(style, spec, font);
     } catch (e) {
       warn('Text style "' + spec.name + '" could not be set: ' + e.message);
@@ -410,7 +455,7 @@ async function applyTextStyles() {
   for (var i = 0; i < pending.length; i++) {
     var p = pending[i];
     try {
-      await p.node.setTextStyleIdAsync(textStyles[p.t.style]);
+      if (p.node.textStyleId !== textStyles[p.t.style]) await p.node.setTextStyleIdAsync(textStyles[p.t.style]);
     } catch (e) {
       warn('Could not apply the text style "' + p.t.style + '": ' + e.message);
       applyTypography(p.node, p.t, p.font);
@@ -427,9 +472,9 @@ function reusable(existing, type) {
   return existing && existing.type === type ? existing : null;
 }
 
-function tryToSet(node, field, value) {
+function tryToAssign(node, field, value) {
   try {
-    node[field] = value;
+    assign(node, field, value);
   } catch (e) {
     // A field the node does not take (a minimum size outside auto layout): nothing to reset.
   }
@@ -443,46 +488,79 @@ var FRAME_DEFAULTS = [
 ];
 
 /**
- * Clears what an earlier run set on a node updated in place, so that only the plan's fields remain:
- * its variable bindings, its property references, its strokes and, on a frame, its layout fields.
- * An instance keeps the rest: what is set on it is an override.
+ * Clears what an earlier run set on a node updated in place and the plan (`spec`) no longer sets,
+ * so that only the plan's fields remain: a variable binding, a property reference, strokes and, on
+ * a frame, its layout fields. A field the plan sets again is left to it, and a field already at its
+ * default is not written. An instance keeps the rest: what is set on it is an override.
  */
-function resetNode(node) {
+function resetNode(node, spec) {
+  var bind = spec.bind || {};
+  var set = spec.set || {};
+  var parts = Object.keys(bind).concat(Object.keys(set));
+  var planned = function (field) {
+    if (field in bind || field in set || spec[field] !== undefined) return true;
+    // Per corner or per side, the whole is set by its parts.
+    if (field === 'cornerRadius') return parts.some(function (f) { return /Radius$/.test(f); });
+    if (field === 'strokeWeight') return parts.some(function (f) { return /^stroke.*Weight$/.test(f); });
+    return false;
+  };
   var bound = node.boundVariables || {};
   Object.keys(bound).forEach(function (field) {
-    // Paints carry their own binding, replaced with the paint.
-    if (field === 'fills' || field === 'strokes' || field === 'effects' || field === 'textRangeFills' || field === 'componentProperties') return;
+    // Paints carry their own binding, replaced with the paint; a field the plan binds is bound again.
+    if (field === 'fills' || field === 'strokes' || field === 'effects' || field === 'textRangeFills' || field === 'componentProperties' || planned(field)) return;
     try {
       node.setBoundVariable(field, null);
     } catch (e) {
       warn('Could not unbind ' + field + ' of ' + node.name + ': ' + e.message);
     }
   });
-  if (node.componentPropertyReferences && Object.keys(node.componentPropertyReferences).length) tryToSet(node, 'componentPropertyReferences', {});
+  var refs = node.componentPropertyReferences || {};
+  var wanted = { characters: !!spec.textProperty, visible: !!spec.visibleProperty, mainComponent: !!spec.swapProperty };
+  if (Object.keys(refs).some(function (k) { return !wanted[k]; })) {
+    var keep = {};
+    Object.keys(refs).forEach(function (k) { if (wanted[k]) keep[k] = refs[k]; });
+    tryToAssign(node, 'componentPropertyReferences', keep);
+  }
   // Its place in its parent's layout, set again from the plan (applySizing, finish).
-  tryToSet(node, 'visible', true);
-  tryToSet(node, 'layoutPositioning', 'AUTO');
-  tryToSet(node, 'layoutGrow', 0);
-  tryToSet(node, 'layoutAlign', 'INHERIT');
+  if (node.visible === false) tryToAssign(node, 'visible', true);
+  if (!spec.absolute) tryToAssign(node, 'layoutPositioning', 'AUTO');
+  if (spec.width !== 'FILL' && spec.height !== 'FILL') {
+    tryToAssign(node, 'layoutGrow', 0);
+    tryToAssign(node, 'layoutAlign', 'INHERIT');
+  }
   if (node.type === 'INSTANCE') return;
-  tryToSet(node, 'strokes', []);
-  tryToSet(node, 'locked', false);
-  if (node.type === 'TEXT') tryToSet(node, 'textDecoration', 'NONE');
-  if (node.type === 'ELLIPSE') tryToSet(node, 'arcData', { startingAngle: 0, endingAngle: 2 * Math.PI, innerRadius: 0 });
+  if (!spec.strokes && !spec.arc) tryToAssign(node, 'strokes', []);
+  if (node.locked) tryToAssign(node, 'locked', false);
+  if (node.type === 'TEXT' && !spec.textDecoration) tryToAssign(node, 'textDecoration', 'NONE');
+  if (node.type === 'VECTOR' && !spec.constraints) tryToAssign(node, 'constraints', { horizontal: 'MIN', vertical: 'MIN' });
+  if (node.type === 'ELLIPSE' && !spec.arc) tryToAssign(node, 'arcData', { startingAngle: 0, endingAngle: 2 * Math.PI, innerRadius: 0 });
   if (node.type === 'FRAME' || node.type === 'COMPONENT') {
     // Before its layout goes: Figma takes a minimum or a maximum only on an auto layout frame.
-    FRAME_DEFAULTS.forEach(function (pair) { tryToSet(node, pair[0], pair[1]); });
-    tryToSet(node, 'layoutWrap', 'NO_WRAP');
-    tryToSet(node, 'layoutMode', 'NONE');
+    FRAME_DEFAULTS.forEach(function (pair) { if (!planned(pair[0])) tryToAssign(node, pair[0], pair[1]); });
+    if (!spec.wrap) tryToAssign(node, 'layoutWrap', 'NO_WRAP');
+    if (!spec.layout) tryToAssign(node, 'layoutMode', 'NONE');
+  }
+}
+
+/** The main component of each instance of a component set updated in place, by instance id (read once, asynchronously). */
+var mainOf = {};
+
+async function readMainComponents(set) {
+  mainOf = {};
+  var instances = set.findAll(function (n) { return n.type === 'INSTANCE'; });
+  for (var i = 0; i < instances.length; i++) {
+    var main = await instances[i].getMainComponentAsync();
+    if (main) mainOf[instances[i].id] = main.id;
   }
 }
 
 /**
  * Points an instance updated in place at the component it now shows; Figma keeps the overrides of
- * layers of the same name. Swapped every time: its main component cannot be read synchronously
- * (documentAccess dynamic-page, the manifest's); a swap keeps the overrides (team check, #148 step 3).
+ * layers of the same name. Its main component is read beforehand (readMainComponents): it cannot be
+ * read synchronously with documentAccess dynamic-page, the manifest's.
  */
 function showComponent(instance, component) {
+  if (mainOf[instance.id] === component.id) return;
   try {
     instance.swapComponent(component);
   } catch (e) {
@@ -515,15 +593,16 @@ async function loadFontsOf(set) {
 
 function drawText(spec, existing) {
   var text = reusable(existing, 'TEXT');
-  if (text) resetNode(text);
+  if (text) resetNode(text, spec);
   else text = figma.createText();
-  text.name = spec.name;
+  assign(text, 'name', spec.name);
   var t = spec.typography;
   var font = t ? fonts[fontKey(valueOf(t.fontFamily), valueOf(t.fontWeight))] : null;
-  text.fontName = font || FALLBACK_FONT;
-  text.characters = spec.text;
-  text.textAutoResize = spec.width === 'FILL' ? 'HEIGHT' : 'WIDTH_AND_HEIGHT';
-  if (spec.textDecoration) text.textDecoration = spec.textDecoration;
+  var fontName = font || FALLBACK_FONT;
+  if (!text.fontName || text.fontName === figma.mixed || text.fontName.family !== fontName.family || text.fontName.style !== fontName.style) text.fontName = fontName;
+  assign(text, 'characters', spec.text);
+  assign(text, 'textAutoResize', spec.width === 'FILL' ? 'HEIGHT' : 'WIDTH_AND_HEIGHT');
+  if (spec.textDecoration) assign(text, 'textDecoration', spec.textDecoration);
   if (t) {
     // A text with a style takes its fields from it (applyTextStyles); the others bind their own variables.
     if (t.style && textStyles[t.style]) styledTexts.push({ node: text, t: t, font: font });
@@ -535,33 +614,32 @@ function drawText(spec, existing) {
 
 function drawShape(spec, existing) {
   var node = reusable(existing, spec.type === 'ellipse' ? 'ELLIPSE' : 'VECTOR');
-  if (node) resetNode(node);
+  if (node) resetNode(node, spec);
   else node = spec.type === 'ellipse' ? figma.createEllipse() : figma.createVector();
-  node.name = spec.name;
+  assign(node, 'name', spec.name);
   if (spec.type === 'vector') {
     var size = (spec.set && spec.set.width) || (spec.bind && spec.bind.width && valueOf(spec.bind.width)) || 24;
     var scale = size / 24;
     var data = spec.path.replace(/-?\d*\.?\d+/g, function (n) { return String(+(parseFloat(n) * scale).toFixed(3)); });
     // NONE draws an open stroked path; NONZERO a filled shape (the Icon placeholder's glyph).
-    node.vectorPaths = [{ windingRule: spec.fillRule || 'NONE', data: data }];
-    if (spec.strokeCap) node.strokeCap = spec.strokeCap;
+    assign(node, 'vectorPaths', [{ windingRule: spec.fillRule || 'NONE', data: data }]);
+    if (spec.strokeCap) assign(node, 'strokeCap', spec.strokeCap);
   }
   // Figma gives a new vector a 1 px black stroke: a shape colored by its fill alone (the Icon
   // placeholder, its strokes outlined) keeps none (#148 step 1c).
-  if (!spec.strokes) node.strokes = [];
-  if (!spec.constraints && existing) tryToSet(node, 'constraints', { horizontal: 'MIN', vertical: 'MIN' });
+  if (!spec.strokes) setPaints(node, 'strokes', []);
   applyFields(node, spec);
   // SCALE: the shape follows its frame when an instance of it is resized (an icon slot's size).
-  if (spec.constraints) node.constraints = spec.constraints;
+  if (spec.constraints) assign(node, 'constraints', spec.constraints);
   if (spec.arc) {
     // A stroked open arc closes as a pie in Figma: draw the stroke as a filled ring sector instead.
     var weight = spec.bind && spec.bind.strokeWeight ? valueOf(spec.bind.strokeWeight) : (spec.set && spec.set.strokeWeight) || 0;
     var inner = node.width > 0 && spec.strokes ? Math.max(0, 1 - (2 * weight) / node.width) : 0;
     if (spec.strokes) {
-      node.fills = [solid(spec.strokes)];
-      node.strokes = [];
+      setPaints(node, 'fills', [solid(spec.strokes)]);
+      setPaints(node, 'strokes', []);
     }
-    node.arcData = { startingAngle: spec.arc[0] * 2 * Math.PI, endingAngle: spec.arc[1] * 2 * Math.PI, innerRadius: inner };
+    assign(node, 'arcData', { startingAngle: spec.arc[0] * 2 * Math.PI, endingAngle: spec.arc[1] * 2 * Math.PI, innerRadius: inner });
   }
   return node;
 }
@@ -617,12 +695,12 @@ function drawSymbol(spec, existing) {
   }
   var instance = reusable(existing, 'INSTANCE');
   if (instance) {
-    resetNode(instance);
+    resetNode(instance, spec);
     showComponent(instance, component);
   } else {
     instance = component.createInstance();
   }
-  instance.name = spec.name;
+  assign(instance, 'name', spec.name);
   instanceOf[instance.id] = component.id;
   if (spec.bind) applyFields(instance, { type: 'instance', bind: spec.bind, set: spec.set });
   applyOverrides(instance, spec.overrides);
@@ -641,7 +719,7 @@ function applySwaps(instance, swaps) {
       return refs.mainComponent === key;
     })[0];
     var component = symbolVariant(swaps[name].glyph, nested ? nested.width : 24);
-    if (!component) return;
+    if (!component || props[key].value === component.id) return;
     var change = {};
     change[key] = component.id;
     try {
@@ -664,8 +742,8 @@ function applyOverrides(instance, overrides) {
     var found = instance.findAll(function (n) { return n.name === layer; });
     if (!found.length) return warn('"' + instance.name + '" has no layer "' + layer + '" to color.');
     found.forEach(function (n) {
-      if (overrides[layer].fills) n.fills = [solid(overrides[layer].fills)];
-      if (overrides[layer].strokes) n.strokes = [solid(overrides[layer].strokes)];
+      if (overrides[layer].fills) setPaints(n, 'fills', [solid(overrides[layer].fills)]);
+      if (overrides[layer].strokes) setPaints(n, 'strokes', [solid(overrides[layer].strokes)]);
     });
   });
 }
@@ -687,12 +765,12 @@ function drawInstance(spec, existing) {
   }
   var instance = reusable(existing, 'INSTANCE');
   if (instance) {
-    resetNode(instance);
+    resetNode(instance, spec);
     showComponent(instance, variant);
   } else {
     instance = variant.createInstance();
   }
-  instance.name = spec.name;
+  assign(instance, 'name', spec.name);
   instanceOf[instance.id] = variant.id;
   // A bound size (an icon slot's): the instance is resized, its shape following by its constraints.
   if (spec.bind) applyFields(instance, { type: 'instance', bind: spec.bind, set: spec.set });
@@ -702,6 +780,7 @@ function drawInstance(spec, existing) {
   Object.keys(texts).forEach(function (name) {
     var key = Object.keys(props).find(function (k) { return k.split('#')[0] === name; });
     if (!key) return warn('"' + spec.component + '" has no property "' + name + '".');
+    if (props[key].value === texts[name]) return;
     var change = {};
     change[key] = texts[name];
     instance.setProperties(change);
@@ -712,22 +791,30 @@ function drawInstance(spec, existing) {
 
 function drawFrame(spec, isRoot, existing) {
   var node = reusable(existing, isRoot ? 'COMPONENT' : 'FRAME');
-  if (node) resetNode(node);
+  if (node) resetNode(node, spec);
   else node = isRoot ? figma.createComponent() : figma.createFrame();
-  node.name = spec.name;
-  node.clipsContent = false;
+  // A variant is named after its properties (drawComponent).
+  if (!isRoot) assign(node, 'name', spec.name);
+  assign(node, 'clipsContent', false);
   if (spec.layout) {
-    node.layoutMode = spec.layout;
-    node.primaryAxisSizingMode = 'AUTO';
-    node.counterAxisSizingMode = 'AUTO';
+    assign(node, 'layoutMode', spec.layout);
+    // Hugging, unless a size of the plan fixes an axis (applyFields, applySizing): that one is left to it.
+    var horizontal = spec.layout === 'HORIZONTAL';
+    var fixed = function (axis) {
+      var bind = spec.bind || {};
+      var set = spec.set || {};
+      return axis in bind || axis in set || typeof spec[axis] === 'number';
+    };
+    if (!fixed(horizontal ? 'width' : 'height')) assign(node, 'primaryAxisSizingMode', 'AUTO');
+    if (!fixed(horizontal ? 'height' : 'width')) assign(node, 'counterAxisSizingMode', 'AUTO');
     var align = spec.align || {};
-    node.primaryAxisAlignItems = align.primary || 'MIN';
-    node.counterAxisAlignItems = align.counter || 'MIN';
+    assign(node, 'primaryAxisAlignItems', align.primary || 'MIN');
+    assign(node, 'counterAxisAlignItems', align.counter || 'MIN');
     // A wrapping row: what does not fit goes to the next row (layoutWrap needs a HORIZONTAL layout).
-    if (spec.wrap) node.layoutWrap = 'WRAP';
+    if (spec.wrap) assign(node, 'layoutWrap', 'WRAP');
     // CSS border-box: the border takes room inside the box, before the padding.
     try {
-      node.strokesIncludedInLayout = true;
+      assign(node, 'strokesIncludedInLayout', true);
     } catch (e) {
       warn('Strokes not included in the layout (' + e.message + '): borders overlap the padding.');
     }
@@ -746,7 +833,7 @@ var FIGMA_TYPES = { frame: 'FRAME', text: 'TEXT', instance: 'INSTANCE', symbol: 
  * and so are its children of the same name and type, in the plan's order; its other children
  * (a layer the plan no longer has, the focus ring drawn again) are removed.
  */
-function drawNode(spec, parent, refs, out, isRoot, existing) {
+function drawNode(spec, parent, refs, out, isRoot, existing, index) {
   var node;
   if (spec.type === 'frame') node = drawFrame(spec, isRoot, existing);
   else if (spec.type === 'text') node = drawText(spec, existing);
@@ -754,10 +841,12 @@ function drawNode(spec, parent, refs, out, isRoot, existing) {
   else if (spec.type === 'symbol') node = drawSymbol(spec, existing);
   else node = drawShape(spec, existing);
   if (!node) return null;
-  if (parent) parent.appendChild(node);
+  // At its place among its parent's children: a node already there is not moved (a move is a write too).
+  if (parent && parent.children[index] !== node) parent.insertChild(index, node);
   // An instance's layers are its component's: only a frame's children are the plan's.
   // A text, a vector or an ellipse has no children in Figma.
   var former = node === existing && node.type !== 'INSTANCE' && node.children ? node.children.slice() : [];
+  var placed = 0;
   (spec.children || []).forEach(function (child) {
     var match = null;
     for (var i = 0; i < former.length; i++) {
@@ -766,7 +855,7 @@ function drawNode(spec, parent, refs, out, isRoot, existing) {
         break;
       }
     }
-    drawNode(child, node, refs, out, false, match);
+    if (drawNode(child, node, refs, out, false, match, placed)) placed += 1;
   });
   former.forEach(function (stale) {
     // The focus ring is drawn once the tree is laid out (finish): kept for drawFocusRing.
@@ -788,9 +877,9 @@ function finish(drawn) {
     var node = d.node;
     var parent = node.parent;
     if (!spec.absolute || !parent) return;
-    if (parent.layoutMode && parent.layoutMode !== 'NONE') node.layoutPositioning = 'ABSOLUTE';
-    if (spec.absolute.x !== undefined) node.x = spec.absolute.x === 'center' ? (parent.width - node.width) / 2 : spec.absolute.x;
-    if (spec.absolute.y !== undefined) node.y = spec.absolute.y === 'center' ? (parent.height - node.height) / 2 : spec.absolute.y;
+    if (parent.layoutMode && parent.layoutMode !== 'NONE') assign(node, 'layoutPositioning', 'ABSOLUTE');
+    if (spec.absolute.x !== undefined) assign(node, 'x', spec.absolute.x === 'center' ? (parent.width - node.width) / 2 : spec.absolute.x);
+    if (spec.absolute.y !== undefined) assign(node, 'y', spec.absolute.y === 'center' ? (parent.height - node.height) / 2 : spec.absolute.y);
   });
   drawn.forEach(function (d) {
     if (d.spec.focusRing) drawFocusRing(d.node, d.spec.focusRing);
@@ -802,24 +891,24 @@ function drawFocusRing(node, ring) {
   var radius = typeof node.topLeftRadius === 'number' ? node.topLeftRadius : 0;
   // The ring an earlier run drew, updated in place (#148 step 3).
   var frame = node.children.find(function (c) { return c.name === 'focus-ring' && c.type === 'FRAME'; });
-  if (frame) resetNode(frame);
-  else frame = figma.createFrame();
-  frame.name = 'focus-ring';
-  frame.fills = [];
-  node.appendChild(frame);
-  if (node.layoutMode && node.layoutMode !== 'NONE') frame.layoutPositioning = 'ABSOLUTE';
-  frame.resize(node.width + 2 * offset, node.height + 2 * offset);
-  frame.x = -offset;
-  frame.y = -offset;
-  frame.constraints = { horizontal: 'STRETCH', vertical: 'STRETCH' };
-  frame.strokes = [solid(ring.stroke)];
-  frame.strokeAlign = 'OUTSIDE';
+  if (!frame) frame = figma.createFrame();
+  assign(frame, 'name', 'focus-ring');
+  setPaints(frame, 'fills', []);
+  // Last, above the content.
+  if (node.children[node.children.length - 1] !== frame) node.appendChild(frame);
+  if (node.layoutMode && node.layoutMode !== 'NONE') assign(frame, 'layoutPositioning', 'ABSOLUTE');
+  if (frame.width !== node.width + 2 * offset || frame.height !== node.height + 2 * offset) frame.resize(node.width + 2 * offset, node.height + 2 * offset);
+  assign(frame, 'x', -offset);
+  assign(frame, 'y', -offset);
+  assign(frame, 'constraints', { horizontal: 'STRETCH', vertical: 'STRETCH' });
+  setPaints(frame, 'strokes', [solid(ring.stroke)]);
+  assign(frame, 'strokeAlign', 'OUTSIDE');
   setField(frame, 'strokeWeight', valueOf(ring.strokeWeight));
   bindVariable(frame, 'strokeWeight', ring.strokeWeight);
   // The outline follows the border radius, pushed out by the offset: a sum Figma cannot bind.
   // upstream(figma): no expression in a variable binding.
-  frame.cornerRadius = radius + offset;
-  frame.locked = true;
+  assign(frame, 'cornerRadius', radius + offset);
+  assign(frame, 'locked', true);
 }
 
 // ---------------------------------------------------------------------------
@@ -851,14 +940,22 @@ function offsets(sizes, gutter, gap) {
   return out;
 }
 
-/** The component id a set drawn by the plugin is tagged with, or ''. */
-function componentTag(node) {
+/** What a set drawn by the plugin is tagged with: { id, version, fingerprint }, or {}. */
+function componentData(node) {
   try {
     var data = node.getSharedPluginData('quantum', 'component');
-    return data ? JSON.parse(data).id : '';
+    return data ? JSON.parse(data) : {};
   } catch (e) {
-    return '';
+    return {};
   }
+}
+
+function componentTag(node) {
+  return componentData(node).id || '';
+}
+
+function setPluginData(node, key, value) {
+  if (node.getSharedPluginData('quantum', key) !== value) node.setSharedPluginData('quantum', key, value);
 }
 
 /** The variant a plan variant updates in place: tagged with its name, else named so. */
@@ -870,16 +967,25 @@ function formerVariant(set, name, taken) {
 
 /**
  * Draws a component set, or updates in place the one an earlier run drew on its page (found by its
- * tag, then by its name). Returns { set, updated }.
+ * tag, then by its name). A set drawn from the same fingerprint (src/plan.mjs, withFingerprints) is
+ * left as it is: nothing would differ. Returns { set, updated, current }.
  */
 async function drawComponent(plan, progress) {
   var page = await findPage(plan.page);
   var existing = page.children.find(function (n) { return n.type === 'COMPONENT_SET' && componentTag(n) === plan.id; })
     || page.children.find(function (n) { return n.type === 'COMPONENT_SET' && n.name === plan.name; });
+  if (existing && plan.fingerprint && componentData(existing).fingerprint === plan.fingerprint) {
+    sets[plan.id] = existing;
+    assign(existing, 'name', plan.name);
+    return { set: existing, current: true };
+  }
   await figma.setCurrentPageAsync(page);
   await loadFonts(plan);
   await loadSymbols(plan);
-  if (existing) await loadFontsOf(existing);
+  if (existing) {
+    await loadFontsOf(existing);
+    await readMainComponents(existing);
+  }
 
   var drawn = [];
   var taken = [];
@@ -890,8 +996,8 @@ async function drawComponent(plan, progress) {
     var former = existing ? formerVariant(existing, variant.name, taken) : null;
     if (former) taken.push(former);
     var node = drawNode(variant.root, null, refs, nodes, true, former);
-    node.name = variant.name;
-    node.setSharedPluginData('quantum', 'variant', variant.name);
+    assign(node, 'name', variant.name);
+    setPluginData(node, 'variant', variant.name);
     finish(nodes);
     await applyTextStyles();
     drawn.push({ node: node, refs: refs, variant: variant });
@@ -911,9 +1017,8 @@ async function drawComponent(plan, progress) {
   } else {
     set = figma.combineAsVariants(drawn.map(function (d) { return d.node; }), page);
   }
-  set.name = plan.name;
-  set.description = plan.description + (plan.note ? ' ' + plan.note : '') + ' Quantum ' + plan.id + ' ' + plan.version + '.';
-  set.setSharedPluginData('quantum', 'component', JSON.stringify({ id: plan.id, version: plan.version }));
+  assign(set, 'name', plan.name);
+  assign(set, 'description', plan.description + (plan.note ? ' ' + plan.note : '') + ' Quantum ' + plan.id + ' ' + plan.version + '.');
   sets[plan.id] = set;
 
   var widths = [];
@@ -925,20 +1030,20 @@ async function drawComponent(plan, progress) {
   var xs = offsets(widths, 40, 24);
   var ys = offsets(heights, 40, 24);
   drawn.forEach(function (d) {
-    d.node.x = xs[d.variant.column];
-    d.node.y = ys[d.variant.row] + ((heights[d.variant.row] || 0) - d.node.height) / 2;
+    assign(d.node, 'x', xs[d.variant.column]);
+    assign(d.node, 'y', ys[d.variant.row] + ((heights[d.variant.row] || 0) - d.node.height) / 2);
   });
   var width = xs[xs.length - 1];
   var height = ys[ys.length - 1];
   var x = 40;
   stale.forEach(function (c) {
-    c.x = x;
-    c.y = height;
+    assign(c, 'x', x);
+    assign(c, 'y', height);
     x += c.width + 24;
     width = Math.max(width, x - 24 + 40);
   });
   if (stale.length) height += Math.max.apply(null, stale.map(function (c) { return c.height; })) + 40;
-  set.resizeWithoutConstraints(width, height);
+  if (set.width !== width || set.height !== height) set.resizeWithoutConstraints(width, height);
 
   // A property an earlier run added keeps its key, so instances keep the value they set (#148 step 3).
   var definitions = existing ? set.componentPropertyDefinitions || {} : {};
@@ -953,8 +1058,8 @@ async function drawComponent(plan, progress) {
     var value = property.kind === 'INSTANCE_SWAP' ? targets[0].component : property.default;
     var key = Object.keys(definitions).find(function (k) { return k.split('#')[0] === property.name && definitions[k].type === property.kind; });
     try {
-      if (key) key = set.editComponentProperty(key, { defaultValue: value });
-      else key = set.addComponentProperty(property.name, property.kind, value);
+      if (key && definitions[key].defaultValue !== value) key = set.editComponentProperty(key, { defaultValue: value });
+      else if (!key) key = set.addComponentProperty(property.name, property.kind, value);
     } catch (e) {
       return warn('Could not ' + (key ? 'update' : 'add') + ' the property "' + property.name + '" of ' + plan.name + ': ' + e.message);
     }
@@ -962,6 +1067,7 @@ async function drawComponent(plan, progress) {
     targets.forEach(function (r) {
       var refs = {};
       var current = r.node.componentPropertyReferences || {};
+      if (current[r.field] === key) return;
       Object.keys(current).forEach(function (k) { refs[k] = current[k]; });
       refs[r.field] = key;
       r.node.componentPropertyReferences = refs;
@@ -976,6 +1082,8 @@ async function drawComponent(plan, progress) {
       warn('Could not remove the property "' + k.split('#')[0] + '" of ' + plan.name + ': ' + e.message);
     }
   });
+  // Last: a run stopped before this point leaves the former fingerprint, so the next run draws the set again.
+  setPluginData(set, 'component', JSON.stringify({ id: plan.id, version: plan.version, fingerprint: plan.fingerprint || '' }));
   return { set: set, updated: !!existing };
 }
 
@@ -1018,7 +1126,7 @@ async function main() {
     end(plural(vars.variables.length, 'variable') + ' in ' + plural(vars.collections.length, 'collection') + ', ' + plural(styles.length, 'text style') + ', no component drawn.' + (warnings.length ? ' ' + plural(warnings.length, 'warning') + ', see the console.' : ''));
     return;
   }
-  var count = { done: 0, updated: 0, failed: 0, variants: 0 };
+  var count = { done: 0, updated: 0, current: 0, failed: 0, variants: 0 };
   var last = null;
   for (var i = 0; i < PLAN.components.length; i++) {
     var component = PLAN.components[i];
@@ -1029,11 +1137,15 @@ async function main() {
     await tick();
     try {
       var result = await drawComponent(component, function (n) { report('running', n); });
-      if (result.updated) count.updated += 1;
-      else count.done += 1;
-      count.variants += component.variants.length;
-      last = result.set;
-      report(result.updated ? 'updated' : 'done', component.variants.length);
+      if (result.current) {
+        count.current += 1;
+      } else {
+        if (result.updated) count.updated += 1;
+        else count.done += 1;
+        count.variants += component.variants.length;
+        last = result.set;
+      }
+      report(result.current ? 'current' : result.updated ? 'updated' : 'done', component.variants.length);
     } catch (e) {
       // One component failing leaves the others to draw.
       count.failed += 1;
@@ -1045,8 +1157,9 @@ async function main() {
   var parts = [];
   if (count.done) parts.push(plural(count.done, 'component') + ' drawn');
   if (count.updated) parts.push(plural(count.updated, 'component') + ' updated');
-  if (!count.done && !count.updated) parts.push('no component drawn');
-  else parts[parts.length - 1] += ' (' + plural(count.variants, 'variant') + ')';
+  if (parts.length) parts[parts.length - 1] += ' (' + plural(count.variants, 'variant') + ')';
+  if (count.current) parts.push(plural(count.current, 'component') + ' up to date');
+  if (!parts.length) parts.push('no component drawn');
   if (count.failed) parts.push(count.failed + ' failed');
   parts.push(plural(vars.variables.length, 'variable'));
   parts.push(plural(styles.length, 'text style'));

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { loadAll, indexTiers, tierFromTrees, modeFromTrees, cssDeclarations } from '../../../scripts/lib/dtcg.mjs';
 import { checkSiteCss } from '../../../scripts/lib/site-check.mjs';
 import { renderUi } from '../src/ui/ui.mjs';
-import { figmaVariables, figmaComponent, figmaTextStyles, pluginPlan, withEveryVariable, semanticScopes, textStyleName, textStyleOf, MANIFEST, MATERIAL_SYMBOLS, rgba, px, variableName } from '../src/plan.mjs';
+import { figmaVariables, figmaComponent, figmaTextStyles, pluginPlan, withEveryVariable, withFingerprints, semanticScopes, textStyleName, textStyleOf, MANIFEST, MATERIAL_SYMBOLS, rgba, px, variableName } from '../src/plan.mjs';
 import { BLUEPRINTS } from '../src/blueprints/index.mjs';
 import { PATHS, artifacts } from '../../../scripts/lib/paths.mjs';
 
@@ -492,6 +492,23 @@ const SCOPES = {
   STRING: ['ALL_SCOPES', 'TEXT_CONTENT', 'FONT_FAMILY', 'FONT_STYLE'],
 };
 
+/** What a new node of each type reads in Figma, before anything is set on it. */
+const FRAME_LIKE = {
+  layoutMode: 'NONE', layoutWrap: 'NO_WRAP', paddingTop: 0, paddingRight: 0, paddingBottom: 0, paddingLeft: 0,
+  itemSpacing: 0, cornerRadius: 0, strokeWeight: 1, clipsContent: true, primaryAxisSizingMode: 'AUTO',
+  counterAxisSizingMode: 'AUTO', primaryAxisAlignItems: 'MIN', counterAxisAlignItems: 'MIN', strokesIncludedInLayout: false,
+  strokes: [],
+};
+const NODE_DEFAULTS = {
+  all: { visible: true, locked: false, opacity: 1, effects: [], layoutPositioning: 'AUTO', layoutGrow: 0, layoutAlign: 'INHERIT' },
+  FRAME: FRAME_LIKE,
+  COMPONENT: FRAME_LIKE,
+  INSTANCE: FRAME_LIKE,
+  TEXT: { strokes: [], textDecoration: 'NONE', textAutoResize: 'NONE' },
+  VECTOR: { constraints: { horizontal: 'MIN', vertical: 'MIN' } },
+  ELLIPSE: { strokes: [], arcData: { startingAngle: 0, endingAngle: 2 * Math.PI, innerRadius: 0 } },
+};
+
 /** A small stand-in of the Figma plugin API: enough of it, with its checks, to run the plugin. */
 function fakeFigma({ fonts, library = true }) {
   let next = 0;
@@ -502,6 +519,7 @@ function fakeFigma({ fonts, library = true }) {
   const textStyles = [];
 
   const everyNode = new Map();
+  const writes = { count: 0, by: {} };
   const node = (type, extra = {}) => register(limited({
     id: id(),
     type,
@@ -512,8 +530,9 @@ function fakeFigma({ fonts, library = true }) {
     data: {},
     width: 10,
     height: 10,
-    get boundVariables() { return Object.fromEntries(Object.keys(this.bound).map((field) => [field, { type: 'VARIABLE_ALIAS' }])); },
+    get boundVariables() { return Object.fromEntries(Object.keys(this.bound).map((field) => [field, { type: 'VARIABLE_ALIAS', id: variables.find((v) => v.name === this.bound[field])?.id }])); },
     setBoundVariable(field, variable) {
+      writes.count += 1;
       if (variable === null) {
         delete this.bound[field];
         return;
@@ -527,6 +546,11 @@ function fakeFigma({ fonts, library = true }) {
       this.children.push(child);
       child.parent = this;
     },
+    insertChild(index, child) {
+      if (child.parent) child.parent.children.splice(child.parent.children.indexOf(child), 1);
+      this.children.splice(index, 0, child);
+      child.parent = this;
+    },
     remove() {
       if (this.parent) this.parent.children.splice(this.parent.children.indexOf(this), 1);
       this.parent = null;
@@ -538,13 +562,25 @@ function fakeFigma({ fonts, library = true }) {
       const all = (x) => (x.children ?? []).flatMap((c) => [c, ...all(c)]);
       return all(this).filter(match);
     },
+    // As Figma: the defaults a new node reads, so that a write of the same value can be told apart.
+    ...NODE_DEFAULTS.all,
+    ...(NODE_DEFAULTS[type] ?? {}),
     getSharedPluginData(namespace, key) { return this.data[`${namespace}/${key}`] ?? ''; },
-    setSharedPluginData(namespace, key, value) { this.data[`${namespace}/${key}`] = value; },
+    setSharedPluginData(namespace, key, value) { writes.count += 1; this.data[`${namespace}/${key}`] = value; },
     ...extra,
   }));
+  // Every write to a node, counted: a field set, a binding, a move, a swap… (#148 step 3).
   function register(n) {
-    everyNode.set(n.id, n);
-    return n;
+    const counted = new Proxy(n, {
+      set(target, field, value) {
+        writes.count += 1;
+        writes.by[`${target.type}.${String(field)}`] = (writes.by[`${target.type}.${String(field)}`] ?? 0) + 1;
+        target[field] = value;
+        return true;
+      },
+    });
+    everyNode.set(n.id, counted);
+    return counted;
   }
   // As Figma: a minimum or maximum size only on an auto layout frame or its child.
   function limited(n) {
@@ -626,7 +662,7 @@ function fakeFigma({ fonts, library = true }) {
         const componentProperties = Object.fromEntries(Object.entries(properties).map(([name, p]) => [this.parent.keys[name], { type: p.type, value: p.value }]));
         // As Figma: an instance holds a copy of its component's layers.
         const copy = (from, to) => (from.children ?? []).forEach((c) => {
-          const layer = node(c.type, { name: c.name, fills: c.fills, strokes: c.strokes, width: c.width, height: c.height, fontName: c.fontName, characters: c.characters, componentPropertyReferences: c.componentPropertyReferences });
+          const layer = node(c.type, { name: c.name, fills: c.fills, strokes: c.strokes, width: c.width, height: c.height, fontName: c.fontName, characters: c.characters, componentPropertyReferences: c.componentPropertyReferences, ...(c.type === 'INSTANCE' ? { getMainComponentAsync: () => c.getMainComponentAsync() } : {}) });
           to.appendChild(layer);
           copy(c, layer);
         });
@@ -635,10 +671,12 @@ function fakeFigma({ fonts, library = true }) {
           async getMainComponentAsync() { return main; },
           swapComponent(component) {
             if (component.type !== 'COMPONENT') throw new Error('swapComponent: not a component');
+            writes.count += 1;
             main = component;
           },
           componentProperties,
           setProperties(change) {
+            writes.count += 1;
             for (const [key, value] of Object.entries(change)) {
               if (!(key in componentProperties)) throw new Error(`no property ${key}`);
               componentProperties[key].value = value;
@@ -791,16 +829,18 @@ function fakeFigma({ fonts, library = true }) {
       },
     },
   };
-  return { figma, collections, variables, textStyles, page, everyNode };
+  return { figma, collections, variables, textStyles, page, everyNode, writes };
 }
 
-function runPlugin(fake, ids = ['button'], { command = '', every = false, change = (plan) => plan } = {}) {
+function runPlugin(fake, ids = ['button'], { command = '', every = false, change = (plan) => plan, fingerprints = true } = {}) {
   // As `pnpm figma:export <id>`: the components their instances use are drawn too.
   const closure = (list) => [...new Set(list.flatMap((id) => [...closure(BLUEPRINTS[id].uses ?? []), id]))];
   ids = closure(ids);
-  const plan = change(every ? withEveryVariable(loaded, pluginPlan(loaded, ids.map(specOf), BLUEPRINTS)) : pluginPlan(loaded, ids.map(specOf), BLUEPRINTS));
-  fake.figma.command = command;
   const source = fs.readFileSync(path.join(ROOT, PATHS.figma, 'src/plugin.js'), 'utf8');
+  // As build.mjs: each component carries its fingerprint, computed once the plan is final.
+  const base = change(every ? withEveryVariable(loaded, pluginPlan(loaded, ids.map(specOf), BLUEPRINTS)) : pluginPlan(loaded, ids.map(specOf), BLUEPRINTS));
+  const plan = fingerprints ? withFingerprints(base, source) : base;
+  fake.figma.command = command;
   const logs = [];
   const closed = new Promise((resolve) => { fake.figma.closePlugin = resolve; });
   new Function('figma', 'console', 'PLAN', '__html__', source)(fake.figma, { warn: (m) => logs.push(m) }, plan, '<!doctype html>');
@@ -875,18 +915,34 @@ const idsOf = (root) => {
   return out;
 };
 
-test('the plugin updates the variables and the component sets in place, keeping their ids (#148 step 3)', async () => {
+test('a component set drawn from the same plan is left as it is; an update in place keeps every id and writes little (#148 step 3)', async () => {
   const fake = fakeFigma({ fonts: FONTS });
   await runPlugin(fake);
+  const drawing = fake.writes.count;
   const count = fake.variables.length;
   const page = fake.figma.root.children.find((p) => p.name === 'Button');
   const before = idsOf(page.children[0]);
   const keys = { ...page.children[0].keys };
-  const { message, logs, plan } = await runPlugin(fake);
+
+  // The same plan: its fingerprint matches, nothing is redrawn.
+  fake.writes.count = 0;
+  const again = await runPlugin(fake);
+  assert.deepEqual(again.logs, []);
+  assert.equal(again.message, `Quantum: 2 components up to date, ${again.plan.variables.variables.length} variables, ${again.plan.textStyles.length} text styles.`);
+  assert.equal(fake.variables.length, count);
+  const unchanged = fake.writes.count;
+
+  // Without fingerprints, every set is updated in place: the same nodes, and only what differs is written.
+  fake.writes.count = 0;
+  fake.writes.by = {};
+  const { message, logs, plan } = await runPlugin(fake, ['button'], { fingerprints: false });
   assert.deepEqual(logs, []);
   const variants = plan.components.reduce((n, c) => n + c.variants.length, 0);
   assert.equal(message, `Quantum: 2 components updated (${variants} variants), ${plan.variables.variables.length} variables, ${plan.textStyles.length} text styles.`);
-  assert.equal(fake.variables.length, count);
+  const updating = fake.writes.count;
+
+  assert.equal(unchanged, 0);
+  assert.ok(updating < drawing / 20, `${updating} writes to update, ${drawing} to draw`);
   // The same set, variants and layers: instances keep their main component and the overrides of its layers.
   assert.equal(page.children.length, 1);
   const set = page.children[0];
@@ -905,9 +961,16 @@ test('every component updated in place keeps the ids of its layers, with no new 
   const fake = fakeFigma({ fonts: FONTS });
   const ids = Object.keys(BLUEPRINTS);
   const first = await runPlugin(fake, ids);
+  const drawing = fake.writes.count;
   const sets = () => fake.figma.root.children.flatMap((p) => p.children.filter((n) => n.type === 'COMPONENT_SET'));
   const before = Object.fromEntries(sets().map((set) => [set.name, idsOf(set)]));
-  const second = await runPlugin(fake, ids);
+  fake.writes.count = 0;
+  fake.writes.by = {};
+  const second = await runPlugin(fake, ids, { fingerprints: false });
+  // The stand-in library is imported again on each run (in Figma, its remote sets): its nodes aside, nothing differs.
+  const ours = Object.entries(fake.writes.by).filter(([field]) => !/^(COMPONENT|VECTOR)\.(name|variantProperties|width|height|parent)$/.test(field) || !field);
+  console.log(`writes, every component: drawing ${drawing}, update in place ${fake.writes.count} (the stand-in library's aside: ${ours.length})`);
+  assert.deepEqual(ours, []);
   assert.match(second.message, /^Quantum: \d+ components updated/);
   assert.deepEqual(second.logs.filter((m) => !first.logs.includes(m)), []);
   for (const set of sets()) assert.deepEqual(idsOf(set), before[set.name], set.name);

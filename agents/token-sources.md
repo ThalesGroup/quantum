@@ -174,7 +174,13 @@ Without ids it draws every component; with ids, those and the components their i
   file keep their main component and the overrides designers made on its layers, and each
   property keeps its key, so the values instances set survive. A layer or a property the plan no
   longer has is removed; a variant it no longer has is kept below the others, with a warning,
-  for the instances that may still show it: the designers delete it once nothing uses it.
+  for the instances that may still show it: the designers delete it once nothing uses it. A set
+  whose fingerprint has not changed is left as it is ("Up to date"): the build hashes each
+  component's plan, the values it computes from and the plugin's code (`withFingerprints`,
+  `src/plan.mjs`), and the plugin keeps the hash on the set. An update writes only the fields
+  whose value differs, since every write to a component in use costs Figma a layout and an
+  update of its instances (a first Button update took about 10 minutes when every field was
+  rewritten).
 - **What Figma cannot hold** is set without a variable or left out. A slot it cannot draw is
   listed in its blueprint's `notDrawn` and exports no variable: durations and easings (no
   variable type), the icon font (family, weight and axes: an icon is an instance), the web's line floor

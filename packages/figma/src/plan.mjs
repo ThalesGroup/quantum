@@ -19,6 +19,7 @@
 import { cssVarName, isAlias, aliasPath, resolveContext, resolveValue } from '../../../scripts/lib/dtcg.mjs';
 import { activeTokens, effectiveStates, isValueState, parseTokenPath } from '../../../scripts/lib/token-map.mjs';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 /**
  * The Material Symbols Figma library published beside Quantum: glyph -> key of its component set,
@@ -702,6 +703,29 @@ export const MANIFEST = {
 export function withEveryVariable(loaded, plan) {
   const every = figmaVariables(loaded, [...loaded.byPath.keys()]);
   return { ...plan, variables: every, reached: plan.variables.variables.map((v) => v.name) };
+}
+
+/**
+ * Gives each component its fingerprint (#148 step 3): a hash of what draws it, its plan, the values
+ * of the variables it names (the plugin also writes values it computes from them, a focus ring's
+ * radius) and the plugin's code. The plugin leaves a component set whose fingerprint is the same
+ * as it is: nothing it would draw differs. The values themselves live in the variables, updated on
+ * every run, so a token's new value never needs a component redrawn unless it is computed into it.
+ */
+export function withFingerprints(plan, pluginSource) {
+  const names = (node, out) => {
+    if (typeof node === 'string') {
+      if (node in plan.values) out.add(node);
+    } else if (node && typeof node === 'object') {
+      Object.values(node).forEach((v) => names(v, out));
+    }
+    return out;
+  };
+  const fingerprint = (component) => {
+    const used = [...names(component, new Set())].sort().map((name) => [name, plan.values[name]]);
+    return createHash('sha256').update(pluginSource).update(JSON.stringify([component, used, plan.symbolVariant])).digest('hex').slice(0, 16);
+  };
+  return { ...plan, components: plan.components.map((c) => ({ ...c, fingerprint: fingerprint(c) })) };
 }
 
 /**
