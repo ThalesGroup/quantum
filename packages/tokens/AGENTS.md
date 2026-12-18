@@ -63,6 +63,10 @@ Every `*.json` file under a tier directory is loaded, deep-merged and flattened;
   them integers changes their model, not their notation: an opacity in percent, which the DTCG
   `number` type has no form for; a line height in px per font size, one value becoming a table and
   the rendering changing where the product is not whole (`12 × 1.2 = 14.4`). Keep them as they are.
+  The same holds for a letter spacing set as a share of the font size (`font.letter-spacing.tight.*`,
+  −2 % and −3 %): a DTCG dimension has no `em`, only `px` and `rem`, so it is written in px per size
+  (`12 × −2 % = −0.24`). Browsers apply letter spacing as it is, without snapping it to device
+  pixels: rounding it to `0` or `−1 px` changes the rendering. Keep it decimal too.
 - After any change: `pnpm tokens:build` (the site and `pnpm validate` read `dist/`). Never commit
   `dist/` nor edit it by hand.
 - Every raw and semantic token reaches a Foundations page: a foundation owns it or one of its
