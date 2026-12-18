@@ -155,6 +155,7 @@ const COMPONENT_PART_SCOPES = {
   'radio-group/option/row-gap': ['GAP'],
   'radio-group/option/column-gap': ['GAP'],
   'radio-group/message/margin-block-start': ['GAP'],
+  'radio-group/severity-icon/color': ['SHAPE_FILL'],
   'radio-group/severity-icon/fill': [],
   'radio-group/severity-icon/grade': [],
   'radio-group/severity-icon/optical-size': [],

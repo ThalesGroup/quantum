@@ -253,6 +253,12 @@ test('Radio group icon font axes remain available for aliases but hidden from Fi
   }
 });
 
+test('Radio group severity icon color is scoped only to shape fills', () => {
+  const plan = figmaComponent(loaded, specOf('radio-group'), BLUEPRINTS['radio-group']);
+  const icon = plan.variables.variables.find((v) => v.name === 'radio-group/severity-icon/color/error');
+  assert.deepEqual(icon?.scopes, ['SHAPE_FILL']);
+});
+
 test('a slot a blueprint does not draw has no variable, unless a drawn token aliases it (#103 step 23, Q4)', () => {
   const specs = Object.keys(BLUEPRINTS).map(specOf);
   const plan = pluginPlan(loaded, specs, BLUEPRINTS);
