@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -1030,6 +1030,21 @@
   ],
   "decisions": [
     {
+      "id": "description-family-size",
+      "date": "2026-12-18",
+      "version": "0.15.0",
+      "area": "typography",
+      "status": "active",
+      "text": "Option descriptions use the Forms family's description sizes for every control size (form.description.font-size.*), matching the group description: 12 px at small and medium, 14 px at large. Their weight remains regular and their letter spacing normal.",
+      "rationale": "Applies the Checkbox group's description-family-size, description-weight-regular and description-letter-spacing decisions (#147 step 6) without a new question. The medium option description changes from 14 px to 12 px; small and large retain their sizes. The Figma prototype uses a 12 px helper with medium weight, line height 1.0 and -0.24 px tracking. The existing tight line height follows the Forms decision forms-text-line-height-tight.",
+      "tokens": [
+        "radio-group.option-description.typography.*"
+      ],
+      "refs": [
+        "wcag:1.4.3"
+      ]
+    },
+    {
       "id": "label-option-line-height-tight",
       "date": "2026-12-18",
       "version": "0.14.0",
@@ -1318,6 +1333,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.15.0",
+      "date": "2026-12-18",
+      "note": "Decision description-family-size: option descriptions use form.description.font-size.* (12 / 12 / 14 px); medium was 14 px. Weight, line height and letter spacing are unchanged."
+    },
     {
       "version": "0.14.0",
       "date": "2026-12-18",

@@ -129,8 +129,8 @@
       },
       "typography": {
         "$type": "typography",
-        "small": { "$value": "{text.label.xs.regular}" },
-        "medium": { "$value": "{text.label.sm.regular}" },
+        "small": { "$value": "{text.form.description.small}" },
+        "medium": { "$value": "{text.form.description.medium}" },
         "large": { "$value": "{text.form.description.large}" }
       }
     },
