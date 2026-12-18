@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.22.0",
+  "version": "0.22.1",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -1190,6 +1190,15 @@
   ],
   "decisions": [
     {
+      "id": "figma-variants-mapping",
+      "date": "2026-12-18",
+      "version": "0.22.1",
+      "area": "variant",
+      "status": "active",
+      "text": "The Figma prototype's top label maps to the group legend, its caption to an option description and its per-radio message to the group's message. Its selection state maps to an option's checked property; default, focus, disabled and error map to the group's or option's states, with focus shown only for focus-visible. A choice has no warning state. Following Forms label-placement, the label is after the radio wherever radios are used, regardless of the form's label placement; the group legend follows the form's placement. On iOS and iPadOS the option is a platform-style list row with a selected checkmark instead of a radio.",
+      "rationale": "Applies the Checkbox group's figma-variants-mapping and Forms label-placement decisions in step 20, taking the iOS platform list decision into account. Figma's label-before-radio position is a departure; no variant is reported back to Figma."
+    },
+    {
       "id": "grows-with-text-size",
       "date": "2026-12-18",
       "version": "0.22.0",
@@ -1800,6 +1809,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.22.1",
+      "date": "2026-12-18",
+      "note": "Record how the prototype's variants map to the group and the platform-specific selection list."
+    },
     {
       "version": "0.22.0",
       "date": "2026-12-18",
