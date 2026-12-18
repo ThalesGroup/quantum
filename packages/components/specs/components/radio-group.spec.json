@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.18.0",
+  "version": "0.18.1",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -1066,6 +1066,23 @@
   ],
   "decisions": [
     {
+      "id": "forms-choice-fills",
+      "date": "2026-12-18",
+      "version": "0.18.1",
+      "area": "color",
+      "status": "active",
+      "text": "An empty radio uses the Forms control fill at rest and its hover tint on hover; a selected radio is not repainted. An empty or selected disabled radio uses the shared disabled fill.",
+      "rationale": "Applies Forms forms-choice-empty-fill, forms-choice-hover-fill and forms-choice-disabled-fill and the Checkbox group's corresponding decisions (#147 step 11), with no new question or token change. The empty border contrasts at least 3.12:1 light and 4.80:1 dark on surface levels, and 3.12:1 and 5.86:1 against the hover fill.",
+      "tokens": [
+        "radio-group.control.background.default",
+        "radio-group.control.background.hover",
+        "radio-group.control.background.disabled"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
       "id": "intent-accent-family",
       "date": "2026-12-18",
       "version": "0.18.0",
@@ -1532,6 +1549,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.18.1",
+      "date": "2026-12-18",
+      "note": "Decision forms-choice-fills: confirm the Forms default, hover and disabled fills without changing the rendering."
+    },
     {
       "version": "0.18.0",
       "date": "2026-12-18",
