@@ -15,12 +15,14 @@ const icon = await tpl('icon');
 const sheet = {
   step: 12, point: '2c', stepTitle: 'Error state',
   question: 'Which color for the error icon?',
+  context: 'A date field in error shows a red icon after the field and in the message under it. The icon reads the subtle error role today, darker than the message text: should it take the message\'s color?',
+  base: { variant: 'medium-after-control' },
   // chosen: 'A',  // set when the step is committed, then rebuild and re-shoot the sheet
 };
 const options = [
   { id: 'reference', short: 'Ref', name: 'Reference', title: 'Figma prototype: icon inside the box', token: 'global.icon.on-subtle.functional.error.default', light: '#940E11', dark: null, darkNote: 'The Figma prototype has no dark values.', why: 'Figma draws the icon inside the box, on the subtle fill; ruled out on the web by #105 step 5.' },
-  { id: 'A', name: 'Option A', title: 'On-base error icon, the message\'s color', token: 'global.icon.on-base.functional.error.default', light: '#C01619', dark: '#F88275', recommended: true, why: 'The Icon\'s color: error on a surface, where the icon sits in both placements; same color as the message text.' },
-  { id: 'B', name: 'Option B', title: 'On-subtle error icon, Figma\'s color', token: 'global.icon.on-subtle.functional.error.default', light: '#940E11', dark: '#FAA79D', why: 'The role of an icon on the subtle error fill; here the icon sits on the surface, not on the fill.' },
+  { id: 'A', name: 'Option A', title: 'On-base error icon, the message\'s color', token: 'global.icon.on-base.functional.error.default', light: '#C01619', dark: '#F88275', recommended: true, when: 'The icon sits on the page, like the message: it takes the role of an icon on the page and matches the text.', why: 'The Icon\'s color: error on a surface, where the icon sits in both placements; same color as the message text.' },
+  { id: 'B', name: 'Option B', title: 'On-subtle error icon, Figma\'s color', token: 'global.icon.on-subtle.functional.error.default', light: '#940E11', dark: '#FAA79D', when: 'The icon should keep the Figma prototype\'s darker red, accepting a role meant for the subtle fill.', why: 'The role of an icon on the subtle error fill; here the icon sits on the surface, not on the fill.' },
 ];
 const variants = ['small', 'medium', 'large'].flatMap((size) => [['after-control', 'after the control'], ['message', 'in the message']].map(([place, label]) => ({ id: `${size}-${place}`, label: `${size} · ${label}`, size, place })));
 const field = (size, place) => textField({ size, label: 'Start date', value: '12/03/2024', message: 'Enter a date after today.', severity: 'error', severityIcon: place, id: 'IDX' });
