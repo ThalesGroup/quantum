@@ -753,7 +753,8 @@ function drawNode(spec, parent, refs, out, isRoot, existing) {
   if (!node) return null;
   if (parent) parent.appendChild(node);
   // An instance's layers are its component's: only a frame's children are the plan's.
-  var former = node === existing && node.type !== 'INSTANCE' ? node.children.slice() : [];
+  // A text, a vector or an ellipse has no children in Figma.
+  var former = node === existing && node.type !== 'INSTANCE' && node.children ? node.children.slice() : [];
   (spec.children || []).forEach(function (child) {
     var match = null;
     for (var i = 0; i < former.length; i++) {

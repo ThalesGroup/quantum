@@ -506,7 +506,8 @@ function fakeFigma({ fonts, library = true }) {
     id: id(),
     type,
     name: '',
-    children: [],
+    // As Figma: a text, a vector or an ellipse has no children.
+    children: ['TEXT', 'VECTOR', 'ELLIPSE'].includes(type) ? undefined : [],
     bound: {},
     data: {},
     width: 10,
@@ -534,7 +535,7 @@ function fakeFigma({ fonts, library = true }) {
     resize(w, h) { this.width = w; this.height = h; },
     resizeWithoutConstraints(w, h) { this.width = w; this.height = h; },
     findAll(match) {
-      const all = (x) => x.children.flatMap((c) => [c, ...all(c)]);
+      const all = (x) => (x.children ?? []).flatMap((c) => [c, ...all(c)]);
       return all(this).filter(match);
     },
     getSharedPluginData(namespace, key) { return this.data[`${namespace}/${key}`] ?? ''; },
@@ -624,7 +625,7 @@ function fakeFigma({ fonts, library = true }) {
         const properties = this.parent?.properties ?? {};
         const componentProperties = Object.fromEntries(Object.entries(properties).map(([name, p]) => [this.parent.keys[name], { type: p.type, value: p.value }]));
         // As Figma: an instance holds a copy of its component's layers.
-        const copy = (from, to) => from.children.forEach((c) => {
+        const copy = (from, to) => (from.children ?? []).forEach((c) => {
           const layer = node(c.type, { name: c.name, fills: c.fills, strokes: c.strokes, width: c.width, height: c.height, fontName: c.fontName, characters: c.characters, componentPropertyReferences: c.componentPropertyReferences });
           to.appendChild(layer);
           copy(c, layer);
@@ -860,11 +861,11 @@ test('the plugin creates the variables and draws the Button bound to them', asyn
 });
 
 /** Every node of a tree, the tree's root first. */
-const treeOf = (n) => [n, ...n.children.flatMap(treeOf)];
+const treeOf = (n) => [n, ...(n.children ?? []).flatMap(treeOf)];
 /** The ids of a tree's nodes, by their path of names. */
 const idsOf = (root) => {
   const out = {};
-  const walk = (n, at) => { out[at] = n.id; n.children.forEach((c) => walk(c, `${at}/${c.name}`)); };
+  const walk = (n, at) => { out[at] = n.id; (n.children ?? []).forEach((c) => walk(c, `${at}/${c.name}`)); };
   walk(root, root.name);
   return out;
 };
@@ -1119,7 +1120,7 @@ test('every text style token is a Figma text style bound to its members, and a t
   assert.deepEqual(display.fontName, { family: 'Inter', style: 'Semi Bold' });
   assert.equal(display.bound.fontSize, 'text/display/font-size');
   // A Button label carries its style alone: no typography variable of its own, which Figma would put in the style's place.
-  const texts = (n) => (n.type === 'TEXT' ? [n] : n.children.flatMap(texts));
+  const texts = (n) => (n.type === 'TEXT' ? [n] : (n.children ?? []).flatMap(texts));
   const label = texts(fake.figma.root.children.find((p) => p.name === 'Button').children[0])[0];
   assert.equal(label.textStyleId, fake.textStyles.find((st) => st.name === 'Label compact/md/Medium').id);
   for (const field of ['fontFamily', 'fontSize', 'fontWeight', 'letterSpacing']) assert.equal(label.bound[field], undefined, field);
@@ -1133,7 +1134,7 @@ test('a frame without auto layout gets its bound minimum once in its parent: the
   const fake = fakeFigma({ fonts: FONTS });
   const { logs } = await runPlugin(fake, ['divider']);
   assert.deepEqual(logs, []);
-  const all = (n) => [n, ...n.children.flatMap(all)];
+  const all = (n) => [n, ...(n.children ?? []).flatMap(all)];
   const lines = all(fake.figma.root.children.find((p) => p.name === 'Divider')).filter((n) => n.name === 'container' && n.bound.minHeight);
   assert.ok(lines.length > 0);
   for (const line of lines) {
@@ -1150,7 +1151,7 @@ test('the Dropdown draws its chevron from the Material Symbols library and its i
   assert.deepEqual(dropdown.symbols, [{ glyph: 'expand_more', key: MATERIAL_SYMBOLS.icons.expand_more }]);
   const set = fake.figma.root.children.find((p) => p.name === 'Dropdown').children[0];
   const expanded = set.children.find((n) => n.name.includes('State=expanded'));
-  const all = (n) => [n, ...n.children.flatMap(all)];
+  const all = (n) => [n, ...(n.children ?? []).flatMap(all)];
   // An item icon is the example's content: the placeholder, sized by the item and colored by its label, with no swap property.
   const icon = all(expanded).find((n) => n.name === 'item-icon');
   assert.equal(icon.type, 'INSTANCE');
@@ -1176,7 +1177,7 @@ test('without the Material Symbols library, a glyph is left as the Icon placehol
   const { logs } = await runPlugin(fake, ['dropdown']);
   assert.equal(logs.length, 1);
   assert.match(logs[0], /Could not import the icon "expand_more" from the Material Symbols library .* the Icon placeholder stands in/);
-  const all = (n) => [n, ...n.children.flatMap(all)];
+  const all = (n) => [n, ...(n.children ?? []).flatMap(all)];
   const trigger = all(fake.figma.root.children.find((p) => p.name === 'Dropdown')).find((n) => n.name === 'trigger');
   const swap = Object.entries(trigger.componentProperties).find(([k]) => k.startsWith('Trailing icon swap'))[1];
   assert.equal(fake.everyNode.get(swap.value).parent.name, 'Icon');
