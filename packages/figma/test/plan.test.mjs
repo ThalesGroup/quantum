@@ -245,6 +245,14 @@ test('Radio group layout gaps are scoped only to gaps, including undrawn tokens'
   ]) assert.deepEqual(scopes.get(name), ['GAP'], name);
 });
 
+test('Radio group icon font axes remain available for aliases but hidden from Figma pickers', () => {
+  const variables = figmaVariables(loaded, [...loaded.byPath.keys()]).variables;
+  const scopes = new Map(variables.map((v) => [v.name, v.scopes]));
+  for (const axis of ['fill', 'grade', 'optical-size']) {
+    assert.deepEqual(scopes.get(`radio-group/severity-icon/${axis}`), []);
+  }
+});
+
 test('a slot a blueprint does not draw has no variable, unless a drawn token aliases it (#103 step 23, Q4)', () => {
   const specs = Object.keys(BLUEPRINTS).map(specOf);
   const plan = pluginPlan(loaded, specs, BLUEPRINTS);
