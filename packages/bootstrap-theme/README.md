@@ -708,6 +708,12 @@ Error (:user-invalid), on `[data-bs-validate] .check:user-invalid`; Sass: writte
 | --- | --- | --- | --- |
 | `--bs-radio-size` | `radio-group.control.size.large` | `1.5rem` |  |
 
+Focus ring offset, on `.radio:focus-visible`; Sass: written after the @use. Quantum draws the ring 2 px from the radio, as for the Checkbox (Focus rule choice-controls).
+
+| Bootstrap | ← Quantum | Light / dark | Why |
+| --- | --- | --- | --- |
+| `--bs-focus-ring-offset` | `radio-group.control.outline-offset.focus-visible` | `0.125rem` |  |
+
 Error (.is-invalid), on `.radio.is-invalid`; Sass: written after the @use.
 
 | Bootstrap | ← Quantum | Light / dark | Why |

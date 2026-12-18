@@ -156,6 +156,11 @@ test('a checked radio in error keeps its neutral fill and error border', () => {
   }
 });
 
+test('the Radio group focus ring uses its 2 px choice-control offset', () => {
+  const rule = parseRules(themeCss()).find((r) => r.selector === '.radio:focus-visible');
+  assert.equal(rule.declarations.find((d) => d.property === '--bs-focus-ring-offset')?.value, '0.125rem');
+});
+
 test('dist/quantum.css uses the theming API only, each value traced to its source', () => {
   const css = themeCss();
   const rules = parseRules(css);

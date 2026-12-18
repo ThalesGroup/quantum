@@ -175,7 +175,7 @@ them out rather than restyle the components:
 - **The focus ring.** The color is Quantum's, but shadcn draws a 3 px ring at 50 % opacity plus a
   `--ring` border, where Quantum draws a solid 2 px outline (`focus.ring.width`), flush over the border of a
   text-entry control such as `Input` or `Textarea` (Focus foundation, decision `text-entry-flush`)
-  and 4 px outside other controls (`focus.ring.offset`).
+  2 px outside choice controls in a list, and 4 px outside other controls (`focus.ring.offset`).
 - **Disabled.** shadcn fades the whole control (`opacity-50`); Quantum swaps to the disabled
   tokens (`global.bg.state.disabled.default`, `global.text.state.disabled.default`).
 - **Dark-mode blends.** In dark, shadcn fills inputs and outline buttons with `--input` at 30 %
