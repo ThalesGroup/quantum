@@ -106,9 +106,6 @@ export function semanticScopes(segments, type) {
     if (segments[0] === 'effect') return ['EFFECT_COLOR'];
     if (segments[0] === 'brand-identity') return ['SHAPE_FILL'];
     if (name === 'color/transparent') return ['ALL_FILLS', 'STROKE_COLOR'];
-    if (name.startsWith('form/severity-icon/color/')) return ['SHAPE_FILL', 'STROKE_COLOR'];
-    if (name.startsWith('form/control/background/')) return ['FRAME_FILL', 'SHAPE_FILL'];
-    if (name.startsWith('form/control/border-color/')) return ['STROKE_COLOR'];
     // Icons: glyphs (text), vectors (filled or stroked), a switch's thumb (a frame: #153).
     if (has('icon', 'severity-icon', 'marker', 'pointer')) return ['SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR', 'FRAME_FILL'];
     if (has('border', 'border-color', 'axis', 'grid', 'baseline', 'separator') || name === 'color/focus/ring') return ['STROKE_COLOR', 'FRAME_FILL']; // a line drawn as a filled frame (divider, #152)
