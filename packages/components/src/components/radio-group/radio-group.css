@@ -17,6 +17,10 @@
 
 .ds-radio-group {
   text-align: start; /* the texts start at the component's edge, whatever the container aligns */
+  --_checked-background: var(--radio-group-control-background-neutral-checked);
+  --_checked-error-background: var(--radio-group-control-background-neutral-checked-error);
+  --_checked-border-color: var(--radio-group-control-border-color-neutral-checked);
+  --_checked-color: var(--radio-group-control-color-neutral-checked);
   /* Defaults = orientation "vertical", size "medium", state "default". */
   --_options-gap: var(--radio-group-container-gap-vertical);
   --_control-size: var(--radio-group-control-size-medium);
@@ -98,14 +102,61 @@
   --_message-letter-spacing: var(--radio-group-message-typography-small-letter-spacing);
 }
 
+.ds-radio-group[data-size="large"] {
+  --_control-size: var(--radio-group-control-size-large);
+  --_label-font-family: var(--radio-group-option-label-typography-large-font-family);
+  --_label-font-size: var(--radio-group-option-label-typography-large-font-size);
+  --_label-font-weight: var(--radio-group-option-label-typography-large-font-weight);
+  --_label-line-height: var(--radio-group-option-label-typography-large-line-height);
+  --_label-letter-spacing: var(--radio-group-option-label-typography-large-letter-spacing);
+  --_option-description-font-family: var(--radio-group-option-description-typography-large-font-family);
+  --_option-description-font-size: var(--radio-group-option-description-typography-large-font-size);
+  --_option-description-font-weight: var(--radio-group-option-description-typography-large-font-weight);
+  --_option-description-line-height: var(--radio-group-option-description-typography-large-line-height);
+  --_option-description-letter-spacing: var(--radio-group-option-description-typography-large-letter-spacing);
+  --_legend-font-family: var(--radio-group-legend-typography-large-font-family);
+  --_legend-font-size: var(--radio-group-legend-typography-large-font-size);
+  --_legend-font-weight: var(--radio-group-legend-typography-large-font-weight);
+  --_legend-line-height: var(--radio-group-legend-typography-large-line-height);
+  --_legend-letter-spacing: var(--radio-group-legend-typography-large-letter-spacing);
+  --_mark-font-family: var(--radio-group-mark-typography-large-font-family);
+  --_mark-font-size: var(--radio-group-mark-typography-large-font-size);
+  --_mark-font-weight: var(--radio-group-mark-typography-large-font-weight);
+  --_mark-line-height: var(--radio-group-mark-typography-large-line-height);
+  --_mark-letter-spacing: var(--radio-group-mark-typography-large-letter-spacing);
+  --_description-font-family: var(--radio-group-description-typography-large-font-family);
+  --_description-font-size: var(--radio-group-description-typography-large-font-size);
+  --_description-font-weight: var(--radio-group-description-typography-large-font-weight);
+  --_description-line-height: var(--radio-group-description-typography-large-line-height);
+  --_description-letter-spacing: var(--radio-group-description-typography-large-letter-spacing);
+  --_message-font-family: var(--radio-group-message-typography-large-font-family);
+  --_message-font-size: var(--radio-group-message-typography-large-font-size);
+  --_message-font-weight: var(--radio-group-message-typography-large-font-weight);
+  --_message-line-height: var(--radio-group-message-typography-large-line-height);
+  --_message-letter-spacing: var(--radio-group-message-typography-large-letter-spacing);
+}
+
+.ds-radio-group:not([data-orientation="horizontal"]):has(.ds-radio-group__option-description) {
+  --_options-gap: var(--radio-group-container-gap-vertical-described);
+}
+
 .ds-radio-group[data-orientation="horizontal"] {
   --_options-gap: var(--radio-group-container-gap-horizontal);
+}
+
+.ds-radio-group {
+  --_options-block-gap: var(--radio-group-container-gap-vertical);
+}
+.ds-radio-group:has(.ds-radio-group__option-description) {
+  --_options-block-gap: var(--radio-group-container-gap-vertical-described);
 }
 
 /* ---- Group parts --------------------------------------------------------- */
 
 .ds-radio-group__legend {
   padding: 0;
+  max-inline-size: 100%;
+  overflow-wrap: break-word;
   color: var(--_legend-color);
   font-family: var(--_legend-font-family);
   font-size: var(--_legend-font-size);
@@ -123,9 +174,8 @@
   line-height: var(--_mark-line-height);
   letter-spacing: var(--_mark-letter-spacing);
 }
-/* A legend sits outside the flex flow of its fieldset: the row gap is written as its bottom margin.
-   A description sits 2 px under its legend, the two read as one heading, and 4 px above the options, the gap between
-   two options; the row gap after it is taken back (Forms decision forms-group-description-gaps). */
+/* A legend sits outside the flex flow of its fieldset: its bottom margin carries the heading gap,
+   or the 2 px gap before its description. */
 .ds-radio-group__legend {
   margin-block-end: var(--radio-group-container-row-gap);
 }
@@ -137,6 +187,7 @@
 }
 
 .ds-radio-group__description {
+  overflow-wrap: break-word;
   margin: 0;
   margin-block-end: calc(var(--radio-group-description-margin-block-end) - var(--radio-group-container-row-gap));
   color: var(--_description-color);
@@ -158,6 +209,7 @@
 .ds-radio-group[data-orientation="horizontal"] .ds-radio-group__options {
   flex-direction: row;
   flex-wrap: wrap;
+  row-gap: var(--_options-block-gap);
 }
 
 @property --_message-line {
@@ -167,11 +219,13 @@
 }
 
 .ds-radio-group__message {
+  overflow-wrap: anywhere;
   /* The message's line as drawn, a user's line height (WCAG 1.4.12) included: 1lh resolved here, on the message,
      through a registered length, so the severity icon (its own line height being its size) is centred on the
      message's first line (Forms decision forms-text-line-height-tight). */
   --_message-line: 1lh;
   margin: 0;
+  margin-block-start: calc(var(--radio-group-message-margin-block-start) - var(--radio-group-container-row-gap));
   color: var(--radio-group-message-color-error);
   font-family: var(--_message-font-family);
   font-size: var(--_message-font-size);
@@ -217,20 +271,34 @@
 
 /* ---- Option ------------------------------------------------------------- */
 
+.ds-radio-group[data-intent="brand"] {
+  --_checked-background: var(--radio-group-control-background-brand-checked);
+  --_checked-error-background: var(--radio-group-control-background-brand-checked-error);
+  --_checked-border-color: var(--radio-group-control-border-color-brand-checked);
+  --_checked-color: var(--radio-group-control-color-brand-checked);
+}
+
 .ds-radio-group__option {
   --_control-background: var(--radio-group-control-background-default);
   --_control-background-hover: var(--radio-group-control-background-hover);
   --_control-border-color: var(--radio-group-control-border-color-default);
   --_control-border-color-hover: var(--radio-group-control-border-color-hover);
-  --_control-color: var(--radio-group-control-color-checked);
+  --_control-color: var(--_checked-color);
   --_label-color: var(--radio-group-option-label-color-default);
   --_option-description-color: var(--radio-group-option-description-color-default);
 
-  display: inline-grid;
-  grid-template-columns: auto 1fr;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   column-gap: var(--radio-group-option-column-gap);
   row-gap: var(--radio-group-option-row-gap);
   align-items: start;
+  font-size: var(--_label-font-size);
+  line-height: var(--_label-line-height);
+  padding-block-start: max(0px, (var(--_control-size) - 1lh) / 2);
+  min-block-size: calc(var(--radio-group-option-min-height) - var(--_options-block-gap));
+  align-content: center;
+  position: relative;
+  isolation: isolate;
 }
 
 .ds-radio-group__control {
@@ -240,7 +308,9 @@
   inline-size: var(--_control-size);
   block-size: var(--_control-size);
   margin: 0;
-  margin-block-start: calc((var(--_label-line-height) * var(--_label-font-size) - var(--_control-size)) / 2);
+  font-size: var(--_label-font-size);
+  line-height: var(--_label-line-height);
+  margin-block-start: calc((1lh - var(--_control-size)) / 2);
   border: var(--radio-group-control-border-width) solid var(--_control-border-color);
   border-radius: var(--radio-group-control-border-radius);
   background-color: var(--_control-background);
@@ -264,7 +334,12 @@
   opacity: 0;
 }
 
+.ds-radio-group__option:has(> .ds-radio-group__option-description) > .ds-radio-group__control {
+  grid-row: span 2;
+}
+
 .ds-radio-group__option-label {
+  overflow-wrap: break-word;
   grid-column: 2;
   color: var(--_label-color);
   font-family: var(--_label-font-family);
@@ -275,7 +350,16 @@
   cursor: pointer;
 }
 
+.ds-radio-group__option-label::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block: min(0px, (100% - var(--radio-group-option-min-height)) / 2);
+}
+
 .ds-radio-group__option-description {
+  overflow-wrap: break-word;
   grid-column: 2;
   margin: 0;
   color: var(--_option-description-color);
@@ -299,7 +383,7 @@
 
 /* An unchecked box in error takes the subtle error fill inside its error border, at rest and on hover
    (decision error-fill; Forms forms-choice-error-fill). Before the checked rules, at low specificity,
-   so a checked box keeps its brand fill. */
+   so a checked radio keeps its intent's fill. */
 :where(.ds-radio-group[data-state="error"] .ds-radio-group__control, .ds-radio-group__option[data-state="error"] .ds-radio-group__control, .ds-radio-group[data-severity="error"] .ds-radio-group__control, .ds-radio-group__control[aria-invalid="true"]):not(:checked) {
   --_control-background: var(--radio-group-control-background-error);
   --_control-background-hover: var(--radio-group-control-background-error);
@@ -308,22 +392,22 @@
 
 :where(.ds-radio-group[data-state="checked"], .ds-radio-group__option[data-state="checked"]) .ds-radio-group__control,
 .ds-radio-group__control:checked {
-  --_control-background: var(--radio-group-control-background-checked);
-  --_control-border-color: var(--radio-group-control-border-color-checked);
-  --_control-color: var(--radio-group-control-color-checked);
+  --_control-background: var(--_checked-background);
+  --_control-border-color: var(--_checked-border-color);
+  --_control-color: var(--_checked-color);
 }
 :where(.ds-radio-group[data-state="checked"], .ds-radio-group__option[data-state="checked"]) .ds-radio-group__control::after,
 .ds-radio-group__control:checked::after {
   opacity: 1;
 }
 
-/* A checked radio in error keeps its brand fill, through the token for both states (decision
+/* A checked radio in error keeps its intent's fill, through the token for both states (decision
    checked-error-fill), as the token rule says: after the checked rule, at its specificity, so a
    disabled one still wins. */
 :where(.ds-radio-group[data-state="error"], .ds-radio-group__option[data-state="error"], .ds-radio-group[data-severity="error"]) .ds-radio-group__control:checked,
 .ds-radio-group__control:where([aria-invalid="true"]):checked,
 :where(.ds-radio-group[data-severity="error"][data-state="checked"], .ds-radio-group[data-severity="error"] .ds-radio-group__option[data-state="checked"]) .ds-radio-group__control {
-  --_control-background: var(--radio-group-control-background-checked-error);
+  --_control-background: var(--_checked-error-background);
 }
 
 /* The error border reaches a checked box: the forced and the severity selectors are written at the specificity

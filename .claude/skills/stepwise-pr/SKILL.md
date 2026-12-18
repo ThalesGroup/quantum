@@ -82,18 +82,31 @@ Issues opened along the way.
    source the step will cite has its URL prefix in `packages/components/specs/a11y/sources.json`.
    When one is missing, add it to the plan while preparing (`agents/accessibility.md`), never
    halfway through applying the step.
-   Steps that touch other files and do not depend on an open answer can be prepared in
-   parallel, one session each, while the team decides the current step. A prepared step leaves
-   its sheet and its hand-over note, and changes nothing in the branch until its turn.
+   **No wait between two questions.** Before the first question of a session, prepare every
+   step that does not depend on an open answer, in parallel, one session each, so the next
+   question is ready when the team answers. A prepared step leaves its sheet and its hand-over
+   note, and changes nothing in the branch until its turn. A step whose question depends on the
+   answer being discussed is prepared as soon as that answer is given.
+   **Mechanical steps.** A step whose answer is already decided (an earlier decision of a
+   foundation or of a component of the same family on the same part, a spec or docs fix that
+   changes no decision) is applied without a question: the plan marks it "applied, no
+   question", its decision cites the one it follows, and its comment says so. Whatever differs
+   from that earlier decision, even slightly (another shape, another role, a platform that
+   behaves differently), is a question. When in doubt, it is a question.
 2. **Show.** Build a review sheet per question (skill `review-sheet`): before, after (each
    option), the reference, on the surfaces and in the modes where it matters, plus the real
    site pages and screens where the change shows.
-3. **Ask one question at a time** (format in the `review-sheet` skill), with a recommendation,
-   and only the options someone could reasonably choose: one real option is asked Yes / No, the
-   others are set aside in one line (`review-sheet`, "How many options"). A brief that hands a
-   session a list of options does not oblige it to keep the weak ones.
+3. **Ask one question at a time** (format in the `review-sheet` skill): the base use case
+   first, in a few lines, then the full detail. Only the options someone could reasonably
+   choose, each saying in one sentence when someone would choose it: an option for which that
+   sentence cannot be written is dropped; one real option is asked Yes / No, the others are set
+   aside in one line (`review-sheet`, "How many options"). A brief that hands a session a list of
+   options does not oblige it to keep the weak ones.
    Wait for the answer. Follow-up requests on the sheet (another variant, a toggle, a
-   checkerboard) come before the answer: update the sheet and re-ask.
+   checkerboard) come before the answer: update the sheet and re-ask. Once answered, ask the
+   next question at once, and apply and record this one in the background (steps 4 to 7, an
+   apply session): the record of a step may lag one question behind, never two (question N+2
+   waits until step N's comment is posted).
 4. **Apply** the answer through the decision loop (`agents/workflow.md` "Decisions"): decision in
    `decisions[]`, tokens, `pnpm tokens:build`, spec version + changelog, CSS, docs, mirrors
    (`scripts/lib/mirrors.mjs`), screens, contrast in every mode.
@@ -112,11 +125,26 @@ Issues opened along the way.
      Before you send it, check that every box ticked in the fetched body is still ticked in the
      new one (`grep -c '^- \[x\]'` on both files).
    - Post one comment for the step with the question asked, what was decided and its status
-     (decision id, commit, versions), and one screenshot: the sheet rebuilt with the chosen
-     option marked (skill `review-sheet`, "Recording the decision"). That screenshot still shows
-     the recommendation, so the decision can be reviewed later without the chat and no "before"
-     screenshot of the sheet is posted:
-     `gh pr comment <n> --repo ThalesGroup/quantum --body-file step-N.md --attach './sheet.png#Step N review sheet, <option> chosen'`.
+     (decision id, commit, versions), and the screenshot of the short view of the sheet (the base
+     use case and the options, not the full detail) rebuilt with the chosen option marked (skill
+     `review-sheet`, "Recording the decision"). That screenshot still shows the recommendation,
+     so the decision can be reviewed later without the chat and no "before" screenshot of the
+     sheet is posted. The full sheet follows, folded, so the thread stays short to scroll:
+
+     ```markdown
+     ![Step N, <option> chosen](./sheet.png)
+
+     <details><summary>Full review sheet</summary>
+
+     ![Step N, full review sheet](./sheet-full.png)
+
+     </details>
+     ```
+
+     `gh pr comment <n> --repo ThalesGroup/quantum --body-file step-N.md --attach ./sheet.png --attach ./sheet-full.png`
+     (run from the images' directory: `--attach` rewrites the `./` references in the body).
+     Mechanical steps have no sheet: their comment lists what was applied and the decision it
+     follows.
    - Push, then tell the session waiting for this push (the next step's session or the
      orchestrator) that the branch moved, with the commit. A waiting session is not woken by a
      push.

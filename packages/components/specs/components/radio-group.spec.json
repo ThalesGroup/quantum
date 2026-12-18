@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.10.2",
+  "version": "0.23.1",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -50,7 +50,7 @@
       "role": "container",
       "required": true,
       "repeatable": true,
-      "description": "One option: its radio, label and description on a grid. Takes the states of the control it holds.",
+      "description": "One option: its selection indicator, label and description. Takes the option's states.",
       "properties": [
         {
           "id": "label",
@@ -58,7 +58,7 @@
           "type": "string",
           "required": true,
           "bindsTo": "option-label",
-          "description": "Name of the option. Provides the radio's accessible name."
+          "description": "Name of the option. Provides its accessible name."
         },
         {
           "id": "value",
@@ -71,7 +71,7 @@
           "name": "Description",
           "type": "string",
           "bindsTo": "option-description",
-          "description": "Help text under the option's label, exposed as the radio's description."
+          "description": "Help text under the option's label, exposed as the option's description."
         },
         {
           "id": "checked",
@@ -94,14 +94,14 @@
       "role": "indicator",
       "required": true,
       "parent": "option",
-      "description": "The radio: the native radio button, drawn by the component. Receives focus, holds the checked state and shows it with a dot."
+      "description": "The option's selection indicator: a radio with a dot where the platform uses radios, or a checkmark on the selected row on iOS and iPadOS. The option exposes its selected state."
     },
     {
       "id": "option-label",
       "role": "label",
       "required": true,
       "parent": "option",
-      "description": "Text naming the option; activating it checks the radio."
+      "description": "Text naming the option; activating the option selects it."
     },
     {
       "id": "option-description",
@@ -175,6 +175,30 @@
         {
           "value": "medium",
           "description": "Default."
+        },
+        {
+          "value": "large",
+          "description": "For larger forms, with a 24 px radio."
+        }
+      ]
+    },
+    {
+      "id": "intent",
+      "name": "Intent",
+      "type": "enum",
+      "default": "neutral",
+      "description": "The accent family of the selected radio, the same for every option. A form may set every choice control neutral and one brand to make it stand out.",
+      "affects": [
+        "control"
+      ],
+      "options": [
+        {
+          "value": "brand",
+          "description": "The brand accent, for a control that should stand out."
+        },
+        {
+          "value": "neutral",
+          "description": "The neutral accent, the default for a control among others."
         }
       ]
     },
@@ -287,7 +311,7 @@
         },
         {
           "value": "error",
-          "description": "Validation failed on the group: every radio takes the error border, the message says what to do and every option is exposed as in error (aria-invalid on the web)."
+          "description": "Validation failed on the group: the message says what to do and every option is exposed as in error (aria-invalid on the web). Radio controls use the error border."
         }
       ]
     },
@@ -306,7 +330,7 @@
       "parts": [
         "option"
       ],
-      "description": "Resting, unchecked: an outlined empty circle."
+      "description": "Resting, unchecked: an outlined empty circle on platforms that use radios, or an unmarked row on iOS and iPadOS."
     },
     {
       "id": "hover",
@@ -317,7 +341,7 @@
       "parts": [
         "option"
       ],
-      "description": "Pointer over the radio or its label. The empty circle takes a light tint; a checked radio does not change. Needs a pointing device: touch has no hover."
+      "description": "Pointer over an option. On radio controls the empty circle takes a light tint; a checked radio does not change. Needs a pointing device: touch has no hover."
     },
     {
       "id": "focus-visible",
@@ -328,7 +352,7 @@
       "parts": [
         "option"
       ],
-      "description": "Keyboard focus on a radio. Shows the shared focus ring outside it; pointer focus shows none."
+      "description": "Keyboard focus on an option. Radio controls show the shared focus ring outside the radio; the web shows no ring for pointer focus."
     },
     {
       "id": "checked",
@@ -337,7 +361,7 @@
       "parts": [
         "option"
       ],
-      "description": "The chosen option (the entry's checked property): the circle fills with the brand color and shows a dot."
+      "description": "The chosen option (the entry's checked property): the radio circle fills with the accent color and shows a dot, or the iOS and iPadOS row shows a checkmark."
     },
     {
       "id": "error",
@@ -347,7 +371,7 @@
       "parts": [
         "option"
       ],
-      "description": "Severity error on the group: every radio border takes the error color, every unchecked radio the subtle error fill (a checked radio keeps its brand fill), and the message is shown."
+      "description": "Severity error on the group: the message is shown. Radio controls take the error border; unchecked radios use the subtle error fill and checked radios keep the fill of their intent."
     },
     {
       "id": "disabled",
@@ -356,7 +380,7 @@
       "parts": [
         "option"
       ],
-      "description": "Non-interactive, for the whole group or for one option (the entry's disabled property): radio, label and description drop to the shared disabled colors."
+      "description": "Non-interactive, for the whole group or one option (the entry's disabled property): the option is visibly disabled and cannot be chosen."
     }
   ],
   "layout": {
@@ -366,15 +390,15 @@
     "wrap": false,
     "sizing": "fill",
     "notes": [
-      "The legend comes first, the description right under it (no gap: the two read as one heading), then the options and the message, separated by container.row-gap; on the web the legend's bottom margin carries that gap when no description follows, since a rendered legend sits outside its fieldset's flow.",
-      "Options stack vertically, or flow on one line and wrap in the horizontal orientation, separated by container.gap for the orientation.",
-      "Within an option, the radio sits before the label, centered on its first line; the option's description sits under its label."
+      "The description sits 2 px under the legend; the heading stands 6 px above the options, and the message 8 px below them.",
+      "Options stack 4 px apart, or 6 px when any has a description. In a row they stand 16 px apart; wrapped lines use the column gap.",
+      "Where radios are used, the contained radio sits before the label, centered on its first line; the option's description sits 2 px under its label. On iOS and iPadOS the selected list row shows a checkmark."
     ]
   },
   "accessibility": {
     "ariaRole": "group",
     "name": {
-      "text": "The group is named by its legend (the fieldset's first legend element on the web). Each option is named by its own label, associated as its label element; descriptions and the message are exposed as descriptions of the radios, not as part of their names.",
+      "text": "The group is named by its legend (the fieldset's first legend element on the web). Each option is named by its own label; descriptions and the message are exposed as descriptions of the options, not as part of their names.",
       "refs": [
         "html-aam-fieldset-name",
         "apg-naming-legends",
@@ -386,7 +410,7 @@
     "keyboard": [
       {
         "key": "Tab",
-        "action": "Moves focus into the group, onto the checked option, or onto the first option when none is checked; the next Tab leaves the group. Disabled options are skipped.",
+        "action": "Outside a toolbar, Tab and Shift+Tab move focus into and out of the group. Focus goes to the checked option or, when none is checked, the first; some browsers put focus on the last option when entering with Shift+Tab and none is checked. Disabled options are skipped.",
         "refs": [
           "wcag:2.1.1",
           "apg-radio-keyboard",
@@ -408,7 +432,7 @@
       },
       {
         "key": "Arrow keys",
-        "action": "Right or Down moves focus to the next option and checks it, wrapping from the last to the first; Left or Up moves to the previous one and checks it, wrapping from the first to the last. The browser provides this for native radios sharing a name.",
+        "action": "Outside a toolbar, Right or Down moves focus to the next option and checks it, wrapping from the last to the first; Left or Up moves to the previous one and checks it, wrapping from the first to the last. The browser provides this for native radios sharing a name.",
         "refs": [
           "apg-radio-keyboard",
           "html-radio-group"
@@ -420,7 +444,64 @@
     ],
     "guidelines": [
       {
-        "text": "Expose the group, its name, each option's name and the checked state through the platform's native radio controls and grouping, so assistive technology receives them without extra work.",
+        "text": "Text wraps without truncation or clipping, including words longer than a line, so it can be resized up to 200% without loss of content or functionality. On platforms using radios where text scaling is supported, the radio circle and dot grow with the option label and remain centered on its first line; on iOS and iPadOS the platform list supports Dynamic Type.",
+        "refs": [
+          "wcag:1.4.4",
+          "understanding-resize-text",
+          "hig-typography-dynamic-type",
+          "windows-text-scaling-wrap"
+        ]
+      },
+      {
+        "text": "On the web, text and radio dimensions use px tokens: browser zoom enlarges them together, while a text-only size setting does not change them.",
+        "refs": [
+          "wcag:1.4.4"
+        ],
+        "platforms": [
+          "web"
+        ]
+      },
+      {
+        "text": "The group can be reached, an option chosen and the group left using the keyboard on each platform. Follow the platform's keyboard interaction and test it with its native controls and accessibility services; do not assume that web keys or focus behaviour apply elsewhere.",
+        "refs": [
+          "wcag:2.1.1",
+          "apg-radio-keyboard",
+          "hig-keyboards",
+          "compose-focus",
+          "windows-radio-buttons"
+        ]
+      },
+      {
+        "text": "On iOS, iPadOS and macOS, support Full Keyboard Access. Apple does not specify radio-group navigation keys in its general keyboard guidance; on iPadOS, rely on Full Keyboard Access instead of adding independent keyboard navigation to controls.",
+        "refs": [
+          "hig-keyboards"
+        ],
+        "platforms": [
+          "ios",
+          "desktop"
+        ]
+      },
+      {
+        "text": "On Android, use a selectableGroup and selectable rows with the RadioButton role. Compose documents Tab and directional focus navigation generally; verify navigation and selection for the actual radio group rather than assuming a selection or wrapping rule.",
+        "refs": [
+          "compose-radio-button",
+          "compose-focus"
+        ],
+        "platforms": [
+          "android"
+        ]
+      },
+      {
+        "text": "On Windows, RadioButtons selects the focused option when navigating with arrows; the available directions depend on the layout and focus does not wrap at the group boundary. Ctrl+arrows moves focus without changing selection and Space selects the focused option.",
+        "refs": [
+          "windows-radio-buttons"
+        ],
+        "platforms": [
+          "desktop"
+        ]
+      },
+      {
+        "text": "Expose the group, its name, each option's name and its selected state to assistive technology through the platform's controls and grouping.",
         "refs": [
           "wcag:4.1.2",
           "apg-radio",
@@ -429,7 +510,19 @@
         ]
       },
       {
-        "text": "Use native input type=radio elements sharing one name inside a fieldset whose legend names the choice: the fieldset exposes the group role and its name, each radio its role and checked state, and the browser keeps one option checked. Never add aria-checked to a native radio.",
+        "text": "On iOS and iPadOS, present an exclusive list of rows with a checkmark on the selected option. Update the selection and checkmark together when a row is activated, expose the selected state to accessibility services, and support Full Keyboard Access. The checkmark is an indicator, not a separate touch target.",
+        "refs": [
+          "hig-lists",
+          "uikit-selection-lists",
+          "uikit-selected-trait",
+          "hig-keyboards"
+        ],
+        "platforms": [
+          "ios"
+        ]
+      },
+      {
+        "text": "Use native input type=radio elements sharing one name inside a fieldset whose legend names the choice: the fieldset exposes the group role and its name, each radio its role and checked state, and the browser keeps at most one option checked. Never add aria-checked to a native radio.",
         "refs": [
           "html-aria-fieldset",
           "html-aria-input-radio",
@@ -452,27 +545,32 @@
         ]
       },
       {
-        "text": "Never rely on color alone: the chosen option is shown by its dot, an error is stated in text, not only by the red borders.",
+        "text": "Never rely on color alone: the chosen option is shown by a dot or checkmark, and an error is stated in text, not only by color.",
         "refs": [
           "wcag:1.4.1",
           "wcag-f81"
         ]
       },
       {
-        "text": "Legend, option labels and descriptions contrast at least 4.5:1 with the surface in every color mode and enabled state: 19.03:1 (primary text) and 12.78:1 (descriptions) in light mode, 11.28:1 and 8.86:1 in dark mode on the default surface; the error message 6.12:1 (light) and 7.06:1 (dark). Disabled text is inactive and exempt.",
+        "text": "Legend, option labels and descriptions contrast at least 4.5:1 with the surface in every color mode and enabled state: 19.03:1 (primary text) and 12.78:1 (descriptions) in light mode, 11.28:1 and 8.86:1 in dark mode on the default surface; the error message 6.12:1 (light) and 7.06:1 (dark), at least 5.79:1 and 5.30:1 on every surface level. Disabled text is inactive and exempt.",
         "refs": [
           "wcag:1.4.3"
         ]
       },
       {
-        "text": "Each radio is what identifies its option and shows its state, so its border, its fill and its dot contrast at least 3:1 with adjacent colors in every color mode: unchecked border 12.78:1 (light) and 11.28:1 (dark) on the default surface; checked fill 5.77:1 and 12.76:1; the dot on the fill 5.72:1 and 13.05:1; the error border (the accent functional border) 6.12:1 and 4.97:1, at least 5.79:1 and 3.73:1 on every surface level; the focus ring 5.77:1 and 12.76:1. Disabled is exempt.",
+        "text": "Each radio is what identifies its option and shows its state, so its border, fill and dot contrast at least 3:1 with adjacent colors in every color mode: unchecked border 3.30:1 light and 6.40:1 dark on the default surface, at least 3.12:1 and 4.80:1 on every surface level and the hover fill; checked fill at least 5.45:1 and 9.58:1 with brand intent, 15.32:1 and 10.38:1 with neutral intent; dot on fill 5.72:1 and 13.06:1 (brand), 16.20:1 and 13.82:1 (neutral); error border at least 5.79:1 and 3.73:1 on every surface level; focus ring 5.77:1 and 12.76:1 on the default surface. Disabled is exempt.",
         "refs": [
           "wcag:1.4.11",
           "understanding-non-text-contrast-boundaries"
+        ],
+        "platforms": [
+          "web",
+          "android",
+          "desktop"
         ]
       },
       {
-        "text": "A visible focus indicator appears on the focused radio, drawn outside it.",
+        "text": "A visible focus indicator appears on the focused option.",
         "refs": [
           "wcag:2.4.7",
           "wcag:2.4.13"
@@ -488,13 +586,13 @@
         ]
       },
       {
-        "text": "A radio alone is 16 or 20 CSS pixels, under the 24 pixel minimum; its label is part of the target and brings the option above it, and the spacing exception applies when options are 24 pixels apart: medium options are 24 pixels tall, 28 pixels from one to the next, and small ones 21 pixels tall, 25 pixels apart, so their 24 pixel circles clear each other by 1 pixel.",
+        "text": "Each option is one pointer target, including its selection indicator and label. On the web the target includes the radio, the gap, the label and the side of its description, and its hit region is at least 24 by 24 CSS pixels. Adjacent option hit regions do not overlap.",
         "refs": [
           "wcag:2.5.8"
         ]
       },
       {
-        "text": "When no option is chosen in a required group, say so with aria-invalid on the radios and describe the error in text; the required attribute on the radios lets the browser enforce it.",
+        "text": "After validation, when no option is chosen in a required group, say so with aria-invalid on the radios and describe the error in text; the required attribute on the radios lets the browser enforce it.",
         "refs": [
           "wcag:3.3.1",
           "wcag-aria21",
@@ -518,7 +616,7 @@
         ]
       },
       {
-        "text": "Apple recommends a hit region of at least 44 x 44 pt; each option (radio and label) must reach it on iOS. Options 4 pt apart cannot share the space between them as a field's hit region does, so each option row is at least 44 pt tall, its radio and label centred in it, with 4 pt between rows; the legend, the description and the message keep their 0 and 6 pt and grow with Dynamic Type. Avoid relying solely on different colors to communicate the state.",
+        "text": "On iOS, each option's hit region is at least 44 by 44 pt, centred on the drawn row. Each row reserves at least the target height less the gap between options, so adjacent hit regions do not overlap. Avoid relying solely on different colors to communicate the state.",
         "refs": [
           "hig-toggles-best-practices",
           "hig-accessibility-mobility"
@@ -528,7 +626,7 @@
         ]
       },
       {
-        "text": "Android recommends a touch target of at least 48 x 48 dp; Material's RadioButton sets that minimum itself when it can receive actions, so each option row is at least 48 dp tall, 4 dp apart. Lift the selection to the row with the selectable modifier and the RadioButton role, so label and radio form one element whose state is announced.",
+        "text": "On Android, each option's hit region is at least 48 by 48 dp, centred on the drawn row. Reserve enough space for adjacent regions not to overlap. Lift the selection to the row with the selectable modifier and the RadioButton role, so label and radio form one element whose state is announced.",
         "refs": [
           "android-large-controls",
           "compose-target-sizes",
@@ -540,23 +638,24 @@
         ]
       },
       {
-        "text": "On macOS, Apple's minimum control size is 20 x 20 pt (28 x 28 pt by default): an option row, 21 pt small and 24 pt medium, meets the minimum, so the options keep the default spacing, 4 pt apart.",
+        "text": "On macOS, each option's hit region reaches the 20 by 20 pt minimum. On Windows with touch, it reaches 40 by 40 epx at 1.0x scale. Reserve enough space for adjacent regions not to overlap.",
         "platforms": [
           "desktop"
         ],
         "refs": [
-          "hig-accessibility-mobility"
+          "hig-accessibility-mobility",
+          "windows-touch-targeting"
         ]
       },
       {
-        "text": "Color transitions of the radios are removed when the user asks for reduced motion.",
+        "text": "On the web, color transitions of the radios are removed when the user asks for reduced motion.",
         "refs": [
           "wcag:2.3.3",
           "mdn-reduced-motion"
         ]
       },
       {
-        "text": "The severity icon is named after the severity (\"Error\") and is part of the description: at the start of the group's message it is inside the message, which every option's aria-describedby references. It is never the only cue: the message says what is wrong. The icon reaches 3:1 on every surface level (at the lowest: error 5.81:1 (light) and 5.30:1 (dark)).",
+        "text": "The severity icon is named after the severity (\"Error\") and is part of the description: at the start of the group's message it is inside the message, which every option's aria-describedby references. It is never the only cue: the message says what is wrong. The icon reaches 3:1 on every surface level (at the lowest: error 5.79:1 (light) and 5.30:1 (dark)).",
         "refs": [
           "accname-description",
           "wcag:1.1.1",
@@ -596,6 +695,61 @@
       }
     ],
     "references": [
+      {
+        "id": "mdn-radio",
+        "title": "MDN: Radio buttons, value and validation",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio"
+      },
+      {
+        "id": "understanding-resize-text",
+        "title": "Understanding 1.4.4 Resize Text: intent",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html#intent"
+      },
+      {
+        "id": "hig-typography-dynamic-type",
+        "title": "Apple HIG: Typography, supporting Dynamic Type",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/typography#Supporting-Dynamic-Type"
+      },
+      {
+        "id": "windows-text-scaling-wrap",
+        "title": "Windows: text scaling, use text wrapping",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/text-scaling#use-text-wrapping"
+      },
+      {
+        "id": "hig-lists",
+        "title": "Apple HIG: Lists and tables",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables"
+      },
+      {
+        "id": "uikit-selection-lists",
+        "title": "UIKit: Handling row selection in a table view",
+        "url": "https://developer.apple.com/documentation/uikit/handling-row-selection-in-a-table-view"
+      },
+      {
+        "id": "uikit-selected-trait",
+        "title": "UIKit: selected accessibility trait",
+        "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/selected"
+      },
+      {
+        "id": "hig-keyboards",
+        "title": "Apple HIG: Keyboards, best practices",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices"
+      },
+      {
+        "id": "compose-focus",
+        "title": "Android: Focus in Compose",
+        "url": "https://developer.android.com/develop/ui/compose/touch-input/focus"
+      },
+      {
+        "id": "compose-radio-button",
+        "title": "Android: Radio button in Compose",
+        "url": "https://developer.android.com/develop/ui/compose/components/radio-button"
+      },
+      {
+        "id": "windows-radio-buttons",
+        "title": "Windows: RadioButtons keyboard navigation",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/radio-button#navigating-a-radiobuttons-group"
+      },
       {
         "id": "apg-radio",
         "title": "APG: Radio group pattern",
@@ -732,6 +886,11 @@
         "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility"
       },
       {
+        "id": "windows-touch-targeting",
+        "title": "Windows: guidelines for touch targets",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/guidelines-for-targeting"
+      },
+      {
         "id": "android-large-controls",
         "title": "Android accessibility: use large, simple controls",
         "url": "https://developer.android.com/guide/topics/ui/accessibility/apps#large-controls"
@@ -802,6 +961,50 @@
             "label": "Pickup",
             "value": "pickup",
             "description": "Today, at the store"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vertical-medium-brand",
+      "name": "Vertical, medium, brand",
+      "props": {
+        "orientation": "vertical",
+        "size": "medium",
+        "intent": "brand",
+        "label": "Delivery method",
+        "name": "delivery-brand",
+        "options": [
+          { "label": "Standard", "value": "standard", "checked": true },
+          { "label": "Express", "value": "express" }
+        ]
+      }
+    },
+    {
+      "id": "vertical-large",
+      "name": "Vertical, large",
+      "props": {
+        "orientation": "vertical",
+        "size": "large",
+        "label": "Plan",
+        "description": "Choose the plan that fits your team",
+        "name": "plan-large",
+        "options": [
+          {
+            "label": "Basic",
+            "value": "basic",
+            "description": "For individuals and small projects"
+          },
+          {
+            "label": "Pro",
+            "value": "pro",
+            "description": "For growing teams",
+            "checked": true
+          },
+          {
+            "label": "Enterprise",
+            "value": "enterprise",
+            "description": "For larger organizations"
           }
         ]
       }
@@ -966,6 +1169,7 @@
       "attributes": {
         "orientation": "data-orientation",
         "size": "data-size",
+        "intent": "data-intent",
         "disabled": "disabled",
         "severity": "data-severity"
       },
@@ -991,11 +1195,428 @@
   ],
   "decisions": [
     {
+      "id": "defaults-no-selection",
+      "date": "2026-12-18",
+      "version": "0.23.0",
+      "area": "variant",
+      "status": "active",
+      "text": "By default no option is selected; a product may explicitly select a safe default. Where radios are used, the group is vertical, medium and neutral by default; iOS and iPadOS use their platform selection list. A required group needs a selection before submission; when no selection is made in an optional web form, no value for the group is submitted. Once chosen, a radio cannot be deselected by activating it again; provide an explicit none option when people must be able to return to no preference.",
+      "rationale": "Decided with Julien and Edgar in step 21: keep the current defaults and avoid recording a choice the person did not make, while allowing a deliberate safe default. WAI's radio pattern permits an initially unchecked group; MDN recommends a checked default in many forms, but documents both required validation and submission without a selection.",
+      "refs": [
+        "apg-radio",
+        "html-radio-group",
+        "mdn-radio"
+      ]
+    },
+    {
+      "id": "figma-variants-mapping",
+      "date": "2026-12-18",
+      "version": "0.22.1",
+      "area": "variant",
+      "status": "active",
+      "text": "The Figma prototype's top label maps to the group legend, its caption to an option description and its per-radio message to the group's message. Its selection state maps to an option's checked property; default, focus, disabled and error map to the group's or option's states, with focus shown only for focus-visible. A choice has no warning state. Following Forms label-placement, the label is after the radio wherever radios are used, regardless of the form's label placement; the group legend follows the form's placement. On iOS and iPadOS the option is a platform-style list row with a selected checkmark instead of a radio.",
+      "rationale": "Applies the Checkbox group's figma-variants-mapping and Forms label-placement decisions in step 20, taking the iOS platform list decision into account. Figma's label-before-radio position is a departure; no variant is reported back to Figma."
+    },
+    {
+      "id": "grows-with-text-size",
+      "date": "2026-12-18",
+      "version": "0.22.0",
+      "area": "size",
+      "status": "active",
+      "text": "On platforms using radios that support text scaling, the circle and dot grow by the text's scaling factor and stay centered on the label's first line, following the Checkbox group's grows-with-text-size decision. The border width, gaps and platform minimum target do not scale. Labels, descriptions, legend and message wrap without truncation, breaking long words when necessary. On iOS and iPadOS the platform selection list follows Dynamic Type instead; on the web, px tokens scale together with browser zoom.",
+      "rationale": "Decided with Julien and Edgar in step 19: keep the radio's proportions when the text grows, as for the Checkbox group; the iOS list follows the platform decision from step 18.",
+      "refs": [
+        "wcag:1.4.4",
+        "understanding-resize-text",
+        "hig-typography-dynamic-type",
+        "windows-text-scaling-wrap"
+      ]
+    },
+    {
+      "id": "ios-platform-selection-list",
+      "date": "2026-12-18",
+      "version": "0.21.0",
+      "area": "platform",
+      "status": "active",
+      "text": "On iOS and iPadOS, use a platform-style exclusive selection list: the selected row has a checkmark instead of a radio circle and dot. Each option remains a single target and exposes its selected state. Other platforms keep their radio controls.",
+      "rationale": "Decided with Julien and Edgar in step 18: follow the platform on iOS and iPadOS rather than drawing the same radio as the other platforms.",
+      "platforms": [
+        "ios"
+      ],
+      "refs": [
+        "hig-lists",
+        "uikit-selection-lists",
+        "uikit-selected-trait",
+        "hig-keyboards"
+      ]
+    },
+    {
+      "id": "keyboard-on-every-platform",
+      "date": "2026-12-18",
+      "version": "0.20.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "The group can be reached, operated and left using a keyboard on every platform; interactions follow the platform and only documented keys are specified. The APG web pattern outside a toolbar wraps between options; Windows RadioButtons does not, and supports Ctrl+arrows to move without choosing. Android and Apple guidance does not establish a radio-group-specific key sequence here, so it is not inferred.",
+      "rationale": "Decided with Julien and Edgar in step 17: preserve familiar platform interactions instead of imposing one set of keys everywhere.",
+      "refs": [
+        "wcag:2.1.1",
+        "apg-radio-keyboard",
+        "hig-keyboards",
+        "compose-radio-button",
+        "compose-focus",
+        "windows-radio-buttons"
+      ]
+    },
+    {
+      "id": "focus-ring-offset",
+      "date": "2026-12-18",
+      "version": "0.19.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "The focus ring keeps the shared width and color and sits 2 px from the radio, on both intents and in error.",
+      "rationale": "Applies the Focus choice-controls rule and the Checkbox group's focus-ring-offset (#147 step 14) without a new question. The 2 px offset keeps surface between the ring and circle while reducing overlap with nearby options.",
+      "tokens": [
+        "radio-group.control.outline-width.focus-visible",
+        "radio-group.control.outline-offset.focus-visible",
+        "radio-group.control.outline-color.focus-visible"
+      ],
+      "refs": [
+        "wcag:2.4.7",
+        "wcag:2.4.13",
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "text-colors-forms-family",
+      "date": "2026-12-18",
+      "version": "0.18.4",
+      "area": "color",
+      "status": "active",
+      "text": "The legend and each option label use the Forms label color; the group and option descriptions use the Forms description color.",
+      "rationale": "Applies the Forms token-family rule and Checkbox group text roles without a new question or token change. The primary and secondary text roles reach at least 4.5:1 on every surface level in light and dark modes.",
+      "tokens": [
+        "radio-group.legend.color.default",
+        "radio-group.option-label.color.default",
+        "radio-group.description.color.default",
+        "radio-group.option-description.color.default"
+      ],
+      "refs": [
+        "wcag:1.4.3"
+      ]
+    },
+    {
+      "id": "disabled-text-dims",
+      "date": "2026-12-18",
+      "version": "0.18.3",
+      "area": "color",
+      "status": "active",
+      "text": "A disabled group draws its legend, required mark and description in the disabled text role, as a disabled option draws its label and description. An error message keeps its severity color.",
+      "rationale": "Applies Forms forms-disabled-text and the Checkbox group's disabled-text-dims (#147 step 13) without a new question or token change. Inactive controls are exempt from the WCAG text contrast minimum.",
+      "tokens": [
+        "radio-group.legend.color.disabled",
+        "radio-group.mark.color.disabled",
+        "radio-group.description.color.disabled",
+        "radio-group.option-label.color.disabled",
+        "radio-group.option-description.color.disabled",
+        "radio-group.message.color.error"
+      ],
+      "refs": [
+        "wcag:1.4.3"
+      ]
+    },
+    {
+      "id": "error-state-forms",
+      "date": "2026-12-18",
+      "version": "0.18.2",
+      "area": "color",
+      "status": "active",
+      "text": "In error an unchecked radio keeps the Forms subtle error fill and error border on hover as well as at rest; a checked radio keeps its intent's fill inside the error border. The message and severity icon use their on-base error roles.",
+      "rationale": "Applies Forms forms-choice-error-intent and the Checkbox group's error-state-forms (#147 step 12) without a new question. The reference rendering already follows the rule, including both intents; Bootstrap's invalid radio variables are aligned with its neutral default. The error border contrasts 5.45:1 light and 5.14:1 dark with the empty error fill; checked fills contrast at least 5.45:1 light and 9.58:1 dark with surface levels.",
+      "supersedes": [
+        "error-fill"
+      ],
+      "tokens": [
+        "radio-group.control.background.*",
+        "radio-group.control.border-color.error",
+        "radio-group.message.color.error",
+        "radio-group.severity-icon.color.error"
+      ],
+      "refs": [
+        "wcag:1.4.11",
+        "wcag:1.4.1",
+        "wcag:3.3.1"
+      ]
+    },
+    {
+      "id": "forms-choice-fills",
+      "date": "2026-12-18",
+      "version": "0.18.1",
+      "area": "color",
+      "status": "active",
+      "text": "An empty radio uses the Forms control fill at rest and its hover tint on hover; a selected radio is not repainted. An empty or selected disabled radio uses the shared disabled fill.",
+      "rationale": "Applies Forms forms-choice-empty-fill, forms-choice-hover-fill and forms-choice-disabled-fill and the Checkbox group's corresponding decisions (#147 step 11), with no new question or token change. The empty border contrasts at least 3.12:1 light and 4.80:1 dark on surface levels, and 3.12:1 and 5.86:1 against the hover fill.",
+      "tokens": [
+        "radio-group.control.background.default",
+        "radio-group.control.background.hover",
+        "radio-group.control.background.disabled"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "intent-accent-family",
+      "date": "2026-12-18",
+      "version": "0.18.0",
+      "area": "color",
+      "status": "active",
+      "text": "A selected radio uses the accent fill, border and on-accent dot of its intent: neutral by default or brand when set deliberately. A radio in error keeps its intent's checked fill inside the error border.",
+      "rationale": "Applies the Forms choice-accent and forms-choice-accent-family rules and the Checkbox group's intent-accent-family, intent-default-neutral and checked-border-family decisions (#147 step 10) without a new question. The group previously offered only brand; existing examples that do not set an intent now render neutral. The neutral fill has at least 15.32:1 light and 10.38:1 dark contrast against surface levels; brand has at least 5.45:1 and 9.58:1.",
+      "supersedes": [
+        "selection-control-colors"
+      ],
+      "tokens": [
+        "radio-group.control.background.*",
+        "radio-group.control.border-color.*",
+        "radio-group.control.color.*"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "dot-size-proportional",
+      "date": "2026-12-18",
+      "version": "0.17.2",
+      "area": "size",
+      "status": "active",
+      "text": "The selected radio's dot has a diameter of 0.4 times the circle's diameter at each size: 6.4 px at small, 8 px at medium and 9.6 px at large.",
+      "rationale": "Decided on 2026-12-18 (#158 step 9b): yes, keep the existing proportion so the dot scales with the circle. The Figma prototype draws an 8 px dot in an 18 px circle; the medium radio has the same 8 px dot in a 20 px circle. No rendering, token or implementation change.",
+      "tokens": [
+        "radio-group.control.size.small",
+        "radio-group.control.size.medium",
+        "radio-group.control.size.large"
+      ]
+    },
+    {
+      "id": "checked-filled-circle",
+      "date": "2026-12-18",
+      "version": "0.17.1",
+      "area": "color",
+      "status": "active",
+      "text": "A selected radio has a filled accent circle and a contrasting dot, as the checked Checkbox. The current brand fill and its on-accent dot remain unchanged; the choice of intent and its default are decided separately.",
+      "rationale": "Decided on 2026-12-18 (#158 step 9): A, keep the filled circle, rather than B, an empty circle with an accent ring and dot. A keeps the Forms choice-accent rule and the shared visual family of choice controls. The Figma prototype instead draws an empty circle with a #1F1F1F ring and a #0E0E0E dot. The existing brand fill contrasts at least 5.45:1 light and 9.58:1 dark against the surface levels; its on-accent dot contrasts 5.72:1 light and 13.05:1 dark with the fill. The control's rendering and tokens do not change.",
+      "tokens": [
+        "radio-group.control.background.*",
+        "radio-group.control.border-color.*",
+        "radio-group.control.color.*"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
+      "id": "border-forms-family",
+      "date": "2026-12-18",
+      "version": "0.17.0",
+      "area": "color",
+      "status": "active",
+      "text": "The unchecked radio's border at rest and on hover uses form.control.border-color.default (global.border.base.neutral.5, #8C8C8C light and #9C9C9C dark), the Forms family's border. Hover changes the fill, not the border. Checked, error and disabled borders are unchanged.",
+      "rationale": "Applies the Checkbox group's border-forms-family decision (#147 step 9) without another question: the same boundary identifies an unchecked choice, and the Forms family gives it the same border as adjacent fields. The previous accent neutral border was #313131 light and #CFCFCF dark; the Figma prototype draws #1F1F1F. On surface levels 0 / 1 / 2 / 3 / sunken, contrast is 3.30 / 3.12 / 3.30 / 3.12 / 3.12:1 in light mode and 6.40 / 5.86 / 5.36 / 4.80 / 6.70:1 in dark mode; against the hover fill it is 3.12:1 and 5.86:1. Both modes meet WCAG 1.4.11.",
+      "tokens": [
+        "radio-group.control.border-color.default",
+        "radio-group.control.border-color.hover"
+      ],
+      "refs": [
+        "wcag:1.4.11",
+        "understanding-non-text-contrast-boundaries"
+      ]
+    },
+    {
+      "id": "description-options-gap",
+      "date": "2026-12-18",
+      "version": "0.16.0",
+      "area": "layout",
+      "status": "active",
+      "text": "The heading stands 6 px above the options, whether it is the legend alone or includes a description. The description stays 2 px under its legend.",
+      "rationale": "Applies the Forms forms-group-heading-gap decision and the Checkbox group's description-options-gap (#147 step 8.8) without a new question. The description-to-options gap was 4 px; the Figma blueprint already draws 6 px.",
+      "tokens": [
+        "radio-group.description.margin-block-start",
+        "radio-group.description.margin-block-end",
+        "radio-group.container.row-gap"
+      ],
+      "supersedes": [
+        "description-gaps"
+      ]
+    },
+    {
+      "id": "options-gaps-forms",
+      "date": "2026-12-18",
+      "version": "0.16.0",
+      "area": "layout",
+      "status": "active",
+      "text": "The options and message use the Forms family's gaps: 4 px between plain options, 6 px when any option has a description, 16 px between options side by side and 8 px before the message.",
+      "rationale": "Applies Forms forms-option-gaps and the Checkbox group's options-gaps-forms, options-gap-described and message-gap-options decisions (#147 steps 8.4, 8.5 and 8.7) without a new question. The previous vertical gap was 4 px for all options and the message gap 6 px.",
+      "tokens": [
+        "radio-group.container.gap.vertical",
+        "radio-group.container.gap.vertical-described",
+        "radio-group.container.gap.horizontal",
+        "radio-group.message.margin-block-start"
+      ],
+      "supersedes": [
+        "part-gaps"
+      ]
+    },
+    {
+      "id": "row-wrap-gap",
+      "date": "2026-12-18",
+      "version": "0.16.0",
+      "area": "layout",
+      "status": "active",
+      "text": "When a horizontal row wraps, its lines use the vertical options gap: 4 px, or 6 px when an option has a description. Options side by side remain 16 px apart.",
+      "rationale": "Applies the Checkbox group's row-wrap-gap decision (#147 step 8.6) without a new question. Wrapped rows previously used the 16 px horizontal gap. The Figma blueprint draws one unwrapped row.",
+      "tokens": [
+        "radio-group.container.gap.*"
+      ]
+    },
+    {
+      "id": "description-gap-label",
+      "date": "2026-12-18",
+      "version": "0.16.0",
+      "area": "layout",
+      "status": "active",
+      "text": "An option description sits 2 px under its label at every size, even when the radio is taller than the label's line.",
+      "rationale": "Applies the Checkbox group's description-gap-label decision (#147 step 8.3) without a new question. The block grid and spanning radio were brought forward with touch-target-hit-region. The Figma prototype uses a 4 px gap.",
+      "tokens": [
+        "radio-group.option.row-gap"
+      ]
+    },
+    {
+      "id": "circle-first-line-web",
+      "date": "2026-12-18",
+      "version": "0.16.0",
+      "area": "layout",
+      "status": "active",
+      "text": "On the web each option is a block grid containing the circle, which is centred on the label's first line, including when text spacing changes.",
+      "rationale": "Applies the Checkbox group's box-first-line-web and box-contained decisions (#147 steps 5.3c and 8.4), brought forward with touch-target-hit-region. The layout uses 1lh and reserves space for the circle without a new token.",
+      "platforms": [
+        "web"
+      ],
+      "refs": [
+        "wcag:1.4.12"
+      ]
+    },
+    {
+      "id": "message-icon-gap-forms",
+      "date": "2026-12-18",
+      "version": "0.15.1",
+      "area": "layout",
+      "status": "active",
+      "text": "The severity icon stays 4 px before the message at every size, using radio-group.severity-icon.gap.message (space.4), as in the Checkbox group and the Forms family.",
+      "rationale": "Applies the Checkbox group's message-icon-gap-forms decision (#147 step 7, point 7.2) without a new question. The Radio group Figma prototype also uses a 4 px gap. No token or rendering change.",
+      "tokens": [
+        "radio-group.severity-icon.gap.message"
+      ]
+    },
+    {
+      "id": "message-size-forms",
+      "date": "2026-12-18",
+      "version": "0.15.1",
+      "area": "typography",
+      "status": "active",
+      "text": "The message keeps the Forms family's sizes, 14 / 16 / 16 px at small / medium / large, using form.message.font-size.*, as in the Checkbox group. It has the legend's size and is larger than the descriptions.",
+      "rationale": "Applies the Checkbox group's message-size-forms decision (#147 step 7, point 7.1) without a new question. The Figma prototype uses 12 px for its message. No token or rendering change.",
+      "tokens": [
+        "radio-group.message.typography.*"
+      ]
+    },
+    {
+      "id": "description-family-size",
+      "date": "2026-12-18",
+      "version": "0.15.0",
+      "area": "typography",
+      "status": "active",
+      "text": "Option descriptions use the Forms family's description sizes for every control size (form.description.font-size.*), matching the group description: 12 px at small and medium, 14 px at large. Their weight remains regular and their letter spacing normal.",
+      "rationale": "Applies the Checkbox group's description-family-size, description-weight-regular and description-letter-spacing decisions (#147 step 6) without a new question. The medium option description changes from 14 px to 12 px; small and large retain their sizes. The Figma prototype uses a 12 px helper with medium weight, line height 1.0 and -0.24 px tracking. The existing tight line height follows the Forms decision forms-text-line-height-tight.",
+      "tokens": [
+        "radio-group.option-description.typography.*"
+      ],
+      "refs": [
+        "wcag:1.4.3"
+      ]
+    },
+    {
+      "id": "label-option-line-height-tight",
+      "date": "2026-12-18",
+      "version": "0.14.0",
+      "area": "typography",
+      "status": "active",
+      "text": "Option labels use the tight line height, 1.2 (font.line-height.tight), at every size, as in the Checkbox group and the legend. The radio remains centred on the first line. Products with wrapped labels containing stacked marks on capitals may set the line height back to font.line-height.normal.",
+      "rationale": "Applies the Checkbox group's label-option-line-height-tight decision (#147 step 5.3b), in which the team chose 1.2 and accepted the documented Vietnamese stacked-mark limitation. The Figma prototype uses 1.0, medium weight and -0.28 px tracking. The radio group's existing regular weight and normal tracking remain unchanged.",
+      "tokens": [
+        "radio-group.option-label.typography.*"
+      ]
+    },
+    {
+      "id": "touch-target-hit-region",
+      "date": "2026-12-18",
+      "version": "0.13.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "Each option has one hit region, including its radio, the gap, label and the side of the description. Its minimum is 24 CSS px on the web, 44 pt on iOS, 48 dp on Android, 20 pt on macOS and 40 epx on Windows with touch. Adjacent hit regions do not overlap. On the web the label's pseudo-element extends the hit region around the drawn row; radio-group.option.min-height aliases space.24.",
+      "rationale": "Applies the Checkbox group's touch-target-hit-region decision (#147 step 15.1). Brought forward before the option-label line-height change because smaller labels bring small options closer together. Julien chose space.24, matching Checkbox group, over size.4 until #151 addresses the size-scale aliases. The web option uses the Checkbox group's block-grid and first-line alignment to contain the circle and avoid overlapping targets.",
+      "tokens": [
+        "radio-group.option.min-height"
+      ],
+      "refs": [
+        "wcag:2.5.8",
+        "hig-accessibility-mobility",
+        "compose-target-sizes",
+        "windows-touch-targeting"
+      ]
+    },
+    {
+      "id": "circle-label-gap",
+      "date": "2026-12-18",
+      "version": "0.12.0",
+      "area": "layout",
+      "status": "active",
+      "text": "The option label stays 8 px from the drawn radio at every size, using radio-group.option.column-gap (space.8), as for the Checkbox group.",
+      "rationale": "Applies the Checkbox group's box-label-gap decision (#147 step 8, point 8.1) without a new question. The Figma prototype places the label 9 px from its drawn 18 px circle, because the circle is centred in a 20 px slot. Measured in Chromium on the web: the gap remains 8 px at small, medium and large, in both left-to-right and right-to-left layouts. No token or rendering change.",
+      "tokens": [
+        "radio-group.option.column-gap"
+      ]
+    },
+    {
+      "id": "large-size",
+      "date": "2026-12-18",
+      "version": "0.11.0",
+      "area": "size",
+      "status": "active",
+      "text": "Three sizes, matching the Checkbox and Checkbox group: small, 16 px radios with 14 px option labels; medium, 20 px radios with 16 px option labels, the default; large, 24 px radios with the large field's text: legend 16 px, description 14 px, option labels 16 px, option descriptions 14 px, message 16 px. The radio remains round at every size.",
+      "supersedes": [
+        "sizes"
+      ],
+      "tokens": [
+        "radio-group.control.size.*",
+        "radio-group.legend.typography.*",
+        "radio-group.description.typography.*",
+        "radio-group.message.typography.*",
+        "radio-group.option-label.typography.*",
+        "radio-group.option-description.typography.*",
+        "radio-group.mark.typography.*",
+        "radio-group.asterisk.margin-inline-start.*"
+      ],
+      "refs": [
+        "wcag:2.5.8"
+      ]
+    },
+    {
       "id": "description-gaps",
       "date": "2026-12-09",
       "version": "0.10.0",
       "area": "layout",
-      "status": "active",
+      "status": "superseded",
       "text": "Forms decision forms-group-description-gaps (#147 step 6b, point 6b.3): the group's description sits 2 px under its legend (description.margin-block-start, space.2; was 0) and 4 px above the first option (description.margin-block-end, space.4; was container.row-gap, 6 px). On the web, the legend's bottom margin is the 2 px and the description takes the row gap back to 4 px. The Figma component draws the 2 px and keeps 6 px before the options (auto layout, listed as not drawn).",
       "rationale": "Decided by the team on 2026-12-09: see the Forms decision forms-group-description-gaps for the options, the team's words and the measurements in Chromium 159 and WebKit 27.2.",
       "tokens": [
@@ -1062,7 +1683,7 @@
       "text": "A checked radio in error keeps its brand fill through a token for both states, control.background.checked-error (= global.bg.accent.brand.default, the role of the checked fill), inside its error border: a token path may name two states, joined by a hyphen in the spec's state order, and such a token applies when both hold and wins over the token of each state alone (packages/tokens/AGENTS.md, Which token applies). The path stays the only thing that says when a component token applies, so the token inspector, pnpm validate, the Specs export and the Figma and Penpot variants Severity=error, State=checked (4 variants) take the brand fill the web always drew; since error-fill they took control.background.error. No rendered value changes on the web.",
       "rationale": "Decided by the team on 2026-11-27 (#105 step 2b, point b3.1): \"A\", as recommended, a token for two states. Rejected: B, a precedence per slot declared in the spec's states (no token, but a reader of the tokens alone, such as Tokens Studio, the Style Dictionary outputs or a Specs reader without the sidecar, would still get the error fill); C, accept the inspector's simplification and give the Figma plan a hand-written rule. The state segment is one, checked-error, not two (checked.error): a DTCG token cannot also be a group, and checked already holds a value; the CSS variable is the same either way. Measured on the review sheet: the mark on the brand fill 5.72:1 in light mode and 13.06:1 in dark mode, on the error fill the Figma variants drew 1.11:1 and 1.01:1 (WCAG 1.4.11 asks 3:1).",
       "tokens": [
-        "radio-group.control.background.checked-error"
+        "radio-group.control.background.*"
       ],
       "refs": [
         "wcag:1.4.11"
@@ -1074,7 +1695,7 @@
       "version": "0.5.2",
       "area": "color",
       "status": "active",
-      "text": "The Radio group's component tokens alias the Forms family (form.*) wherever their value is the family's default: the part gap (container.row-gap), the legend's color and font sizes, the description's and the message's colors and font sizes, the radios' fill at rest, on hover and in error and their border in error, the option labels' and descriptions' colors. No value changes. Overrides, kept until this component's own refinement: the radios' border at rest stays global.border.accent.neutral.default, where the family has the field family's global.border.base.neutral.5; the gaps between the options and under the legend stay this group's own. Disabled colors, geometry and checked colors stay its own.",
+      "text": "The Radio group's component tokens alias the Forms family (form.*) wherever their value is the family's default: the part gap (container.row-gap), the legend's color and font sizes, the description's and the message's colors and font sizes, the radios' fill at rest, on hover and in error and their border in error, the option labels' and descriptions' colors. No value changes. At this decision, the radios' border at rest and the gaps between options and under the legend remained the group's own. Disabled colors, geometry and checked colors stay its own.",
       "rationale": "Follows the Forms foundation's decision forms-token-family (#105 step 2b, point b6, decided by the team on 2026-11-27): the default decisions for a form control rely on form.* tokens, which a control can override for specific use cases.",
       "tokens": [
         "radio-group.container.row-gap",
@@ -1106,7 +1727,7 @@
       "date": "2026-11-27",
       "version": "0.4.0",
       "area": "color",
-      "status": "active",
+      "status": "superseded",
       "text": "Every unchecked radio in error takes the subtle error fill (control.background.error = global.bg.subtle.functional.error.default) inside its error border, at rest and on hover alike; a checked radio keeps its brand fill, so checked still reads checked. On hover an empty box in error keeps its fill and its error border (before, hover turned its border back to the neutral one).",
       "rationale": "Decided by the team on 2026-11-26 (#105 step 2b, point b3, option B chosen over the recommended A, border only); it follows the Forms foundation's decision forms-choice-error-fill, where the options and their reasons are recorded. Measured: The error border on the fill 5.45:1 in light mode and 5.14:1 in dark mode (WCAG 1.4.11 asks 3:1), on the surface levels 0 to 3 unchanged (6.12 / 5.79 / 6.12 / 5.79:1 light, 4.97 / 4.55 / 4.16 / 3.73:1 dark); the fill against the surface 1.12 / 1.06 / 1.12 / 1.06:1 light and 1.03 / 1.12 / 1.23 / 1.37:1 dark, decoration, not the cue.",
       "tokens": [
@@ -1122,7 +1743,7 @@
       "date": "2026-11-27",
       "version": "0.3.0",
       "area": "layout",
-      "status": "active",
+      "status": "superseded",
       "text": "The group's parts are 6 px apart (container.row-gap = space.6): the legend to the options when there is no description, the description to the options, the options to the message. The description sits right under its legend (0 px): the two read as one heading. Options stack vertically 4 px apart (container.gap.vertical = space.4), closer than the parts around them, so the list reads as one unit; the horizontal orientation keeps one wrapping line, 16 px apart. The values are the same on every platform; on iOS and Android each option row grows to the platform's minimum target and keeps the 4 pt or dp between rows. Before, the parts were 8 px apart, the options 8 px, and the legend touched its next part (0 px), as the gap never reached a rendered legend.",
       "rationale": "Decided by the team on 2026-11-26 (#105 step 10, point 5, option D, proposed by the team, its three assumed values confirmed: \"Yes, D as assumed, and deduce what's expected for the other platforms\"). It follows the Forms foundation's decision forms-part-gaps. Rejected: today's values (8 between parts and options, the legend at 0 to everything: a bug, the legend + * rule cancelling the margin its comment promised), A (6 everywhere, options 8 apart), B (fields 6, groups 8), C (8 everywhere, reopening the Text field's 6). Measured on the web: medium options 24 px tall, 28 px from one to the next; small options 21 px tall, 25 px apart, so the 24 px circles of WCAG 2.5.8's spacing exception clear each other by 1 px.",
       "supersedes": [
@@ -1174,8 +1795,8 @@
       "date": "2026-10-03",
       "version": "0.1.0",
       "area": "color",
-      "status": "active",
-      "text": "The radio follows the Checkbox's selection control colors: accent neutral border on the default surface when unchecked; accent brand fill with an on-accent brand dot when checked; hover tints the empty circle with the surface hover color; invalid takes the base error border; disabled the shared disabled colors.",
+      "status": "superseded",
+      "text": "The radio follows the Checkbox's selection control colors: accent neutral border on the default surface when unchecked (superseded by border-forms-family); accent brand fill with an on-accent brand dot when checked (superseded by intent-accent-family); hover tints the empty circle with the surface hover color; invalid takes the base error border (superseded by forms-severity); disabled the shared disabled colors.",
       "tokens": [
         "radio-group.control.background.*",
         "radio-group.control.border-color.*",
@@ -1201,7 +1822,7 @@
       "date": "2026-10-03",
       "version": "0.1.0",
       "area": "size",
-      "status": "active",
+      "status": "superseded",
       "text": "Two sizes: small (16 px radio, 14 px label) and medium (20 px radio, 16 px label, the default), as the Checkbox; the radio border is 1.2 px (stroke-width.md) and fully round.",
       "tokens": [
         "radio-group.control.size.*",
@@ -1213,6 +1834,116 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.23.1",
+      "date": "2026-12-18",
+      "note": "Correct the text and icon contrast minima, scope web target and motion guidance, and mark the earlier color decisions superseded."
+    },
+    {
+      "version": "0.23.0",
+      "date": "2026-12-18",
+      "note": "Record the default configuration and initially unselected state, including optional and required form behavior."
+    },
+    {
+      "version": "0.22.1",
+      "date": "2026-12-18",
+      "note": "Record how the prototype's variants map to the group and the platform-specific selection list."
+    },
+    {
+      "version": "0.22.0",
+      "date": "2026-12-18",
+      "note": "Specify how radio groups follow text scaling and wrap long text; iOS and iPadOS use Dynamic Type with the platform selection list."
+    },
+    {
+      "version": "0.21.0",
+      "date": "2026-12-18",
+      "note": "Decision ios-platform-selection-list: specify an exclusive list with a checkmark and accessible selected state on iOS and iPadOS. The web reference rendering and tokens are unchanged."
+    },
+    {
+      "version": "0.20.0",
+      "date": "2026-12-18",
+      "note": "Decision keyboard-on-every-platform: document platform-specific keyboard interactions and the web's reverse-entry caveat. No token, implementation or rendering change; contrast is unchanged."
+    },
+    {
+      "version": "0.19.0",
+      "date": "2026-12-18",
+      "note": "Decision focus-ring-offset: draw the shared focus ring 2 px from the radio, as the Focus choice-controls rule specifies."
+    },
+    {
+      "version": "0.18.4",
+      "date": "2026-12-18",
+      "note": "Decision text-colors-forms-family: confirm the Forms label and description colors without changing the rendering."
+    },
+    {
+      "version": "0.18.3",
+      "date": "2026-12-18",
+      "note": "Decision disabled-text-dims: confirm the Forms disabled text and message roles without changing the rendering."
+    },
+    {
+      "version": "0.18.2",
+      "date": "2026-12-18",
+      "note": "Decision error-state-forms: confirm the Forms error state for both intents."
+    },
+    {
+      "version": "0.18.1",
+      "date": "2026-12-18",
+      "note": "Decision forms-choice-fills: confirm the Forms default, hover and disabled fills without changing the rendering."
+    },
+    {
+      "version": "0.18.0",
+      "date": "2026-12-18",
+      "note": "Decision intent-accent-family: add brand and neutral intent, default neutral, to the selected fill, border and dot; checked-error retains its intent's fill. Existing checked token paths now include the intent."
+    },
+    {
+      "version": "0.17.2",
+      "date": "2026-12-18",
+      "note": "Decision dot-size-proportional: keep the dot at 0.4 times the circle diameter for every size; no rendering change."
+    },
+    {
+      "version": "0.17.1",
+      "date": "2026-12-18",
+      "note": "Decision checked-filled-circle: keep the filled accent circle and contrasting dot for a selected radio; no rendering change."
+    },
+    {
+      "version": "0.17.0",
+      "date": "2026-12-18",
+      "note": "Decision border-forms-family: the unchecked border at rest and on hover aliases the Forms family's border, following the Checkbox group."
+    },
+    {
+      "version": "0.16.0",
+      "date": "2026-12-18",
+      "note": "Apply the Forms and Checkbox group spacing decisions: described options and wrapped rows, the message and heading gaps, and the label, description and first-line layout."
+    },
+    {
+      "version": "0.15.1",
+      "date": "2026-12-18",
+      "note": "Decisions message-size-forms and message-icon-gap-forms: retain the Forms message sizes and the 4 px icon gap, following the Checkbox group; no rendering change."
+    },
+    {
+      "version": "0.15.0",
+      "date": "2026-12-18",
+      "note": "Decision description-family-size: option descriptions use form.description.font-size.* (12 / 12 / 14 px); medium was 14 px. Weight, line height and letter spacing are unchanged."
+    },
+    {
+      "version": "0.14.0",
+      "date": "2026-12-18",
+      "note": "Decision label-option-line-height-tight: option labels use font.line-height.tight (1.2) instead of normal (1.5) at all sizes, following the Checkbox group."
+    },
+    {
+      "version": "0.13.0",
+      "date": "2026-12-18",
+      "note": "Decision touch-target-hit-region: each option has a minimum 24 px web hit region, with the platform-specific target sizes; add option.min-height = space.24 and align and contain the radio in its row."
+    },
+    {
+      "version": "0.12.0",
+      "date": "2026-12-18",
+      "note": "Decision circle-label-gap: retain the 8 px gap from the drawn radio to its option label, following the Checkbox group's box-label-gap decision; no rendering change."
+    },
+    {
+      "version": "0.11.0",
+      "date": "2026-12-18",
+      "note": "Decision large-size: add a 24 px Large radio with the large field's typography, per-size tokens, a Large example, and Bootstrap's .radio-lg mapping; update the target-size guidance."
+    },
     {
       "version": "0.10.2",
       "date": "2026-12-17",

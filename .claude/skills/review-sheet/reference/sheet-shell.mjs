@@ -4,8 +4,10 @@
 // steps, the anchors), the summary table of options and reasons, then the renderings: one sticky sub-header
 // per option, the surface levels as columns, light then dark.
 //
-// The default view (Overview, everything shown) is what the full-page screenshot posted in the pull request
-// or issue shows. The Compare panel (button or the C key, hidden by default) switches to other views
+// The sheet reads in two layers. The hero is the short view: the question, the context (the base use case and
+// what changes), one tile per option with its rendering in the base case and when someone would choose it. It
+// is what the screenshot posted in the pull request or issue shows: the screenshot stops at the hero. Everything
+// else (the table, every rendering) is the full detail, right under the hero. The Compare panel (button or the C key, hidden by default) switches to other views
 // (options side by side, light next to dark, a wipe of one option over another), filters modes, options,
 // levels and variants, toggles the measurements and zooms; its state is kept in the URL query so a shared
 // link opens the same view, and the default view keeps a clean URL.
@@ -16,11 +18,15 @@
 //   const session = loadSession(repo);                   // build/review/session.json
 //   const html = await renderSheet({ repo, session, sheet, options, variants, cell, summary, measure, css });
 //
-// - sheet: { step, point, stepTitle, question, component (optional), chosen (optional) }
+// - sheet: { step, point, stepTitle, question, context (HTML), base (optional), component (optional), chosen (optional) }
+//   context: the base use case and what changes, two or three sentences (required).
+//   base: { variant, mode, level } the case each tile renders; default: the first variant, light, level 0.
 //   chosen: the id of the option the team chose, set when the step is committed; the sheet is rebuilt and
 //   its screenshot posted with the step comment, so the decision shows in the tiles, the table and the
 //   sub-headers (the recommended one in blue until then; the chosen one in green with a check).
-// - options: [{ id, short, name, title, recommended, why (HTML), token, light, dark, darkNote }]
+// - options: [{ id, short, name, title, when, recommended, why (HTML), token, light, dark, darkNote }]
+//   when: one sentence, the case in which someone would choose the option (required, except for the
+//   'reference' and 'today' rows, shown for comparison): an option for which it cannot be written is not real.
 //   light / dark: the colors shown on the tile and in the table (CSS colors), dark null when there is none;
 //   darkNote: the text shown instead of the dark renderings (for a reference without dark values).
 // - variants: [{ id, label }] the stack inside each cell (sizes, placements…), filterable in the panel.
@@ -47,6 +53,10 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 
 export async function renderSheet({ repo, session: S, sheet: Q, options, variants, cell, summary, measure = null, css = '', levels = [0, 1, 2, 3], modes = ['light', 'dark'] }) {
   repo = path.resolve(repo);
+  if (!Q.context) throw new Error('sheet.context is missing: the base use case and what changes, in two or three sentences (SKILL.md "What a sheet shows")');
+  const offered = (o) => !['reference', 'today'].includes(o.id);
+  const vague = options.filter((o) => offered(o) && !o.when);
+  if (vague.length) throw new Error(`option ${vague.map((o) => o.id).join(', ')} has no "when": say in one sentence when someone would choose it, or drop it (SKILL.md "How many options")`);
   const tpl = async (id) => (await import(pathToFileURL(path.join(repo, 'packages/components/src/components', id, `${id}.template.mjs`)).href)).render;
   const T = Object.fromEntries(await Promise.all(['avatar', 'badge', 'icon', 'progress-bar', 'select', 'checkbox', 'switch', 'button'].map(async (id) => [id, await tpl(id)])));
   const fsUrl = (p) => '/@fs' + path.join(repo, p);
@@ -76,6 +86,11 @@ export async function renderSheet({ repo, session: S, sheet: Q, options, variant
   // Renderings, built once with the templates; the page stamps them per mode and level.
   const CELLS = {};
   for (const o of options) for (const v of variants) CELLS[`${o.id}|${v.id}`] = cell(o, v);
+  const B = { variant: variants[0].id, mode: 'light', level: 0, ...(Q.base || {}) };
+  const baseCell = (o, i) => (B.mode === 'dark' && o.darkNote
+    ? `<div class="x-base x-none" data-theme="dark">${o.darkNote}</div>`
+    : `<div class="x-base" data-theme="${B.mode}" style="background:var(--global-bg-level-${B.level}-default)">${CELLS[`${o.id}|${B.variant}`].replaceAll('IDX', `b${i}`)}</div>`);
+  const baseLabel = `${variants.find((v) => v.id === B.variant)?.label || B.variant} · ${B.mode} · surface level ${B.level}`;
 
   // Compare panel controls: the design system's own components.
   const sel = (id, label, opts, value) => T.select({ id, size: 'small', label, options: opts.map(([v, l]) => ({ value: v, label: l, selected: v === value })) });
@@ -101,7 +116,9 @@ export async function renderSheet({ repo, session: S, sheet: Q, options, variant
   <h1>${esc(Q.question)}</h1>
   ${people.length ? `<div class="x-who"><span class="x-people">${people.map((p) => `<span>${avatar(p)}</span>`).join('')}</span><span>${people.map((p) => `${esc(p.name || '@' + p.login)}${p.role ? ` <small>(${esc(p.role)})</small>` : ''}`).join(', ')}</span></div>` : ''}
   ${steps.length ? `<div class="x-progress">${T['progress-bar']({ label: `Steps decided: ${done.length} of ${steps.length}`, value: done.length, max: steps.length, showValue: true, size: 'small' })}</div>` : ''}
-  <div class="x-tiles${decided ? ' decided' : ''}" style="--x-n:${options.length}">${options.map((o) => `<a class="x-tile${mark(o)}" href="#${modes[0]}-${o.id}"><span class="x-tags">${tags(o)}</span><b class="x-tl">${esc(o.name)}</b><span>${esc(o.title)}</span>${o.light || o.dark ? `<span class="x-chips"><span style="background:${o.light || 'transparent'}" class="${o.light ? '' : 'none'}" title="light ${esc(o.light || 'none')}"></span><span style="background:${o.dark || 'transparent'}" class="${o.dark ? '' : 'none'}" title="dark ${esc(o.dark || 'none')}"></span></span>` : ''}</a>`).join('')}</div>
+  <p class="x-context">${Q.context}</p>
+  <p class="x-basecap">Each option in the base case: ${esc(baseLabel)}</p>
+  <div class="x-tiles${decided ? ' decided' : ''}" style="--x-n:${options.length}">${options.map((o, i) => `<div class="x-tile${mark(o)}"><span class="x-tags">${tags(o)}</span><b class="x-tl">${esc(o.name)}</b><span>${esc(o.title)}</span>${baseCell(o, i)}<span class="x-when">${o.when ? `<b>When:</b> ${esc(o.when)}` : '<i>Shown for comparison.</i>'}</span>${o.light || o.dark ? `<span class="x-chips"><span style="background:${o.light || 'transparent'}" class="${o.light ? '' : 'none'}" title="light ${esc(o.light || 'none')}"></span><span style="background:${o.dark || 'transparent'}" class="${o.dark ? '' : 'none'}" title="dark ${esc(o.dark || 'none')}"></span></span>` : '<span></span>'}</div>`).join('')}</div>
 </section>`;
 
   const sidebar = `<aside class="x-side">
@@ -228,13 +245,18 @@ a{color:var(--global-text-on-base-brand-default)}
 .x-hero h1{margin:0;font-size:var(--heading-size-md);line-height:1.1}
 .x-who{display:inline-flex;gap:var(--space-8);align-items:center;font-size:var(--body-size-xs)}.x-who small{color:var(--global-text-on-base-neutral-secondary)}
 .x-progress{width:420px;max-width:100%}
+/* the short view: context, base case renderings, when */
+.x-context{margin:0;max-width:760px;font-size:var(--body-size-md);line-height:1.5}
+.x-basecap{margin:var(--space-8) 0 0;font-size:var(--body-size-2xs);color:var(--global-text-on-base-neutral-secondary)}
+.x-base{padding:var(--space-12);border:1px solid var(--global-border-level-on-level-0);border-radius:var(--corner-radius-xs);background:var(--global-bg-level-0-default);color:var(--global-text-on-base-neutral-primary)}
+.x-when{font-size:var(--body-size-xs);line-height:1.4}.x-when i{color:var(--global-text-on-base-neutral-secondary)}
 /* one row of tiles, about 280 px each, up to the hero's full width (more than four options get the room they need) */
-.x-tiles{display:grid;grid-template-columns:repeat(var(--x-n),minmax(0,1fr));grid-template-rows:auto auto auto auto;column-gap:var(--space-12);row-gap:0;width:100%;max-width:max(1100px,calc(var(--x-n) * 280px));margin-top:var(--space-12);text-align:start}
-.x-tile{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:var(--space-8);padding:var(--space-16);border:2px solid var(--global-border-level-on-level-1);border-radius:var(--corner-radius-md);text-decoration:none;color:inherit;background:var(--global-bg-level-0-default)}
+.x-tiles{display:grid;grid-template-columns:repeat(var(--x-n),minmax(0,1fr));grid-template-rows:repeat(6,auto);column-gap:var(--space-12);row-gap:0;width:100%;max-width:max(1100px,calc(var(--x-n) * 280px));margin-top:var(--space-12);text-align:start}
+.x-tile{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:var(--space-8);padding:var(--space-16);border:2px solid var(--global-border-level-on-level-1);border-radius:var(--corner-radius-md);text-decoration:none;color:inherit;background:var(--global-bg-level-0-default)}
 .x-tiles:not(.decided) .x-tile.rec{border-color:var(--global-border-base-brand-default)}
 .x-tile.sel{border-color:var(--global-border-base-functional-success-default)}
 .x-tags{display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center}
-/* every tile has the same four rows (tags, name, title, colors), shared across tiles through subgrid, so the
+/* every tile has the same six rows (tags, name, title, base rendering, when, colors), shared across tiles through subgrid, so the
    same content lines up from tile to tile whether a tile has tags or not */
 .x-tile .x-tags{min-height:var(--badge-container-min-height-small)}
 .x-tile .x-chips{align-self:end}

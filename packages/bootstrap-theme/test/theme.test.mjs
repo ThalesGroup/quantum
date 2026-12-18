@@ -146,6 +146,21 @@ test('each input size keeps its Quantum height on a line that does not clip, wit
   }
 });
 
+test('a checked radio in error keeps its neutral fill and error border', () => {
+  const rules = parseRules(themeCss());
+  for (const selector of ['.radio.is-invalid', '[data-bs-validate] .radio:user-invalid']) {
+    const rule = rules.find((r) => r.selector === selector);
+    const get = (property) => rule.declarations.find((d) => d.property === property)?.value;
+    assert.equal(get('--bs-radio-checked-bg'), 'light-dark(#1F1F1F, #E4E4E4)');
+    assert.equal(get('--bs-radio-checked-border-color'), get('--bs-radio-border-color'));
+  }
+});
+
+test('the Radio group focus ring uses its 2 px choice-control offset', () => {
+  const rule = parseRules(themeCss()).find((r) => r.selector === '.radio:focus-visible');
+  assert.equal(rule.declarations.find((d) => d.property === '--bs-focus-ring-offset')?.value, '0.125rem');
+});
+
 test('dist/quantum.css uses the theming API only, each value traced to its source', () => {
   const css = themeCss();
   const rules = parseRules(css);
