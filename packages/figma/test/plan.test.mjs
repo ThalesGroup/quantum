@@ -204,6 +204,17 @@ test('the fields\' placeholder colors are text fills, their start paddings and m
   assert.deepEqual(tf['text-field/icon/margin-inline'], ['GAP']);
 });
 
+test('Radio group dot colors are scoped only to shape fills', () => {
+  const plan = figmaComponent(loaded, specOf('radio-group'), BLUEPRINTS['radio-group']);
+  const colors = plan.variables.variables.filter((v) => v.name.startsWith('radio-group/control/color/'));
+  assert.deepEqual(colors.map((v) => v.name).sort(), [
+    'radio-group/control/color/brand/checked',
+    'radio-group/control/color/disabled',
+    'radio-group/control/color/neutral/checked',
+  ]);
+  for (const color of colors) assert.deepEqual(color.scopes, ['SHAPE_FILL'], color.name);
+});
+
 test('a slot a blueprint does not draw has no variable, unless a drawn token aliases it (#103 step 23, Q4)', () => {
   const specs = Object.keys(BLUEPRINTS).map(specOf);
   const plan = pluginPlan(loaded, specs, BLUEPRINTS);
