@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.18.3",
+  "version": "0.18.4",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -1066,6 +1066,24 @@
   ],
   "decisions": [
     {
+      "id": "text-colors-forms-family",
+      "date": "2026-12-18",
+      "version": "0.18.4",
+      "area": "color",
+      "status": "active",
+      "text": "The legend and each option label use the Forms label color; the group and option descriptions use the Forms description color.",
+      "rationale": "Applies the Forms token-family rule and Checkbox group text roles without a new question or token change. The primary and secondary text roles reach at least 4.5:1 on every surface level in light and dark modes.",
+      "tokens": [
+        "radio-group.legend.color.default",
+        "radio-group.option-label.color.default",
+        "radio-group.description.color.default",
+        "radio-group.option-description.color.default"
+      ],
+      "refs": [
+        "wcag:1.4.3"
+      ]
+    },
+    {
       "id": "disabled-text-dims",
       "date": "2026-12-18",
       "version": "0.18.3",
@@ -1589,6 +1607,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.18.4",
+      "date": "2026-12-18",
+      "note": "Decision text-colors-forms-family: confirm the Forms label and description colors without changing the rendering."
+    },
     {
       "version": "0.18.3",
       "date": "2026-12-18",
