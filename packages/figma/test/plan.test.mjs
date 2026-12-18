@@ -233,8 +233,8 @@ test('a slot a blueprint does not draw has no variable, unless a drawn token ali
   // The plan also creates every text style, drawn or not: the 13 others' members and the scale steps only they read add 80.
   // #148 step 1c: every icon is an instance (of the Icon placeholder or of the Material Symbols library): the font family and
   // weight of the Icon and of the 19 other icon parts (40) and of the icon font (font.icon.family, font.icon.weight.light: 2) are not drawn.
-  // #159 step 4: stroke-width.sm and stroke-width.md are one token, stroke-width.default, which removes 1.
-  assert.equal(plan.variables.variables.length, 2230);
+  // #158 step 2: the Radio group's large size adds the control size and typographies.
+  assert.equal(plan.variables.variables.length, 2262);
 });
 
 test('the Text field draws its outline flush, a severity at its own width at rest and at the focus width, its token for two states, when focused', () => {
@@ -356,7 +356,7 @@ test('State leaves out a state an enum axis sets: no variant names a severity tw
       assert.ok(axes.get(property.name).includes(String(s.value)), `${id}: ${property.name} draws ${s.value}`);
     }
   }
-  const counts = { 'text-field': 720, 'number-field': 720, textarea: 360, select: 144, checkbox: 144, 'checkbox-group': 240, 'radio-group': 80, 'search-field': 288 };
+  const counts = { 'text-field': 720, 'number-field': 720, textarea: 360, select: 144, checkbox: 144, 'checkbox-group': 240, 'radio-group': 120, 'search-field': 288 };
   for (const [id, count] of Object.entries(counts)) assert.equal(figmaComponent(loaded, specOf(id), BLUEPRINTS[id]).variants.length, count, id);
   const plan = figmaComponent(loaded, specOf('text-field'), BLUEPRINTS['text-field']);
   assert.deepEqual(plan.properties.find((p) => p.name === 'State').values, ['default', 'hover', 'focus-visible', 'readonly', 'disabled']);
@@ -438,7 +438,7 @@ test('a checked box in error binds the token for both states, the fill of its in
       const inError = plan.variants.filter((v) => /Severity=error/.test(v.name) && (!intent || v.name.includes(`Intent=${intent}`)));
       const checked = inError.filter((v) => /State=checked/.test(v.name));
       // Two placements of the severity icon (message, none) since #103 step 30; three sizes on the Checkbox and its group since #147 point 2b.
-      assert.equal(checked.length, id === 'checkbox' ? 6 : id === 'checkbox-group' ? 12 : 8, `${id} ${intent}`);
+      assert.equal(checked.length, id === 'checkbox' ? 6 : 12, `${id} ${intent}`);
       for (const v of checked) assert.equal(fillOf(v), at('checked-error'), v.name);
       for (const v of inError.filter((v) => /State=indeterminate/.test(v.name))) assert.equal(fillOf(v), at('indeterminate-error'), v.name);
       // An empty box in error keeps the error fill, whatever the intent; the value in error is the checked fill's.

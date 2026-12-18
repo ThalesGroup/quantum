@@ -18,9 +18,10 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Legend text: the Forms family's label sizes per control size (form.label.font-size: body.size.sm, md), medium weight, the tight line height of single lines and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
+        "$description": "Legend text: the Forms family's label sizes per control size (form.label.font-size: body.size.sm, md, md), medium weight, the tight line height of single lines and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
         "small": { "$value": "{text.form.label.small}" },
-        "medium": { "$value": "{text.form.label.medium}" }
+        "medium": { "$value": "{text.form.label.medium}" },
+        "large": { "$value": "{text.form.label.large}" }
       }
     },
     "description": {
@@ -33,9 +34,10 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Description text: the Forms family's description sizes per control size, smaller than the label (form.description.font-size: body.size.xs, xs), regular weight, the tight line height, the label's (Forms decision forms-text-line-height-tight), and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
+        "$description": "Description text: the Forms family's description sizes per control size, smaller than the label (form.description.font-size: body.size.xs, xs, sm), regular weight, the tight line height, the label's (Forms decision forms-text-line-height-tight), and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
         "small": { "$value": "{text.form.description.small}" },
-        "medium": { "$value": "{text.form.description.medium}" }
+        "medium": { "$value": "{text.form.description.medium}" },
+        "large": { "$value": "{text.form.description.large}" }
       }
     },
     "message": {
@@ -47,9 +49,10 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Message text: the Forms family's message sizes per control size, the label's (form.message.font-size: body.size.sm, md), larger than the description, so the message that says what to fix reads as easily as the field; medium weight, the tight line height, the label's (Forms decision forms-text-line-height-tight), and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
+        "$description": "Message text: the Forms family's message sizes per control size, the label's (form.message.font-size: body.size.sm, md, md), larger than the description, so the message that says what to fix reads as easily as the field; medium weight, the tight line height, the label's (Forms decision forms-text-line-height-tight), and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
         "small": { "$value": "{text.form.message.small}" },
-        "medium": { "$value": "{text.form.message.medium}" }
+        "medium": { "$value": "{text.form.message.medium}" },
+        "large": { "$value": "{text.form.message.large}" }
       }
     },
     "option": {
@@ -61,7 +64,8 @@
       "size": {
         "$type": "dimension",
         "small": { "$value": "{size.2}" },
-        "medium": { "$value": "{size.3}" }
+        "medium": { "$value": "{size.3}" },
+        "large": { "$value": "{size.4}" }
       },
       "border-radius": { "$type": "dimension", "$value": "{corner-radius.full}" },
       "border-width": { "$type": "dimension", "$value": "{stroke-width.default}" },
@@ -112,7 +116,8 @@
       "typography": {
         "$type": "typography",
         "small": { "$value": "{text.paragraph.sm.regular}" },
-        "medium": { "$value": "{text.paragraph.md.regular}" }
+        "medium": { "$value": "{text.paragraph.md.regular}" },
+        "large": { "$value": "{text.paragraph.md.regular}" }
       }
     },
     "option-description": {
@@ -124,7 +129,8 @@
       "typography": {
         "$type": "typography",
         "small": { "$value": "{text.label.xs.regular}" },
-        "medium": { "$value": "{text.label.sm.regular}" }
+        "medium": { "$value": "{text.label.sm.regular}" },
+        "large": { "$value": "{text.form.description.large}" }
       }
     },
     "severity-icon": {
@@ -190,6 +196,9 @@
         },
         "medium": {
           "$value": "{text.form.mark.medium}"
+        },
+        "large": {
+          "$value": "{text.form.mark.large}"
         }
       }
     },
@@ -212,6 +221,9 @@
           "$value": "{space.2}"
         },
         "medium": {
+          "$value": "{space.4}"
+        },
+        "large": {
           "$value": "{space.4}"
         }
       }

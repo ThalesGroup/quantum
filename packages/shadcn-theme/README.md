@@ -128,7 +128,8 @@ Which shadcn component and props render each Quantum component (the `COMPONENTS`
 | Skeleton, Spinner, Switch, Slider | `skeleton`, `spinner`, `switch`, `slider` | one to one; error = `aria-invalid`, disabled = `disabled`. |
 | Avatar | `avatar` | circle = `Avatar`, image = `AvatarImage`, initials = `AvatarFallback`; no square shape. |
 | Checkbox | `checkbox` | checked, indeterminate (`checked="indeterminate"`), error (`aria-invalid`), disabled. |
-| Checkbox group, Radio group | `field` + `checkbox`, `radio-group` | `FieldSet`, `FieldLegend`, `Field orientation="horizontal"`, `FieldError`; `RadioGroupItem`. |
+| Checkbox group | `field` + `checkbox` | `FieldSet`, `FieldLegend`, `Field orientation="horizontal"`, `FieldError`; one size. |
+| Radio group | `field` + `radio-group` | `FieldSet`, `FieldLegend`, `Field orientation="horizontal"`, `FieldError`; `RadioGroupItem` has one fixed size, so Large has no equivalent. |
 | Text field, Number field, Textarea | `input`, `textarea` (+ `label`, `field`) | control = `Input` (`type="number"` for the Number field, no stepper buttons) or `Textarea`, label = `Label`, description = `FieldDescription`, message = `FieldError`, error = `aria-invalid`, disabled = `disabled`, readonly = `readOnly`; one size; no warning or success. A leading icon (`iconStart`) is an `InputGroup` with an `InputGroupAddon`, which has no theme variable (its size, gap and color are class strings). Not mapped: the mark (words in the `FieldLabel`), the asterisk (Android and Windows only), the severity icon (`FieldError` draws none). |
 | Search field | `input-group` | `InputGroupInput` with an `InputGroupAddon` icon. |
 | Select | `native-select` | the Quantum Select is native; shadcn's `select` (a Radix listbox) is the custom alternative. |

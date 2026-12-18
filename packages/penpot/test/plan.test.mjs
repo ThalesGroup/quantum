@@ -79,8 +79,8 @@ test('a slot a blueprint does not draw has no Penpot token, unless a drawn token
   // #148 step 8: the component typographies reference the text styles (text.*): the 28 styles they reach add 28.
   // #148 step 1c: every icon is a copy of the Icon placeholder: the font family and weight of the Icon and of the 19
   // other icon parts (40) and of the icon font (font.icon.family, font.icon.weight.light: 2) are left out.
-  // #159 step 4: stroke-width.sm and stroke-width.md are one token, stroke-width.default, which removes 1.
-  assert.equal(names.size, 1446);
+  // #158 step 2: the Radio group's large size adds the control size and typographies.
+  assert.equal(names.size, 1454);
 });
 
 test('penpotTokens gives a number as text where Penpot\'s plugin API takes only text', () => {

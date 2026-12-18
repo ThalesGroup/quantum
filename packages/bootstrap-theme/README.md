@@ -702,6 +702,12 @@ Error (:user-invalid), on `[data-bs-validate] .check:user-invalid`; Sass: writte
 | --- | --- | --- | --- |
 | `--bs-radio-size` | `radio-group.control.size.small` | `1rem` |  |
 
+.radio-lg (large), on `.radio-lg`; Sass: written after the @use.
+
+| Bootstrap | ← Quantum | Light / dark | Why |
+| --- | --- | --- | --- |
+| `--bs-radio-size` | `radio-group.control.size.large` | `1.5rem` |  |
+
 Error (.is-invalid), on `.radio.is-invalid`; Sass: written after the @use.
 
 | Bootstrap | ← Quantum | Light / dark | Why |
@@ -983,7 +989,7 @@ Error (:user-invalid), on `[data-bs-validate] .radio:user-invalid`; Sass: writte
 | Breadcrumb (`breadcrumb`) | Breadcrumb (`.breadcrumb`) | size: small = none, medium = default; parts: item = `.breadcrumb-item`, link = `.breadcrumb-link`, separator = `.breadcrumb-divider` |
 | Checkbox (`checkbox`) | Checks (`input.check`) | size: small = `.check-sm`, medium = default, large = `.check-lg`; intent: neutral = default, brand = none; states: checked = `:checked`, indeterminate = `:indeterminate`, error = `.is-invalid`, disabled = `:disabled` |
 | Checkbox group (`checkbox-group`) | Checks (`fieldset.form-group of input.check`) | orientation: vertical = default, horizontal = none; size: small = `.check-sm`, medium = default, large = `.check-lg`; intent: neutral = default, brand = none |
-| Radio group (`radio-group`) | Radios (`fieldset.form-group of input.radio`) | orientation: vertical = default, horizontal = none; size: small = `.radio-sm`, medium = default; states: checked = `:checked`, error = `.is-invalid`, disabled = `:disabled` |
+| Radio group (`radio-group`) | Radios (`fieldset.form-group of input.radio`) | orientation: vertical = default, horizontal = none; size: small = `.radio-sm`, medium = default, large = `.radio-lg`; states: checked = `:checked`, error = `.is-invalid`, disabled = `:disabled` |
 | Switch (`switch`) | Switch (`.switch`) | size: small = `.switch-sm`, medium = default; states: checked = `:has(input:checked)`, disabled = `:has(input:disabled)` |
 | Slider (`slider`) | Range (`.form-range > .form-range-input`) | size: small = none, medium = default; states: disabled = `:disabled` |
 | Text field (`text-field`) | Form control (`input.form-control`) | size: small = `.form-control-sm`, medium = default, large = `.form-control-lg`; states: error = `.is-invalid`, warning = none, success = `.is-valid`, readonly = `[readonly]`, disabled = `:disabled`; parts: label = `.form-label`, control = `.form-control`, field = `label.form-control.form-adorn (with iconStart)`, icon = `.form-adorn-icon`, description = `.form-text`, message = `.invalid-feedback`; not mapped: `mark` (The optional or required mark is words in the label: write it in the .form-label markup; Bootstrap has no class for it.), `asterisk` (Drawn on Android and Windows only (the web marks fields with words); Bootstrap has no class for it.), `severity-icon` (.invalid-feedback and .valid-feedback draw no icon: put the icon in the message markup.), `severityIcon` (Where the severity icon sits is markup: Bootstrap draws none.), `markedFields` (Which fields carry a mark is the form's markup: Bootstrap has no setting for it.) |

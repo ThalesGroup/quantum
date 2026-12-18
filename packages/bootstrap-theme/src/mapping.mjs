@@ -676,6 +676,11 @@ export default {
       tokens: { '--bs-radio-size': 'radio-group.control.size.small' },
     },
     {
+      id: 'radio-lg', section: 'Radio group', component: 'radio-group', title: '.radio-lg (large)', tier: 'component',
+      selector: '.radio-lg',
+      tokens: { '--bs-radio-size': 'radio-group.control.size.large' },
+    },
+    {
       id: 'radio-error', section: 'Radio group', component: 'radio-group', title: 'Error (.is-invalid)', tier: 'component',
       selector: '.radio.is-invalid',
       tokens: { '--bs-radio-border-color': 'radio-group.control.border-color.error', '--bs-radio-bg': 'radio-group.control.background.error' },
@@ -1004,7 +1009,7 @@ export default {
     },
     { component: 'checkbox', bootstrap: 'Checks', base: 'input.check', options: { size: { small: '.check-sm', medium: '', large: '.check-lg' }, intent: { neutral: '', brand: null } }, states: { checked: ':checked', indeterminate: ':indeterminate', error: '.is-invalid', disabled: ':disabled' } },
     { component: 'checkbox-group', bootstrap: 'Checks', base: 'fieldset.form-group of input.check', options: { orientation: { vertical: '', horizontal: null }, size: { small: '.check-sm', medium: '', large: '.check-lg' }, intent: { neutral: '', brand: null } } },
-    { component: 'radio-group', bootstrap: 'Radios', base: 'fieldset.form-group of input.radio', options: { orientation: { vertical: '', horizontal: null }, size: { small: '.radio-sm', medium: '' } }, states: { checked: ':checked', error: '.is-invalid', disabled: ':disabled' } },
+    { component: 'radio-group', bootstrap: 'Radios', base: 'fieldset.form-group of input.radio', options: { orientation: { vertical: '', horizontal: null }, size: { small: '.radio-sm', medium: '', large: '.radio-lg' } }, states: { checked: ':checked', error: '.is-invalid', disabled: ':disabled' } },
     { component: 'switch', bootstrap: 'Switch', base: '.switch', options: { size: { small: '.switch-sm', medium: '' } }, states: { checked: ':has(input:checked)', disabled: ':has(input:disabled)' } },
     { component: 'slider', bootstrap: 'Range', base: '.form-range > .form-range-input', options: { size: { small: null, medium: '' } }, states: { disabled: ':disabled' } },
     {

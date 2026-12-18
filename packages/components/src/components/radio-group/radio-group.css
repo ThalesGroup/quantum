@@ -98,6 +98,40 @@
   --_message-letter-spacing: var(--radio-group-message-typography-small-letter-spacing);
 }
 
+.ds-radio-group[data-size="large"] {
+  --_control-size: var(--radio-group-control-size-large);
+  --_label-font-family: var(--radio-group-option-label-typography-large-font-family);
+  --_label-font-size: var(--radio-group-option-label-typography-large-font-size);
+  --_label-font-weight: var(--radio-group-option-label-typography-large-font-weight);
+  --_label-line-height: var(--radio-group-option-label-typography-large-line-height);
+  --_label-letter-spacing: var(--radio-group-option-label-typography-large-letter-spacing);
+  --_option-description-font-family: var(--radio-group-option-description-typography-large-font-family);
+  --_option-description-font-size: var(--radio-group-option-description-typography-large-font-size);
+  --_option-description-font-weight: var(--radio-group-option-description-typography-large-font-weight);
+  --_option-description-line-height: var(--radio-group-option-description-typography-large-line-height);
+  --_option-description-letter-spacing: var(--radio-group-option-description-typography-large-letter-spacing);
+  --_legend-font-family: var(--radio-group-legend-typography-large-font-family);
+  --_legend-font-size: var(--radio-group-legend-typography-large-font-size);
+  --_legend-font-weight: var(--radio-group-legend-typography-large-font-weight);
+  --_legend-line-height: var(--radio-group-legend-typography-large-line-height);
+  --_legend-letter-spacing: var(--radio-group-legend-typography-large-letter-spacing);
+  --_mark-font-family: var(--radio-group-mark-typography-large-font-family);
+  --_mark-font-size: var(--radio-group-mark-typography-large-font-size);
+  --_mark-font-weight: var(--radio-group-mark-typography-large-font-weight);
+  --_mark-line-height: var(--radio-group-mark-typography-large-line-height);
+  --_mark-letter-spacing: var(--radio-group-mark-typography-large-letter-spacing);
+  --_description-font-family: var(--radio-group-description-typography-large-font-family);
+  --_description-font-size: var(--radio-group-description-typography-large-font-size);
+  --_description-font-weight: var(--radio-group-description-typography-large-font-weight);
+  --_description-line-height: var(--radio-group-description-typography-large-line-height);
+  --_description-letter-spacing: var(--radio-group-description-typography-large-letter-spacing);
+  --_message-font-family: var(--radio-group-message-typography-large-font-family);
+  --_message-font-size: var(--radio-group-message-typography-large-font-size);
+  --_message-font-weight: var(--radio-group-message-typography-large-font-weight);
+  --_message-line-height: var(--radio-group-message-typography-large-line-height);
+  --_message-letter-spacing: var(--radio-group-message-typography-large-letter-spacing);
+}
+
 .ds-radio-group[data-orientation="horizontal"] {
   --_options-gap: var(--radio-group-container-gap-horizontal);
 }
