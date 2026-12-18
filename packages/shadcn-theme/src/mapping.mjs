@@ -240,6 +240,9 @@ export const COMPONENTS = [
   {
     quantum: 'radio-group', shadcn: 'radio-group',
     configs: [
+      { set: { size: 'small' }, props: null, note: 'RadioGroupItem has one fixed size in shadcn.' },
+      { set: { size: 'medium' }, props: null, note: 'RadioGroupItem has one fixed size in shadcn.' },
+      { set: { size: 'large' }, props: null, note: 'RadioGroupItem has one fixed size in shadcn; Large has no equivalent.' },
       { part: 'control', props: { component: 'RadioGroupItem' } },
       { part: 'legend', props: { component: 'FieldLegend (field)' } },
       { state: 'error', props: { 'aria-invalid': true } },

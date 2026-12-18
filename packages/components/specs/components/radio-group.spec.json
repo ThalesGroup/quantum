@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.10.2",
+  "version": "0.11.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -175,6 +175,10 @@
         {
           "value": "medium",
           "description": "Default."
+        },
+        {
+          "value": "large",
+          "description": "For larger forms, with a 24 px radio."
         }
       ]
     },
@@ -488,7 +492,7 @@
         ]
       },
       {
-        "text": "A radio alone is 16 or 20 CSS pixels, under the 24 pixel minimum; its label is part of the target and brings the option above it, and the spacing exception applies when options are 24 pixels apart: medium options are 24 pixels tall, 28 pixels from one to the next, and small ones 21 pixels tall, 25 pixels apart, so their 24 pixel circles clear each other by 1 pixel.",
+        "text": "A radio alone is 16 or 20 CSS pixels for small and medium, under the 24 pixel minimum; their label is part of the target and brings the option above it. A large radio is 24 by 24 CSS pixels. The spacing exception applies to the smaller controls when options are 24 pixels apart: medium options are 24 pixels tall, 28 pixels from one to the next, and small ones 21 pixels tall, 25 pixels apart, so their 24 pixel circles clear each other by 1 pixel.",
         "refs": [
           "wcag:2.5.8"
         ]
@@ -540,7 +544,7 @@
         ]
       },
       {
-        "text": "On macOS, Apple's minimum control size is 20 x 20 pt (28 x 28 pt by default): an option row, 21 pt small and 24 pt medium, meets the minimum, so the options keep the default spacing, 4 pt apart.",
+        "text": "On macOS, Apple's minimum control size is 20 x 20 pt (28 x 28 pt by default): an option row, 21 pt small and 24 pt medium or large, meets the minimum, so the options keep the default spacing, 4 pt apart.",
         "platforms": [
           "desktop"
         ],
@@ -807,6 +811,35 @@
       }
     },
     {
+      "id": "vertical-large",
+      "name": "Vertical, large",
+      "props": {
+        "orientation": "vertical",
+        "size": "large",
+        "label": "Plan",
+        "description": "Choose the plan that fits your team",
+        "name": "plan-large",
+        "options": [
+          {
+            "label": "Basic",
+            "value": "basic",
+            "description": "For individuals and small projects"
+          },
+          {
+            "label": "Pro",
+            "value": "pro",
+            "description": "For growing teams",
+            "checked": true
+          },
+          {
+            "label": "Enterprise",
+            "value": "enterprise",
+            "description": "For larger organizations"
+          }
+        ]
+      }
+    },
+    {
       "id": "horizontal-medium",
       "name": "Horizontal, medium",
       "props": {
@@ -990,6 +1023,30 @@
     "switch"
   ],
   "decisions": [
+    {
+      "id": "large-size",
+      "date": "2026-12-18",
+      "version": "0.11.0",
+      "area": "size",
+      "status": "active",
+      "text": "Three sizes, matching the Checkbox and Checkbox group: small, 16 px radios with 14 px option labels; medium, 20 px radios with 16 px option labels, the default; large, 24 px radios with the large field's text: legend 16 px, description 14 px, option labels 16 px, option descriptions 14 px, message 16 px. The radio remains round at every size.",
+      "supersedes": [
+        "sizes"
+      ],
+      "tokens": [
+        "radio-group.control.size.*",
+        "radio-group.legend.typography.*",
+        "radio-group.description.typography.*",
+        "radio-group.message.typography.*",
+        "radio-group.option-label.typography.*",
+        "radio-group.option-description.typography.*",
+        "radio-group.mark.typography.*",
+        "radio-group.asterisk.margin-inline-start.*"
+      ],
+      "refs": [
+        "wcag:2.5.8"
+      ]
+    },
     {
       "id": "description-gaps",
       "date": "2026-12-09",
@@ -1201,7 +1258,7 @@
       "date": "2026-10-03",
       "version": "0.1.0",
       "area": "size",
-      "status": "active",
+      "status": "superseded",
       "text": "Two sizes: small (16 px radio, 14 px label) and medium (20 px radio, 16 px label, the default), as the Checkbox; the radio border is 1.2 px (stroke-width.md) and fully round.",
       "tokens": [
         "radio-group.control.size.*",
@@ -1213,6 +1270,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.11.0",
+      "date": "2026-12-18",
+      "note": "Decision large-size: add a 24 px Large radio with the large field's typography, per-size tokens, a Large example, and Bootstrap's .radio-lg mapping; update the target-size guidance."
+    },
     {
       "version": "0.10.2",
       "date": "2026-12-17",

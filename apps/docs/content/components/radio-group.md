@@ -43,6 +43,7 @@ sub-heading named after it (Web, iOS, Android, Desktop); everything else holds e
 | --- | --- |
 | Small | Dense panels and tables, with a 14 px label. |
 | Medium | Forms and settings, the default, with a 16 px label. |
+| Large | Larger radios for spacious forms, with a 16 px label. |
 
 The radio, the option label and its description scale together; the legend, the description and
 the message take the sizes of every field of the same size (the Forms foundation's anatomy).
@@ -140,9 +141,10 @@ This section explains the decisions behind it.
   Keyboard focus shows the shared ring
   ([WCAG 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html),
   [WCAG 2.4.13 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)).
-- **Target size.** A radio alone is under 24 px; the label is part of the target, and options
-  are spaced so the spacing exception applies: medium options are 24 px tall, 28 px from one to
-  the next, and small ones 21 px tall, 25 px apart, so their 24 px circles clear each other by 1 px
+- **Target size.** Large radios are 24 by 24 px. For smaller radios the label is part of the target,
+  and options are spaced so the spacing exception applies: medium options are 24 px tall, 28 px
+  from one to the next, and small ones 21 px tall, 25 px apart, so their 24 px circles clear each
+  other by 1 px
   ([WCAG 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).
 - **Motion.** The color transition is dropped when people ask for less motion
   ([WCAG 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html),
@@ -188,7 +190,7 @@ This section explains the decisions behind it.
 
 ### Desktop
 
-- On macOS, an option row (21 pt small, 24 pt medium) meets Apple's 20 by 20 pt minimum control
+- On macOS, an option row (21 pt small, 24 pt medium or large) meets Apple's 20 by 20 pt minimum control
   size, so the options keep their 4 pt
   ([Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
 
