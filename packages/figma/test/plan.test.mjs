@@ -224,6 +224,14 @@ test('Radio group text colors are scoped only to text fills', () => {
   for (const color of colors) assert.deepEqual(color.scopes, ['TEXT_FILL'], color.name);
 });
 
+test('Radio group control and severity icon sizes are scoped only to dimensions', () => {
+  const plan = figmaComponent(loaded, specOf('radio-group'), BLUEPRINTS['radio-group']);
+  const sizes = plan.variables.variables.filter((v) =>
+    v.name.startsWith('radio-group/control/size/') || v.name.startsWith('radio-group/severity-icon/size/'));
+  assert.equal(sizes.length, 4);
+  for (const size of sizes) assert.deepEqual(size.scopes, ['WIDTH_HEIGHT'], size.name);
+});
+
 test('a slot a blueprint does not draw has no variable, unless a drawn token aliases it (#103 step 23, Q4)', () => {
   const specs = Object.keys(BLUEPRINTS).map(specOf);
   const plan = pluginPlan(loaded, specs, BLUEPRINTS);
