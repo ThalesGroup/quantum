@@ -259,6 +259,13 @@ test('Radio group severity icon color is scoped only to shape fills', () => {
   assert.deepEqual(icon?.scopes, ['SHAPE_FILL']);
 });
 
+test('Radio group asterisk colors are scoped only to text fills', () => {
+  const variables = figmaVariables(loaded, [...loaded.byPath.keys()]).variables;
+  const colors = variables.filter((v) => v.name.startsWith('radio-group/asterisk/color/'));
+  assert.equal(colors.length, 2);
+  for (const color of colors) assert.deepEqual(color.scopes, ['TEXT_FILL'], color.name);
+});
+
 test('a slot a blueprint does not draw has no variable, unless a drawn token aliases it (#103 step 23, Q4)', () => {
   const specs = Object.keys(BLUEPRINTS).map(specOf);
   const plan = pluginPlan(loaded, specs, BLUEPRINTS);

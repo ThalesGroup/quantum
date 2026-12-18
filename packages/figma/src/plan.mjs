@@ -147,6 +147,7 @@ const COMPONENT_PART_SCOPES = {
   'radio-group/option-description/color': ['TEXT_FILL'],
   'radio-group/mark/color': ['TEXT_FILL'],
   'radio-group/message/color': ['TEXT_FILL'],
+  'radio-group/asterisk/color': ['TEXT_FILL'],
   'radio-group/control/size': ['WIDTH_HEIGHT'],
   'radio-group/severity-icon/size': ['WIDTH_HEIGHT'],
   'radio-group/container/row-gap': ['GAP'],
