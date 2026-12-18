@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -410,7 +410,7 @@
     "keyboard": [
       {
         "key": "Tab",
-        "action": "Moves focus into the group, onto the checked option, or onto the first option when none is checked; the next Tab leaves the group. Disabled options are skipped.",
+        "action": "Outside a toolbar, Tab and Shift+Tab move focus into and out of the group. Focus goes to the checked option or, when none is checked, the first; some browsers put focus on the last option when entering with Shift+Tab and none is checked. Disabled options are skipped.",
         "refs": [
           "wcag:2.1.1",
           "apg-radio-keyboard",
@@ -432,7 +432,7 @@
       },
       {
         "key": "Arrow keys",
-        "action": "Right or Down moves focus to the next option and checks it, wrapping from the last to the first; Left or Up moves to the previous one and checks it, wrapping from the first to the last. The browser provides this for native radios sharing a name.",
+        "action": "Outside a toolbar, Right or Down moves focus to the next option and checks it, wrapping from the last to the first; Left or Up moves to the previous one and checks it, wrapping from the first to the last. The browser provides this for native radios sharing a name.",
         "refs": [
           "apg-radio-keyboard",
           "html-radio-group"
@@ -443,6 +443,45 @@
       }
     ],
     "guidelines": [
+      {
+        "text": "The group can be reached, an option chosen and the group left using the keyboard on each platform. Follow the platform's keyboard interaction and test it with its native controls and accessibility services; do not assume that web keys or focus behaviour apply elsewhere.",
+        "refs": [
+          "wcag:2.1.1",
+          "apg-radio-keyboard",
+          "hig-keyboards",
+          "compose-focus",
+          "windows-radio-buttons"
+        ]
+      },
+      {
+        "text": "On iOS, iPadOS and macOS, support Full Keyboard Access. Apple does not specify radio-group navigation keys in its general keyboard guidance; on iPadOS, rely on Full Keyboard Access instead of adding independent keyboard navigation to controls.",
+        "refs": [
+          "hig-keyboards"
+        ],
+        "platforms": [
+          "ios",
+          "desktop"
+        ]
+      },
+      {
+        "text": "On Android, use a selectableGroup and selectable rows with the RadioButton role. Compose documents Tab and directional focus navigation generally; verify navigation and selection for the actual radio group rather than assuming a selection or wrapping rule.",
+        "refs": [
+          "compose-radio-button",
+          "compose-focus"
+        ],
+        "platforms": [
+          "android"
+        ]
+      },
+      {
+        "text": "On Windows, RadioButtons selects the focused option when navigating with arrows; the available directions depend on the layout and focus does not wrap at the group boundary. Ctrl+arrows moves focus without changing selection and Space selects the focused option.",
+        "refs": [
+          "windows-radio-buttons"
+        ],
+        "platforms": [
+          "desktop"
+        ]
+      },
       {
         "text": "Expose the group, its name, each option's name and the checked state through the platform's native radio controls and grouping, so assistive technology receives them without extra work.",
         "refs": [
@@ -621,6 +660,26 @@
       }
     ],
     "references": [
+      {
+        "id": "hig-keyboards",
+        "title": "Apple HIG: Keyboards, best practices",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices"
+      },
+      {
+        "id": "compose-focus",
+        "title": "Android: Focus in Compose",
+        "url": "https://developer.android.com/develop/ui/compose/touch-input/focus"
+      },
+      {
+        "id": "compose-radio-button",
+        "title": "Android: Radio button in Compose",
+        "url": "https://developer.android.com/develop/ui/compose/components/radio-button"
+      },
+      {
+        "id": "windows-radio-buttons",
+        "title": "Windows: RadioButtons keyboard navigation",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/radio-button#navigating-a-radiobuttons-group"
+      },
       {
         "id": "apg-radio",
         "title": "APG: Radio group pattern",
@@ -1065,6 +1124,23 @@
     "switch"
   ],
   "decisions": [
+    {
+      "id": "keyboard-on-every-platform",
+      "date": "2026-12-18",
+      "version": "0.20.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "The group can be reached, operated and left using a keyboard on every platform; interactions follow the platform and only documented keys are specified. The APG web pattern outside a toolbar wraps between options; Windows RadioButtons does not, and supports Ctrl+arrows to move without choosing. Android and Apple guidance does not establish a radio-group-specific key sequence here, so it is not inferred.",
+      "rationale": "Decided with Julien and Edgar in step 17: preserve familiar platform interactions instead of imposing one set of keys everywhere.",
+      "refs": [
+        "wcag:2.1.1",
+        "apg-radio-keyboard",
+        "hig-keyboards",
+        "compose-radio-button",
+        "compose-focus",
+        "windows-radio-buttons"
+      ]
+    },
     {
       "id": "focus-ring-offset",
       "date": "2026-12-18",
@@ -1626,6 +1702,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.20.0",
+      "date": "2026-12-18",
+      "note": "Decision keyboard-on-every-platform: document platform-specific keyboard interactions and the web's reverse-entry caveat. No token, implementation or rendering change; contrast is unchanged."
+    },
     {
       "version": "0.19.0",
       "date": "2026-12-18",
