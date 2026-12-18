@@ -8,7 +8,7 @@
  * 0.4 x the control size in control.color, an ellipse centered in it in the checked state.
  */
 import { box } from './checkbox.mjs';
-import { group } from './checkbox-group.mjs';
+import { group, OPTION_TARGET } from './checkbox-group.mjs';
 
 const dot = {
   type: 'ellipse',
@@ -19,4 +19,5 @@ const dot = {
   bind: { fill: 'control.color' },
 };
 
-export default group(box([dot]));
+const blueprint = group(box([dot]), { firstLine: true });
+export default { ...blueprint, notDrawn: [...blueprint.notDrawn, OPTION_TARGET] };

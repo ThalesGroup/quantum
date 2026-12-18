@@ -141,10 +141,8 @@ This section explains the decisions behind it.
   Keyboard focus shows the shared ring
   ([WCAG 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html),
   [WCAG 2.4.13 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)).
-- **Target size.** Large radios are 24 by 24 px. For smaller radios the label is part of the target,
-  and options are spaced so the spacing exception applies: medium options are 24 px tall, 28 px
-  from one to the next, and small ones 21 px tall, 25 px apart, so their 24 px circles clear each
-  other by 1 px
+- **Target size.** Each option has a pointer target at least 24 by 24 px, including the radio,
+  the space next to it and its label. Adjacent targets do not overlap
   ([WCAG 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).
 - **Motion.** The color transition is dropped when people ask for less motion
   ([WCAG 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html),
@@ -171,18 +169,16 @@ This section explains the decisions behind it.
 
 ### iOS
 
-- Each option (radio and label) must reach the 44 by 44 pt hit region, and the state is never
-  shown by color alone. Options 4 pt apart cannot share the room between them, so each option
-  row is at least 44 pt tall, the radio and its label centred in it, 4 pt from the next
+- Each option has a 44 by 44 pt hit region, centred on its drawn row. Adjacent hit regions do
+  not overlap, and the state is never shown by color alone
   ([Apple HIG: Toggles, best practices](https://developer.apple.com/design/human-interface-guidelines/toggles#Best-practices),
   [Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
 
 ### Android
 
 - Lift the selection to the row with the `selectable` modifier and the `RadioButton` role, so
-  the label and the radio form one element whose state is announced; Material's RadioButton
-  enforces the 48 dp target when it can receive actions, so each option row is at least 48 dp
-  tall, 4 dp from the next
+  the label and the radio form one element whose state is announced. Each option has a 48 dp
+  hit region; reserve enough space that adjacent regions do not overlap
   ([Jetpack Compose: interactive elements](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#interactive-elements),
   [Jetpack Compose: minimum touch target sizes](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#minimum-target-sizes),
   [Jetpack Compose: state description](https://developer.android.com/develop/ui/compose/accessibility/semantics#state-description),
@@ -190,9 +186,10 @@ This section explains the decisions behind it.
 
 ### Desktop
 
-- On macOS, an option row (21 pt small, 24 pt medium or large) meets Apple's 20 by 20 pt minimum control
-  size, so the options keep their 4 pt
-  ([Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
+- On macOS, each option's hit region reaches 20 by 20 pt; on Windows with touch, it reaches
+  40 by 40 epx at 1.0x scale. Adjacent regions do not overlap
+  ([Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility),
+  [Windows: Targeting](https://learn.microsoft.com/en-us/windows/apps/develop/input/guidelines-for-targeting)).
 
 ## Related
 

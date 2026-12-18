@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -492,7 +492,7 @@
         ]
       },
       {
-        "text": "A radio alone is 16 or 20 CSS pixels for small and medium, under the 24 pixel minimum; their label is part of the target and brings the option above it. A large radio is 24 by 24 CSS pixels. The spacing exception applies to the smaller controls when options are 24 pixels apart: medium options are 24 pixels tall, 28 pixels from one to the next, and small ones 21 pixels tall, 25 pixels apart, so their 24 pixel circles clear each other by 1 pixel.",
+        "text": "Each option is one pointer target, including the radio, the gap, the label and the side of its description. Its hit region is at least 24 CSS pixels tall and at least 24 CSS pixels wide on the web. Adjacent option hit regions do not overlap.",
         "refs": [
           "wcag:2.5.8"
         ]
@@ -522,7 +522,7 @@
         ]
       },
       {
-        "text": "Apple recommends a hit region of at least 44 x 44 pt; each option (radio and label) must reach it on iOS. Options 4 pt apart cannot share the space between them as a field's hit region does, so each option row is at least 44 pt tall, its radio and label centred in it, with 4 pt between rows; the legend, the description and the message keep their 0 and 6 pt and grow with Dynamic Type. Avoid relying solely on different colors to communicate the state.",
+        "text": "On iOS, each option's hit region is at least 44 by 44 pt, centred on the drawn row. Each row reserves at least the target height less the gap between options, so adjacent hit regions do not overlap. Avoid relying solely on different colors to communicate the state.",
         "refs": [
           "hig-toggles-best-practices",
           "hig-accessibility-mobility"
@@ -532,7 +532,7 @@
         ]
       },
       {
-        "text": "Android recommends a touch target of at least 48 x 48 dp; Material's RadioButton sets that minimum itself when it can receive actions, so each option row is at least 48 dp tall, 4 dp apart. Lift the selection to the row with the selectable modifier and the RadioButton role, so label and radio form one element whose state is announced.",
+        "text": "On Android, each option's hit region is at least 48 by 48 dp, centred on the drawn row. Reserve enough space for adjacent regions not to overlap. Lift the selection to the row with the selectable modifier and the RadioButton role, so label and radio form one element whose state is announced.",
         "refs": [
           "android-large-controls",
           "compose-target-sizes",
@@ -544,12 +544,13 @@
         ]
       },
       {
-        "text": "On macOS, Apple's minimum control size is 20 x 20 pt (28 x 28 pt by default): an option row, 21 pt small and 24 pt medium or large, meets the minimum, so the options keep the default spacing, 4 pt apart.",
+        "text": "On macOS, each option's hit region reaches the 20 by 20 pt minimum. On Windows with touch, it reaches 40 by 40 epx at 1.0x scale. Reserve enough space for adjacent regions not to overlap.",
         "platforms": [
           "desktop"
         ],
         "refs": [
-          "hig-accessibility-mobility"
+          "hig-accessibility-mobility",
+          "windows-touch-targeting"
         ]
       },
       {
@@ -734,6 +735,11 @@
         "id": "hig-accessibility-mobility",
         "title": "Apple HIG: Accessibility, mobility (control sizes)",
         "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility"
+      },
+      {
+        "id": "windows-touch-targeting",
+        "title": "Windows: guidelines for touch targets",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/guidelines-for-targeting"
       },
       {
         "id": "android-large-controls",
@@ -1024,6 +1030,24 @@
   ],
   "decisions": [
     {
+      "id": "touch-target-hit-region",
+      "date": "2026-12-18",
+      "version": "0.13.0",
+      "area": "accessibility",
+      "status": "active",
+      "text": "Each option has one hit region, including its radio, the gap, label and the side of the description. Its minimum is 24 CSS px on the web, 44 pt on iOS, 48 dp on Android, 20 pt on macOS and 40 epx on Windows with touch. Adjacent hit regions do not overlap. On the web the label's pseudo-element extends the hit region around the drawn row; radio-group.option.min-height aliases space.24.",
+      "rationale": "Applies the Checkbox group's touch-target-hit-region decision (#147 step 15.1). Brought forward before the option-label line-height change because smaller labels bring small options closer together. Julien chose space.24, matching Checkbox group, over size.4 until #151 addresses the size-scale aliases. The web option uses the Checkbox group's block-grid and first-line alignment to contain the circle and avoid overlapping targets.",
+      "tokens": [
+        "radio-group.option.min-height"
+      ],
+      "refs": [
+        "wcag:2.5.8",
+        "hig-accessibility-mobility",
+        "compose-target-sizes",
+        "windows-touch-targeting"
+      ]
+    },
+    {
       "id": "circle-label-gap",
       "date": "2026-12-18",
       "version": "0.12.0",
@@ -1282,6 +1306,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.13.0",
+      "date": "2026-12-18",
+      "note": "Decision touch-target-hit-region: each option has a minimum 24 px web hit region, with the platform-specific target sizes; add option.min-height = space.24 and align and contain the radio in its row."
+    },
     {
       "version": "0.12.0",
       "date": "2026-12-18",
