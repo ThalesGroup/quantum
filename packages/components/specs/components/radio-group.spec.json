@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -1030,6 +1030,30 @@
   ],
   "decisions": [
     {
+      "id": "message-icon-gap-forms",
+      "date": "2026-12-18",
+      "version": "0.15.1",
+      "area": "layout",
+      "status": "active",
+      "text": "The severity icon stays 4 px before the message at every size, using radio-group.severity-icon.gap.message (space.4), as in the Checkbox group and the Forms family.",
+      "rationale": "Applies the Checkbox group's message-icon-gap-forms decision (#147 step 7, point 7.2) without a new question. The Radio group Figma prototype also uses a 4 px gap. No token or rendering change.",
+      "tokens": [
+        "radio-group.severity-icon.gap.message"
+      ]
+    },
+    {
+      "id": "message-size-forms",
+      "date": "2026-12-18",
+      "version": "0.15.1",
+      "area": "typography",
+      "status": "active",
+      "text": "The message keeps the Forms family's sizes, 14 / 16 / 16 px at small / medium / large, using form.message.font-size.*, as in the Checkbox group. It has the legend's size and is larger than the descriptions.",
+      "rationale": "Applies the Checkbox group's message-size-forms decision (#147 step 7, point 7.1) without a new question. The Figma prototype uses 12 px for its message. No token or rendering change.",
+      "tokens": [
+        "radio-group.message.typography.*"
+      ]
+    },
+    {
       "id": "description-family-size",
       "date": "2026-12-18",
       "version": "0.15.0",
@@ -1333,6 +1357,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.15.1",
+      "date": "2026-12-18",
+      "note": "Decisions message-size-forms and message-icon-gap-forms: retain the Forms message sizes and the 4 px icon gap, following the Checkbox group; no rendering change."
+    },
     {
       "version": "0.15.0",
       "date": "2026-12-18",
