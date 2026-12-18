@@ -234,7 +234,8 @@ test('a slot a blueprint does not draw has no variable, unless a drawn token ali
   // #148 step 1c: every icon is an instance (of the Icon placeholder or of the Material Symbols library): the font family and
   // weight of the Icon and of the 19 other icon parts (40) and of the icon font (font.icon.family, font.icon.weight.light: 2) are not drawn.
   // #158 step 2: the Radio group's large size adds the control size and typographies.
-  assert.equal(plan.variables.variables.length, 2262);
+  // #158 step 7: the Radio group's drawn message gap adds one component variable; its Forms alias already exists.
+  assert.equal(plan.variables.variables.length, 2263);
 });
 
 test('the Text field draws its outline flush, a severity at its own width at rest and at the focus width, its token for two states, when focused', () => {
@@ -430,7 +431,9 @@ test('the Checkbox sets its description 2 px under its label and centres its box
     assert.equal(find(root, 'control-column').set.paddingTop, control, `radio-group ${size}`);
     assert.equal(find(root, 'text-column').set.paddingTop, text, `radio-group ${size}`);
   }
-  assert.equal(find(radio.variants[0].root, 'body'), undefined);
+  const body = find(radio.variants[0].root, 'body');
+  assert.equal(body.bind.itemSpacing, 'radio-group/message/margin-block-start');
+  assert.ok(radio.notDrawn.some((n) => n.slot === 'container.gap.vertical-described'));
 });
 
 test('a checked box in error binds the token for both states, the fill of its intent', () => {

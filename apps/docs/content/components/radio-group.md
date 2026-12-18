@@ -64,10 +64,10 @@ By default the message starts with the severity icon, the Alert's `error` glyph 
 own words say the error. A radio group never draws the icon after its box, where its options follow it: a
 form set to `after-control` shows it in the message.
 
-The description sits 2 px under the legend, so the two read as one heading, and 4 px above the
-first option; everything else is 6 px apart, as in a field: the legend and the options when there
-is no description, the options and the message. The options are closer, 4 px apart in a column, so
-the list reads as one unit
+The description sits 2 px under the legend, so the two read as one heading. The heading stands
+6 px above the options; the message sits 8 px below them. Options are 4 px apart in a column,
+or 6 px if any option has a description. In a row, options are 16 px apart; wrapped lines use
+the column gap. Each option description sits 2 px under its label
 ([Forms: spacing](/foundations/forms#spacing)).
 
 ## Required mark

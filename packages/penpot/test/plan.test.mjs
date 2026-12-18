@@ -80,7 +80,8 @@ test('a slot a blueprint does not draw has no Penpot token, unless a drawn token
   // #148 step 1c: every icon is a copy of the Icon placeholder: the font family and weight of the Icon and of the 19
   // other icon parts (40) and of the icon font (font.icon.family, font.icon.weight.light: 2) are left out.
   // #158 step 2: the Radio group's large size adds the control size and typographies.
-  assert.equal(names.size, 1454);
+  // #158 step 7: the Radio group's drawn message gap adds one component token.
+  assert.equal(names.size, 1455);
 });
 
 test('penpotTokens gives a number as text where Penpot\'s plugin API takes only text', () => {
