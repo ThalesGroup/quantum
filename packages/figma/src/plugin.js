@@ -10,9 +10,11 @@
  *    Quantum collections that no token produces any more is reported, and left as it is (#148 step 2).
  * 2. Components: on a page named after each component, draws every variant's node tree, sets each
  *    value from the plan, binds it to its variable, and combines the variants into a component set
- *    with its text and boolean properties. A component set that already exists is kept as it is
- *    (delete it to draw it again), so the instances of a file never lose their main component;
- *    the components drawn after it still use it for their instances.
+ *    with its text, boolean and instance swap properties. A component set that already exists is
+ *    updated in place (#148 step 3): the set, each variant and each layer of the same name and type
+ *    are kept and redrawn, so they keep their ids, the instances of every file keep their main
+ *    component and the overrides designers made on its layers, and the properties keep their keys
+ *    (the values instances set). A variant the plan no longer has is reported and kept.
  *
  * Text styles (#148 step 8): between 1 and 2, finds or creates a text style per text style token
  * (`text.*`), its fields bound to its members' variables; a drawn text carries the style its token
@@ -416,8 +418,102 @@ async function applyTextStyles() {
   }
 }
 
-function drawText(spec) {
-  var text = figma.createText();
+// ---------------------------------------------------------------------------
+// Updating in place (#148 step 3): an existing node of the same type is redrawn, not replaced
+// ---------------------------------------------------------------------------
+
+/** The existing node when it can be updated in place as `type`, else null (a new one is created). */
+function reusable(existing, type) {
+  return existing && existing.type === type ? existing : null;
+}
+
+function tryToSet(node, field, value) {
+  try {
+    node[field] = value;
+  } catch (e) {
+    // A field the node does not take (a minimum size outside auto layout): nothing to reset.
+  }
+}
+
+/** Fields a frame drawn by the plugin may carry, back to Figma's defaults before it is redrawn. */
+var FRAME_DEFAULTS = [
+  ['paddingTop', 0], ['paddingRight', 0], ['paddingBottom', 0], ['paddingLeft', 0],
+  ['itemSpacing', 0], ['cornerRadius', 0], ['strokeWeight', 1], ['opacity', 1], ['effects', []],
+  ['minWidth', null], ['maxWidth', null], ['minHeight', null], ['maxHeight', null],
+];
+
+/**
+ * Clears what an earlier run set on a node updated in place, so that only the plan's fields remain:
+ * its variable bindings, its property references, its strokes and, on a frame, its layout fields.
+ * An instance keeps the rest: what is set on it is an override.
+ */
+function resetNode(node) {
+  var bound = node.boundVariables || {};
+  Object.keys(bound).forEach(function (field) {
+    // Paints carry their own binding, replaced with the paint.
+    if (field === 'fills' || field === 'strokes' || field === 'effects' || field === 'textRangeFills' || field === 'componentProperties') return;
+    try {
+      node.setBoundVariable(field, null);
+    } catch (e) {
+      warn('Could not unbind ' + field + ' of ' + node.name + ': ' + e.message);
+    }
+  });
+  if (node.componentPropertyReferences && Object.keys(node.componentPropertyReferences).length) tryToSet(node, 'componentPropertyReferences', {});
+  // Its place in its parent's layout, set again from the plan (applySizing, finish).
+  tryToSet(node, 'visible', true);
+  tryToSet(node, 'layoutPositioning', 'AUTO');
+  tryToSet(node, 'layoutGrow', 0);
+  tryToSet(node, 'layoutAlign', 'INHERIT');
+  if (node.type === 'INSTANCE') return;
+  tryToSet(node, 'strokes', []);
+  tryToSet(node, 'locked', false);
+  if (node.type === 'TEXT') tryToSet(node, 'textDecoration', 'NONE');
+  if (node.type === 'ELLIPSE') tryToSet(node, 'arcData', { startingAngle: 0, endingAngle: 2 * Math.PI, innerRadius: 0 });
+  if (node.type === 'FRAME' || node.type === 'COMPONENT') {
+    // Before its layout goes: Figma takes a minimum or a maximum only on an auto layout frame.
+    FRAME_DEFAULTS.forEach(function (pair) { tryToSet(node, pair[0], pair[1]); });
+    tryToSet(node, 'layoutWrap', 'NO_WRAP');
+    tryToSet(node, 'layoutMode', 'NONE');
+  }
+}
+
+/** Points an instance updated in place at the component it now shows; Figma keeps the overrides of layers of the same name. */
+function showComponent(instance, component) {
+  if (instance.mainComponent === component) return;
+  try {
+    instance.swapComponent(component);
+  } catch (e) {
+    warn('Could not swap ' + instance.name + ' for ' + component.name + ': ' + e.message);
+  }
+}
+
+/**
+ * Loads the fonts of the texts of a component set updated in place: Figma changes a text's
+ * characters or font only once the fonts it holds are loaded.
+ */
+async function loadFontsOf(set) {
+  var texts = set.findAll(function (n) { return n.type === 'TEXT'; });
+  var seen = {};
+  for (var i = 0; i < texts.length; i++) {
+    var text = texts[i];
+    var names = text.fontName === figma.mixed ? text.getRangeAllFontNames(0, text.characters.length) : [text.fontName];
+    for (var j = 0; j < names.length; j++) {
+      var key = names[j].family + ' ' + names[j].style;
+      if (seen[key]) continue;
+      seen[key] = true;
+      try {
+        await figma.loadFontAsync(names[j]);
+      } catch (e) {
+        warn('The font ' + key + ' of ' + set.name + ' is not available: its texts cannot be updated.');
+      }
+    }
+  }
+}
+
+function drawText(spec, existing) {
+  var text = reusable(existing, 'TEXT');
+  if (text) resetNode(text);
+  else text = figma.createText();
   text.name = spec.name;
   var t = spec.typography;
   var font = t ? fonts[fontKey(valueOf(t.fontFamily), valueOf(t.fontWeight))] : null;
@@ -434,8 +530,10 @@ function drawText(spec) {
   return text;
 }
 
-function drawShape(spec) {
-  var node = spec.type === 'ellipse' ? figma.createEllipse() : figma.createVector();
+function drawShape(spec, existing) {
+  var node = reusable(existing, spec.type === 'ellipse' ? 'ELLIPSE' : 'VECTOR');
+  if (node) resetNode(node);
+  else node = spec.type === 'ellipse' ? figma.createEllipse() : figma.createVector();
   node.name = spec.name;
   if (spec.type === 'vector') {
     var size = (spec.set && spec.set.width) || (spec.bind && spec.bind.width && valueOf(spec.bind.width)) || 24;
@@ -448,6 +546,7 @@ function drawShape(spec) {
   // Figma gives a new vector a 1 px black stroke: a shape colored by its fill alone (the Icon
   // placeholder, its strokes outlined) keeps none (#148 step 1c).
   if (!spec.strokes) node.strokes = [];
+  if (!spec.constraints && existing) tryToSet(node, 'constraints', { horizontal: 'MIN', vertical: 'MIN' });
   applyFields(node, spec);
   // SCALE: the shape follows its frame when an instance of it is resized (an icon slot's size).
   if (spec.constraints) node.constraints = spec.constraints;
@@ -506,14 +605,20 @@ function placeholderIcon() {
 }
 
 /** An instance of a library glyph (`symbol` node), sized and colored by its slot. */
-function drawSymbol(spec) {
+function drawSymbol(spec, existing) {
   var size = spec.bind && spec.bind.width ? valueOf(spec.bind.width) : 24;
   var component = symbolVariant(spec.symbol.glyph, size) || placeholderIcon();
   if (!component) {
     warn('No icon to draw "' + spec.symbol.glyph + '" in ' + spec.name + '.');
     return null;
   }
-  var instance = component.createInstance();
+  var instance = reusable(existing, 'INSTANCE');
+  if (instance) {
+    resetNode(instance);
+    showComponent(instance, component);
+  } else {
+    instance = component.createInstance();
+  }
   instance.name = spec.name;
   instanceOf[instance.id] = component.id;
   if (spec.bind) applyFields(instance, { type: 'instance', bind: spec.bind, set: spec.set });
@@ -563,7 +668,7 @@ function applyOverrides(instance, overrides) {
 }
 
 /** A variant of another component's set, matched by its variant property values. */
-function drawInstance(spec) {
+function drawInstance(spec, existing) {
   var set = sets[spec.component];
   if (!set) {
     warn('No component set for "' + spec.component + '": its instances are left out.');
@@ -577,7 +682,13 @@ function drawInstance(spec) {
     warn('No variant of "' + spec.component + '" matches ' + JSON.stringify(spec.variant) + '.');
     return null;
   }
-  var instance = variant.createInstance();
+  var instance = reusable(existing, 'INSTANCE');
+  if (instance) {
+    resetNode(instance);
+    showComponent(instance, variant);
+  } else {
+    instance = variant.createInstance();
+  }
   instance.name = spec.name;
   instanceOf[instance.id] = variant.id;
   // A bound size (an icon slot's): the instance is resized, its shape following by its constraints.
@@ -596,8 +707,10 @@ function drawInstance(spec) {
   return instance;
 }
 
-function drawFrame(spec, isRoot) {
-  var node = isRoot ? figma.createComponent() : figma.createFrame();
+function drawFrame(spec, isRoot, existing) {
+  var node = reusable(existing, isRoot ? 'COMPONENT' : 'FRAME');
+  if (node) resetNode(node);
+  else node = isRoot ? figma.createComponent() : figma.createFrame();
   node.name = spec.name;
   node.clipsContent = false;
   if (spec.layout) {
@@ -620,20 +733,42 @@ function drawFrame(spec, isRoot) {
   return node;
 }
 
+/** The node type each plan node type draws. */
+var FIGMA_TYPES = { frame: 'FRAME', text: 'TEXT', instance: 'INSTANCE', symbol: 'INSTANCE', ellipse: 'ELLIPSE', vector: 'VECTOR' };
+
 /**
  * Draws a node and its subtree, appended to `parent`; collects in `refs` the nodes that show a
- * component property. `out` pairs every drawn node with its spec, for `finish`.
+ * component property. `out` pairs every drawn node with its spec, for `finish`. `existing`, when
+ * the component is updated in place, is the node drawn there by an earlier run: it is redrawn,
+ * and so are its children of the same name and type, in the plan's order; its other children
+ * (a layer the plan no longer has, the focus ring drawn again) are removed.
  */
-function drawNode(spec, parent, refs, out, isRoot) {
+function drawNode(spec, parent, refs, out, isRoot, existing) {
   var node;
-  if (spec.type === 'frame') node = drawFrame(spec, isRoot);
-  else if (spec.type === 'text') node = drawText(spec);
-  else if (spec.type === 'instance') node = drawInstance(spec);
-  else if (spec.type === 'symbol') node = drawSymbol(spec);
-  else node = drawShape(spec);
+  if (spec.type === 'frame') node = drawFrame(spec, isRoot, existing);
+  else if (spec.type === 'text') node = drawText(spec, existing);
+  else if (spec.type === 'instance') node = drawInstance(spec, existing);
+  else if (spec.type === 'symbol') node = drawSymbol(spec, existing);
+  else node = drawShape(spec, existing);
   if (!node) return null;
   if (parent) parent.appendChild(node);
-  (spec.children || []).forEach(function (child) { drawNode(child, node, refs, out, false); });
+  // An instance's layers are its component's: only a frame's children are the plan's.
+  var former = node === existing && node.type !== 'INSTANCE' ? node.children.slice() : [];
+  (spec.children || []).forEach(function (child) {
+    var match = null;
+    for (var i = 0; i < former.length; i++) {
+      if (former[i].name === child.name && former[i].type === FIGMA_TYPES[child.type]) {
+        match = former.splice(i, 1)[0];
+        break;
+      }
+    }
+    drawNode(child, node, refs, out, false, match);
+  });
+  former.forEach(function (stale) {
+    // The focus ring is drawn once the tree is laid out (finish): kept for drawFocusRing.
+    if (spec.focusRing && stale.name === 'focus-ring' && stale.type === 'FRAME') return;
+    stale.remove();
+  });
   applySizing(node, spec, parent);
   if (spec.textProperty && node.type === 'TEXT') refs.push({ node: node, property: spec.textProperty, field: 'characters' });
   if (spec.visibleProperty) refs.push({ node: node, property: spec.visibleProperty, field: 'visible' });
@@ -661,7 +796,10 @@ function finish(drawn) {
 function drawFocusRing(node, ring) {
   var offset = typeof ring.offset === 'number' ? ring.offset : valueOf(ring.offset);
   var radius = typeof node.topLeftRadius === 'number' ? node.topLeftRadius : 0;
-  var frame = figma.createFrame();
+  // The ring an earlier run drew, updated in place (#148 step 3).
+  var frame = node.children.find(function (c) { return c.name === 'focus-ring' && c.type === 'FRAME'; });
+  if (frame) resetNode(frame);
+  else frame = figma.createFrame();
   frame.name = 'focus-ring';
   frame.fills = [];
   node.appendChild(frame);
@@ -684,7 +822,7 @@ function drawFocusRing(node, ring) {
 // Components
 // ---------------------------------------------------------------------------
 
-/** Component id -> its component set in this file (drawn now or kept), for instances. */
+/** Component id -> its component set in this file (drawn or updated now), for instances. */
 var sets = {};
 
 async function findPage(name) {
@@ -709,25 +847,47 @@ function offsets(sizes, gutter, gap) {
   return out;
 }
 
+/** The component id a set drawn by the plugin is tagged with, or ''. */
+function componentTag(node) {
+  try {
+    var data = node.getSharedPluginData('quantum', 'component');
+    return data ? JSON.parse(data).id : '';
+  } catch (e) {
+    return '';
+  }
+}
+
+/** The variant a plan variant updates in place: tagged with its name, else named so. */
+function formerVariant(set, name, taken) {
+  var free = set.children.filter(function (c) { return c.type === 'COMPONENT' && taken.indexOf(c) < 0; });
+  var tagged = free.find(function (c) { return c.getSharedPluginData('quantum', 'variant') === name; });
+  return tagged || free.find(function (c) { return c.name === name; }) || null;
+}
+
+/**
+ * Draws a component set, or updates in place the one an earlier run drew on its page (found by its
+ * tag, then by its name). Returns { set, updated }.
+ */
 async function drawComponent(plan, progress) {
   var page = await findPage(plan.page);
-  var existing = page.children.find(function (n) { return n.type === 'COMPONENT_SET' && n.name === plan.name; });
-  if (existing) {
-    sets[plan.id] = existing;
-    warn('"' + plan.name + '" already exists on the page "' + plan.page + '": kept as it is (delete it to draw it again).');
-    return null;
-  }
+  var existing = page.children.find(function (n) { return n.type === 'COMPONENT_SET' && componentTag(n) === plan.id; })
+    || page.children.find(function (n) { return n.type === 'COMPONENT_SET' && n.name === plan.name; });
   await figma.setCurrentPageAsync(page);
   await loadFonts(plan);
   await loadSymbols(plan);
+  if (existing) await loadFontsOf(existing);
 
   var drawn = [];
+  var taken = [];
   for (var i = 0; i < plan.variants.length; i++) {
     var variant = plan.variants[i];
     var refs = [];
     var nodes = [];
-    var node = drawNode(variant.root, null, refs, nodes, true);
+    var former = existing ? formerVariant(existing, variant.name, taken) : null;
+    if (former) taken.push(former);
+    var node = drawNode(variant.root, null, refs, nodes, true, former);
     node.name = variant.name;
+    node.setSharedPluginData('quantum', 'variant', variant.name);
     finish(nodes);
     await applyTextStyles();
     drawn.push({ node: node, refs: refs, variant: variant });
@@ -736,7 +896,17 @@ async function drawComponent(plan, progress) {
       await tick();
     }
   }
-  var set = figma.combineAsVariants(drawn.map(function (d) { return d.node; }), page);
+  var set;
+  var stale = [];
+  if (existing) {
+    set = existing;
+    drawn.forEach(function (d) { if (taken.indexOf(d.node) < 0) set.appendChild(d.node); });
+    // A variant the plan no longer has: instances may still show it, so it is kept, below the others.
+    stale = set.children.filter(function (c) { return taken.indexOf(c) < 0 && !drawn.some(function (d) { return d.node === c; }); });
+    if (stale.length) warn(plural(stale.length, 'variant') + ' of ' + plan.name + ' no longer in the design system, kept below the others (delete ' + (stale.length === 1 ? 'it' : 'them') + ' once nothing uses ' + (stale.length === 1 ? 'it' : 'them') + '): ' + stale.map(function (c) { return c.name; }).slice(0, 3).join('; ') + (stale.length > 3 ? '…' : '') + '.');
+  } else {
+    set = figma.combineAsVariants(drawn.map(function (d) { return d.node; }), page);
+  }
   set.name = plan.name;
   set.description = plan.description + (plan.note ? ' ' + plan.note : '') + ' Quantum ' + plan.id + ' ' + plan.version + '.';
   set.setSharedPluginData('quantum', 'component', JSON.stringify({ id: plan.id, version: plan.version }));
@@ -754,8 +924,21 @@ async function drawComponent(plan, progress) {
     d.node.x = xs[d.variant.column];
     d.node.y = ys[d.variant.row] + ((heights[d.variant.row] || 0) - d.node.height) / 2;
   });
-  set.resizeWithoutConstraints(xs[xs.length - 1], ys[ys.length - 1]);
+  var width = xs[xs.length - 1];
+  var height = ys[ys.length - 1];
+  var x = 40;
+  stale.forEach(function (c) {
+    c.x = x;
+    c.y = height;
+    x += c.width + 24;
+    width = Math.max(width, x - 24 + 40);
+  });
+  if (stale.length) height += Math.max.apply(null, stale.map(function (c) { return c.height; })) + 40;
+  set.resizeWithoutConstraints(width, height);
 
+  // A property an earlier run added keeps its key, so instances keep the value they set (#148 step 3).
+  var definitions = existing ? set.componentPropertyDefinitions || {} : {};
+  var kept = {};
   plan.properties.filter(function (p) { return p.kind !== 'VARIANT'; }).forEach(function (property) {
     var targets = [];
     drawn.forEach(function (d) {
@@ -764,12 +947,14 @@ async function drawComponent(plan, progress) {
     if (!targets.length) return;
     // An INSTANCE_SWAP property's default is the component its instances show.
     var value = property.kind === 'INSTANCE_SWAP' ? targets[0].component : property.default;
-    var key;
+    var key = Object.keys(definitions).find(function (k) { return k.split('#')[0] === property.name && definitions[k].type === property.kind; });
     try {
-      key = set.addComponentProperty(property.name, property.kind, value);
+      if (key) key = set.editComponentProperty(key, { defaultValue: value });
+      else key = set.addComponentProperty(property.name, property.kind, value);
     } catch (e) {
-      return warn('Could not add the property "' + property.name + '" to ' + plan.name + ': ' + e.message);
+      return warn('Could not ' + (key ? 'update' : 'add') + ' the property "' + property.name + '" of ' + plan.name + ': ' + e.message);
     }
+    kept[key] = true;
     targets.forEach(function (r) {
       var refs = {};
       var current = r.node.componentPropertyReferences || {};
@@ -778,7 +963,16 @@ async function drawComponent(plan, progress) {
       r.node.componentPropertyReferences = refs;
     });
   });
-  return set;
+  // A property the plan no longer has shows on no layer: removed.
+  Object.keys(definitions).forEach(function (k) {
+    if (definitions[k].type === 'VARIANT' || kept[k]) return;
+    try {
+      set.deleteComponentProperty(k);
+    } catch (e) {
+      warn('Could not remove the property "' + k.split('#')[0] + '" of ' + plan.name + ': ' + e.message);
+    }
+  });
+  return { set: set, updated: !!existing };
 }
 
 // ---------------------------------------------------------------------------
@@ -820,7 +1014,7 @@ async function main() {
     end(plural(vars.variables.length, 'variable') + ' in ' + plural(vars.collections.length, 'collection') + ', ' + plural(styles.length, 'text style') + ', no component drawn.' + (warnings.length ? ' ' + plural(warnings.length, 'warning') + ', see the console.' : ''));
     return;
   }
-  var count = { done: 0, kept: 0, failed: 0, variants: 0 };
+  var count = { done: 0, updated: 0, failed: 0, variants: 0 };
   var last = null;
   for (var i = 0; i < PLAN.components.length; i++) {
     var component = PLAN.components[i];
@@ -830,15 +1024,12 @@ async function main() {
     report('running', 0);
     await tick();
     try {
-      var set = await drawComponent(component, function (n) { report('running', n); });
-      if (set) {
-        count.done += 1;
-        count.variants += set.children.length;
-        last = set;
-      } else {
-        count.kept += 1;
-      }
-      report(set ? 'done' : 'kept', component.variants.length);
+      var result = await drawComponent(component, function (n) { report('running', n); });
+      if (result.updated) count.updated += 1;
+      else count.done += 1;
+      count.variants += component.variants.length;
+      last = result.set;
+      report(result.updated ? 'updated' : 'done', component.variants.length);
     } catch (e) {
       // One component failing leaves the others to draw.
       count.failed += 1;
@@ -847,8 +1038,11 @@ async function main() {
     }
   }
   if (last) figma.viewport.scrollAndZoomIntoView([last]);
-  var parts = [count.done ? plural(count.done, 'component') + ' drawn (' + plural(count.variants, 'variant') + ')' : 'no component drawn'];
-  if (count.kept) parts.push(count.kept + ' kept');
+  var parts = [];
+  if (count.done) parts.push(plural(count.done, 'component') + ' drawn');
+  if (count.updated) parts.push(plural(count.updated, 'component') + ' updated');
+  if (!count.done && !count.updated) parts.push('no component drawn');
+  else parts[parts.length - 1] += ' (' + plural(count.variants, 'variant') + ')';
   if (count.failed) parts.push(count.failed + ' failed');
   parts.push(plural(vars.variables.length, 'variable'));
   parts.push(plural(styles.length, 'text style'));

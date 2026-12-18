@@ -167,8 +167,14 @@ Without ids it draws every component; with ids, those and the components their i
   text-entry controls), flush over the border, in focus and in every severity state too (the
   severity's color and width, the focus width when focused through its token for two states
   `outline-width.focus-visible-<severity>`, none when disabled), and a part that is another component (the
-  dropdown's trigger) is an instance of it. A component set that already exists is kept as it
-  is: delete it to draw it again, so that no instance loses its main component unnoticed.
+  dropdown's trigger) is an instance of it. A component set that already exists is updated in
+  place (#148 step 3), found by its tag (shared plugin data `quantum`/`component`) then by its
+  name: the set, each variant (tagged `quantum`/`variant` with its name) and each layer of the
+  same name and type are redrawn, not replaced, so they keep their ids; the instances of every
+  file keep their main component and the overrides designers made on its layers, and each
+  property keeps its key, so the values instances set survive. A layer or a property the plan no
+  longer has is removed; a variant it no longer has is kept below the others, with a warning,
+  for the instances that may still show it: the designers delete it once nothing uses it.
 - **What Figma cannot hold** is set without a variable or left out. A slot it cannot draw is
   listed in its blueprint's `notDrawn` and exports no variable: durations and easings (no
   variable type), the icon font (family, weight and axes: an icon is an instance), the web's line floor

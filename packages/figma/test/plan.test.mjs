@@ -508,15 +508,28 @@ function fakeFigma({ fonts, library = true }) {
     name: '',
     children: [],
     bound: {},
+    data: {},
     width: 10,
     height: 10,
+    get boundVariables() { return Object.fromEntries(Object.keys(this.bound).map((field) => [field, { type: 'VARIABLE_ALIAS' }])); },
     setBoundVariable(field, variable) {
+      if (variable === null) {
+        delete this.bound[field];
+        return;
+      }
       if (!variable || !variables.includes(variable)) throw new Error(`not a variable for ${field}`);
       this.bound[field] = variable.name;
     },
+    // As Figma: appending a child it already holds moves it to the end; a child of another parent leaves it.
     appendChild(child) {
+      if (child.parent) child.parent.children.splice(child.parent.children.indexOf(child), 1);
       this.children.push(child);
       child.parent = this;
+    },
+    remove() {
+      if (this.parent) this.parent.children.splice(this.parent.children.indexOf(this), 1);
+      this.parent = null;
+      this.removed = true;
     },
     resize(w, h) { this.width = w; this.height = h; },
     resizeWithoutConstraints(w, h) { this.width = w; this.height = h; },
@@ -524,7 +537,8 @@ function fakeFigma({ fonts, library = true }) {
       const all = (x) => x.children.flatMap((c) => [c, ...all(c)]);
       return all(this).filter(match);
     },
-    setSharedPluginData() {},
+    getSharedPluginData(namespace, key) { return this.data[`${namespace}/${key}`] ?? ''; },
+    setSharedPluginData(namespace, key, value) { this.data[`${namespace}/${key}`] = value; },
     ...extra,
   }));
   function register(n) {
@@ -591,6 +605,7 @@ function fakeFigma({ fonts, library = true }) {
       },
     },
     notify() {},
+    mixed: Symbol('mixed'),
     root: { children: [page] },
     currentPage: page,
     viewport: { scrollAndZoomIntoView() {} },
@@ -607,15 +622,19 @@ function fakeFigma({ fonts, library = true }) {
     createComponent: () => node('COMPONENT', {
       createInstance() {
         const properties = this.parent?.properties ?? {};
-        const componentProperties = Object.fromEntries(Object.entries(properties).map(([name, p]) => [`${name}#0:1`, { type: p.type, value: p.value }]));
+        const componentProperties = Object.fromEntries(Object.entries(properties).map(([name, p]) => [this.parent.keys[name], { type: p.type, value: p.value }]));
         // As Figma: an instance holds a copy of its component's layers.
         const copy = (from, to) => from.children.forEach((c) => {
-          const layer = node(c.type, { name: c.name, fills: c.fills, strokes: c.strokes, width: c.width, height: c.height, componentPropertyReferences: c.componentPropertyReferences });
+          const layer = node(c.type, { name: c.name, fills: c.fills, strokes: c.strokes, width: c.width, height: c.height, fontName: c.fontName, characters: c.characters, componentPropertyReferences: c.componentPropertyReferences });
           to.appendChild(layer);
           copy(c, layer);
         });
         const instance = node('INSTANCE', {
           mainComponent: this,
+          swapComponent(component) {
+            if (component.type !== 'COMPONENT') throw new Error('swapComponent: not a component');
+            this.mainComponent = component;
+          },
           componentProperties,
           setProperties(change) {
             for (const [key, value] of Object.entries(change)) {
@@ -671,14 +690,35 @@ function fakeFigma({ fonts, library = true }) {
     },
     combineAsVariants(nodes, parent) {
       for (const n of nodes) n.variantProperties = Object.fromEntries(n.name.split(', ').map((pair) => pair.split('=')));
+      let added = 0;
       const set = node('COMPONENT_SET', {
         properties: {},
+        // As Figma: a property's key is its name and an id, given when it is added.
+        keys: {},
         addComponentProperty(name, type, value) {
           // As Figma: an INSTANCE_SWAP property's default is the id of a component.
           if (type === 'INSTANCE_SWAP' && !findById(value)?.type?.startsWith('COMPONENT')) throw new Error(`${name}: the default of an instance swap property is a component id`);
+          if (name in this.properties) throw new Error(`${name}: added twice`);
           this.properties[name] = { type, value };
-          return `${name}#0:1`;
+          this.keys[name] = `${name}#${++added}:${next}`;
+          return this.keys[name];
         },
+        editComponentProperty(key, { defaultValue }) {
+          const name = Object.keys(this.keys).find((n) => this.keys[n] === key);
+          if (!name) throw new Error(`no property ${key}`);
+          this.properties[name].value = defaultValue;
+          return key;
+        },
+        deleteComponentProperty(key) {
+          const name = Object.keys(this.keys).find((n) => this.keys[n] === key);
+          if (!name) throw new Error(`no property ${key}`);
+          delete this.properties[name];
+          delete this.keys[name];
+        },
+      });
+      // A getter here: node() spreads its extra fields, which would read it once.
+      Object.defineProperty(set, 'componentPropertyDefinitions', {
+        get: () => Object.fromEntries(Object.entries(set.properties).map(([name, p]) => [set.keys[name], { type: p.type, defaultValue: p.value }])),
       });
       nodes.forEach((n) => set.appendChild(n));
       parent.appendChild(set);
@@ -748,11 +788,11 @@ function fakeFigma({ fonts, library = true }) {
   return { figma, collections, variables, textStyles, page, everyNode };
 }
 
-function runPlugin(fake, ids = ['button'], { command = '', every = false } = {}) {
+function runPlugin(fake, ids = ['button'], { command = '', every = false, change = (plan) => plan } = {}) {
   // As `pnpm figma:export <id>`: the components their instances use are drawn too.
   const closure = (list) => [...new Set(list.flatMap((id) => [...closure(BLUEPRINTS[id].uses ?? []), id]))];
   ids = closure(ids);
-  const plan = every ? withEveryVariable(loaded, pluginPlan(loaded, ids.map(specOf), BLUEPRINTS)) : pluginPlan(loaded, ids.map(specOf), BLUEPRINTS);
+  const plan = change(every ? withEveryVariable(loaded, pluginPlan(loaded, ids.map(specOf), BLUEPRINTS)) : pluginPlan(loaded, ids.map(specOf), BLUEPRINTS));
   fake.figma.command = command;
   const source = fs.readFileSync(path.join(ROOT, PATHS.figma, 'src/plugin.js'), 'utf8');
   const logs = [];
@@ -796,7 +836,7 @@ test('the plugin creates the variables and draws the Button bound to them', asyn
   const slot = withIcon.children.find((n) => n.name === 'icon-start');
   assert.equal(slot.type, 'INSTANCE');
   assert.equal(slot.mainComponent, placeholder);
-  assert.deepEqual(slot.componentPropertyReferences, { mainComponent: 'Leading icon swap#0:1' });
+  assert.deepEqual(slot.componentPropertyReferences, { mainComponent: set.keys['Leading icon swap'] });
   assert.equal(slot.bound.width, 'button/icon/size/small');
   const glyph = slot.children.find((n) => n.name === 'Vector');
   assert.equal(glyph.fills[0].boundVariables.color.id, byName.get('button/label/color/accent/neutral/default').id);
@@ -811,7 +851,7 @@ test('the plugin creates the variables and draws the Button bound to them', asyn
   assert.equal(first.fills[0].boundVariables.color.id, byName.get('button/container/background/subtle/neutral/default').id);
   const label = first.children.find((n) => n.name === 'label');
   assert.equal(label.characters, 'Button');
-  assert.deepEqual(label.componentPropertyReferences, { characters: 'Label#0:1' });
+  assert.deepEqual(label.componentPropertyReferences, { characters: set.keys.Label });
   // Its typography comes from its text style alone (#148 step 8).
   assert.equal(label.textStyleId, fake.textStyles.find((st) => st.name === 'Label compact/md/Medium').id);
   assert.equal(label.bound.fontSize, undefined);
@@ -819,14 +859,87 @@ test('the plugin creates the variables and draws the Button bound to them', asyn
   assert.equal(focus.children.find((n) => n.name === 'focus-ring').bound.strokeWeight, 'button/container/outline-width/focus-visible');
 });
 
-test('the plugin updates the variables in place and leaves an existing component set alone', async () => {
+/** Every node of a tree, the tree's root first. */
+const treeOf = (n) => [n, ...n.children.flatMap(treeOf)];
+/** The ids of a tree's nodes, by their path of names. */
+const idsOf = (root) => {
+  const out = {};
+  const walk = (n, at) => { out[at] = n.id; n.children.forEach((c) => walk(c, `${at}/${c.name}`)); };
+  walk(root, root.name);
+  return out;
+};
+
+test('the plugin updates the variables and the component sets in place, keeping their ids (#148 step 3)', async () => {
   const fake = fakeFigma({ fonts: FONTS });
   await runPlugin(fake);
   const count = fake.variables.length;
-  const { message } = await runPlugin(fake);
+  const page = fake.figma.root.children.find((p) => p.name === 'Button');
+  const before = idsOf(page.children[0]);
+  const keys = { ...page.children[0].keys };
+  const { message, logs, plan } = await runPlugin(fake);
+  assert.deepEqual(logs, []);
+  const variants = plan.components.reduce((n, c) => n + c.variants.length, 0);
+  assert.equal(message, `Quantum: 2 components updated (${variants} variants), ${plan.variables.variables.length} variables, ${plan.textStyles.length} text styles.`);
   assert.equal(fake.variables.length, count);
-  assert.match(message, /no component drawn, 2 kept/);
-  assert.equal(fake.figma.root.children.find((p) => p.name === 'Button').children.length, 1);
+  // The same set, variants and layers: instances keep their main component and the overrides of its layers.
+  assert.equal(page.children.length, 1);
+  const set = page.children[0];
+  assert.deepEqual(idsOf(set), before);
+  // The same properties: instances keep the values they set.
+  assert.deepEqual(set.keys, keys);
+  // Redrawn as the first time: bound, referenced, one focus ring.
+  const first = set.children[0];
+  assert.equal(first.bound.paddingLeft, 'button/container/padding-inline/medium');
+  assert.deepEqual(first.children.find((n) => n.name === 'label').componentPropertyReferences, { characters: set.keys.Label });
+  const focus = set.children.find((n) => n.name.includes('State=focus-visible'));
+  assert.equal(focus.children.filter((n) => n.name === 'focus-ring').length, 1);
+});
+
+test('every component updated in place keeps the ids of its layers, with no new warning (#148 step 3)', async () => {
+  const fake = fakeFigma({ fonts: FONTS });
+  const ids = Object.keys(BLUEPRINTS);
+  const first = await runPlugin(fake, ids);
+  const sets = () => fake.figma.root.children.flatMap((p) => p.children.filter((n) => n.type === 'COMPONENT_SET'));
+  const before = Object.fromEntries(sets().map((set) => [set.name, idsOf(set)]));
+  const second = await runPlugin(fake, ids);
+  assert.match(second.message, /^Quantum: \d+ components updated/);
+  assert.deepEqual(second.logs.filter((m) => !first.logs.includes(m)), []);
+  for (const set of sets()) assert.deepEqual(idsOf(set), before[set.name], set.name);
+});
+
+test('an update in place follows the plan: layers, bindings, variants and properties (#148 step 3)', async () => {
+  const fake = fakeFigma({ fonts: FONTS });
+  await runPlugin(fake);
+  const page = fake.figma.root.children.find((p) => p.name === 'Button');
+  const set = page.children[0];
+  // A designer renamed the set: it is found by its tag.
+  set.name = 'Our button';
+  const first = set.children[0];
+  const label = first.children.find((n) => n.name === 'label');
+  const removed = set.children[set.children.length - 1];
+  const { logs } = await runPlugin(fake, ['button'], {
+    change(plan) {
+      const button = plan.components.find((c) => c.id === 'button');
+      // A variant gone, a field no longer bound, a layer gone, a property gone.
+      button.variants = button.variants.slice(0, -1);
+      delete button.variants[0].root.bind.paddingLeft;
+      button.variants[0].root.children = button.variants[0].root.children.filter((n) => n.name !== 'icon-start');
+      button.properties = button.properties.filter((p) => p.name !== 'Trailing icon swap');
+      return plan;
+    },
+  });
+  assert.equal(page.children.length, 1);
+  assert.equal(set.name, 'Button');
+  assert.equal(set.children[0], first);
+  assert.equal(first.children.find((n) => n.name === 'label'), label);
+  assert.equal(first.bound.paddingLeft, undefined);
+  assert.equal(first.bound.paddingRight, 'button/container/padding-inline/medium');
+  assert.ok(!first.children.some((n) => n.name === 'icon-start'));
+  assert.ok(!('Trailing icon swap' in set.properties));
+  // The variant gone is kept, below the others, for the instances that may still show it.
+  assert.ok(set.children.includes(removed));
+  assert.ok(removed.y >= Math.max(...set.children.filter((c) => c !== removed).map((c) => c.y + c.height)));
+  assert.deepEqual(logs, [`Quantum: 1 variant of Button no longer in the design system, kept below the others (delete it once nothing uses it): ${removed.name}.`]);
 });
 
 test('a variable is tagged with its token path and found by it, even renamed by hand (#148 step 2)', async () => {
@@ -1044,7 +1157,7 @@ test('the Dropdown draws its chevron from the Material Symbols library and its i
   assert.equal(icon.mainComponent.parent.name, 'Icon');
   assert.match(icon.bound.width, /^dropdown\/item-icon\/size/);
   assert.ok(icon.children.find((n) => n.name === 'Vector').fills[0].boundVariables.color.id);
-  assert.deepEqual(icon.componentPropertyReferences, { visible: 'Show item icon#0:1' });
+  assert.deepEqual(icon.componentPropertyReferences, { visible: set.keys['Show item icon'] });
   assert.ok(!dropdown.properties.some((p) => p.kind === 'INSTANCE_SWAP'));
   // The trigger's trailing icon, the component's chevron, is swapped for expand_more through the Button's property.
   const trigger = expanded.children.find((n) => n.name === 'trigger');

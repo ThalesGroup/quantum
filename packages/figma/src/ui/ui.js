@@ -16,7 +16,7 @@ const STATUS = {
   waiting: ['Waiting', 'neutral', 'subtle'],
   running: ['Drawing', 'brand', 'accent'],
   done: ['Drawn', 'success', 'subtle'],
-  kept: ['Kept', 'info', 'subtle'],
+  updated: ['Updated', 'success', 'subtle'],
   failed: ['Failed', 'error', 'accent'],
 };
 
@@ -75,7 +75,7 @@ window.onmessage = (event) => {
       setStatus(msg.id, 'running', variants);
       setProgress(`Drawing ${msg.name}…`, drawnBefore + msg.drawn, total);
     } else {
-      setStatus(msg.id, msg.status, msg.status === 'kept' ? 'already in the file' : msg.status === 'failed' ? msg.error : `${msg.total} variants`);
+      setStatus(msg.id, msg.status, msg.status === 'failed' ? msg.error : `${msg.total} variants`);
       drawnBefore += msg.total;
       setProgress(`${msg.name}: ${STATUS[msg.status][0].toLowerCase()}`, drawnBefore, total);
     }
