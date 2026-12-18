@@ -232,6 +232,19 @@ test('Radio group control and severity icon sizes are scoped only to dimensions'
   for (const size of sizes) assert.deepEqual(size.scopes, ['WIDTH_HEIGHT'], size.name);
 });
 
+test('Radio group layout gaps are scoped only to gaps, including undrawn tokens', () => {
+  const variables = figmaVariables(loaded, [...loaded.byPath.keys()]).variables;
+  const scopes = new Map(variables.map((v) => [v.name, v.scopes]));
+  for (const name of [
+    'radio-group/container/row-gap',
+    'radio-group/description/margin-block-start',
+    'radio-group/description/margin-block-end',
+    'radio-group/option/row-gap',
+    'radio-group/option/column-gap',
+    'radio-group/message/margin-block-start',
+  ]) assert.deepEqual(scopes.get(name), ['GAP'], name);
+});
+
 test('a slot a blueprint does not draw has no variable, unless a drawn token aliases it (#103 step 23, Q4)', () => {
   const specs = Object.keys(BLUEPRINTS).map(specOf);
   const plan = pluginPlan(loaded, specs, BLUEPRINTS);
