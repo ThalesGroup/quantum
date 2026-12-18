@@ -477,9 +477,12 @@ function resetNode(node) {
   }
 }
 
-/** Points an instance updated in place at the component it now shows; Figma keeps the overrides of layers of the same name. */
+/**
+ * Points an instance updated in place at the component it now shows; Figma keeps the overrides of
+ * layers of the same name. Swapped every time: its main component cannot be read synchronously
+ * (documentAccess dynamic-page, the manifest's); a swap keeps the overrides (team check, #148 step 3).
+ */
 function showComponent(instance, component) {
-  if (instance.mainComponent === component) return;
   try {
     instance.swapComponent(component);
   } catch (e) {

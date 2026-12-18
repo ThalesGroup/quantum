@@ -630,11 +630,12 @@ function fakeFigma({ fonts, library = true }) {
           to.appendChild(layer);
           copy(c, layer);
         });
+        let main = this;
         const instance = node('INSTANCE', {
-          mainComponent: this,
+          async getMainComponentAsync() { return main; },
           swapComponent(component) {
             if (component.type !== 'COMPONENT') throw new Error('swapComponent: not a component');
-            this.mainComponent = component;
+            main = component;
           },
           componentProperties,
           setProperties(change) {
@@ -643,6 +644,10 @@ function fakeFigma({ fonts, library = true }) {
               componentProperties[key].value = value;
             }
           },
+        });
+        // As Figma with documentAccess dynamic-page (the manifest's): mainComponent cannot be read.
+        Object.defineProperty(instance, 'mainComponent', {
+          get() { throw new Error('in get_mainComponent: Cannot call with documentAccess: dynamic-page. Use node.getMainComponentAsync instead.'); },
         });
         copy(this, instance);
         return instance;
@@ -836,7 +841,7 @@ test('the plugin creates the variables and draws the Button bound to them', asyn
   const withIcon = set.children.find((n) => n.name === 'Emphasis=accent, Intent=neutral, Size=small, Leading icon=true, Trailing icon=false, State=default');
   const slot = withIcon.children.find((n) => n.name === 'icon-start');
   assert.equal(slot.type, 'INSTANCE');
-  assert.equal(slot.mainComponent, placeholder);
+  assert.equal(await slot.getMainComponentAsync(), placeholder);
   assert.deepEqual(slot.componentPropertyReferences, { mainComponent: set.keys['Leading icon swap'] });
   assert.equal(slot.bound.width, 'button/icon/size/small');
   const glyph = slot.children.find((n) => n.name === 'Vector');
@@ -1155,7 +1160,7 @@ test('the Dropdown draws its chevron from the Material Symbols library and its i
   // An item icon is the example's content: the placeholder, sized by the item and colored by its label, with no swap property.
   const icon = all(expanded).find((n) => n.name === 'item-icon');
   assert.equal(icon.type, 'INSTANCE');
-  assert.equal(icon.mainComponent.parent.name, 'Icon');
+  assert.equal((await icon.getMainComponentAsync()).parent.name, 'Icon');
   assert.match(icon.bound.width, /^dropdown\/item-icon\/size/);
   assert.ok(icon.children.find((n) => n.name === 'Vector').fills[0].boundVariables.color.id);
   assert.deepEqual(icon.componentPropertyReferences, { visible: set.keys['Show item icon'] });
