@@ -149,6 +149,12 @@ const COMPONENT_PART_SCOPES = {
   'radio-group/message/color': ['TEXT_FILL'],
   'radio-group/control/size': ['WIDTH_HEIGHT'],
   'radio-group/severity-icon/size': ['WIDTH_HEIGHT'],
+  'radio-group/container/row-gap': ['GAP'],
+  'radio-group/description/margin-block-start': ['GAP'],
+  'radio-group/description/margin-block-end': ['GAP'],
+  'radio-group/option/row-gap': ['GAP'],
+  'radio-group/option/column-gap': ['GAP'],
+  'radio-group/message/margin-block-start': ['GAP'],
   'ring/color': ['STROKE_COLOR'],
   // An icon (breadcrumb, Icon) or a line drawn as a filled frame (dropdown, divider: #152).
   'separator/color': ['TEXT_FILL', 'SHAPE_FILL', 'FRAME_FILL'],
