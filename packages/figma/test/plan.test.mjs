@@ -215,6 +215,15 @@ test('Radio group dot colors are scoped only to shape fills', () => {
   for (const color of colors) assert.deepEqual(color.scopes, ['SHAPE_FILL'], color.name);
 });
 
+test('Radio group text colors are scoped only to text fills', () => {
+  const plan = figmaComponent(loaded, specOf('radio-group'), BLUEPRINTS['radio-group']);
+  const parts = ['legend', 'description', 'option-label', 'option-description', 'mark', 'message'];
+  const colors = plan.variables.variables.filter((v) =>
+    parts.some((part) => v.name.startsWith(`radio-group/${part}/color/`)));
+  assert.equal(colors.length, 11);
+  for (const color of colors) assert.deepEqual(color.scopes, ['TEXT_FILL'], color.name);
+});
+
 test('a slot a blueprint does not draw has no variable, unless a drawn token aliases it (#103 step 23, Q4)', () => {
   const specs = Object.keys(BLUEPRINTS).map(specOf);
   const plan = pluginPlan(loaded, specs, BLUEPRINTS);

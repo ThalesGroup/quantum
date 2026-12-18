@@ -141,6 +141,12 @@ const COMPONENT_PART_SCOPES = {
   // A field's text, a checkbox's mark (a stroke) and a radio's dot (a shape).
   'control/color': ['TEXT_FILL', 'SHAPE_FILL', 'STROKE_COLOR'],
   'radio-group/control/color': ['SHAPE_FILL'],
+  'radio-group/legend/color': ['TEXT_FILL'],
+  'radio-group/description/color': ['TEXT_FILL'],
+  'radio-group/option-label/color': ['TEXT_FILL'],
+  'radio-group/option-description/color': ['TEXT_FILL'],
+  'radio-group/mark/color': ['TEXT_FILL'],
+  'radio-group/message/color': ['TEXT_FILL'],
   'ring/color': ['STROKE_COLOR'],
   // An icon (breadcrumb, Icon) or a line drawn as a filled frame (dropdown, divider: #152).
   'separator/color': ['TEXT_FILL', 'SHAPE_FILL', 'FRAME_FILL'],
