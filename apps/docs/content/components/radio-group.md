@@ -161,6 +161,12 @@ This section explains the decisions behind it.
 - **Target size.** Each option has a pointer target at least 24 by 24 px, including the radio,
   the space next to it and its label. Adjacent targets do not overlap
   ([WCAG 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).
+- **Text resizing.** Text wraps without clipping, including long words. On platforms where text
+  size can be raised, radio circles and dots grow with their labels; the iOS and iPadOS list
+  supports Dynamic Type. On the web, browser zoom enlarges text and radios together
+  ([WCAG 1.4.4 Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html),
+  [Apple typography](https://developer.apple.com/design/human-interface-guidelines/typography#Supporting-Dynamic-Type),
+  [Windows text wrapping](https://learn.microsoft.com/en-us/windows/apps/develop/input/text-scaling#use-text-wrapping)).
 - **Motion.** The color transition is dropped when people ask for less motion
   ([WCAG 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html),
   a AAA criterion adopted as extra quality).
