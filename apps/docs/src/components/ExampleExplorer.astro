@@ -1,8 +1,8 @@
 ---
 /**
  * Examples of a spec as a master-detail explorer: a vertical tab list (APG tabs pattern, automatic
- * activation, synced to the URL hash) and, for the selected example, its stage and the props that
- * define it, on the web page (the reference rendering is the only one these docs draw). An example
+ * activation, synced to the URL hash) and, for the selected example, a labelled stage and a props
+ * disclosure on the web page (the reference rendering is the only one these docs draw). An example
  * scoped to platforms without the web has no rendering: its panel lists the props and says where
  * it applies.
  *
@@ -39,8 +39,10 @@ const { modes, attribute, auto } = getModes();
 const modeChoices = [...modes.map((m) => m.id), ...(auto ? [auto] : [])];
 const modeSelect = Boolean(samples && attribute && modeChoices.length > 1);
 ---
-<div class="site-explorer" data-explorer>
-  <div class="site-explorer__list" role="tablist" aria-orientation="vertical" aria-label={`${spec.name} examples`}>
+<div class:list={['site-explorer', { 'site-explorer--component': !samples }]} data-explorer>
+  <div class="site-explorer__sidebar">
+    <p class="site-explorer__list-title">{samples ? 'Samples' : 'Configurations'} <span class="site-tabs__count">{examples.length}</span></p>
+    <div class="site-explorer__list" role="tablist" aria-orientation="vertical" aria-label={`${spec.name} examples`}>
     {examples.map((ex: any, i: number) => (
       <button type="button" role="tab" class="site-explorer__tab" id={`tab-${ex.id}`} data-example={ex.id}
         aria-controls={`example-${ex.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
@@ -48,6 +50,7 @@ const modeSelect = Boolean(samples && attribute && modeChoices.length > 1);
         {ex.description ? <span class="site-explorer__tab-desc">{ex.description}</span> : null}
       </button>
     ))}
+    </div>
   </div>
 
   {examples.map((ex: any, i: number) => ex.code ? (
@@ -62,6 +65,13 @@ const modeSelect = Boolean(samples && attribute && modeChoices.length > 1);
     </section>
   ) : (
     <section class="site-explorer__panel" role="tabpanel" id={`example-${ex.id}`} aria-labelledby={`tab-${ex.id}`} hidden={i !== 0}>
+      <div class="site-explorer__preview-head">
+        <div>
+          <p class="site-explorer__preview-name">{ex.name}</p>
+          {ex.description ? <p class="site-explorer__preview-desc">{ex.description}</p> : null}
+        </div>
+        {ex.web ? <a class="site-explorer__link" href={ex.playground}>Edit in playground <span aria-hidden="true">→</span></a> : null}
+      </div>
       {ex.web ? (
         <div class="site-explorer__stage site-preview__stage" set:html={ex.html}></div>
       ) : (
@@ -69,12 +79,14 @@ const modeSelect = Boolean(samples && attribute && modeChoices.length > 1);
       )}
 
       <div class="site-explorer__bar">
-        <ul class="site-explorer__props" aria-label="Props">
-          {Object.entries(ex.props).map(([k, v]) => (
-            <li><code><span class="site-explorer__prop-key">{k}</span>={typeof v === 'string' ? `"${v}"` : typeof v === 'object' ? JSON.stringify(v) : String(v)}</code></li>
-          ))}
-        </ul>
-        {ex.web ? <a class="site-explorer__link" href={ex.playground}>Open in playground <span aria-hidden="true">→</span></a> : null}
+        <details class="site-explorer__configuration">
+          <summary>Properties <span class="site-tabs__count">{Object.keys(ex.props).length}</span></summary>
+          <ul class="site-explorer__props" aria-label="Props">
+            {Object.entries(ex.props).map(([k, v]) => (
+              <li><code><span class="site-explorer__prop-key">{k}</span>={typeof v === 'string' ? `"${v}"` : typeof v === 'object' ? JSON.stringify(v) : String(v)}</code></li>
+            ))}
+          </ul>
+        </details>
       </div>
     </section>
   ))}

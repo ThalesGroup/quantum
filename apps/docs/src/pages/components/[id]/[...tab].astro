@@ -47,8 +47,9 @@ const guidelinesHtml: string | null = doc?.rendered?.html ?? null;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const isWeb = platform === 'web';
 const pName = platform ? platformName(platform) : null;
+const headerPlatform = platform ?? 'web';
 const shared = SHARED_TABS.map((t) => ({ ...t, href: componentHref(base, spec.id, null, t.slug) }));
-const tabs = platform ? platformTabs(platform, Boolean(guidelinesHtml)).map((t) => ({ ...t, href: componentHref(base, spec.id, platform, t.slug) })) : [];
+const tabs = platformTabs(headerPlatform, Boolean(guidelinesHtml)).map((t) => ({ ...t, href: componentHref(base, spec.id, headerPlatform, t.slug) }));
 const current = (platform ? tabs : shared).find((t) => t.slug === tab)!;
 // What the page shows: a platform tab's id (its first page has no slug), or a shared tab's slug.
 const view = platform ? (current as (typeof tabs)[number]).id : tab;
@@ -94,25 +95,40 @@ const tokensOfPart = (part: string) => rows.filter((t) => t.segments[1] === part
 const keyboard = platform ? (a11y?.keyboard ?? []).filter((k: any) => onPlatform(k, platform)) : [];
 ---
 <Layout title={title} description={spec.summary} platform={platform ?? undefined}>
-  {/* Every page but the Specification keeps the summary and the description to a fixed number of
-      lines, so the blueprint, the platforms and the tabs stand at the same place on every component;
-      the Specification page shows the whole description. */}
-  <header class:list={['site-page-header', { 'site-page-header--fixed': tab !== 'spec' }]}>
-    <p class="site-eyebrow">role <code>{spec.role}</code></p>
-    <h1>{spec.name} <Status status={spec.status} /> <span class="site-version">v{spec.version}</span></h1>
-    <p class="site-lede">{spec.summary}</p>
-    {spec.description || tab !== 'spec' ? <p class="site-page-header__desc">{spec.description}</p> : null}
+  <header class="site-page-header site-component-header">
+    <div class="site-component-hero">
+      <div class="site-component-hero__intro">
+        <p class="site-eyebrow">Component <span aria-hidden="true">/</span> <code>{spec.role}</code></p>
+        <h1>{spec.name}</h1>
+        <div class="site-component-hero__meta">
+          <Status status={spec.status} />
+          <span class="site-version">v{spec.version}</span>
+        </div>
+        <p class="site-lede">{spec.summary}</p>
+        {spec.description ? (
+          <details class="site-component-about">
+            <summary>About this component</summary>
+            <p class="site-page-header__desc">{spec.description}</p>
+          </details>
+        ) : null}
+        {template ? (
+          <a class="site-component-hero__link" href={componentHref(base, spec.id, 'web', 'playground')} data-platform="web">Web playground <span aria-hidden="true">→</span></a>
+        ) : null}
+      </div>
+      <Blueprint spec={spec} class="site-page-header__blueprint" />
+    </div>
     {/* What every platform shares, then a disclosure of what each one covers: out of the way until asked. */}
     <div class="site-component-bar">
       <nav class="site-component-bar__shared" aria-label={`${spec.name}, shared by every platform`}>
+        <span class="site-component-bar__label">Reference</span>
         {shared.map((t) => (
           <a href={t.href} aria-current={t === current ? 'page' : undefined}>{t.label}{t.slug === 'decisions' ? <span class="site-tabs__count">{activeDecisions}</span> : null}</a>
         ))}
       </nav>
       <div class="site-component-bar__actions">
-        {/* The states matrix, a page of its own (no chrome) drawn by the reference rendering: on the web pages only.
+        {/* The states matrix, a page of its own (no chrome) drawn by the reference rendering.
             A link that navigates stays a link (no Link component yet: a native <a>). */}
-        {isWeb && template ? <a class="site-component-bar__link" href={matrixHref(base, spec.id)} data-platform="web">States matrix</a> : null}
+        {template ? <a class="site-component-bar__link" href={matrixHref(base, spec.id)} data-platform="web">Web states matrix</a> : null}
         <button type="button" class="ds-button" data-emphasis="subtle" data-intent="neutral" data-size="small" aria-expanded="false" aria-controls="site-coverage" data-coverage-toggle>
           <span class="ds-button__label">Coverage</span>
         </button>
@@ -124,34 +140,39 @@ const keyboard = platform ? (a11y?.keyboard ?? []).filter((k: any) => onPlatform
       <CoverageTable coverage={coverage} name={spec.name} />
       <p class="site-small"><a href={`${base}/coverage`}>Coverage of every component</a></p>
     </section>
-    {/* A sketch that says which component this is, on every page of a platform; its parts are on the Specification page. */}
-    {platform ? <Blueprint spec={spec} class="site-page-header__blueprint" /> : null}
-    <nav class="site-platforms" aria-label={`${spec.name} per platform`}>
-      {platformLinks.map((p) => (
-        <a href={p.href} data-platform={p.id} aria-current={p.current ? (tab ? 'true' : 'page') : undefined}>{p.name}</a>
-      ))}
-    </nav>
-    {platform ? (
-      <nav class="site-tabs" aria-label={`${spec.name} on ${pName}`}>
-        {tabs.map((t) => (
-          <a href={t.href} aria-current={t === current ? 'page' : undefined}>{t.label}</a>
+    <div class="site-component-platform">
+      <span class="site-component-bar__label">Platform</span>
+      <nav class="site-platforms" aria-label={`${spec.name} per platform`}>
+        {platformLinks.map((p) => (
+          <a href={p.href} data-platform={p.id} aria-current={p.current ? (tab ? 'true' : 'page') : undefined}>{p.name}</a>
         ))}
       </nav>
-    ) : null}
+    </div>
+    <nav class="site-tabs" aria-label={`${spec.name} on ${platformName(headerPlatform)}`}>
+      {tabs.map((t) => (
+        <a href={t.href} data-platform={headerPlatform} aria-current={t === current ? 'page' : undefined}>{t.label}</a>
+      ))}
+    </nav>
   </header>
 
   {view === 'examples' ? (
   <section class="site-section" id="examples">
-    <h2>{spec.name} on {pName}</h2>
-    <p class="site-platform-note">
-      Drawn by the reference rendering of the specification (<code>packages/components/src</code>), which is never shipped.
-      {mappedBy.length ? <> Web teams build with a framework theme: {mappedBy.map((t, i) => <>{i ? ', ' : ''}{t.framework} (<code>{t.maps}</code>, <code>{t.package}</code>)</>)}.</> : <> No framework theme maps it yet.</>}
-    </p>
+    <div class="site-examples-heading">
+      <div>
+        <h2>Examples</h2>
+        <p>Explore {spec.name.toLowerCase()} configurations from the specification.</p>
+      </div>
+      <span class="site-examples-heading__note">Web reference · not distributed</span>
+    </div>
     {template ? (
       <ExampleExplorer spec={spec} template={template} playgroundHref={tabs.find((t) => t.id === 'playground')!.href} />
     ) : (
       <p class="site-callout site-callout--error">No web template found at <code>{web.template}</code>.</p>
     )}
+    <p class="site-platform-note site-examples-note site-small">
+      Reference rendering for reviewing the specification, not an installable component.
+      {mappedBy.length ? <> Build with a framework theme: {mappedBy.map((t, i) => <>{i ? ', ' : ''}<a href={`${tabs.find((t) => t.id === 'code')!.href}`}>{t.framework}</a> (<code>{t.maps}</code>)</>)}.</> : <> No framework theme maps it yet.</>}
+    </p>
   </section>
   ) : null}
 

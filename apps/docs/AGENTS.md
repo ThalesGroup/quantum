@@ -34,7 +34,7 @@ src/layouts/Layout.astro       chrome (`wide`: no outline column, for a page tha
 src/layouts/SiteHead.astro     the <head> content of every page: imports src/styles/site.css AND the design system (@quantum-ds/tokens/css/index.css first, then packages/components/src/index.css, relative import), title, description, and the remembered mode restored before paint (`followMode`, on by default)
 src/layouts/Bare.astro         a page alone: SiteHead (no mode restored, `noindex`) and the page, no banner, sidebar, outline or footer; <html> in the default mode
 src/pages/index.astro          summary strip + component list, each with its blueprint as thumbnail (filter appears past 6 components)
-src/pages/components/[id]/[...tab].astro  agnostic first: a shared head on every page (name, summary, description, links to the shared Specification (incl. cited accessibility contract, then "From the <Foundation> foundation": the guidelines of the tiers it follows, derived by `lib/foundations.ts` `inheritedOf`) and Decisions pages, the Coverage disclosure; on every page of a platform the component's blueprint, a sheet; the anatomy is on the Specification page), then the platforms (Web: /components/<id>, the others: /components/<id>/<platform>) and the tabs of the current one, each its own static page with only that platform's content (see "Platform pages")
+src/pages/components/[id]/[...tab].astro  agnostic first: a compact split head (name, status, version, summary, description in an "About this component" disclosure, blueprint alongside on every page, direct web playground link), then a Reference bar linking the shared Specification (incl. cited accessibility contract, then "From the <Foundation> foundation": the guidelines of the tiers it follows, derived by `lib/foundations.ts` `inheritedOf`) and Decisions pages, the Coverage disclosure and web states matrix; the anatomy is on the Specification page. Labelled platform navigation (Web: /components/<id>, the others: /components/<id>/<platform>), then the tabs of the current one (web links without an active tab on shared pages), each its own static page with only that platform's content (see "Platform pages")
 src/pages/components/[id]/matrix.astro  the states matrix of a component with a web template, a Bare page (see "States matrix"); linked from its web pages ("States matrix", next to the Coverage button)
 src/pages/coverage.astro       every component x every platform: guideline sections and accessibility statements of its own, then the framework themes mapping it (lib/coverage.ts); a `wide` page
 src/pages/tokens/[...tier].astro  one static page per tier (/tokens = first tier), tokens grouped by first path segment, filtered by TokenFilter
@@ -165,12 +165,28 @@ rules (`scripts/lib/site-check.mjs`):
   component page visited (`site-platform` in `localStorage`, the web by default) and points the
   links to a component's web page (its first page, or a tab every platform has, wherever it
   sits there: a web Guidelines link leads to another platform's first page) at that platform; links that name their platform carry `data-platform` and are left as they are.
-- A component page's head keeps its height on every page but the Specification: the summary in
-  two lines and the description in three, their space reserved and the rest clipped
-  (`site-page-header--fixed`), and the blueprint's stage a fixed height, so the blueprint, the
-  platforms and the tabs stand at the same place on every component, at any width. The
-  Specification page shows the whole description.
-- Blueprints. The head of every page of a platform (not the shared Specification and Decisions)
+- A component page's head puts the introduction beside a compact blueprint on wide screens,
+  stacked below it when the header has at most 44rem of available width (a container query).
+  The drawing fits within its stage without clipping. The summary reserves three lines,
+  two when the header has at least 56rem available, four at 24rem or less, so its following
+  controls stay aligned between components. Text can grow beyond that space rather than
+  being clipped. The full description is
+  in an "About this component" disclosure on every page, including Specification and Decisions.
+  Status and version sit below the title, every page has explicitly labelled web reference links, and separate
+  Reference and Platform labels distinguish shared documentation from platform-specific pages.
+  Every page keeps the blueprint and web playground and states matrix links in place.
+  Shared pages also keep the web tab row in
+  place, without marking a platform tab current, so switching from a web page changes only
+  the content below the header. Explicit platform links do not follow the remembered platform.
+  Examples lead with the explorer; the reference-rendering and framework-theme note follows it.
+- The example explorer labels its list with a count. Component lists scroll within 22rem
+  vertically on desktop and horizontally below 760 px, keeping the live rendering near the
+  selected example's name, description and playground link. Props are in a native Properties
+  disclosure under the stage; the foundation code samples keep their source and mode controls.
+  The stage keeps its own content-based height (at least 20rem on desktop, 220px on mobile),
+  without flexing into the list's available height. Opening Properties extends the panel
+  below the stage instead of resizing it or moving the component.
+- Blueprints. The head of every component page (including the shared Specification and Decisions)
   and the component list draw the component's blueprint, never a rendering: a sketch that tells
   which component it is, drawn like a circuit board on blueprint paper (the component's surfaces
   the brand accent of the default mode, drawn in white and edged in a darker blue, never a white
