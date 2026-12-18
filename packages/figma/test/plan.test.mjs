@@ -138,6 +138,9 @@ test('semantic variables are scoped from a word of their path, never ALL_SCOPES 
   for (const state of ['default', 'hover', 'error']) {
     assert.deepEqual(scopes.get(`form/control/background/${state}`), ['FRAME_FILL', 'SHAPE_FILL']);
   }
+  for (const state of ['default', 'error']) {
+    assert.deepEqual(scopes.get(`form/control/border-color/${state}`), ['STROKE_COLOR']);
+  }
   assert.deepEqual(scopes.get('space/4'), ['GAP', 'WIDTH_HEIGHT']);
   assert.deepEqual(scopes.get('size/4'), ['WIDTH_HEIGHT']);
   assert.deepEqual(scopes.get('corner-radius/md'), ['CORNER_RADIUS']);
