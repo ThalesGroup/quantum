@@ -6,6 +6,7 @@
  *
  * The control is the Checkbox's box with the round radius (control.border-radius), and its dot,
  * 0.4 x the control size in control.color, an ellipse centered in it in the checked state.
+ * The spec's Intent axis chooses the selected fill, border and dot, including in error.
  */
 import { box } from './checkbox.mjs';
 import { group, OPTIONS_DESCRIBED, OPTION_TARGET } from './checkbox-group.mjs';

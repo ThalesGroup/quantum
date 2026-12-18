@@ -1,5 +1,5 @@
 {
-  "$description": "Component tokens for Radio group. Path grammar: radio-group.<part>.<property>[.<orientation>|.<size>][.<state>]: colors vary by state only, the gap between options by orientation, control dimensions and type by size. Parts, options and states must exist in packages/components/specs/components/radio-group.spec.json. Values alias semantic tokens only.",
+  "$description": "Component tokens for Radio group. Path grammar: radio-group.<part>.<property>[.<orientation>|.<size>|.<intent>][.<state>]: selected colors vary by intent and state, the gap between options by orientation, control dimensions and type by size. Parts, options and states must exist in packages/components/specs/components/radio-group.spec.json. Values alias semantic tokens only.",
   "radio-group": {
     "container": {
       "row-gap": { "$type": "dimension", "$value": "{form.container.gap}", "$description": "Between the heading and the options. The description sits 2 px under its legend and 6 px above the options; the message has its own gap." },
@@ -76,14 +76,23 @@
         "$type": "color",
         "default": { "$value": "{form.control.background.default}" },
         "hover": { "$value": "{form.control.background.hover}" },
-        "checked": { "$value": "{global.bg.accent.brand.default}" },
-        "checked-error": {
-          "$value": "{global.bg.accent.brand.default}",
-          "$description": "The fill of a checked radio in error: its brand fill, the role of control.background.checked, inside its error border; the border and the message carry the error (decision checked-error-fill, Forms forms-choice-error-fill). A token for two states: it applies when the radio is checked and in error, and wins over control.background.checked and control.background.error (packages/tokens/AGENTS.md, Which token applies)."
+        "brand": {
+          "checked": { "$value": "{global.bg.accent.brand.default}" },
+          "checked-error": {
+            "$value": "{global.bg.accent.brand.default}",
+            "$description": "A checked radio in error keeps its brand fill inside the error border; this two-state token wins over checked and error, while disabled wins over both."
+          }
+        },
+        "neutral": {
+          "checked": { "$value": "{global.bg.accent.neutral.default}" },
+          "checked-error": {
+            "$value": "{global.bg.accent.neutral.default}",
+            "$description": "A checked radio in error keeps its neutral fill inside the error border; this two-state token wins over checked and error, while disabled wins over both."
+          }
         },
         "error": {
           "$value": "{form.control.background.error}",
-          "$description": "The fill of an unchecked box in error, inside its error border, at rest and on hover alike: the subtle error background, as a field in error (Forms foundation, decisions forms-severity-fill and forms-choice-error-fill); a checked radio keeps its brand fill (control.background.checked-error). The border and the message carry the error, the tint is not the cue."
+          "$description": "The fill of an unchecked radio in error, inside its error border, at rest and on hover alike; a checked radio keeps the fill of its intent."
         },
         "disabled": { "$value": "{global.bg.state.disabled.default}" }
       },
@@ -92,14 +101,16 @@
         "$description": "The unchecked border at rest and on hover uses the Forms family's default border; hover changes the fill, not the border.",
         "default": { "$value": "{form.control.border-color.default}" },
         "hover": { "$value": "{form.control.border-color.default}" },
-        "checked": { "$value": "{global.border.accent.brand.default}" },
+        "brand": { "checked": { "$value": "{global.border.accent.brand.default}" } },
+        "neutral": { "checked": { "$value": "{global.border.accent.neutral.default}" } },
         "error": { "$value": "{form.control.border-color.error}" },
         "disabled": { "$value": "{global.border.state.disabled.default}" }
       },
       "color": {
         "$type": "color",
         "$description": "Color of the dot shown when checked.",
-        "checked": { "$value": "{global.icon.on-accent.brand.default}" },
+        "brand": { "checked": { "$value": "{global.icon.on-accent.brand.default}" } },
+        "neutral": { "checked": { "$value": "{global.icon.on-accent.neutral.primary}" } },
         "disabled": { "$value": "{global.icon.state.disabled.default}" }
       },
       "outline-width": { "$type": "dimension", "focus-visible": { "$value": "{focus.ring.width}" } },

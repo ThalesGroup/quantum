@@ -85,7 +85,7 @@ of the matching Quantum component, so it follows that component's decisions. The
 | `--destructive` | `:root`, `.dark` | `global.text.on-base.functional.error.default` | `#C01619` / `#F88275` | The error text role, the Text field message's (`text-field.message.color.error`): shadcn colors error text, invalid borders and the destructive Button and Badge fill with this one variable, and most of its uses are text, which this role keeps above 4.5:1 on levels 0 to 3. |
 | `--destructive-foreground` | `:root`, `.dark` | `global.text.on-accent.functional.error.default` | `#FEFBFA` / `#FEFBFA` | No longer in shadcn's documented set (the v4 components write `text-white`); kept for blocks that read it. |
 | `--border` | `:root`, `.dark` | `card.container.border-color.level-1` (component, = `global.border.level.edge.level.1`) | `#D5D5D5` / `#282828` | The edge of the Card at level 1: shadcn's `--border` is mostly card, popover and table edges. |
-| `--input` | `:root`, `.dark` | `text-field.control.border-color.default` (component, = `global.border.base.neutral.5`) | `#8C8C8C` / `#9C9C9C` | The border of a Quantum text field (3:1 or more on every surface). shadcn has no input-specific border variable: `--input` is also read by its checkbox, radio, select, switch and textarea; the Quantum Checkbox and Textarea take this border too (Checkbox decision `border-forms-family`), while the Quantum Radio group, Select and Switch keep the accent neutral border (`#313131` / `#CFCFCF`, #132), so shadcn's are lighter than those. shadcn also fills with it: the off Switch track, and every field in dark at 30 % (`dark:bg-input/30`), a grey Quantum's fields do not have (Not themable). |
+| `--input` | `:root`, `.dark` | `text-field.control.border-color.default` (component, = `global.border.base.neutral.5`) | `#8C8C8C` / `#9C9C9C` | The border of a Quantum text field (3:1 or more on every surface). shadcn has no input-specific border variable: `--input` is also read by its checkbox, radio, select, switch and textarea; Quantum Checkbox, Radio group and Textarea take this border too, while Select and Switch keep the accent neutral border (`#313131` / `#CFCFCF`, #132). shadcn also fills with it: the off Switch track, and every field in dark at 30 % (`dark:bg-input/30`), a grey Quantum's fields do not have (Not themable). |
 | `--ring` | `:root`, `.dark` | `color.focus.ring` | `#175DD6` / `#9EE7FA` | The focus ring color. |
 | `--chart-1` … `--chart-5` | `:root`, `.dark` | `dataviz.role.brand.bg.accent.brand-1` … `brand-5` | `#0B2A69` … `#749DE5` / `#9EE7FA` … `#297B8C` | The brand data series. The categorical alternative is `dataviz.role.extended.wood.accent.extended-1..8`. |
 | `--sidebar` | `:root`, `.dark` | `global.bg.level.1.default` | `#F7F7F7` / `#212121` | A sidebar is a level-1 surface beside the level-0 page. |
@@ -129,7 +129,7 @@ Which shadcn component and props render each Quantum component (the `COMPONENTS`
 | Avatar | `avatar` | circle = `Avatar`, image = `AvatarImage`, initials = `AvatarFallback`; no square shape. |
 | Checkbox | `checkbox` | checked, indeterminate (`checked="indeterminate"`), error (`aria-invalid`), disabled. |
 | Checkbox group | `field` + `checkbox` | `FieldSet`, `FieldLegend`, `Field orientation="horizontal"`, `FieldError`; one size. |
-| Radio group | `field` + `radio-group` | `FieldSet`, `FieldLegend`, `Field orientation="horizontal"`, `FieldError`; `RadioGroupItem` has one fixed size, so Large has no equivalent. |
+| Radio group | `field` + `radio-group` | `FieldSet`, `FieldLegend`, `Field orientation="horizontal"`, `FieldError`; `RadioGroupItem` has one fixed size and neither filled intent. |
 | Text field, Number field, Textarea | `input`, `textarea` (+ `label`, `field`) | control = `Input` (`type="number"` for the Number field, no stepper buttons) or `Textarea`, label = `Label`, description = `FieldDescription`, message = `FieldError`, error = `aria-invalid`, disabled = `disabled`, readonly = `readOnly`; one size; no warning or success. A leading icon (`iconStart`) is an `InputGroup` with an `InputGroupAddon`, which has no theme variable (its size, gap and color are class strings). Not mapped: the mark (words in the `FieldLabel`), the asterisk (Android and Windows only), the severity icon (`FieldError` draws none). |
 | Search field | `input-group` | `InputGroupInput` with an `InputGroupAddon` icon. |
 | Select | `native-select` | the Quantum Select is native; shadcn's `select` (a Radix listbox) is the custom alternative. |
@@ -145,6 +145,8 @@ shadcn components with no Quantum component yet: `dialog`, `tabs`, `table`, `too
 These Quantum decisions live in shadcn's class strings, not in its variables, so the theme leaves
 them out rather than restyle the components:
 
+- **Radio intent.** Quantum fills a checked radio with the neutral or brand accent and a
+  contrasting dot; shadcn draws an unfilled radio with a primary dot and has no intent variant.
 - **Sizes and spacing.** Control heights (Quantum buttons 24 / 28 / 36 / 44 px, text fields 28 / 36 /
   44 px), paddings, gaps, icon sizes and font sizes are Tailwind utilities in each component (`h-9`,
   `px-4`, `text-sm`). Quantum's medium button label is 16 px; shadcn's is 14 px.

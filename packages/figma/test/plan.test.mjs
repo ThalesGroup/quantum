@@ -235,7 +235,8 @@ test('a slot a blueprint does not draw has no variable, unless a drawn token ali
   // weight of the Icon and of the 19 other icon parts (40) and of the icon font (font.icon.family, font.icon.weight.light: 2) are not drawn.
   // #158 step 2: the Radio group's large size adds the control size and typographies.
   // #158 step 7: the Radio group's drawn message gap adds one component variable; its Forms alias already exists.
-  assert.equal(plan.variables.variables.length, 2263);
+  // #158 step 10: a second intent adds four selected Radio group variables.
+  assert.equal(plan.variables.variables.length, 2267);
 });
 
 test('the Text field draws its outline flush, a severity at its own width at rest and at the focus width, its token for two states, when focused', () => {
@@ -357,7 +358,7 @@ test('State leaves out a state an enum axis sets: no variant names a severity tw
       assert.ok(axes.get(property.name).includes(String(s.value)), `${id}: ${property.name} draws ${s.value}`);
     }
   }
-  const counts = { 'text-field': 720, 'number-field': 720, textarea: 360, select: 144, checkbox: 144, 'checkbox-group': 240, 'radio-group': 120, 'search-field': 288 };
+  const counts = { 'text-field': 720, 'number-field': 720, textarea: 360, select: 144, checkbox: 144, 'checkbox-group': 240, 'radio-group': 240, 'search-field': 288 };
   for (const [id, count] of Object.entries(counts)) assert.equal(figmaComponent(loaded, specOf(id), BLUEPRINTS[id]).variants.length, count, id);
   const plan = figmaComponent(loaded, specOf('text-field'), BLUEPRINTS['text-field']);
   assert.deepEqual(plan.properties.find((p) => p.name === 'State').values, ['default', 'hover', 'focus-visible', 'readonly', 'disabled']);
@@ -441,8 +442,7 @@ test('a checked box in error binds the token for both states, the fill of its in
   const fillOf = (v) => find(v.root, (n) => typeof n.fills === 'string' && n.fills.includes('/control/background/')).fills;
   for (const id of ['checkbox', 'checkbox-group', 'radio-group']) {
     const plan = figmaComponent(loaded, specOf(id), BLUEPRINTS[id]);
-    // The Checkbox and its group fill a checked box with the accent of their intent (#147 point 10.1); the Radio group has no intent yet.
-    const intents = id === 'radio-group' ? [null] : ['brand', 'neutral'];
+    const intents = ['brand', 'neutral'];
     for (const intent of intents) {
       const at = (path) => `${id}/control/background/${intent ? `${intent}/` : ''}${path}`;
       const inError = plan.variants.filter((v) => /Severity=error/.test(v.name) && (!intent || v.name.includes(`Intent=${intent}`)));
@@ -450,6 +450,14 @@ test('a checked box in error binds the token for both states, the fill of its in
       // Two placements of the severity icon (message, none) since #103 step 30; three sizes on the Checkbox and its group since #147 point 2b.
       assert.equal(checked.length, id === 'checkbox' ? 6 : 12, `${id} ${intent}`);
       for (const v of checked) assert.equal(fillOf(v), at('checked-error'), v.name);
+      if (id === 'radio-group') {
+        const controlOf = (v) => find(v.root, (n) => n.name === 'control');
+        const dotOf = (v) => find(v.root, (n) => n.name === 'dot');
+        for (const v of checked) {
+          assert.equal(controlOf(v).strokes, `${id}/control/border-color/error`, v.name);
+          assert.equal(dotOf(v).fills, `${id}/control/color/${intent}/checked`, v.name);
+        }
+      }
       for (const v of inError.filter((v) => /State=indeterminate/.test(v.name))) assert.equal(fillOf(v), at('indeterminate-error'), v.name);
       // An empty box in error keeps the error fill, whatever the intent; the value in error is the checked fill's.
       assert.equal(fillOf(inError.find((v) => /State=default/.test(v.name))), `${id}/control/background/error`, id);
