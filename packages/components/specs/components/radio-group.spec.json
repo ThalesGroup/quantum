@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.17.0",
+  "version": "0.17.1",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -1030,6 +1030,23 @@
   ],
   "decisions": [
     {
+      "id": "checked-filled-circle",
+      "date": "2026-12-18",
+      "version": "0.17.1",
+      "area": "color",
+      "status": "active",
+      "text": "A selected radio has a filled accent circle and a contrasting dot, as the checked Checkbox. The current brand fill and its on-accent dot remain unchanged; the choice of intent and its default are decided separately.",
+      "rationale": "Decided on 2026-12-18 (#158 step 9): A, keep the filled circle, rather than B, an empty circle with an accent ring and dot. A keeps the Forms choice-accent rule and the shared visual family of choice controls. The Figma prototype instead draws an empty circle with a #1F1F1F ring and a #0E0E0E dot. The existing brand fill contrasts at least 5.45:1 light and 9.58:1 dark against the surface levels; its on-accent dot contrasts 5.72:1 light and 13.05:1 dark with the fill. The control's rendering and tokens do not change.",
+      "tokens": [
+        "radio-group.control.background.checked",
+        "radio-group.control.border-color.checked",
+        "radio-group.control.color.checked"
+      ],
+      "refs": [
+        "wcag:1.4.11"
+      ]
+    },
+    {
       "id": "border-forms-family",
       "date": "2026-12-18",
       "version": "0.17.0",
@@ -1448,6 +1465,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.17.1",
+      "date": "2026-12-18",
+      "note": "Decision checked-filled-circle: keep the filled accent circle and contrasting dot for a selected radio; no rendering change."
+    },
     {
       "version": "0.17.0",
       "date": "2026-12-18",
