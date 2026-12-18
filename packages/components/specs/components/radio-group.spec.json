@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -469,7 +469,7 @@
         ]
       },
       {
-        "text": "Each radio is what identifies its option and shows its state, so its border, its fill and its dot contrast at least 3:1 with adjacent colors in every color mode: unchecked border 12.78:1 (light) and 11.28:1 (dark) on the default surface; checked fill 5.77:1 and 12.76:1; the dot on the fill 5.72:1 and 13.05:1; the error border (the accent functional border) 6.12:1 and 4.97:1, at least 5.79:1 and 3.73:1 on every surface level; the focus ring 5.77:1 and 12.76:1. Disabled is exempt.",
+        "text": "Each radio is what identifies its option and shows its state, so its border, its fill and its dot contrast at least 3:1 with adjacent colors in every color mode: unchecked border 3.30:1 (light) and 6.40:1 (dark) on the default surface, at least 3.12:1 and 4.80:1 on every surface level and the hover fill; checked fill 5.77:1 and 12.76:1; the dot on the fill 5.72:1 and 13.05:1; the error border (the accent functional border) 6.12:1 and 4.97:1, at least 5.79:1 and 3.73:1 on every surface level; the focus ring 5.77:1 and 12.76:1. Disabled is exempt.",
         "refs": [
           "wcag:1.4.11",
           "understanding-non-text-contrast-boundaries"
@@ -1030,6 +1030,23 @@
   ],
   "decisions": [
     {
+      "id": "border-forms-family",
+      "date": "2026-12-18",
+      "version": "0.17.0",
+      "area": "color",
+      "status": "active",
+      "text": "The unchecked radio's border at rest and on hover uses form.control.border-color.default (global.border.base.neutral.5, #8C8C8C light and #9C9C9C dark), the Forms family's border. Hover changes the fill, not the border. Checked, error and disabled borders are unchanged.",
+      "rationale": "Applies the Checkbox group's border-forms-family decision (#147 step 9) without another question: the same boundary identifies an unchecked choice, and the Forms family gives it the same border as adjacent fields. The previous accent neutral border was #313131 light and #CFCFCF dark; the Figma prototype draws #1F1F1F. On surface levels 0 / 1 / 2 / 3 / sunken, contrast is 3.30 / 3.12 / 3.30 / 3.12 / 3.12:1 in light mode and 6.40 / 5.86 / 5.36 / 4.80 / 6.70:1 in dark mode; against the hover fill it is 3.12:1 and 5.86:1. Both modes meet WCAG 1.4.11.",
+      "tokens": [
+        "radio-group.control.border-color.default",
+        "radio-group.control.border-color.hover"
+      ],
+      "refs": [
+        "wcag:1.4.11",
+        "understanding-non-text-contrast-boundaries"
+      ]
+    },
+    {
       "id": "description-options-gap",
       "date": "2026-12-18",
       "version": "0.16.0",
@@ -1393,7 +1410,7 @@
       "version": "0.1.0",
       "area": "color",
       "status": "active",
-      "text": "The radio follows the Checkbox's selection control colors: accent neutral border on the default surface when unchecked; accent brand fill with an on-accent brand dot when checked; hover tints the empty circle with the surface hover color; invalid takes the base error border; disabled the shared disabled colors.",
+      "text": "The radio follows the Checkbox's selection control colors: accent neutral border on the default surface when unchecked (superseded by border-forms-family); accent brand fill with an on-accent brand dot when checked; hover tints the empty circle with the surface hover color; invalid takes the base error border (superseded by forms-severity); disabled the shared disabled colors.",
       "tokens": [
         "radio-group.control.background.*",
         "radio-group.control.border-color.*",
@@ -1431,6 +1448,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.17.0",
+      "date": "2026-12-18",
+      "note": "Decision border-forms-family: the unchecked border at rest and on hover aliases the Forms family's border, following the Checkbox group."
+    },
     {
       "version": "0.16.0",
       "date": "2026-12-18",
