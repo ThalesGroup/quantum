@@ -419,10 +419,12 @@ test('the Checkbox sets its description 2 px under its label and centres its box
       assert.deepEqual(column.children.map((c) => c.name), [id === 'checkbox' ? 'label-row' : 'option-label', id === 'checkbox' ? 'description' : 'option-description']);
     }
   }
-  // The Radio group, sharing the helpers, keeps its two rows until its refinement (#132).
+  // The Radio group uses the same first-line layout and leaves its pointer target undrawn.
   const radio = figmaComponent(loaded, specOf('radio-group'), BLUEPRINTS['radio-group']);
   const option = find(radio.variants[0].root, 'option');
-  assert.deepEqual(option.children.map((c) => c.name), ['row', 'description-row']);
+  assert.deepEqual(option.children.map((c) => c.name), ['control-column', 'text-column']);
+  assert.equal(find(option, 'text-column').bind.itemSpacing, 'radio-group/option/row-gap');
+  assert.ok(radio.notDrawn.some((n) => n.slot === 'option.min-height'));
   assert.equal(find(radio.variants[0].root, 'body'), undefined);
 });
 

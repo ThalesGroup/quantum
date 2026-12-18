@@ -57,7 +57,8 @@
     },
     "option": {
       "column-gap": { "$type": "dimension", "$value": "{space.8}", "$description": "Between the radio and its label column." },
-      "row-gap": { "$type": "dimension", "$value": "{space.2}", "$description": "Between an option's label and its description." }
+      "row-gap": { "$type": "dimension", "$value": "{space.2}", "$description": "Between an option's label and its description." },
+      "min-height": { "$type": "dimension", "$value": "{space.24}", "$description": "Minimum height of the web pointer target: the label's hit region extends around the option, and adjacent regions do not overlap." }
     },
     "control": {
       "$description": "The radio: a native radio button drawn by the component. The dot is drawn in its color token.",

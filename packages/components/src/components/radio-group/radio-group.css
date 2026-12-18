@@ -260,11 +260,18 @@
   --_label-color: var(--radio-group-option-label-color-default);
   --_option-description-color: var(--radio-group-option-description-color-default);
 
-  display: inline-grid;
+  display: grid;
   grid-template-columns: auto 1fr;
   column-gap: var(--radio-group-option-column-gap);
   row-gap: var(--radio-group-option-row-gap);
   align-items: start;
+  font-size: var(--_label-font-size);
+  line-height: var(--_label-line-height);
+  padding-block-start: max(0px, (var(--_control-size) - 1lh) / 2);
+  min-block-size: calc(var(--radio-group-option-min-height) - var(--radio-group-container-gap-vertical));
+  align-content: center;
+  position: relative;
+  isolation: isolate;
 }
 
 .ds-radio-group__control {
@@ -274,7 +281,9 @@
   inline-size: var(--_control-size);
   block-size: var(--_control-size);
   margin: 0;
-  margin-block-start: calc((var(--_label-line-height) * var(--_label-font-size) - var(--_control-size)) / 2);
+  font-size: var(--_label-font-size);
+  line-height: var(--_label-line-height);
+  margin-block-start: calc((1lh - var(--_control-size)) / 2);
   border: var(--radio-group-control-border-width) solid var(--_control-border-color);
   border-radius: var(--radio-group-control-border-radius);
   background-color: var(--_control-background);
@@ -298,6 +307,10 @@
   opacity: 0;
 }
 
+.ds-radio-group__option:has(> .ds-radio-group__option-description) > .ds-radio-group__control {
+  grid-row: span 2;
+}
+
 .ds-radio-group__option-label {
   grid-column: 2;
   color: var(--_label-color);
@@ -307,6 +320,14 @@
   line-height: var(--_label-line-height);
   letter-spacing: var(--_label-letter-spacing);
   cursor: pointer;
+}
+
+.ds-radio-group__option-label::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block: min(0px, (100% - var(--radio-group-option-min-height)) / 2);
 }
 
 .ds-radio-group__option-description {
