@@ -14,6 +14,8 @@ each with a label, an optional description, a value and its own disabled state.
 
 This page applies to every platform. Where a platform differs, the difference sits under a
 sub-heading named after it (Web, iOS, Android, Desktop); everything else holds everywhere.
+On iOS and iPadOS the choice uses a platform-style list rather than the radio's circle and dot;
+the radio-specific appearance and spacing below describe the other platforms.
 
 ## When to use
 
@@ -92,7 +94,8 @@ message's red; the web, iOS and macOS keep the words. In Figma the component dra
 ## States
 
 States belong to the options; the group as a whole only passes its disabled and severity
-properties down to them.
+properties down to them. The radio rendering in this table applies outside iOS and iPadOS,
+where a selected row shows a checkmark instead.
 
 | State | How it happens | What changes |
 | --- | --- | --- |
@@ -120,8 +123,8 @@ The Specification tab lists the full accessibility contract, grouped into what h
 platform and what is specific to one. Each statement there links the source it comes from.
 This section explains the decisions behind it.
 
-- **Native radios in a named group.** The platform's radio controls expose each option's role
-  and checked state, and the group exposes its name, so the first thing people hear is the
+- **A named group.** The platform's controls expose each option's role
+  and selected state, and the group exposes its name, so the first thing people hear is the
   question, then the options
   ([WCAG 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html),
   [APG Radio group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/),
@@ -133,12 +136,12 @@ This section explains the decisions behind it.
   [WCAG 1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html),
   [WAI tutorial: Labeling controls](https://www.w3.org/WAI/tutorials/forms/labels/),
   [APG: describing with aria-describedby](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/#describing_with_aria-describedby)).
-- **The radio is the boundary.** Its border, fill and dot need 3:1 against adjacent colors in
+- **The radio is the boundary.** On platforms using radios, its border, fill and dot need 3:1 against adjacent colors in
   both modes. The unchecked border uses the same Forms family color as other fields
   ([WCAG 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html#boundaries)).
   Text needs 4.5:1 ([WCAG 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html));
   the error text passes on every surface (5.79:1 on the level 1 surface in light mode, the lowest).
-- **Never color alone.** The dot shows the choice; the error is text, not only red borders
+- **Never color alone.** A dot or checkmark shows the choice; the error is text, not only red borders
   ([WCAG 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html),
   [WCAG 3.3.1 Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html),
   [WAI tutorial: User notifications](https://www.w3.org/WAI/tutorials/forms/notifications/)).
@@ -152,7 +155,7 @@ This section explains the decisions behind it.
   [Windows RadioButtons](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/radio-button#navigating-a-radiobuttons-group),
   [Android focus](https://developer.android.com/develop/ui/compose/touch-input/focus),
   [Apple keyboards](https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices)).
-  Keyboard focus shows the shared ring
+  Keyboard focus is visible; radio controls show the shared ring
   ([WCAG 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html),
   [WCAG 2.4.13 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)).
 - **Target size.** Each option has a pointer target at least 24 by 24 px, including the radio,
@@ -183,6 +186,13 @@ This section explains the decisions behind it.
 
 ### iOS
 
+- Present the options as an exclusive list with a checkmark on the selected row. Expose the
+  selected state to accessibility services; the checkmark is an indicator, not a separate
+  touch target. Support Full Keyboard Access
+  ([Apple HIG: Lists and tables](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables),
+  [UIKit: selection lists](https://developer.apple.com/documentation/uikit/handling-row-selection-in-a-table-view),
+  [UIKit: selected accessibility trait](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/selected),
+  [Apple HIG: Keyboards](https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices)).
 - Each option has a 44 by 44 pt hit region, centred on its drawn row. Adjacent hit regions do
   not overlap, and the state is never shown by color alone
   ([Apple HIG: Toggles, best practices](https://developer.apple.com/design/human-interface-guidelines/toggles#Best-practices),
