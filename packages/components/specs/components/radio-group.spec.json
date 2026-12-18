@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -1030,6 +1030,18 @@
   ],
   "decisions": [
     {
+      "id": "label-option-line-height-tight",
+      "date": "2026-12-18",
+      "version": "0.14.0",
+      "area": "typography",
+      "status": "active",
+      "text": "Option labels use the tight line height, 1.2 (font.line-height.tight), at every size, as in the Checkbox group and the legend. The radio remains centred on the first line. Products with wrapped labels containing stacked marks on capitals may set the line height back to font.line-height.normal.",
+      "rationale": "Applies the Checkbox group's label-option-line-height-tight decision (#147 step 5.3b), in which the team chose 1.2 and accepted the documented Vietnamese stacked-mark limitation. The Figma prototype uses 1.0, medium weight and -0.28 px tracking. The radio group's existing regular weight and normal tracking remain unchanged.",
+      "tokens": [
+        "radio-group.option-label.typography.*"
+      ]
+    },
+    {
       "id": "touch-target-hit-region",
       "date": "2026-12-18",
       "version": "0.13.0",
@@ -1306,6 +1318,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.14.0",
+      "date": "2026-12-18",
+      "note": "Decision label-option-line-height-tight: option labels use font.line-height.tight (1.2) instead of normal (1.5) at all sizes, following the Checkbox group."
+    },
     {
       "version": "0.13.0",
       "date": "2026-12-18",

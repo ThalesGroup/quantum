@@ -116,9 +116,9 @@
       },
       "typography": {
         "$type": "typography",
-        "small": { "$value": "{text.paragraph.sm.regular}" },
-        "medium": { "$value": "{text.paragraph.md.regular}" },
-        "large": { "$value": "{text.paragraph.md.regular}" }
+        "small": { "$value": "{text.label.sm.regular}" },
+        "medium": { "$value": "{text.label.md.regular}" },
+        "large": { "$value": "{text.label.md.regular}" }
       }
     },
     "option-description": {

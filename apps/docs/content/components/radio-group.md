@@ -49,6 +49,9 @@ The radio, the option label and its description scale together; the legend, the 
 the message take the sizes of every field of the same size (the Forms foundation's anatomy).
 The exact values are tokens (Tokens tab).
 
+Option labels use a tight line height. For wrapped labels with stacked marks on capitals,
+such as Vietnamese, a product may use the normal line height to avoid marks touching.
+
 ## Legend, descriptions and message
 
 The legend names the choice and is announced first. A description under the legend helps for

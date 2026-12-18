@@ -425,6 +425,11 @@ test('the Checkbox sets its description 2 px under its label and centres its box
   assert.deepEqual(option.children.map((c) => c.name), ['control-column', 'text-column']);
   assert.equal(find(option, 'text-column').bind.itemSpacing, 'radio-group/option/row-gap');
   assert.ok(radio.notDrawn.some((n) => n.slot === 'option.min-height'));
+  for (const [size, control, text] of [['small', 0.4, 0], ['medium', 0, 0.4], ['large', 0, 2.4]]) {
+    const root = radio.variants.find((v) => v.name.includes(`Size=${size}`)).root;
+    assert.equal(find(root, 'control-column').set.paddingTop, control, `radio-group ${size}`);
+    assert.equal(find(root, 'text-column').set.paddingTop, text, `radio-group ${size}`);
+  }
   assert.equal(find(radio.variants[0].root, 'body'), undefined);
 });
 
