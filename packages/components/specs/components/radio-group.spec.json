@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.18.1",
+  "version": "0.18.2",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -1066,6 +1066,26 @@
   ],
   "decisions": [
     {
+      "id": "error-state-forms",
+      "date": "2026-12-18",
+      "version": "0.18.2",
+      "area": "color",
+      "status": "active",
+      "text": "In error an unchecked radio keeps the Forms subtle error fill and error border on hover as well as at rest; a checked radio keeps its intent's fill inside the error border. The message and severity icon use their on-base error roles.",
+      "rationale": "Applies Forms forms-choice-error-intent and the Checkbox group's error-state-forms (#147 step 12) without a new question. The reference rendering already follows the rule, including both intents; Bootstrap's invalid radio variables are aligned with its neutral default. The error border contrasts 5.45:1 light and 5.14:1 dark with the empty error fill; checked fills contrast at least 5.45:1 light and 9.58:1 dark with surface levels.",
+      "tokens": [
+        "radio-group.control.background.*",
+        "radio-group.control.border-color.error",
+        "radio-group.message.color.error",
+        "radio-group.severity-icon.color.error"
+      ],
+      "refs": [
+        "wcag:1.4.11",
+        "wcag:1.4.1",
+        "wcag:3.3.1"
+      ]
+    },
+    {
       "id": "forms-choice-fills",
       "date": "2026-12-18",
       "version": "0.18.1",
@@ -1549,6 +1569,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.18.2",
+      "date": "2026-12-18",
+      "note": "Decision error-state-forms: confirm the Forms error state for both intents."
+    },
     {
       "version": "0.18.1",
       "date": "2026-12-18",

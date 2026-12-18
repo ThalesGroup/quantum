@@ -683,12 +683,22 @@ export default {
     {
       id: 'radio-error', section: 'Radio group', component: 'radio-group', title: 'Error (.is-invalid)', tier: 'component',
       selector: '.radio.is-invalid',
-      tokens: { '--bs-radio-border-color': 'radio-group.control.border-color.error', '--bs-radio-bg': 'radio-group.control.background.error' },
+      tokens: {
+        '--bs-radio-border-color': 'radio-group.control.border-color.error',
+        '--bs-radio-bg': 'radio-group.control.background.error',
+        '--bs-radio-checked-bg': 'radio-group.control.background.neutral.checked-error',
+        '--bs-radio-checked-border-color': 'radio-group.control.border-color.error',
+      },
     },
     {
       id: 'radio-user-error', section: 'Radio group', component: 'radio-group', title: 'Error (:user-invalid)', tier: 'component',
       selector: '[data-bs-validate] .radio:user-invalid',
-      tokens: { '--bs-radio-border-color': 'radio-group.control.border-color.error', '--bs-radio-bg': 'radio-group.control.background.error' },
+      tokens: {
+        '--bs-radio-border-color': 'radio-group.control.border-color.error',
+        '--bs-radio-bg': 'radio-group.control.background.error',
+        '--bs-radio-checked-bg': 'radio-group.control.background.neutral.checked-error',
+        '--bs-radio-checked-border-color': 'radio-group.control.border-color.error',
+      },
     },
     {
       id: 'switch', section: 'Switch', component: 'switch', title: '.switch', tier: 'component',
