@@ -52,6 +52,11 @@ of other fields of that size (the Forms foundation's anatomy). The exact values 
 Option labels use a tight line height. For wrapped labels with stacked marks on capitals,
 such as Vietnamese, a product may use the normal line height to avoid marks touching.
 
+## Intent
+
+The selected radio uses the neutral accent by default. Choose brand to make the group stand
+out among other choice controls.
+
 ## Legend, descriptions and message
 
 The legend names the choice and is announced first. A description under the legend helps for
@@ -94,8 +99,8 @@ properties down to them.
 | Default | Resting, unchecked. | An outlined, empty circle. |
 | Hover | A pointer rests over a radio or its label. Needs a pointing device: there is no hover on touch. | The empty circle takes a light tint. A checked radio does not change. |
 | Focus visible | Keyboard focus on a radio. | The shared focus ring appears outside it. Pointer focus shows no ring. |
-| Checked | The option's `checked` property, or activation. | The circle fills with the brand color and shows a dot. |
-| Error | The group's `severity` property set to error, after validation. | Every radio border takes the error color, every unchecked radio the subtle error fill (a checked radio keeps its brand fill); the message is shown, in the error color. A group of choices has no warning or success. |
+| Checked | The option's `checked` property, or activation. | The circle fills with the intent's accent color and shows a dot. |
+| Error | The group's `severity` property set to error, after validation. | Every radio border takes the error color, every unchecked radio the subtle error fill (a checked radio keeps its intent's fill); the message is shown, in the error color. A group of choices has no warning or success. |
 | Disabled | The group's `disabled` property, or an option's. | Radio, label and description drop to the shared disabled colors. |
 
 ## Content

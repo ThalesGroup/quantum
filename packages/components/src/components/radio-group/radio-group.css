@@ -17,6 +17,10 @@
 
 .ds-radio-group {
   text-align: start; /* the texts start at the component's edge, whatever the container aligns */
+  --_checked-background: var(--radio-group-control-background-neutral-checked);
+  --_checked-error-background: var(--radio-group-control-background-neutral-checked-error);
+  --_checked-border-color: var(--radio-group-control-border-color-neutral-checked);
+  --_checked-color: var(--radio-group-control-color-neutral-checked);
   /* Defaults = orientation "vertical", size "medium", state "default". */
   --_options-gap: var(--radio-group-container-gap-vertical);
   --_control-size: var(--radio-group-control-size-medium);
@@ -263,12 +267,19 @@
 
 /* ---- Option ------------------------------------------------------------- */
 
+.ds-radio-group[data-intent="brand"] {
+  --_checked-background: var(--radio-group-control-background-brand-checked);
+  --_checked-error-background: var(--radio-group-control-background-brand-checked-error);
+  --_checked-border-color: var(--radio-group-control-border-color-brand-checked);
+  --_checked-color: var(--radio-group-control-color-brand-checked);
+}
+
 .ds-radio-group__option {
   --_control-background: var(--radio-group-control-background-default);
   --_control-background-hover: var(--radio-group-control-background-hover);
   --_control-border-color: var(--radio-group-control-border-color-default);
   --_control-border-color-hover: var(--radio-group-control-border-color-hover);
-  --_control-color: var(--radio-group-control-color-checked);
+  --_control-color: var(--_checked-color);
   --_label-color: var(--radio-group-option-label-color-default);
   --_option-description-color: var(--radio-group-option-description-color-default);
 
@@ -366,7 +377,7 @@
 
 /* An unchecked box in error takes the subtle error fill inside its error border, at rest and on hover
    (decision error-fill; Forms forms-choice-error-fill). Before the checked rules, at low specificity,
-   so a checked box keeps its brand fill. */
+   so a checked radio keeps its intent's fill. */
 :where(.ds-radio-group[data-state="error"] .ds-radio-group__control, .ds-radio-group__option[data-state="error"] .ds-radio-group__control, .ds-radio-group[data-severity="error"] .ds-radio-group__control, .ds-radio-group__control[aria-invalid="true"]):not(:checked) {
   --_control-background: var(--radio-group-control-background-error);
   --_control-background-hover: var(--radio-group-control-background-error);
@@ -375,22 +386,22 @@
 
 :where(.ds-radio-group[data-state="checked"], .ds-radio-group__option[data-state="checked"]) .ds-radio-group__control,
 .ds-radio-group__control:checked {
-  --_control-background: var(--radio-group-control-background-checked);
-  --_control-border-color: var(--radio-group-control-border-color-checked);
-  --_control-color: var(--radio-group-control-color-checked);
+  --_control-background: var(--_checked-background);
+  --_control-border-color: var(--_checked-border-color);
+  --_control-color: var(--_checked-color);
 }
 :where(.ds-radio-group[data-state="checked"], .ds-radio-group__option[data-state="checked"]) .ds-radio-group__control::after,
 .ds-radio-group__control:checked::after {
   opacity: 1;
 }
 
-/* A checked radio in error keeps its brand fill, through the token for both states (decision
+/* A checked radio in error keeps its intent's fill, through the token for both states (decision
    checked-error-fill), as the token rule says: after the checked rule, at its specificity, so a
    disabled one still wins. */
 :where(.ds-radio-group[data-state="error"], .ds-radio-group__option[data-state="error"], .ds-radio-group[data-severity="error"]) .ds-radio-group__control:checked,
 .ds-radio-group__control:where([aria-invalid="true"]):checked,
 :where(.ds-radio-group[data-severity="error"][data-state="checked"], .ds-radio-group[data-severity="error"] .ds-radio-group__option[data-state="checked"]) .ds-radio-group__control {
-  --_control-background: var(--radio-group-control-background-checked-error);
+  --_control-background: var(--_checked-error-background);
 }
 
 /* The error border reaches a checked box: the forced and the severity selectors are written at the specificity

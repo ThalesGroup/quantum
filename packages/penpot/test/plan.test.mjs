@@ -81,7 +81,8 @@ test('a slot a blueprint does not draw has no Penpot token, unless a drawn token
   // other icon parts (40) and of the icon font (font.icon.family, font.icon.weight.light: 2) are left out.
   // #158 step 2: the Radio group's large size adds the control size and typographies.
   // #158 step 7: the Radio group's drawn message gap adds one component token.
-  assert.equal(names.size, 1455);
+  // #158 step 10: a second intent adds four selected Radio group tokens.
+  assert.equal(names.size, 1459);
 });
 
 test('penpotTokens gives a number as text where Penpot\'s plugin API takes only text', () => {
