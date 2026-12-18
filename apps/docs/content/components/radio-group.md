@@ -142,10 +142,16 @@ This section explains the decisions behind it.
   ([WCAG 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html),
   [WCAG 3.3.1 Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html),
   [WAI tutorial: User notifications](https://www.w3.org/WAI/tutorials/forms/notifications/)).
-- **Keyboard.** Tab enters the group on the checked option (or the first), Space checks the
-  focused option, and the arrow keys move the check through the options, wrapping around
+- **Keyboard.** On the web outside a toolbar, Tab enters on the checked option (or the first),
+  Space checks the focused option, and the arrow keys move the check through the options,
+  wrapping around. When none is checked, some browsers put focus on the last option when
+  entering with Shift+Tab. On Windows, RadioButtons does not wrap, and Ctrl+arrows moves focus
+  without choosing. Other platforms follow their own keyboard interactions
   ([WCAG 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html),
-  [APG keyboard interaction](https://www.w3.org/WAI/ARIA/apg/patterns/radio/#keyboardinteraction)).
+  [APG keyboard interaction](https://www.w3.org/WAI/ARIA/apg/patterns/radio/#keyboardinteraction),
+  [Windows RadioButtons](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/radio-button#navigating-a-radiobuttons-group),
+  [Android focus](https://developer.android.com/develop/ui/compose/touch-input/focus),
+  [Apple keyboards](https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices)).
   Keyboard focus shows the shared ring
   ([WCAG 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html),
   [WCAG 2.4.13 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)).
