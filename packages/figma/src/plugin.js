@@ -170,14 +170,13 @@ async function loadFont(family, weight) {
       // Try the next style.
     }
   }
-  warn('The font "' + family + '" is not available in Figma: its text is drawn in Inter Regular, its icons as empty squares.');
+  warn('The font "' + family + '" is not available in Figma: its text is drawn in Inter Regular.');
 }
 
 async function loadFonts(component) {
   var wanted = [];
   function collect(node) {
     if (node.typography) wanted.push([valueOf(node.typography.fontFamily), valueOf(node.typography.fontWeight)]);
-    if (node.type === 'icon') wanted.push([valueOf(node.bind.fontFamily), valueOf(node.bind.fontWeight)]);
     (node.children || []).forEach(collect);
   }
   component.variants.forEach(function (v) { collect(v.root); });
@@ -378,32 +377,6 @@ function drawText(spec) {
   return text;
 }
 
-function drawIcon(spec) {
-  var bind = spec.bind;
-  var font = fonts[fontKey(valueOf(bind.fontFamily), valueOf(bind.fontWeight))];
-  if (!font) {
-    // No icon font in this file: a square of the icon size holds the place of the glyph.
-    var box = figma.createFrame();
-    box.name = spec.name;
-    box.fills = [];
-    if (spec.fills) box.strokes = [solid(spec.fills)];
-    ['width', 'height'].forEach(function (field) {
-      setField(box, field, valueOf(bind[field]));
-      bindVariable(box, field, bind[field]);
-    });
-    return box;
-  }
-  var text = figma.createText();
-  text.name = spec.name;
-  text.fontName = font;
-  text.characters = spec.glyph;
-  text.textAutoResize = 'NONE';
-  text.textAlignHorizontal = 'CENTER';
-  text.textAlignVertical = 'CENTER';
-  applyFields(text, { type: 'icon', fills: spec.fills, bind: bind, set: spec.set });
-  return text;
-}
-
 function drawShape(spec) {
   var node = spec.type === 'ellipse' ? figma.createEllipse() : figma.createVector();
   node.name = spec.name;
@@ -411,10 +384,16 @@ function drawShape(spec) {
     var size = (spec.set && spec.set.width) || (spec.bind && spec.bind.width && valueOf(spec.bind.width)) || 24;
     var scale = size / 24;
     var data = spec.path.replace(/-?\d*\.?\d+/g, function (n) { return String(+(parseFloat(n) * scale).toFixed(3)); });
-    node.vectorPaths = [{ windingRule: 'NONE', data: data }];
+    // NONE draws an open stroked path; NONZERO a filled shape (the Icon placeholder's glyph).
+    node.vectorPaths = [{ windingRule: spec.fillRule || 'NONE', data: data }];
     if (spec.strokeCap) node.strokeCap = spec.strokeCap;
   }
+  // Figma gives a new vector a 1 px black stroke: a shape colored by its fill alone (the Icon
+  // placeholder, its strokes outlined) keeps none (#148 step 1c).
+  if (!spec.strokes) node.strokes = [];
   applyFields(node, spec);
+  // SCALE: the shape follows its frame when an instance of it is resized (an icon slot's size).
+  if (spec.constraints) node.constraints = spec.constraints;
   if (spec.arc) {
     // A stroked open arc closes as a pie in Figma: draw the stroke as a filled ring sector instead.
     var weight = spec.bind && spec.bind.strokeWeight ? valueOf(spec.bind.strokeWeight) : (spec.set && spec.set.strokeWeight) || 0;
@@ -426,6 +405,104 @@ function drawShape(spec) {
     node.arcData = { startingAngle: spec.arc[0] * 2 * Math.PI, endingAngle: spec.arc[1] * 2 * Math.PI, innerRadius: inner };
   }
   return node;
+}
+
+/** Component sets of the Material Symbols library, by glyph, imported before a component is drawn. */
+var symbolSets = {};
+
+/** Imports the library's glyphs a component uses; a glyph that cannot be imported is drawn as the Icon placeholder. */
+async function loadSymbols(plan) {
+  for (var i = 0; i < (plan.symbols || []).length; i++) {
+    var symbol = plan.symbols[i];
+    if (symbolSets[symbol.glyph]) continue;
+    try {
+      symbolSets[symbol.glyph] = await figma.importComponentSetByKeyAsync(symbol.key);
+    } catch (e) {
+      warn('Could not import the icon "' + symbol.glyph + '" from the Material Symbols library (is it published, and does your account have access to it?): the Icon placeholder stands in. ' + e.message);
+    }
+  }
+}
+
+/**
+ * The variant of a library glyph to draw at a size: Fill and Grade as the Iconography foundation
+ * (material-symbols.json), the smallest Size at least as large (the largest otherwise); the instance
+ * is then resized to the slot, its vector following by its constraints. Null when not imported.
+ */
+function symbolVariant(glyph, size) {
+  var set = symbolSets[glyph];
+  if (!set) return null;
+  var fixed = PLAN.symbolVariant || {};
+  var candidates = set.children.filter(function (c) {
+    var props = c.variantProperties || {};
+    return Object.keys(fixed).every(function (k) { return props[k] === undefined || props[k] === fixed[k]; });
+  });
+  if (!candidates.length) candidates = set.children.slice();
+  var px = function (c) { return parseFloat((c.variantProperties || {}).Size) || c.width; };
+  candidates.sort(function (a, b) { return px(a) - px(b); });
+  for (var i = 0; i < candidates.length; i++) if (px(candidates[i]) >= size) return candidates[i];
+  return candidates[candidates.length - 1];
+}
+
+/** The Icon placeholder, standing in for a glyph that could not be imported. */
+function placeholderIcon() {
+  return sets.icon ? sets.icon.children[0] : null;
+}
+
+/** An instance of a library glyph (`symbol` node), sized and colored by its slot. */
+function drawSymbol(spec) {
+  var size = spec.bind && spec.bind.width ? valueOf(spec.bind.width) : 24;
+  var component = symbolVariant(spec.symbol.glyph, size) || placeholderIcon();
+  if (!component) {
+    warn('No icon to draw "' + spec.symbol.glyph + '" in ' + spec.name + '.');
+    return null;
+  }
+  var instance = component.createInstance();
+  instance.name = spec.name;
+  instanceOf[instance.id] = component.id;
+  if (spec.bind) applyFields(instance, { type: 'instance', bind: spec.bind, set: spec.set });
+  applyOverrides(instance, spec.overrides);
+  return instance;
+}
+
+/** Swaps nested icons of an instance for library glyphs (`swaps`: INSTANCE_SWAP property -> glyph). */
+function applySwaps(instance, swaps) {
+  var props = instance.componentProperties || {};
+  Object.keys(swaps || {}).forEach(function (name) {
+    var key = Object.keys(props).find(function (k) { return k.split('#')[0] === name; });
+    if (!key) return warn('"' + instance.name + '" has no property "' + name + '".');
+    // The variant closest to the size of the nested icon it replaces.
+    var nested = instance.findAll(function (n) {
+      var refs = n.componentPropertyReferences || {};
+      return refs.mainComponent === key;
+    })[0];
+    var component = symbolVariant(swaps[name].glyph, nested ? nested.width : 24);
+    if (!component) return;
+    var change = {};
+    change[key] = component.id;
+    try {
+      instance.setProperties(change);
+    } catch (e) {
+      warn('Could not swap "' + name + '" of ' + instance.name + ' for "' + swaps[name].glyph + '": ' + e.message);
+    }
+  });
+}
+
+/** The component each drawn instance shows, by node id: the default of its INSTANCE_SWAP property. */
+var instanceOf = {};
+
+/**
+ * Overrides the paints of the instance's layers of a given name with the slot's color (#148 step 1c):
+ * Figma keeps them on a swap when the new component has a layer of that name.
+ */
+function applyOverrides(instance, overrides) {
+  Object.keys(overrides || {}).forEach(function (layer) {
+    var found = instance.findAll(function (n) { return n.name === layer; });
+    if (!found.length) return warn('"' + instance.name + '" has no layer "' + layer + '" to color.');
+    found.forEach(function (n) {
+      if (overrides[layer].fills) n.fills = [solid(overrides[layer].fills)];
+      if (overrides[layer].strokes) n.strokes = [solid(overrides[layer].strokes)];
+    });
+  });
 }
 
 /** A variant of another component's set, matched by its variant property values. */
@@ -445,6 +522,10 @@ function drawInstance(spec) {
   }
   var instance = variant.createInstance();
   instance.name = spec.name;
+  instanceOf[instance.id] = variant.id;
+  // A bound size (an icon slot's): the instance is resized, its shape following by its constraints.
+  if (spec.bind) applyFields(instance, { type: 'instance', bind: spec.bind, set: spec.set });
+  applyOverrides(instance, spec.overrides);
   var texts = spec.texts || {};
   var props = instance.componentProperties || {};
   Object.keys(texts).forEach(function (name) {
@@ -454,6 +535,7 @@ function drawInstance(spec) {
     change[key] = texts[name];
     instance.setProperties(change);
   });
+  applySwaps(instance, spec.swaps);
   return instance;
 }
 
@@ -489,8 +571,8 @@ function drawNode(spec, parent, refs, out, isRoot) {
   var node;
   if (spec.type === 'frame') node = drawFrame(spec, isRoot);
   else if (spec.type === 'text') node = drawText(spec);
-  else if (spec.type === 'icon') node = drawIcon(spec);
   else if (spec.type === 'instance') node = drawInstance(spec);
+  else if (spec.type === 'symbol') node = drawSymbol(spec);
   else node = drawShape(spec);
   if (!node) return null;
   if (parent) parent.appendChild(node);
@@ -498,6 +580,7 @@ function drawNode(spec, parent, refs, out, isRoot) {
   applySizing(node, spec, parent);
   if (spec.textProperty && node.type === 'TEXT') refs.push({ node: node, property: spec.textProperty, field: 'characters' });
   if (spec.visibleProperty) refs.push({ node: node, property: spec.visibleProperty, field: 'visible' });
+  if (spec.swapProperty && node.type === 'INSTANCE') refs.push({ node: node, property: spec.swapProperty, field: 'mainComponent', component: instanceOf[node.id] });
   out.push({ node: node, spec: spec });
   return node;
 }
@@ -579,6 +662,7 @@ async function drawComponent(plan, progress) {
   }
   await figma.setCurrentPageAsync(page);
   await loadFonts(plan);
+  await loadSymbols(plan);
 
   var drawn = [];
   for (var i = 0; i < plan.variants.length; i++) {
@@ -621,7 +705,14 @@ async function drawComponent(plan, progress) {
       d.refs.forEach(function (r) { if (r.property === property.name) targets.push(r); });
     });
     if (!targets.length) return;
-    var key = set.addComponentProperty(property.name, property.kind, property.default);
+    // An INSTANCE_SWAP property's default is the component its instances show.
+    var value = property.kind === 'INSTANCE_SWAP' ? targets[0].component : property.default;
+    var key;
+    try {
+      key = set.addComponentProperty(property.name, property.kind, value);
+    } catch (e) {
+      return warn('Could not add the property "' + property.name + '" to ' + plan.name + ': ' + e.message);
+    }
     targets.forEach(function (r) {
       var refs = {};
       var current = r.node.componentPropertyReferences || {};

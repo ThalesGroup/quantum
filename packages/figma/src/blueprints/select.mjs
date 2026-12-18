@@ -5,7 +5,7 @@
  * placeholder is a disabled option in the same color, so there is no `Content` axis. The option
  * list is the browser's popup: not drawn.
  *
- * The `field` wraps the control and the chevron, which the web positions over the end edge of the
+ * The `field` wraps the control and the chevron (an instance of the Material Symbols library, #148 step 1c), which the web positions over the end edge of the
  * control (inset by indicator.margin-inline, in the control color) while the control reserves room
  * for it with padding-inline-end. Here the chevron sits at the end of `indicator-inset`, a frame
  * as wide as the field (FIELD_WIDTH px) positioned absolutely over it and vertically centered,
@@ -17,9 +17,10 @@
  * `severityIcon` variant. The label row ends with the required mark, the Text field's `labelRow`: markedFields
  * is kept out of the variants (`fixed`), shown by the BOOLEAN `Mark` and typed in `Mark text` (decision mark-part).
  */
-import { FIELD_WIDTH, TRANSITION, SEVERITY_ICON_AXES, ASTERISK, FIELD_SETTINGS, LABEL_COLUMN, LONG_LABEL_NOTE, container, control, description, message, labelRow, withSeverityIcon } from './text-field.mjs';
+import { FIELD_WIDTH, TRANSITION, SEVERITY_ICON_FONT, ASTERISK, FIELD_SETTINGS, LABEL_COLUMN, LONG_LABEL_NOTE, container, control, description, message, labelRow, withSeverityIcon } from './text-field.mjs';
 
 export default {
+  uses: ['icon'],
   root: container([
     labelRow,
     withSeverityIcon({
@@ -52,10 +53,11 @@ export default {
           bind: { paddingRight: 'indicator.margin-inline' },
           children: [
             {
-              type: 'icon',
+              type: 'symbol',
               name: 'indicator',
               glyph: 'expand_more',
-              bind: { fill: 'control.color', size: 'indicator.size', fontFamily: 'indicator.font-family', fontWeight: 'indicator.font-weight' },
+              bind: { size: 'indicator.size' },
+              overrides: { Vector: { fill: 'control.color' } },
             },
           ],
         },
@@ -70,8 +72,8 @@ export default {
   notDrawn: [
     LABEL_COLUMN,
     TRANSITION,
-    SEVERITY_ICON_AXES,
+    SEVERITY_ICON_FONT,
     ASTERISK,
-    { slot: 'indicator.fill, indicator.grade, indicator.optical-size', reason: 'Figma cannot bind a variable to a font variation axis.' },
+    { slot: 'indicator.font-family, indicator.font-weight, indicator.fill, indicator.grade, indicator.optical-size', reason: 'The icon is an instance of the Material Symbols library: no icon font is drawn.' },
   ],
 };

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { loadAll, indexTiers, tierFromTrees, modeFromTrees, cssDeclarations } from '../../../scripts/lib/dtcg.mjs';
 import { checkSiteCss } from '../../../scripts/lib/site-check.mjs';
 import { renderUi } from '../src/ui/ui.mjs';
-import { figmaVariables, figmaComponent, figmaTextStyles, pluginPlan, withEveryVariable, semanticScopes, textStyleName, textStyleOf, MANIFEST, rgba, px, variableName } from '../src/plan.mjs';
+import { figmaVariables, figmaComponent, figmaTextStyles, pluginPlan, withEveryVariable, semanticScopes, textStyleName, textStyleOf, MANIFEST, MATERIAL_SYMBOLS, rgba, px, variableName } from '../src/plan.mjs';
 import { BLUEPRINTS } from '../src/blueprints/index.mjs';
 import { PATHS, artifacts } from '../../../scripts/lib/paths.mjs';
 
@@ -105,7 +105,8 @@ test('the Button plan binds, in each variant, the tokens the web reads', () => {
   assert.equal(leading.root.bind.paddingLeft, 'button/container/padding-inline/icon-side/small');
   assert.equal(leading.root.bind.paddingRight, 'button/container/padding-inline/label-side/small');
   const icon = leading.root.children[0];
-  assert.deepEqual([icon.name, icon.bind.fontSize, icon.fills], ['icon-start', 'button/icon/size/small', 'button/label/color/accent/neutral/default']);
+  // An instance of the Icon placeholder (#148 step 1c): sized by the Button, its `Vector` layer colored by the label.
+  assert.deepEqual([icon.type, icon.name, icon.component, icon.swapProperty, icon.bind.width, icon.overrides.Vector.fills], ['instance', 'icon-start', 'icon', 'Leading icon swap', 'button/icon/size/small', 'button/label/color/accent/neutral/default']);
   const both = find('Emphasis=accent, Intent=neutral, Size=small, Leading icon=true, Trailing icon=true, State=default');
   assert.equal(both.root.bind.paddingRight, 'button/container/padding-inline/icon-side/small');
 
@@ -115,7 +116,8 @@ test('the Button plan binds, in each variant, the tokens the web reads', () => {
   assert.equal(focus.root.fills, 'button/container/background/subtle/brand/default');
   assert.equal(focus.root.focusRing.strokeWeight, 'button/container/outline-width/focus-visible');
 
-  assert.deepEqual(plan.properties.filter((p) => p.kind === 'TEXT').map((p) => p.name).sort(), ['Label', 'Leading icon glyph', 'Trailing icon glyph']);
+  assert.deepEqual(plan.properties.filter((p) => p.kind === 'TEXT').map((p) => p.name).sort(), ['Label']);
+  assert.deepEqual(plan.properties.filter((p) => p.kind === 'INSTANCE_SWAP').map((p) => p.name).sort(), ['Leading icon swap', 'Trailing icon swap']);
   assert.equal(plan.values[variableName('button.container.min-height.medium')], 36);
   for (const name of plan.variables.variables.map((v) => v.name)) assert.doesNotMatch(name, /[.{}$]/, name);
   // The transition is not drawn: no variable, not even a skipped one (#103 step 23, Q4).
@@ -131,7 +133,7 @@ test('semantic variables are scoped from a word of their path, never ALL_SCOPES 
   assert.deepEqual(scopes.get('global/text/on-base/neutral/primary'), ['TEXT_FILL']);
   assert.deepEqual(scopes.get('global/icon/on-accent/brand/default'), ['SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR', 'FRAME_FILL']);
   assert.deepEqual(scopes.get('space/4'), ['GAP', 'WIDTH_HEIGHT']);
-  assert.deepEqual(scopes.get('size/4'), ['WIDTH_HEIGHT', 'FONT_SIZE', 'LINE_HEIGHT']);
+  assert.deepEqual(scopes.get('size/4'), ['WIDTH_HEIGHT']);
   assert.deepEqual(scopes.get('corner-radius/md'), ['CORNER_RADIUS']);
   assert.deepEqual(scopes.get('stroke-width/sm'), ['STROKE_FLOAT', 'WIDTH_HEIGHT']);
   assert.deepEqual(scopes.get('body/size/md'), ['FONT_SIZE']);
@@ -143,7 +145,7 @@ test('semantic variables are scoped from a word of their path, never ALL_SCOPES 
 
 /** The scope a bound field needs: a fill by the kind of node it is on, every other field by its name. */
 function fieldScope(nodeType, field) {
-  if (field === 'fills') return { text: 'TEXT_FILL', icon: 'TEXT_FILL', frame: 'FRAME_FILL', ellipse: 'SHAPE_FILL', vector: 'SHAPE_FILL' }[nodeType] ?? 'SHAPE_FILL';
+  if (field === 'fills') return { text: 'TEXT_FILL', frame: 'FRAME_FILL', ellipse: 'SHAPE_FILL', vector: 'SHAPE_FILL' }[nodeType] ?? 'SHAPE_FILL';
   if (field === 'strokes' || field === 'stroke') return 'STROKE_COLOR';
   if (/^stroke.*Weight$/.test(field)) return 'STROKE_FLOAT';
   if (field.startsWith('padding') || field === 'itemSpacing') return 'GAP';
@@ -163,11 +165,11 @@ test('every field a blueprint binds is in the scopes of its variable and of the 
     return Object.values(v.values).flatMap((value) => (value && value.alias ? semantic(value.alias) : []));
   };
   const problems = new Set();
-  const check = (component, nodeType, field, name) => {
+  const check = (component, nodeType, field, name, componentOnly = false) => {
     if (typeof name !== 'string' || !every.has(name)) return;
     const need = fieldScope(nodeType, field);
     if (!need) return;
-    for (const target of [name, ...semantic(name)]) {
+    for (const target of componentOnly ? [name] : [name, ...semantic(name)]) {
       if (!allows(every.get(target).scopes, need)) problems.add(`${component}: ${field} on a ${nodeType} binds ${name}, but ${target} is not scoped for ${need} (${every.get(target).scopes.join(', ') || 'no scope'})`);
     }
   };
@@ -177,7 +179,12 @@ test('every field a blueprint binds is in the scopes of its variable and of the 
     const type = node.type ?? nodeType;
     for (const [key, value] of Object.entries(node)) {
       if (typeof value === 'string') check(component, type, key, value);
-      else if (['bind', 'typography', 'focusRing'].includes(key) && value && typeof value === 'object') {
+      // A paint set on a layer of an instance (an icon slot's color, #148 step 1c): the
+      // layer is a vector. Only the component variable is checked: the semantic text roles it aliases
+      // stay text fills (TEXT_FILL), a question for the team.
+      else if (key === 'overrides' && value && typeof value === 'object') {
+        for (const paints of Object.values(value)) for (const [field, name] of Object.entries(paints)) check(component, 'vector', field, name, true);
+      } else if (['bind', 'typography', 'focusRing'].includes(key) && value && typeof value === 'object') {
         for (const [field, name] of Object.entries(value)) check(component, type, field, name);
         if (key === 'focusRing') walk(component, value, type);
       } else walk(component, value, type);
@@ -190,8 +197,9 @@ test('every field a blueprint binds is in the scopes of its variable and of the 
 test('the fields\' placeholder colors are text fills, their start paddings and margins gaps', () => {
   const scopes = (id) => Object.fromEntries(figmaComponent(loaded, specOf(id), BLUEPRINTS[id]).variables.variables.map((v) => [v.name, v.scopes]));
   const tf = scopes('text-field');
-  assert.deepEqual(tf['text-field/control/placeholder-color/default'], ['TEXT_FILL']);
-  assert.deepEqual(tf['text-field/icon/placeholder-color/default'], ['TEXT_FILL']);
+  assert.deepEqual(tf['text-field/control/placeholder-color/default'], ['TEXT_FILL', 'SHAPE_FILL']);
+  // The leading icon takes its color on its `Vector` layer (#148 step 1c).
+  assert.deepEqual(tf['text-field/icon/placeholder-color/default'], ['TEXT_FILL', 'SHAPE_FILL']);
   assert.deepEqual(tf['text-field/control/padding-inline-start/medium'], ['GAP']);
   assert.deepEqual(tf['text-field/icon/margin-inline'], ['GAP']);
 });
@@ -223,7 +231,9 @@ test('a slot a blueprint does not draw has no variable, unless a drawn token ali
   // #147 step 22: the Checkbox group draws its message gap (message.margin-block-start, aliasing form.options.message-gap), which adds 2.
   // #148 step 8: the component typographies alias the text styles (text.*), whose members are variables too: the 28 styles they reach add 140.
   // The plan also creates every text style, drawn or not: the 13 others' members and the scale steps only they read add 80.
-  assert.equal(plan.variables.variables.length, 2273);
+  // #148 step 1c: every icon is an instance (of the Icon placeholder or of the Material Symbols library): the font family and
+  // weight of the Icon and of the 19 other icon parts (40) and of the icon font (font.icon.family, font.icon.weight.light: 2) are not drawn.
+  assert.equal(plan.variables.variables.length, 2231);
 });
 
 test('the Text field draws its outline flush, a severity at its own width at rest and at the focus width, its token for two states, when focused', () => {
@@ -248,6 +258,10 @@ test('a focused field in a severity binds its token for two states, in the four 
   }
 });
 
+/** The glyph of a Material Symbols instance (`symbol` node), and the color its `Vector` layer takes (#148 step 1c). */
+const glyphOf = (node) => node?.symbol?.glyph;
+const colorOf = (node) => node?.overrides?.Vector?.fills;
+
 test('the Text field draws the severity icon after the control or at the start of the message, for every severity', () => {
   const plan = figmaComponent(loaded, specOf('text-field'), BLUEPRINTS['text-field']);
   const variant = (size, place, state) => plan.variants.find((v) => v.name === `Size=${size}, Severity icon=${place}, Severity=error, Content=value, Leading icon=false, State=${state}`).root;
@@ -256,7 +270,7 @@ test('the Text field draws the severity icon after the control or at the start o
   const msg = (root) => root.children.find((c) => c.name === 'message');
   const after = variant('small', 'after-control', 'default');
   assert.equal(iconIn(row(after)).bind.width, 'text-field/severity-icon/size/after-control/small');
-  assert.equal(iconIn(row(after)).fills, 'text-field/severity-icon/color/error');
+  assert.equal(colorOf(iconIn(row(after))), 'text-field/severity-icon/color/error');
   assert.equal(row(after).bind.itemSpacing, 'text-field/severity-icon/gap/after-control');
   assert.equal(iconIn(msg(after)), undefined);
   const inMessage = variant('large', 'message', 'default');
@@ -267,10 +281,10 @@ test('the Text field draws the severity icon after the control or at the start o
   assert.equal(iconIn(msg(variant('medium', 'none', 'default'))), undefined);
   // Warning and success draw their own glyph in their own color (decision severity-icon-glyphs).
   const sev = (severity, place) => plan.variants.find((v) => v.name === `Size=medium, Severity icon=${place}, Severity=${severity}, Content=value, Leading icon=false, State=default`).root;
-  assert.equal(iconIn(row(sev('warning', 'after-control'))).glyph, 'warning');
-  assert.equal(iconIn(row(sev('warning', 'after-control'))).fills, 'text-field/severity-icon/color/warning');
-  assert.equal(iconIn(msg(sev('success', 'message'))).glyph, 'check_circle');
-  assert.equal(iconIn(msg(sev('success', 'message'))).fills, 'text-field/severity-icon/color/success');
+  assert.equal(glyphOf(iconIn(row(sev('warning', 'after-control')))), 'warning');
+  assert.equal(colorOf(iconIn(row(sev('warning', 'after-control')))), 'text-field/severity-icon/color/warning');
+  assert.equal(glyphOf(iconIn(msg(sev('success', 'message')))), 'check_circle');
+  assert.equal(colorOf(iconIn(msg(sev('success', 'message')))), 'text-field/severity-icon/color/success');
 });
 
 test('the fields draw the message and the severity icon of the severity property, not only of the severity states', () => {
@@ -282,11 +296,11 @@ test('the fields draw the message and the severity icon of the severity property
     // The severity property alone, in any state: the message and its icon, as the template draws them.
     for (const state of ['default', 'hover', 'focus-visible', 'readonly', 'disabled']) {
       assert.ok(msg(find('error', state)), `${id}: Severity=error, State=${state} draws the message`);
-      assert.equal(icon(msg(find('error', state))).glyph, 'error', `${id}: Severity=error, State=${state}`);
+      assert.equal(glyphOf(icon(msg(find('error', state)))), 'error', `${id}: Severity=error, State=${state}`);
     }
-    assert.equal(icon(msg(find('success', 'focus-visible'))).glyph, 'check_circle');
+    assert.equal(glyphOf(icon(msg(find('success', 'focus-visible')))), 'check_circle');
     const row = find('warning', 'default', 'after-control').children.find((c) => c.name === 'control-row');
-    assert.equal(icon(row).glyph, 'warning');
+    assert.equal(glyphOf(icon(row)), 'warning');
     // No severity: no message.
     assert.equal(msg(find('none', 'default')), undefined);
   }
@@ -317,7 +331,7 @@ test('the Textarea sets its after-control icon level with the first line, below 
     assert.equal(row.align.counter, 'MIN');
     const inset = row.children.find((c) => c.name === 'severity-icon-inset');
     assert.equal(inset.bind.paddingTop, `textarea/control/padding-block/${size}`);
-    assert.equal(inset.children[0].glyph, 'warning');
+    assert.equal(glyphOf(inset.children[0]), 'warning');
   }
   const none = plan.variants.find((v) => v.name.includes('Severity icon=after-control, Severity=none,')).root;
   assert.equal(findNode(none, 'severity-icon-inset'), undefined);
@@ -356,7 +370,7 @@ test('State leaves out a state an enum axis sets: no variant names a severity tw
   assert.ok(!body(g('none')).children.some((c) => c.name === 'message'));
   // The severity icon starts the message with severityIcon message, and is not drawn with none (#103 step 30).
   const icon = (root) => body(root).children.find((c) => c.name === 'message').children.find((c) => c.name === 'severity-icon-line');
-  assert.equal(icon(g('error')).children[0].glyph, 'error');
+  assert.equal(glyphOf(icon(g('error')).children[0]), 'error');
   assert.equal(icon(g('error', 'none')), undefined);
 });
 
@@ -367,23 +381,23 @@ test('the Text field draws its leading icon over the start of the control, in th
   const glyph = (r) => row(r).children.find((c) => c.name === 'field')?.children.find((c) => c.name === 'icon-inset').children[0];
   const control = (r) => row(r).children.find((c) => c.name === 'field').children.find((c) => c.name === 'control');
   assert.equal(row(root('value', false)).children.find((c) => c.name === 'field'), undefined);
-  assert.equal(glyph(root('value', true)).fills, 'text-field/icon/color/default');
-  assert.equal(glyph(root('placeholder', true)).fills, 'text-field/icon/placeholder-color/default');
-  assert.equal(glyph(root('placeholder', true, 'disabled')).fills, 'text-field/icon/placeholder-color/disabled');
+  // Content: the Icon placeholder, exposed as an instance swap property (#148 step 1c).
+  assert.deepEqual([glyph(root('value', true)).type, glyph(root('value', true)).component, glyph(root('value', true)).swapProperty], ['instance', 'icon', 'Leading icon swap']);
+  assert.equal(colorOf(glyph(root('value', true))), 'text-field/icon/color/default');
+  assert.equal(colorOf(glyph(root('placeholder', true))), 'text-field/icon/placeholder-color/default');
+  assert.equal(colorOf(glyph(root('placeholder', true, 'disabled'))), 'text-field/icon/placeholder-color/disabled');
   assert.equal(glyph(root('value', true)).bind.width, 'text-field/icon/size/small');
   assert.equal(control(root('value', true)).bind.paddingLeft, 'text-field/control/padding-inline-start/small');
 });
 
-test('the Icon draws its current color as neutral on each surface', () => {
+test('the Icon is one placeholder: a single flattened vector, in its default size and in neutral for its current color (#148 step 1c)', () => {
   const icon = JSON.parse(fs.readFileSync(path.join(ROOT, artifacts('icon').spec), 'utf8'));
   const plan = figmaComponent(loaded, icon, BLUEPRINTS.icon);
-  const glyph = (name) => plan.variants.find((v) => v.name === name).root.children[0];
-  for (const surface of ['base', 'accent', 'subtle']) {
-    const current = glyph(`Size=medium, Color=current, Surface=${surface}, State=default`);
-    assert.ok(current.fills, `${surface}: current is bound`);
-    assert.equal(current.fills, glyph(`Size=medium, Color=neutral, Surface=${surface}, State=default`).fills, surface);
-  }
-  assert.equal(glyph('Size=medium, Color=current, Surface=base, State=default').fills, 'icon/container/color/neutral');
+  assert.deepEqual(plan.variants.map((v) => v.name), ['State=default']);
+  const root = plan.variants[0].root;
+  assert.equal(root.bind.width, 'icon/container/size/medium');
+  assert.deepEqual(root.children.map((c) => [c.type, c.name]), [['vector', 'Vector']]);
+  assert.equal(root.children[0].fills, 'icon/container/color/neutral');
 });
 
 test('the Checkbox sets its description 2 px under its label and centres its box on the label\'s first line', () => {
@@ -479,7 +493,7 @@ const SCOPES = {
 };
 
 /** A small stand-in of the Figma plugin API: enough of it, with its checks, to run the plugin. */
-function fakeFigma({ fonts }) {
+function fakeFigma({ fonts, library = true }) {
   let next = 0;
   const id = () => `${++next}:0`;
   const loadedFonts = new Set();
@@ -487,7 +501,8 @@ function fakeFigma({ fonts }) {
   const variables = [];
   const textStyles = [];
 
-  const node = (type, extra = {}) => limited({
+  const everyNode = new Map();
+  const node = (type, extra = {}) => register(limited({
     id: id(),
     type,
     name: '',
@@ -505,9 +520,17 @@ function fakeFigma({ fonts }) {
     },
     resize(w, h) { this.width = w; this.height = h; },
     resizeWithoutConstraints(w, h) { this.width = w; this.height = h; },
+    findAll(match) {
+      const all = (x) => x.children.flatMap((c) => [c, ...all(c)]);
+      return all(this).filter(match);
+    },
     setSharedPluginData() {},
     ...extra,
-  });
+  }));
+  function register(n) {
+    everyNode.set(n.id, n);
+    return n;
+  }
   // As Figma: a minimum or maximum size only on an auto layout frame or its child.
   function limited(n) {
     const values = {};
@@ -548,6 +571,10 @@ function fakeFigma({ fonts }) {
     return t;
   };
   const page = node('PAGE', { name: 'Page 1', async loadAsync() {} });
+  const findById = (wanted) => {
+    const all = (x) => (x.children ?? []).flatMap((c) => [c, ...all(c)]);
+    return figma.root.children.flatMap((p) => all(p)).find((n) => n.id === wanted);
+  };
 
   const messages = [];
   const figma = {
@@ -581,7 +608,13 @@ function fakeFigma({ fonts }) {
       createInstance() {
         const properties = this.parent?.properties ?? {};
         const componentProperties = Object.fromEntries(Object.entries(properties).map(([name, p]) => [`${name}#0:1`, { type: p.type, value: p.value }]));
-        return node('INSTANCE', {
+        // As Figma: an instance holds a copy of its component's layers.
+        const copy = (from, to) => from.children.forEach((c) => {
+          const layer = node(c.type, { name: c.name, fills: c.fills, strokes: c.strokes, width: c.width, height: c.height, componentPropertyReferences: c.componentPropertyReferences });
+          to.appendChild(layer);
+          copy(c, layer);
+        });
+        const instance = node('INSTANCE', {
           mainComponent: this,
           componentProperties,
           setProperties(change) {
@@ -591,13 +624,46 @@ function fakeFigma({ fonts }) {
             }
           },
         });
+        copy(this, instance);
+        return instance;
       },
     }),
     createFrame: () => node('FRAME'),
     createEllipse: () => node('ELLIPSE'),
-    createVector: () => node('VECTOR'),
+    createVector: () => {
+      // As Figma: a new vector has a 1 px black stroke.
+      const v = node('VECTOR', { strokes: [{ type: 'SOLID', color: { r: 0, g: 0, b: 0 } }], strokeWeight: 1 });
+      let paths = [];
+      Object.defineProperty(v, 'vectorPaths', {
+        get: () => paths,
+        set(list) {
+          // As Figma: absolute M, L, Q, C and Z commands only, separated from their numbers.
+          for (const { data } of list) if (!/^(\s*([MLQCZ])(\s+-?\d*\.?\d+)*)+\s*$/.test(data)) throw new Error(`Invalid path data: ${data}`);
+          paths = list;
+        },
+      });
+      return v;
+    },
     createText: text,
     async getLocalTextStylesAsync() { return [...textStyles]; },
+    // As Figma: a published component set of a team library, by its key; here the Material Symbols library's
+    // shape (#148 step 1c): Size x Fill x Grade variants, each one vector named Vector.
+    async importComponentSetByKeyAsync(key) {
+      if (!library) throw new Error('Could not find a published component set with the key');
+      const glyph = Object.entries(MATERIAL_SYMBOLS.icons).find(([, k]) => k === key)?.[0];
+      if (!glyph) throw new Error(`no component set ${key}`);
+      const set = node('COMPONENT_SET', { name: `icons/${glyph}`, remote: true, key });
+      for (const size of ['20px', '24px', '40px', '48px']) for (const fill of ['false', 'true']) for (const grade of ['normal', 'emphasis']) {
+        const variant = figma.createComponent();
+        variant.name = `Size=${size}, Fill=${fill}, Grade=${grade}`;
+        variant.variantProperties = { Size: size, Fill: fill, Grade: grade };
+        variant.width = variant.height = parseFloat(size);
+        const vector = node('VECTOR', { name: 'Vector', fills: [{ type: 'SOLID' }] });
+        variant.appendChild(vector);
+        set.appendChild(variant);
+      }
+      return set;
+    },
     createTextStyle() {
       const style = node('TEXT_STYLE', { description: '' });
       textStyles.push(style);
@@ -608,6 +674,8 @@ function fakeFigma({ fonts }) {
       const set = node('COMPONENT_SET', {
         properties: {},
         addComponentProperty(name, type, value) {
+          // As Figma: an INSTANCE_SWAP property's default is the id of a component.
+          if (type === 'INSTANCE_SWAP' && !findById(value)?.type?.startsWith('COMPONENT')) throw new Error(`${name}: the default of an instance swap property is a component id`);
           this.properties[name] = { type, value };
           return `${name}#0:1`;
         },
@@ -672,10 +740,13 @@ function fakeFigma({ fonts }) {
       },
     },
   };
-  return { figma, collections, variables, textStyles, page };
+  return { figma, collections, variables, textStyles, page, everyNode };
 }
 
 function runPlugin(fake, ids = ['button'], { command = '', every = false } = {}) {
+  // As `pnpm figma:export <id>`: the components their instances use are drawn too.
+  const closure = (list) => [...new Set(list.flatMap((id) => [...closure(BLUEPRINTS[id].uses ?? []), id]))];
+  ids = closure(ids);
   const plan = every ? withEveryVariable(loaded, pluginPlan(loaded, ids.map(specOf), BLUEPRINTS)) : pluginPlan(loaded, ids.map(specOf), BLUEPRINTS);
   fake.figma.command = command;
   const source = fs.readFileSync(path.join(ROOT, PATHS.figma, 'src/plugin.js'), 'utf8');
@@ -685,14 +756,17 @@ function runPlugin(fake, ids = ['button'], { command = '', every = false } = {})
   return closed.then((message) => ({ message, logs, plan }));
 }
 
-const FONTS = { Inter: ['Regular', 'Medium', 'Semi Bold'], 'Fragment Mono': ['Regular'], 'Material Symbols Outlined': ['Light'] };
+const FONTS = { Inter: ['Regular', 'Medium', 'Semi Bold'], 'Fragment Mono': ['Regular'] };
 
 test('the plugin creates the variables and draws the Button bound to them', async () => {
   const fake = fakeFigma({ fonts: FONTS });
   const { message, logs, plan } = await runPlugin(fake);
   assert.deepEqual(logs, []);
   assert.equal(fake.figma.root.children.find((p) => p.name === 'Button').children.length, 1);
-  assert.equal(message, `Quantum: 1 component drawn (${plan.components[0].variants.length} variants), ${plan.variables.variables.length} variables, ${plan.textStyles.length} text styles.`);
+  // The Button draws the Icon it uses too (#148 step 1c).
+  const variants = plan.components.reduce((n, c) => n + c.variants.length, 0);
+  assert.deepEqual(plan.components.map((c) => c.id), ['icon', 'button']);
+  assert.equal(message, `Quantum: 2 components drawn (${variants} variants), ${plan.variables.variables.length} variables, ${plan.textStyles.length} text styles.`);
   assert.deepEqual(fake.collections.map((c) => [c.name, c.modes.map((m) => m.name)]), [
     ['Quantum / 1. Raw', ['Value']],
     ['Quantum / 2. Semantic', ['Light', 'Dark']],
@@ -708,7 +782,23 @@ test('the plugin creates the variables and draws the Button bound to them', asyn
   const page = fake.figma.root.children.find((p) => p.name === 'Button');
   const set = page.children[0];
   assert.equal(set.type, 'COMPONENT_SET');
-  assert.deepEqual(Object.keys(set.properties), ['Leading icon glyph', 'Label', 'Trailing icon glyph']);
+  assert.deepEqual(Object.keys(set.properties), ['Label', 'Trailing icon swap', 'Leading icon swap']);
+  // An icon slot is an instance of the Icon placeholder, swapped through its property, whose default is that
+  // placeholder; it is sized by the Button, its `Vector` layer colored by the label (#148 step 1c).
+  const placeholder = fake.figma.root.children.find((p) => p.name === 'Icon').children[0].children[0];
+  assert.equal(set.properties['Leading icon swap'].value, placeholder.id);
+  const withIcon = set.children.find((n) => n.name === 'Emphasis=accent, Intent=neutral, Size=small, Leading icon=true, Trailing icon=false, State=default');
+  const slot = withIcon.children.find((n) => n.name === 'icon-start');
+  assert.equal(slot.type, 'INSTANCE');
+  assert.equal(slot.mainComponent, placeholder);
+  assert.deepEqual(slot.componentPropertyReferences, { mainComponent: 'Leading icon swap#0:1' });
+  assert.equal(slot.bound.width, 'button/icon/size/small');
+  const glyph = slot.children.find((n) => n.name === 'Vector');
+  assert.equal(glyph.fills[0].boundVariables.color.id, byName.get('button/label/color/accent/neutral/default').id);
+  assert.deepEqual(slot.children.map((n) => n.name), ['Vector']);
+  // Colored by its fill alone: no stroke (Figma's default one removed).
+  assert.deepEqual(placeholder.children[0].strokes, []);
+  assert.equal(placeholder.children[0].fills.length, 1);
   const first = set.children[0];
   assert.equal(first.minHeight, 36);
   assert.equal(first.bound.minHeight, 'button/container/min-height/medium');
@@ -730,15 +820,18 @@ test('the plugin updates the variables in place and leaves an existing component
   const count = fake.variables.length;
   const { message } = await runPlugin(fake);
   assert.equal(fake.variables.length, count);
-  assert.match(message, /no component drawn, 1 kept/);
+  assert.match(message, /no component drawn, 2 kept/);
   assert.equal(fake.figma.root.children.find((p) => p.name === 'Button').children.length, 1);
 });
 
-test('without the icon font, the plugin draws placeholder icons and says so', async () => {
-  const fake = fakeFigma({ fonts: { Inter: FONTS.Inter, 'Fragment Mono': FONTS['Fragment Mono'] } });
-  const { message, logs } = await runPlugin(fake);
-  assert.match(message, /1 warning/);
-  assert.match(logs[0], /The font "Material Symbols Outlined" is not available/);
+test('the components need no icon font: their icons are instances (#148 step 1c)', async () => {
+  assert.ok(!('Material Symbols Outlined' in FONTS));
+  const fake = fakeFigma({ fonts: FONTS });
+  // Content icons (the Icon Button's, the Text field's leading one) and the components' own glyphs.
+  const { message, logs } = await runPlugin(fake, ['icon-button', 'accordion', 'text-field']);
+  assert.deepEqual(logs, []);
+  assert.doesNotMatch(message, /warning|failed/);
+  assert.ok(![...fake.everyNode.values()].some((n) => n.type === 'TEXT' && n.fontName && n.fontName.family.startsWith('Material Symbols')));
 });
 
 test('the plugin draws every component, instances of the components they use included', async () => {
@@ -788,10 +881,11 @@ test('the plugin reports its progress to its window, then waits for Close', asyn
   const { plan } = await runPlugin(fake);
   const messages = fake.figma.messages;
   assert.deepEqual(messages.slice(0, 2).map((m) => [m.type, m.status]), [['variables', 'running'], ['variables', 'done']]);
-  const button = messages.filter((m) => m.type === 'component');
+  const button = messages.filter((m) => m.type === 'component' && m.id === 'button');
+  const total = plan.components.find((c) => c.id === 'button').variants.length;
   assert.deepEqual([button[0].status, button[0].drawn], ['running', 0]);
   assert.ok(button.some((m) => m.status === 'running' && m.drawn > 0), 'progress while drawing');
-  assert.deepEqual([button.at(-1).status, button.at(-1).drawn, button.at(-1).total], ['done', plan.components[0].variants.length, plan.components[0].variants.length]);
+  assert.deepEqual([button.at(-1).status, button.at(-1).drawn, button.at(-1).total], ['done', total, total]);
   assert.equal(messages.at(-1).type, 'finished');
   assert.deepEqual(messages.at(-1).warnings, []);
 });
@@ -837,12 +931,12 @@ test('a component that cannot be drawn fails alone; the others are drawn', async
 });
 
 test('the plugin window is built with the design system', () => {
-  const plan = pluginPlan(loaded, ['button', 'badge'].map(specOf), BLUEPRINTS);
+  const plan = pluginPlan(loaded, ['icon', 'button', 'badge'].map(specOf), BLUEPRINTS);
   const html = renderUi(plan, { fonts: '', css: '' });
-  for (const c of ['variables', 'button', 'badge']) assert.match(html, new RegExp(`class="qf-row" data-key="${c}"`));
+  for (const c of ['variables', 'icon', 'button', 'badge']) assert.match(html, new RegExp(`class="qf-row" data-key="${c}"`));
   assert.match(html, /class="ds-progress-bar"/);
   assert.match(html, /<button [^>]*class="ds-button"[^>]*id="qf-close"|<button [^>]*id="qf-close"[^>]*class="ds-button/);
-  assert.equal((html.match(/class="ds-badge"/g) ?? []).length, 3);
+  assert.equal((html.match(/class="ds-badge"/g) ?? []).length, 4);
   // Its own layout follows the docs site's rules: semantic tokens only.
   const vars = { raw: new Set(), semantic: new Set(), component: new Set() };
   for (const tier of loaded.tiers) for (const t of tier.tokens) {
@@ -895,4 +989,44 @@ test('a frame without auto layout gets its bound minimum once in its parent: the
     assert.match(line.bound.minHeight, /^divider\/container\/min-height\//);
     assert.equal(typeof line.minHeight, 'number');
   }
+});
+
+test('the Dropdown draws its chevron from the Material Symbols library and its item icons as the Icon placeholder (#148 step 1c)', async () => {
+  const fake = fakeFigma({ fonts: FONTS });
+  const { logs, plan } = await runPlugin(fake, ['dropdown']);
+  assert.deepEqual(logs, []);
+  const dropdown = plan.components.find((c) => c.id === 'dropdown');
+  assert.deepEqual(dropdown.symbols, [{ glyph: 'expand_more', key: MATERIAL_SYMBOLS.icons.expand_more }]);
+  const set = fake.figma.root.children.find((p) => p.name === 'Dropdown').children[0];
+  const expanded = set.children.find((n) => n.name.includes('State=expanded'));
+  const all = (n) => [n, ...n.children.flatMap(all)];
+  // An item icon is the example's content: the placeholder, sized by the item and colored by its label, with no swap property.
+  const icon = all(expanded).find((n) => n.name === 'item-icon');
+  assert.equal(icon.type, 'INSTANCE');
+  assert.equal(icon.mainComponent.parent.name, 'Icon');
+  assert.match(icon.bound.width, /^dropdown\/item-icon\/size/);
+  assert.ok(icon.children.find((n) => n.name === 'Vector').fills[0].boundVariables.color.id);
+  assert.deepEqual(icon.componentPropertyReferences, { visible: 'Show item icon#0:1' });
+  assert.ok(!dropdown.properties.some((p) => p.kind === 'INSTANCE_SWAP'));
+  // The trigger's trailing icon, the component's chevron, is swapped for expand_more through the Button's property.
+  const trigger = expanded.children.find((n) => n.name === 'trigger');
+  const swap = Object.entries(trigger.componentProperties).find(([k]) => k.startsWith('Trailing icon swap'))[1];
+  const swapped = fake.everyNode.get(swap.value);
+  assert.equal(swapped.parent.name, 'icons/expand_more');
+  // The smallest library size at least the Button's icon (24 px at medium, 16 px at xsmall).
+  const nested = all(trigger).find((n) => n.name === 'icon-end');
+  const size = parseFloat(swapped.variantProperties.Size);
+  assert.ok(size >= nested.width && (size === 20 || size - nested.width < 4), `${size} for ${nested.width}`);
+  assert.deepEqual([swapped.variantProperties.Fill, swapped.variantProperties.Grade], ['false', 'normal']);
+});
+
+test('without the Material Symbols library, a glyph is left as the Icon placeholder and the plugin says so', async () => {
+  const fake = fakeFigma({ fonts: FONTS, library: false });
+  const { logs } = await runPlugin(fake, ['dropdown']);
+  assert.equal(logs.length, 1);
+  assert.match(logs[0], /Could not import the icon "expand_more" from the Material Symbols library .* the Icon placeholder stands in/);
+  const all = (n) => [n, ...n.children.flatMap(all)];
+  const trigger = all(fake.figma.root.children.find((p) => p.name === 'Dropdown')).find((n) => n.name === 'trigger');
+  const swap = Object.entries(trigger.componentProperties).find(([k]) => k.startsWith('Trailing icon swap'))[1];
+  assert.equal(fake.everyNode.get(swap.value).parent.name, 'Icon');
 });

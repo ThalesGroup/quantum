@@ -21,8 +21,11 @@
  * it is a quarter of its font size, as the web measures it. The asterisk of Android and Windows is not drawn:
  * the component draws the web specification.
  *
- * The `Leading icon` axis (iconStart) wraps the control in a `field` frame with the decorative glyph over
- * its start edge, the control reserving control.padding-inline-start, as the Search field's.
+ * The `Leading icon` axis (iconStart) wraps the control in a `field` frame with the decorative icon over
+ * its start edge, the control reserving control.padding-inline-start, as the Search field's. That icon is
+ * content: an instance of the Icon placeholder, exposed as an instance swap property (`Leading icon swap`).
+ * The severity icon is part of the component: an instance of the Material Symbols library. Both take their
+ * color on their `Vector` layer (#148 step 1c).
  *
  * State takes one value at a time, so a focused read-only field is not drawn: the web focuses a read-only
  * control and draws the focus ring over its read-only fill. Accepted, as hover with focus for every
@@ -132,11 +135,12 @@ const iconAt = (place) => (v) => severityOf(v) !== null && v.props.severityIcon 
 
 /** The severity icon of every severity, after the control or at the start of the message (`severityIcon`). */
 const severityIcon = (place) => ({
-  type: 'icon',
+  type: 'symbol',
   name: 'severity-icon',
   glyph: (v) => SEVERITY_GLYPHS[severityOf(v)],
   when: iconAt(place),
-  bind: { fill: 'severity-icon.color', size: 'severity-icon.size', fontFamily: 'severity-icon.font-family', fontWeight: 'severity-icon.font-weight' },
+  bind: { size: 'severity-icon.size' },
+  overrides: { Vector: { fill: 'severity-icon.color' } },
 });
 
 /**
@@ -215,10 +219,12 @@ export const LEADING_ICON = { name: 'Leading icon', values: [false, true] };
 
 /**
  * The leading icon (iconStart, decorative): a frame positioned absolutely at the field's start edge and
- * vertically centered, whose left padding is icon.margin-inline, holding the glyph. The glyph follows the
- * text beside it: icon.color next to a value, icon.placeholder-color next to the placeholder.
+ * vertically centered, whose left padding is icon.margin-inline, holding the icon. The icon follows the
+ * text beside it: icon.color next to a value, icon.placeholder-color next to the placeholder. With a swap
+ * property (`swap`), the icon is content: the Icon placeholder, exposed as that property; without, it is the
+ * component's own glyph (the Search field's search), an instance of the Material Symbols library.
  */
-export const leadingIcon = (glyph, property = null) => ({
+export const leadingIcon = (glyph, swap = null) => ({
   type: 'frame',
   name: 'icon-inset',
   layout: 'HORIZONTAL',
@@ -227,31 +233,31 @@ export const leadingIcon = (glyph, property = null) => ({
   bind: { paddingLeft: 'icon.margin-inline' },
   children: [
     {
-      type: 'icon',
       name: 'icon',
-      glyph,
-      ...(property ? { property } : {}),
-      bind: { fill: (v) => (v.axes[CONTENT.name] === 'value' ? 'icon.color' : 'icon.placeholder-color'), size: 'icon.size', fontFamily: 'icon.font-family', fontWeight: 'icon.font-weight' },
+      // The Icon placeholder, the default of the swap property; or the component's glyph.
+      ...(swap ? { type: 'instance', component: 'icon', variant: () => ({}), swap } : { type: 'symbol', glyph }),
+      bind: { size: 'icon.size' },
+      overrides: { Vector: { fill: (v) => (v.axes[CONTENT.name] === 'value' ? 'icon.color' : 'icon.placeholder-color') } },
     },
   ],
 });
 
 /** The field box: the control, reserving control.padding-inline-start, and the leading icon over its start edge. */
-export const field = (children, glyph, property = null) => ({
+export const field = (children, glyph, swap = null) => ({
   type: 'frame',
   name: 'field',
   layout: 'HORIZONTAL',
   width: 'FILL',
   children: [
     control({ bind: { paddingX: null, paddingLeft: 'control.padding-inline-start', paddingRight: 'control.padding-inline' }, children }),
-    leadingIcon(glyph, property),
+    leadingIcon(glyph, swap),
   ],
 });
 
 /** The control, or the field box when the `Leading icon` axis is on. */
-export const withLeadingIcon = (children, glyph = 'sell') => [
+export const withLeadingIcon = (children) => [
   { ...control({ children }), when: (v) => !v.axes[LEADING_ICON.name] },
-  { ...field(children, glyph, 'Leading icon glyph'), when: (v) => v.axes[LEADING_ICON.name] },
+  { ...field(children, null, 'Leading icon swap'), when: (v) => v.axes[LEADING_ICON.name] },
 ];
 
 /** The control's text: the value, or the placeholder in its own color (`Content` axis). */
@@ -312,17 +318,18 @@ export const TRANSITION = { slot: 'control.transition', reason: 'Figma variables
 /** The web input's shortest line (decision value-line-not-clipped): Figma never clips a text layer, so its value keeps the 1.2 line of control.typography. */
 export const LINE_FLOOR = { slot: 'control.line-height', reason: 'Web only: Chromium and WebKit clip an input\'s text to its line box; a Figma text layer is never clipped, so the value keeps its 1.2 line (decision value-line-not-clipped).' };
 
-// upstream(figma): no variable binds a font's variation axes (fill, grade, optical size).
-export const SEVERITY_ICON_AXES = { slot: 'severity-icon.fill, severity-icon.grade, severity-icon.optical-size', reason: 'Figma cannot bind a variable to a font variation axis.' };
+/** The severity icon is an instance of the Material Symbols library (#148 step 1c). */
+export const SEVERITY_ICON_FONT = { slot: 'severity-icon.font-family, severity-icon.font-weight, severity-icon.fill, severity-icon.grade, severity-icon.optical-size', reason: 'The icon is an instance of the Material Symbols library: no icon font is drawn.' };
 
-// upstream(figma): no variable binds a font's variation axes (fill, grade, optical size).
-export const ICON_AXES = { slot: 'icon.fill, icon.grade, icon.optical-size', reason: 'Figma cannot bind a variable to a font variation axis.' };
+/** The leading icon is an instance of the Icon placeholder or of the Material Symbols library (#148 step 1c). */
+export const ICON_FONT = { slot: 'icon.font-family, icon.font-weight, icon.fill, icon.grade, icon.optical-size', reason: 'The icon is an instance of the Icon placeholder or of the Material Symbols library: no icon font is drawn.' };
 
 export default {
+  uses: ['icon'],
   axes: [CONTENT, LEADING_ICON],
   fixed: FIELD_SETTINGS,
   booleans: { Mark: true, 'Show description': false },
   note: LONG_LABEL_NOTE,
-  root: container([labelRow, withSeverityIcon(withLeadingIcon(content(), 'mail')), description, message]),
-  notDrawn: [TRANSITION, SEVERITY_ICON_AXES, ICON_AXES, ASTERISK, LINE_FLOOR, LABEL_COLUMN],
+  root: container([labelRow, withSeverityIcon(withLeadingIcon(content())), description, message]),
+  notDrawn: [TRANSITION, SEVERITY_ICON_FONT, ICON_FONT, ASTERISK, LINE_FLOOR, LABEL_COLUMN],
 };

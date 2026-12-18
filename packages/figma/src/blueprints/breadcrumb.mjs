@@ -6,7 +6,9 @@
  * are the spec's first example. The State forces every link, as the root's data-state does on the
  * web; the last link stays current (a system state, which replaces the forced one: under
  * focus-visible it shows no ring, where the web draws one). The links are underlined; the
- * underline offset (a fraction of the font size) is Figma's default.
+ * underline offset (a fraction of the font size) is Figma's default. The chevron separator is part of
+ * the component: an instance of the Material Symbols library, colored by the separator color on its
+ * `Vector` layer (#148 step 1c).
  */
 const LEVELS = ['Home', 'Projects', 'Quantum Design System', 'Settings'];
 
@@ -31,15 +33,18 @@ const item = (text, current) => ({
     ...(current
       ? []
       : [{
-        type: 'icon',
+        type: 'symbol',
         name: 'separator',
         glyph: 'chevron_right',
-        bind: { fill: 'separator.color', size: 'separator.size', fontFamily: 'separator.font-family', fontWeight: 'separator.font-weight' },
+        bind: { size: 'separator.size' },
+        overrides: { Vector: { fill: 'separator.color' } },
       }]),
   ],
 });
 
 export default {
+  // The Icon placeholder stands in for a glyph the library does not give.
+  uses: ['icon'],
   root: {
     type: 'frame',
     name: 'container',
@@ -57,6 +62,6 @@ export default {
   },
   notDrawn: [
     { slot: 'link.transition', reason: 'Figma variables have no duration or easing.' },
-    { slot: 'separator.fill, separator.grade, separator.optical-size', reason: 'Figma cannot bind a variable to a font variation axis.' },
+    { slot: 'separator.font-family, separator.font-weight, separator.fill, separator.grade, separator.optical-size', reason: 'The icon is an instance of the Material Symbols library: no icon font is drawn.' },
   ],
 };

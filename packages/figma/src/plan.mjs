@@ -18,6 +18,20 @@
  */
 import { cssVarName, isAlias, aliasPath, resolveContext, resolveValue } from '../../../scripts/lib/dtcg.mjs';
 import { activeTokens, effectiveStates, isValueState, parseTokenPath } from '../../../scripts/lib/token-map.mjs';
+import { readFileSync } from 'node:fs';
+
+/**
+ * The Material Symbols Figma library published beside Quantum: glyph -> key of its component set,
+ * and the variant a glyph is drawn in (#148 step 1c).
+ */
+export const MATERIAL_SYMBOLS = JSON.parse(readFileSync(new URL('./material-symbols.json', import.meta.url), 'utf8'));
+
+/** A glyph of the Material Symbols library, with the key the plugin imports it by. */
+function symbolOf(id, glyph) {
+  const key = MATERIAL_SYMBOLS.icons[glyph];
+  if (!key) throw new Error(`${id}: "${glyph}" is no icon of the Material Symbols library (packages/figma/src/material-symbols.json)`);
+  return { glyph, key };
+}
 
 /**
  * Figma variable collection of each token tier. Figma lists the collections by name, not in the
@@ -53,8 +67,9 @@ const COMPONENT_SCOPES = {
   background: ['FRAME_FILL', 'SHAPE_FILL'],
   'border-color': ['STROKE_COLOR'],
   'outline-color': ['STROKE_COLOR'],
-  color: ['TEXT_FILL'],
-  'placeholder-color': ['TEXT_FILL'],
+  // A text, or an icon beside it, which takes its color on its `Vector` layer (#148 step 1c).
+  color: ['TEXT_FILL', 'SHAPE_FILL'],
+  'placeholder-color': ['TEXT_FILL', 'SHAPE_FILL'],
   'border-width': ['STROKE_FLOAT'],
   'outline-width': ['STROKE_FLOAT'],
   'border-radius': ['CORNER_RADIUS'],
@@ -101,8 +116,8 @@ export function semanticScopes(segments, type) {
   // Sizes alias the space scale today (min-height 36 is space/36): WIDTH_HEIGHT goes once #151 is fixed.
   if (segments[0] === 'space') return ['GAP', 'WIDTH_HEIGHT'];
   if (has('gap', 'gap-described', 'gap-inline', 'message-gap') || name === 'focus/ring/offset') return ['GAP'];
-  // Sizes, also an icon glyph's font size and line height (until #148 step 1c draws vectors).
-  if (segments[0] === 'size') return ['WIDTH_HEIGHT', 'FONT_SIZE', 'LINE_HEIGHT'];
+  // Sizes: an icon is an instance, sized by its width and height (#148 step 1c).
+  if (segments[0] === 'size') return ['WIDTH_HEIGHT'];
   if (segments[0] === 'corner-radius') return ['CORNER_RADIUS'];
   // A stroke width, also the height of a line drawn as a frame (divider, #152).
   if (segments[0] === 'stroke-width') return ['STROKE_FLOAT', 'WIDTH_HEIGHT'];
@@ -125,9 +140,9 @@ const COMPONENT_PART_SCOPES = {
   // A field's text, a checkbox's mark (a stroke) and a radio's dot (a shape).
   'control/color': ['TEXT_FILL', 'SHAPE_FILL', 'STROKE_COLOR'],
   'ring/color': ['STROKE_COLOR'],
-  // A glyph (breadcrumb, icon) or a line drawn as a filled frame (dropdown, divider: #152).
-  'separator/color': ['TEXT_FILL', 'FRAME_FILL'],
-  'container/color': ['TEXT_FILL', 'FRAME_FILL'],
+  // An icon (breadcrumb, Icon) or a line drawn as a filled frame (dropdown, divider: #152).
+  'separator/color': ['TEXT_FILL', 'SHAPE_FILL', 'FRAME_FILL'],
+  'container/color': ['TEXT_FILL', 'SHAPE_FILL', 'FRAME_FILL'],
   // The divider's line is a frame as tall as the border width (#152).
   'divider/container/border-width': ['STROKE_FLOAT', 'WIDTH_HEIGHT'],
 };
@@ -360,11 +375,19 @@ export function figmaVariables(loaded, paths) {
  *     `children`, `focusRing` (the part whose `outline-*` slots draw a ring outside it).
  *   - `text`: `text` (or `(v) => text`), `property` (the TEXT property it shows),
  *     `textDecoration` (`'UNDERLINE'`).
- *   - `icon`: a glyph of the icon font: `glyph` (or `(v) => glyph`), `property`.
  *   - `ellipse`: `arc` (`[start, end]` in turns, for a partial ring).
- *   - `vector`: `path` (SVG path data in a 24 x 24 box, scaled to the node's size), `strokeCap`.
- *   - `instance`: `component` (another component id, listed in `uses`), `variant(v)` (its
- *     variant property values), `texts` (or `(v) => texts`: its TEXT property values by name).
+ *   - `vector`: `path` (SVG path data in a 24 x 24 box, scaled to the node's size), `strokeCap`,
+ *     `fillRule` (`'NONZERO'` for a filled shape), `constraints` (`{ horizontal, vertical }`:
+ *     `'SCALE'` makes it follow its frame's size).
+ *   - `symbol`: an instance of a glyph of the Material Symbols library (`glyph`), imported by its key
+ *     (material-symbols.json), sized by `bind.size`, colored by `overrides` (`{ Vector: { fill } }`),
+ *     the variant of the library's closest size (#148 step 1c).
+ *   - `instance`: `swaps` (`{ <INSTANCE_SWAP property>: glyph }`: a nested icon swapped for a glyph of
+ *     the library); `component` (another component id, listed in `uses`), `variant(v)` (its
+ *     variant property values), `texts` (or `(v) => texts`: its TEXT property values by name),
+ *     `swap` (the INSTANCE_SWAP property that replaces it), `overrides` (`{ <layer name>: { fill:
+ *     slot } }`: a layer of the instance takes the slot's color, kept on a swap when the new
+ *     component has a layer of that name, #148 step 1c).
  * - `bind` keys: `fill`, `stroke`, `strokeWeight`, `strokeTop|Right|Bottom|Left`, `radius`,
  *   `padding`, `paddingX`, `paddingY`, `paddingTop|Right|Bottom|Left`, `gap`, `minWidth`,
  *   `minHeight`, `maxWidth`, `width`, `height`, `size`, `opacity`, `typography` (text),
@@ -412,11 +435,10 @@ const FIELDS = {
   fontFamily: ['fontFamily'],
   fontWeight: ['fontWeight'],
 };
-const ICON_SIZE = ['width', 'height', 'fontSize', 'lineHeight'];
 const PAINTS = { fill: 'fills', stroke: 'strokes' };
-const NODE_TYPES = new Set(['frame', 'text', 'icon', 'ellipse', 'vector', 'instance']);
+const NODE_TYPES = new Set(['frame', 'text', 'ellipse', 'vector', 'instance', 'symbol']);
 /** Node keys copied as they are into the plan. */
-const PLAIN = ['layout', 'align', 'wrap', 'width', 'height', 'maxWidth', 'absolute', 'arc', 'path', 'strokeCap', 'textDecoration', 'visibleProperty'];
+const PLAIN = ['layout', 'align', 'wrap', 'width', 'height', 'maxWidth', 'absolute', 'arc', 'path', 'strokeCap', 'fillRule', 'constraints', 'textDecoration', 'visibleProperty'];
 
 /** The values of an enum property, its default first. */
 const defaultFirst = (property) => {
@@ -455,6 +477,15 @@ export function figmaComponent(loaded, spec, blueprint) {
   const used = new Set();
   // TEXT properties in the order of the blueprint's tree; each default is the first text shown.
   const texts = new Map();
+  // INSTANCE_SWAP properties in the order of the blueprint's tree.
+  const swaps = new Set();
+  // The Material Symbols glyphs the component draws or swaps in, imported before it is drawn.
+  const symbols = new Map();
+  const useSymbol = (glyph) => {
+    const symbol = symbolOf(spec.id, glyph);
+    symbols.set(glyph, symbol.key);
+    return symbol;
+  };
   const declare = (node) => {
     if (node.property && !texts.has(node.property)) texts.set(node.property, undefined);
     (node.children ?? []).forEach(declare);
@@ -499,7 +530,7 @@ export function figmaComponent(loaded, spec, blueprint) {
         out[PAINTS[key]] = binding(path);
         continue;
       }
-      const fields = node.type === 'icon' && key === 'size' ? ICON_SIZE : FIELDS[key];
+      const fields = FIELDS[key];
       if (!fields) throw new Error(`${spec.id}: unknown bind key "${key}"`);
       out.bind ??= {};
       for (const f of fields) out.bind[f] = binding(path);
@@ -545,18 +576,38 @@ export function figmaComponent(loaded, spec, blueprint) {
         out.focusRing = { strokeWeight: binding(width), offset: flush ? -px(resolved(border)) : binding(offset), stroke: binding(color) };
       }
     }
-    for (const [key, prop] of [['text', 'property'], ['glyph', 'property']]) {
-      if (node[key] === undefined) continue;
-      out[key] = typeof node[key] === 'function' ? node[key](v) : node[key];
-      if (node[prop]) {
-        out.textProperty = node[prop];
-        if (texts.get(node[prop]) === undefined) texts.set(node[prop], out[key]);
+    if (node.text !== undefined) {
+      out.text = typeof node.text === 'function' ? node.text(v) : node.text;
+      if (node.property) {
+        out.textProperty = node.property;
+        if (texts.get(node.property) === undefined) texts.set(node.property, out.text);
       }
     }
-    if (node.type === 'instance') {
+    if (node.type === 'symbol') out.symbol = useSymbol(typeof node.glyph === 'function' ? node.glyph(v) : node.glyph);
+    if (node.type === 'instance' && node.swaps) {
+      out.swaps = Object.fromEntries(Object.entries(node.swaps).map(([property, glyph]) => [property, useSymbol(glyph)]));
+    }
+    if (node.type === 'instance' || node.type === 'symbol') {
       out.component = node.component;
-      out.variant = node.variant(v);
+      out.variant = node.variant ? node.variant(v) : undefined;
       if (node.texts) out.texts = typeof node.texts === 'function' ? node.texts(v) : node.texts;
+      if (node.swap) {
+        out.swapProperty = node.swap;
+        swaps.add(node.swap);
+      }
+      for (const [layer, fields] of Object.entries(node.overrides ?? {})) {
+        for (const [key, slotOf] of Object.entries(fields)) {
+          if (!PAINTS[key]) throw new Error(`${spec.id}: an override sets a paint (fill, stroke), not "${key}"`);
+          const slot = typeof slotOf === 'function' ? slotOf(v) : slotOf;
+          if (!slot) continue;
+          useSlot(slot);
+          const path = active.get(slot);
+          if (!path) continue;
+          out.overrides ??= {};
+          out.overrides[layer] ??= {};
+          out.overrides[layer][PAINTS[key]] = binding(path);
+        }
+      }
     }
     if (node.children) out.children = node.children.map((c) => expand(c, v, active)).filter(Boolean);
     return out;
@@ -606,11 +657,14 @@ export function figmaComponent(loaded, spec, blueprint) {
     properties: [
       ...axes.map((a) => ({ name: a.name, kind: 'VARIANT', values: a.values.map(String) })),
       ...[...texts].filter(([, value]) => value !== undefined).map(([name, value]) => ({ name, kind: 'TEXT', default: value })),
+      // The default of an INSTANCE_SWAP property is the component the instance shows (the plugin reads it).
+      ...[...swaps].map((name) => ({ name, kind: 'INSTANCE_SWAP' })),
       ...Object.entries(blueprint.booleans ?? {}).map(([name, value]) => ({ name, kind: 'BOOLEAN', default: value })),
     ],
     grid: { rows: rowAxes.reduce((n, a) => n * a.values.length, 1), columns: columnAxes.reduce((n, a) => n * a.values.length, 1) },
     variants,
     uses: blueprint.uses ?? [],
+    symbols: [...symbols].map(([glyph, key]) => ({ glyph, key })),
     notDrawn,
     notExported,
     uncovered: [...slots].filter((s) => !used.has(s)).sort(),
@@ -684,6 +738,8 @@ export function pluginPlan(loaded, specs, blueprints) {
   const order = loaded.config.tiers.map((t) => t.name);
   return {
     values: Object.assign({}, text.values, ...components.map((c) => c.values)),
+    // The variant a library glyph is drawn in, but its size (#148 step 1c).
+    symbolVariant: MATERIAL_SYMBOLS.variant,
     textStyles: text.styles,
     variables: {
       collections: [...collections.values()].sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key)),

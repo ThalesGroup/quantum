@@ -6,9 +6,10 @@
  * others stay at rest, so the set shows one item hovered, pressed, focused or expanded among
  * closed ones. Texts are the spec's first example, one TEXT property per item.
  *
- * Approximation: the web turns the chevron upside down when expanded (rotate: 180deg); Figma
- * nodes of this format cannot rotate, so an expanded item shows the expand_less glyph instead of
- * expand_more, which is the same chevron upside down.
+ * The chevron is part of the component: an instance of the Material Symbols library, colored by the
+ * title color on its `Vector` layer (#148 step 1c). Approximation: the web turns the chevron upside
+ * down when expanded (rotate: 180deg); Figma nodes of this format cannot rotate, so an expanded item
+ * shows the expand_less glyph instead of expand_more, which is the same chevron upside down.
  */
 const ITEMS = [
   { title: 'Shipping and returns', content: 'Orders ship within two business days. Returns are free within 30 days.' },
@@ -45,11 +46,12 @@ const item = ({ title, content }, i) => ({
       children: [
         { type: 'text', name: 'title', text: title, property: `Title ${i + 1}`, width: 'FILL', bind: { fill: 'title.color', typography: 'title.typography' } },
         {
-          type: 'icon',
+          type: 'symbol',
           name: 'indicator',
           glyph: (v) => (expanded(v) ? 'expand_less' : 'expand_more'),
+          bind: { size: 'indicator.size' },
           // The chevron inherits the title color.
-          bind: { fill: 'title.color', size: 'indicator.size', fontFamily: 'indicator.font-family', fontWeight: 'indicator.font-weight' },
+          overrides: { Vector: { fill: 'title.color' } },
         },
       ],
     },
@@ -68,6 +70,8 @@ const item = ({ title, content }, i) => ({
 });
 
 export default {
+  // The Icon placeholder stands in for a glyph the library does not give.
+  uses: ['icon'],
   root: {
     type: 'frame',
     layout: 'VERTICAL',
@@ -76,6 +80,6 @@ export default {
   },
   notDrawn: [
     { slot: 'trigger.transition, indicator.transition', reason: 'Figma variables have no duration or easing.' },
-    { slot: 'indicator.fill, indicator.grade, indicator.optical-size', reason: 'Figma cannot bind a variable to a font variation axis.' },
+    { slot: 'indicator.font-family, indicator.font-weight, indicator.fill, indicator.grade, indicator.optical-size', reason: 'The icon is an instance of the Material Symbols library: no icon font is drawn.' },
   ],
 };

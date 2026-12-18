@@ -7,15 +7,18 @@
  * as the web shows it in the flow when the state is forced: the items of the spec's first example
  * in two groups split by a separator (a line of the separator width, inside a frame carrying its
  * block margin), the last item of intent error. The items fill the menu, whose width is a literal
- * 200 px (on the web, the width of its longest item). The trigger's label and trailing glyph are
- * the template's (Actions, expand_more), set on the Button instance's text properties.
+ * 200 px (on the web, the width of its longest item). The trigger's label is the template's
+ * (Actions), set on the Button instance's text property; its trailing icon, the indicator chevron
+ * (expand_more) the component draws, is swapped in from the Material Symbols library (#148 step 1c). The items' icons are the example's content, not the component's: each is the Icon
+ * placeholder, sized by the item's icon size and colored by its label color on its `Vector` layer,
+ * which designers swap by selecting it (team, #148 step 1c: no property, as the item labels).
  */
 const LEADING = 'Leading icon';
 const SHOW_ITEM_ICON = 'Show item icon';
 const SHOW_SEPARATOR = 'Show separator';
 const MENU_WIDTH = 200;
 
-const item = (label, glyph, intent = 'neutral') => ({
+const item = (label, intent = 'neutral') => ({
   type: 'frame',
   name: 'item',
   context: () => ({ props: { 'item.intent': intent }, state: 'default' }),
@@ -32,12 +35,14 @@ const item = (label, glyph, intent = 'neutral') => ({
   focusRing: 'item',
   children: [
     {
-      type: 'icon',
+      type: 'instance',
       name: 'item-icon',
-      glyph,
+      component: 'icon',
+      variant: () => ({}),
       visibleProperty: SHOW_ITEM_ICON,
       // The icon inherits the item's color.
-      bind: { fill: 'item-label.color', size: 'item-icon.size', fontFamily: 'item-icon.font-family', fontWeight: 'item-icon.font-weight' },
+      bind: { size: 'item-icon.size' },
+      overrides: { Vector: { fill: 'item-label.color' } },
     },
     { type: 'text', name: 'item-label', text: label, width: 'FILL', bind: { fill: 'item-label.color', typography: 'item-label.typography' } },
   ],
@@ -46,7 +51,7 @@ const item = (label, glyph, intent = 'neutral') => ({
 const group = (...items) => ({ type: 'frame', name: 'group', layout: 'VERTICAL', width: 'FILL', children: items });
 
 export default {
-  uses: ['button'],
+  uses: ['icon', 'button'],
   axes: [{ name: LEADING, values: [false, true] }],
   booleans: { [SHOW_ITEM_ICON]: true, [SHOW_SEPARATOR]: true },
   root: {
@@ -68,7 +73,8 @@ export default {
           [LEADING]: String(v.axes[LEADING]),
           'Trailing icon': 'true',
         }),
-        texts: { Label: 'Actions', 'Trailing icon glyph': 'expand_more' },
+        texts: { Label: 'Actions' },
+        swaps: { 'Trailing icon swap': 'expand_more' },
       },
       {
         type: 'frame',
@@ -84,7 +90,7 @@ export default {
           padding: 'menu.padding',
         },
         children: [
-          group(item('Duplicate', 'content_copy'), item('Rename', 'edit'), item('Download', 'download')),
+          group(item('Duplicate'), item('Rename'), item('Download')),
           {
             type: 'frame',
             name: 'separator-margin',
@@ -94,13 +100,13 @@ export default {
             bind: { paddingY: 'separator.margin-block' },
             children: [{ type: 'frame', name: 'separator', width: 'FILL', bind: { fill: 'separator.color', height: 'separator.width' } }],
           },
-          group(item('Delete project', 'delete', 'error')),
+          group(item('Delete project', 'error')),
         ],
       },
     ],
   },
   notDrawn: [
     { slot: 'item.transition', reason: 'Figma variables have no duration or easing.' },
-    { slot: 'item-icon.fill, item-icon.grade, item-icon.optical-size', reason: 'Figma cannot bind a variable to a font variation axis.' },
+    { slot: 'item-icon.font-family, item-icon.font-weight, item-icon.fill, item-icon.grade, item-icon.optical-size', reason: 'An item icon is the Icon placeholder, swapped by designers for any icon: no icon font is drawn.' },
   ],
 };

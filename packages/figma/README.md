@@ -31,10 +31,32 @@ styles, creating only the variables the components and the text styles bind. A c
 The package ships the plugin only: `dist/manifest.json`, `dist/code.js` (the plugin, with every
 component and variable it draws) and `dist/ui.html` (its window).
 
-Icons are glyphs of Material Symbols Outlined: install the font on your machine first (the
-variable font of [google/material-design-icons](https://github.com/google/material-design-icons/tree/master/variablefont)),
-or icons are drawn as empty squares. The Dark mode needs a Figma plan that allows several modes
-per collection.
+The Dark mode needs a Figma plan that allows several modes per collection.
+
+## Icons
+
+No icon font is needed: every icon is an instance of a component.
+
+- **An icon that is content** (a Button's leading and trailing icons, an Icon button's icon, a
+  Text field's leading icon, a Dropdown item's icon) is an instance of the **Icon** component, a
+  placeholder (a dashed square around a question mark). Swap it for any icon component: through
+  the component's instance swap property (`Leading icon swap`, `Icon`…), or by selecting it (a
+  Dropdown item's icon). The slot sets its size, and its color on the icon's layer named `Vector`.
+- **An icon that is part of the component** (a chevron, a severity icon, the Breadcrumb's
+  separator, the Pagination's arrows) is an instance of the **Material Symbols** Figma library,
+  imported by the key of its component (`src/material-symbols.json`, every glyph of the
+  library). The library must be published and your account must have access to it; it need not be
+  enabled in the file. Where an icon cannot be imported, the Icon placeholder stands in and the
+  plugin says so.
+
+An icon you swap in follows one convention, so that it takes the slot's color:
+
+- **One color:** a single filled layer named `Vector`, Figma's name for a flattened shape. Draw
+  it, outline its strokes (Outline stroke) and flatten it: a stroke would not take the color,
+  which is set on the fill.
+- **Several colors** (a logo): no layer named `Vector`, so that every layer keeps its color.
+- **A component:** an instance swap takes components only; paste an SVG, then make it a
+  component first.
 
 ## Development
 

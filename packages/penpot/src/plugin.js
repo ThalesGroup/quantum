@@ -140,27 +140,6 @@ async function syncTokens(plan, progress) {
 }
 
 /**
- * Property names Penpot read otherwise before 2.19: `fontFamilies` was `fontFamily`.
- * upstream(penpot): `fontFamilies` is refused before 2.19; this goes once 2.19 is the minimum.
- */
-const FORMER_PROPERTIES = { fontFamilies: 'fontFamily' };
-
-/** Calls `apply` with the token properties, then with their former names where Penpot refuses them. */
-function withFormer(properties, apply) {
-  try {
-    apply(properties);
-  } catch (e) {
-    const former = properties.map((p) => FORMER_PROPERTIES[p] || p);
-    if (former.join() === properties.join()) throw e;
-    try {
-      apply(former);
-    } catch (again) {
-      throw e;
-    }
-  }
-}
-
-/**
  * Whether a shape has a token on one of the properties: applying it again would take it off.
  * upstream(penpot): applying a token toggles it, off all the shapes of the call when one has it.
  */
@@ -171,7 +150,7 @@ function carries(shape, name, properties) {
   } catch (e) {
     return false;
   }
-  return properties.some((p) => applied[p] === name || applied[FORMER_PROPERTIES[p]] === name);
+  return properties.some((p) => applied[p] === name);
 }
 
 /**
@@ -197,7 +176,7 @@ function applyToken(shape, name, properties, fallback) {
   try {
     const token = tokens.get(name);
     if (!token) throw new Error('no such token');
-    withFormer(properties, (props) => shape.applyToken(token, props));
+    shape.applyToken(token, properties);
   } catch (e) {
     warn(`Could not apply "${name}" to ${properties.join(', ')} of ${shape.name}: ${e.message}`);
     if (fallback) fallback();
@@ -221,7 +200,7 @@ async function applyTokens() {
     try {
       const token = tokens.get(name);
       if (!token) throw new Error('no such token');
-      withFormer(properties, (props) => token.applyToShapes(targets.map((t) => t.shape), props));
+      token.applyToShapes(targets.map((t) => t.shape), properties);
       applied.push({ name, properties, last: targets[targets.length - 1].shape });
     } catch (e) {
       // A shape refuses it: one at a time, each refusal said and its values set.
@@ -252,7 +231,7 @@ function fontOf(family, weight) {
   if (key in fonts) return fonts[key];
   const font = penpot.fonts.findByName(family);
   if (!font) {
-    warn(`The font "${family}" is not among Penpot's fonts: its text keeps Penpot's default font, its icons are drawn as empty squares.`);
+    warn(`The font "${family}" is not among Penpot's fonts: its text keeps Penpot's default font.`);
     fonts[key] = null;
     return null;
   }
@@ -424,23 +403,6 @@ function drawText(spec) {
   return text;
 }
 
-/** The spec drawn for a node: without the icon font, an icon is a square of its size holding the place. */
-function drawnSpec(spec) {
-  if (spec.type !== 'icon' || fontOf(valueOf(spec.bind.fontFamilies), valueOf(spec.bind.fontWeight))) return spec;
-  return { type: 'board', name: spec.name, stroke: spec.fill, bind: { width: spec.bind.width, height: spec.bind.height } };
-}
-
-/** An icon: a glyph of the icon font. */
-function drawIcon(spec) {
-  const bind = spec.bind;
-  const text = penpot.createText(spec.glyph);
-  text.name = spec.name;
-  text.growType = 'fixed';
-  text.align = 'center';
-  text.verticalAlign = 'center';
-  return text;
-}
-
 function drawShape(spec) {
   if (spec.type === 'ellipse' && !spec.arc) {
     const ellipse = penpot.createEllipse();
@@ -452,6 +414,12 @@ function drawShape(spec) {
   path.name = spec.name;
   const size = pathBox(spec);
   path.d = spec.arc ? arcPath(spec.arc, size, valueOf(spec.bind.strokeWidth), 0, 0) : movePath(spec.path, size, 0, 0);
+  // A filled shape has no stroke (a new path may have one).
+  if (!spec.stroke) path.strokes = [];
+  if (spec.constraints) {
+    path.constraintsHorizontal = spec.constraints.horizontal;
+    path.constraintsVertical = spec.constraints.vertical;
+  }
   return path;
 }
 
@@ -477,7 +445,37 @@ function drawInstance(spec) {
     if (!layer) return warn(`"${spec.component}" has no text layer for "${property}".`);
     layer.characters = spec.texts[property];
   });
+  applyOverrides(copy, spec);
   return copy;
+}
+
+function findShape(shape, name) {
+  if (shape.name === name) return shape;
+  for (const child of shape.children || []) {
+    const found = findShape(child, name);
+    if (found) return found;
+  }
+  return null;
+}
+
+/**
+ * The paints a copy overrides on its layers (the Icon placeholder's `Vector` takes the color of the
+ * component holding it), bound to their tokens. Given `prev`, only what differs is written.
+ */
+function applyOverrides(copy, spec, prev) {
+  const was = (prev && prev.overrides) || {};
+  Object.keys(spec.overrides || {}).forEach((name) => {
+    const paints = spec.overrides[name];
+    const before = was[name] || {};
+    if (paints.fill === before.fill && paints.stroke === before.stroke) return;
+    const layer = name === copy.name ? copy : findShape(copy, name);
+    if (!layer || layer === copy) return warn(`"${spec.component}" has no layer "${name}" to color.`);
+    if (paints.fill && paints.fill !== before.fill) {
+      if (!before.fill) layer.fills = [fillOf(paints.fill)];
+      bindToken(layer, paints.fill, ['fill'], () => { layer.fills = [fillOf(paints.fill)]; });
+    }
+    if (paints.stroke && paints.stroke !== before.stroke) bindToken(layer, paints.stroke, ['strokeColor']);
+  });
 }
 
 function findText(shape, name) {
@@ -494,11 +492,9 @@ function findText(shape, name) {
  * and parent, parents first, for `place` and `decorate`.
  */
 function drawNode(spec, parent, out) {
-  spec = drawnSpec(spec);
   let shape;
   if (spec.type === 'board') shape = drawBoard(spec);
   else if (spec.type === 'text') shape = drawText(spec);
-  else if (spec.type === 'icon') shape = drawIcon(spec);
   else if (spec.type === 'instance') shape = drawInstance(spec);
   else shape = drawShape(spec);
   if (!shape) return null;
@@ -506,7 +502,8 @@ function drawNode(spec, parent, out) {
   out.push({ shape, spec, parent });
   (spec.children || []).forEach((child) => drawNode(child, shape, out));
   applySizing(shape, spec, parent);
-  if (spec.type !== 'instance') applyFields(shape, spec, parent);
+  // A copy takes the tokens bound to it (its size), not its paints: those are its component's.
+  applyFields(shape, spec, parent);
   if (spec.typography) bindToken(shape, spec.typography, ['typography'], () => typeset(shape, spec.typography));
   if (spec.hidden) shape.hidden = true;
   return shape;
@@ -522,7 +519,6 @@ function drawNode(spec, parent, out) {
  * shape. A copy is of a component, whichever its variant and texts: a clone swaps it (`update`).
  */
 function structure(spec) {
-  spec = drawnSpec(spec);
   const keys = (o) => Object.keys(o || {}).sort();
   return [
     spec.type, spec.name, spec.layout || '', !!spec.wrap, typeof spec.width, typeof spec.height, keys(spec.bind), keys(spec.set),
@@ -534,7 +530,6 @@ function structure(spec) {
 
 /** The nodes of a tree, parents first, as `drawNode` lists them. */
 function nodes(spec, out = []) {
-  spec = drawnSpec(spec);
   out.push(spec);
   if (spec.type !== 'instance') (spec.children || []).forEach((child) => nodes(child, out));
   return out;
@@ -570,11 +565,11 @@ function update(pair) {
     shape.flex.alignItems = spec.align;
   }
   if (spec.width !== prev.width || spec.height !== prev.height) applySizing(shape, spec, parent);
-  const characters = spec.type === 'icon' ? [spec.glyph, prev.glyph] : [spec.text, prev.text];
-  if (characters[0] !== undefined && characters[0] !== characters[1]) shape.characters = characters[0];
+  if (spec.text !== undefined && spec.text !== prev.text) shape.characters = spec.text;
   // upstream(penpot): textDecoration takes 'none', not null (its types say null).
   if (spec.textDecoration !== prev.textDecoration) shape.textDecoration = spec.textDecoration || 'none';
-  if (spec.type !== 'instance') applyFields(shape, spec, parent, prev);
+  applyFields(shape, spec, parent, prev);
+  if (spec.type === 'instance') applyOverrides(shape, spec, prev);
   if (spec.typography && spec.typography !== prev.typography) bindToken(shape, spec.typography, ['typography'], () => typeset(shape, spec.typography));
   if (!!spec.hidden !== !!prev.hidden) shape.hidden = !!spec.hidden;
 }
@@ -585,6 +580,7 @@ function swap(old, spec, parent) {
   if (copy) {
     parent.insertChild(parent.children.findIndex((c) => c.id === old.id), copy);
     applySizing(copy, spec, parent);
+    applyFields(copy, spec, parent);
     if (spec.hidden) copy.hidden = true;
   }
   old.remove();
