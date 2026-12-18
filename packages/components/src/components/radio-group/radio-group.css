@@ -155,6 +155,8 @@
 
 .ds-radio-group__legend {
   padding: 0;
+  max-inline-size: 100%;
+  overflow-wrap: break-word;
   color: var(--_legend-color);
   font-family: var(--_legend-font-family);
   font-size: var(--_legend-font-size);
@@ -185,6 +187,7 @@
 }
 
 .ds-radio-group__description {
+  overflow-wrap: break-word;
   margin: 0;
   margin-block-end: calc(var(--radio-group-description-margin-block-end) - var(--radio-group-container-row-gap));
   color: var(--_description-color);
@@ -216,6 +219,7 @@
 }
 
 .ds-radio-group__message {
+  overflow-wrap: anywhere;
   /* The message's line as drawn, a user's line height (WCAG 1.4.12) included: 1lh resolved here, on the message,
      through a registered length, so the severity icon (its own line height being its size) is centred on the
      message's first line (Forms decision forms-text-line-height-tight). */
@@ -284,7 +288,7 @@
   --_option-description-color: var(--radio-group-option-description-color-default);
 
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   column-gap: var(--radio-group-option-column-gap);
   row-gap: var(--radio-group-option-row-gap);
   align-items: start;
@@ -335,6 +339,7 @@
 }
 
 .ds-radio-group__option-label {
+  overflow-wrap: break-word;
   grid-column: 2;
   color: var(--_label-color);
   font-family: var(--_label-font-family);
@@ -354,6 +359,7 @@
 }
 
 .ds-radio-group__option-description {
+  overflow-wrap: break-word;
   grid-column: 2;
   margin: 0;
   color: var(--_option-description-color);

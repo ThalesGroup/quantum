@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -444,6 +444,24 @@
     ],
     "guidelines": [
       {
+        "text": "Text wraps without truncation or clipping, including words longer than a line, so it can be resized up to 200% without loss of content or functionality. On platforms using radios where text scaling is supported, the radio circle and dot grow with the option label and remain centered on its first line; on iOS and iPadOS the platform list supports Dynamic Type.",
+        "refs": [
+          "wcag:1.4.4",
+          "understanding-resize-text",
+          "hig-typography-dynamic-type",
+          "windows-text-scaling-wrap"
+        ]
+      },
+      {
+        "text": "On the web, text and radio dimensions use px tokens: browser zoom enlarges them together, while a text-only size setting does not change them.",
+        "refs": [
+          "wcag:1.4.4"
+        ],
+        "platforms": [
+          "web"
+        ]
+      },
+      {
         "text": "The group can be reached, an option chosen and the group left using the keyboard on each platform. Follow the platform's keyboard interaction and test it with its native controls and accessibility services; do not assume that web keys or focus behaviour apply elsewhere.",
         "refs": [
           "wcag:2.1.1",
@@ -677,6 +695,21 @@
       }
     ],
     "references": [
+      {
+        "id": "understanding-resize-text",
+        "title": "Understanding 1.4.4 Resize Text: intent",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html#intent"
+      },
+      {
+        "id": "hig-typography-dynamic-type",
+        "title": "Apple HIG: Typography, supporting Dynamic Type",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/typography#Supporting-Dynamic-Type"
+      },
+      {
+        "id": "windows-text-scaling-wrap",
+        "title": "Windows: text scaling, use text wrapping",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/text-scaling#use-text-wrapping"
+      },
       {
         "id": "hig-lists",
         "title": "Apple HIG: Lists and tables",
@@ -1156,6 +1189,21 @@
     "switch"
   ],
   "decisions": [
+    {
+      "id": "grows-with-text-size",
+      "date": "2026-12-18",
+      "version": "0.22.0",
+      "area": "size",
+      "status": "active",
+      "text": "On platforms using radios that support text scaling, the circle and dot grow by the text's scaling factor and stay centered on the label's first line, following the Checkbox group's grows-with-text-size decision. The border width, gaps and platform minimum target do not scale. Labels, descriptions, legend and message wrap without truncation, breaking long words when necessary. On iOS and iPadOS the platform selection list follows Dynamic Type instead; on the web, px tokens scale together with browser zoom.",
+      "rationale": "Decided with Julien and Edgar in step 19: keep the radio's proportions when the text grows, as for the Checkbox group; the iOS list follows the platform decision from step 18.",
+      "refs": [
+        "wcag:1.4.4",
+        "understanding-resize-text",
+        "hig-typography-dynamic-type",
+        "windows-text-scaling-wrap"
+      ]
+    },
     {
       "id": "ios-platform-selection-list",
       "date": "2026-12-18",
@@ -1752,6 +1800,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.22.0",
+      "date": "2026-12-18",
+      "note": "Specify how radio groups follow text scaling and wrap long text; iOS and iPadOS use Dynamic Type with the platform selection list."
+    },
     {
       "version": "0.21.0",
       "date": "2026-12-18",
