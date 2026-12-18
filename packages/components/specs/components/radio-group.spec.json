@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.15.1",
+  "version": "0.16.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -370,9 +370,9 @@
     "wrap": false,
     "sizing": "fill",
     "notes": [
-      "The legend comes first, the description right under it (no gap: the two read as one heading), then the options and the message, separated by container.row-gap; on the web the legend's bottom margin carries that gap when no description follows, since a rendered legend sits outside its fieldset's flow.",
-      "Options stack vertically, or flow on one line and wrap in the horizontal orientation, separated by container.gap for the orientation.",
-      "Within an option, the radio sits before the label, centered on its first line; the option's description sits under its label."
+      "The description sits 2 px under the legend; the heading stands 6 px above the options, and the message 8 px below them.",
+      "Options stack 4 px apart, or 6 px when any has a description. In a row they stand 16 px apart; wrapped lines use the column gap.",
+      "Within an option, the contained radio sits before the label, centered on its first line; the option's description sits 2 px under its label."
     ]
   },
   "accessibility": {
@@ -1030,6 +1030,80 @@
   ],
   "decisions": [
     {
+      "id": "description-options-gap",
+      "date": "2026-12-18",
+      "version": "0.16.0",
+      "area": "layout",
+      "status": "active",
+      "text": "The heading stands 6 px above the options, whether it is the legend alone or includes a description. The description stays 2 px under its legend.",
+      "rationale": "Applies the Forms forms-group-heading-gap decision and the Checkbox group's description-options-gap (#147 step 8.8) without a new question. The description-to-options gap was 4 px; the Figma blueprint already draws 6 px.",
+      "tokens": [
+        "radio-group.description.margin-block-start",
+        "radio-group.description.margin-block-end",
+        "radio-group.container.row-gap"
+      ],
+      "supersedes": [
+        "description-gaps"
+      ]
+    },
+    {
+      "id": "options-gaps-forms",
+      "date": "2026-12-18",
+      "version": "0.16.0",
+      "area": "layout",
+      "status": "active",
+      "text": "The options and message use the Forms family's gaps: 4 px between plain options, 6 px when any option has a description, 16 px between options side by side and 8 px before the message.",
+      "rationale": "Applies Forms forms-option-gaps and the Checkbox group's options-gaps-forms, options-gap-described and message-gap-options decisions (#147 steps 8.4, 8.5 and 8.7) without a new question. The previous vertical gap was 4 px for all options and the message gap 6 px.",
+      "tokens": [
+        "radio-group.container.gap.vertical",
+        "radio-group.container.gap.vertical-described",
+        "radio-group.container.gap.horizontal",
+        "radio-group.message.margin-block-start"
+      ],
+      "supersedes": [
+        "part-gaps"
+      ]
+    },
+    {
+      "id": "row-wrap-gap",
+      "date": "2026-12-18",
+      "version": "0.16.0",
+      "area": "layout",
+      "status": "active",
+      "text": "When a horizontal row wraps, its lines use the vertical options gap: 4 px, or 6 px when an option has a description. Options side by side remain 16 px apart.",
+      "rationale": "Applies the Checkbox group's row-wrap-gap decision (#147 step 8.6) without a new question. Wrapped rows previously used the 16 px horizontal gap. The Figma blueprint draws one unwrapped row.",
+      "tokens": [
+        "radio-group.container.gap.*"
+      ]
+    },
+    {
+      "id": "description-gap-label",
+      "date": "2026-12-18",
+      "version": "0.16.0",
+      "area": "layout",
+      "status": "active",
+      "text": "An option description sits 2 px under its label at every size, even when the radio is taller than the label's line.",
+      "rationale": "Applies the Checkbox group's description-gap-label decision (#147 step 8.3) without a new question. The block grid and spanning radio were brought forward with touch-target-hit-region. The Figma prototype uses a 4 px gap.",
+      "tokens": [
+        "radio-group.option.row-gap"
+      ]
+    },
+    {
+      "id": "circle-first-line-web",
+      "date": "2026-12-18",
+      "version": "0.16.0",
+      "area": "layout",
+      "status": "active",
+      "text": "On the web each option is a block grid containing the circle, which is centred on the label's first line, including when text spacing changes.",
+      "rationale": "Applies the Checkbox group's box-first-line-web and box-contained decisions (#147 steps 5.3c and 8.4), brought forward with touch-target-hit-region. The layout uses 1lh and reserves space for the circle without a new token.",
+      "platforms": [
+        "web"
+      ],
+      "refs": [
+        "wcag:1.4.12"
+      ]
+    },
+    {
       "id": "message-icon-gap-forms",
       "date": "2026-12-18",
       "version": "0.15.1",
@@ -1139,7 +1213,7 @@
       "date": "2026-12-09",
       "version": "0.10.0",
       "area": "layout",
-      "status": "active",
+      "status": "superseded",
       "text": "Forms decision forms-group-description-gaps (#147 step 6b, point 6b.3): the group's description sits 2 px under its legend (description.margin-block-start, space.2; was 0) and 4 px above the first option (description.margin-block-end, space.4; was container.row-gap, 6 px). On the web, the legend's bottom margin is the 2 px and the description takes the row gap back to 4 px. The Figma component draws the 2 px and keeps 6 px before the options (auto layout, listed as not drawn).",
       "rationale": "Decided by the team on 2026-12-09: see the Forms decision forms-group-description-gaps for the options, the team's words and the measurements in Chromium 159 and WebKit 27.2.",
       "tokens": [
@@ -1218,7 +1292,7 @@
       "version": "0.5.2",
       "area": "color",
       "status": "active",
-      "text": "The Radio group's component tokens alias the Forms family (form.*) wherever their value is the family's default: the part gap (container.row-gap), the legend's color and font sizes, the description's and the message's colors and font sizes, the radios' fill at rest, on hover and in error and their border in error, the option labels' and descriptions' colors. No value changes. Overrides, kept until this component's own refinement: the radios' border at rest stays global.border.accent.neutral.default, where the family has the field family's global.border.base.neutral.5; the gaps between the options and under the legend stay this group's own. Disabled colors, geometry and checked colors stay its own.",
+      "text": "The Radio group's component tokens alias the Forms family (form.*) wherever their value is the family's default: the part gap (container.row-gap), the legend's color and font sizes, the description's and the message's colors and font sizes, the radios' fill at rest, on hover and in error and their border in error, the option labels' and descriptions' colors. No value changes. At this decision, the radios' border at rest and the gaps between options and under the legend remained the group's own. Disabled colors, geometry and checked colors stay its own.",
       "rationale": "Follows the Forms foundation's decision forms-token-family (#105 step 2b, point b6, decided by the team on 2026-11-27): the default decisions for a form control rely on form.* tokens, which a control can override for specific use cases.",
       "tokens": [
         "radio-group.container.row-gap",
@@ -1266,7 +1340,7 @@
       "date": "2026-11-27",
       "version": "0.3.0",
       "area": "layout",
-      "status": "active",
+      "status": "superseded",
       "text": "The group's parts are 6 px apart (container.row-gap = space.6): the legend to the options when there is no description, the description to the options, the options to the message. The description sits right under its legend (0 px): the two read as one heading. Options stack vertically 4 px apart (container.gap.vertical = space.4), closer than the parts around them, so the list reads as one unit; the horizontal orientation keeps one wrapping line, 16 px apart. The values are the same on every platform; on iOS and Android each option row grows to the platform's minimum target and keeps the 4 pt or dp between rows. Before, the parts were 8 px apart, the options 8 px, and the legend touched its next part (0 px), as the gap never reached a rendered legend.",
       "rationale": "Decided by the team on 2026-11-26 (#105 step 10, point 5, option D, proposed by the team, its three assumed values confirmed: \"Yes, D as assumed, and deduce what's expected for the other platforms\"). It follows the Forms foundation's decision forms-part-gaps. Rejected: today's values (8 between parts and options, the legend at 0 to everything: a bug, the legend + * rule cancelling the margin its comment promised), A (6 everywhere, options 8 apart), B (fields 6, groups 8), C (8 everywhere, reopening the Text field's 6). Measured on the web: medium options 24 px tall, 28 px from one to the next; small options 21 px tall, 25 px apart, so the 24 px circles of WCAG 2.5.8's spacing exception clear each other by 1 px.",
       "supersedes": [
@@ -1357,6 +1431,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.16.0",
+      "date": "2026-12-18",
+      "note": "Apply the Forms and Checkbox group spacing decisions: described options and wrapped rows, the message and heading gaps, and the label, description and first-line layout."
+    },
     {
       "version": "0.15.1",
       "date": "2026-12-18",
