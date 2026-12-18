@@ -57,7 +57,10 @@ directory touched.
   whenever one exists.
 - **Form-wide questions** (validation states, required marks, the message) are decided once for
   every component of the kind in the foundation's own pull request; the refinement stacks on it
-  and applies each decision as a step.
+  and applies each decision as a mechanical step, without a question.
+- **One component per run.** Close siblings (the Text field's derivatives) are still refined
+  one at a time: each can raise its own accessibility questions, and the later runs inherit the
+  earlier decisions anyway. Mirrors stay the exception (above).
 
 ## 1. Set up (first session)
 
@@ -80,7 +83,11 @@ directory touched.
    differently, then defaults, then the spec and docs fixes, then the Figma blueprint, then the
    framework themes, and last the closing step. A step lists only its real options; when one
    answer is the only defensible one, write it as a proposal ("Proposal: …; set aside: …"), asked
-   Yes / No, rather than inventing alternatives. Write "What already matches". Push, open the
+   Yes / No, rather than inventing alternatives. A step already answered by an earlier decision
+   (a foundation rule, the same part of a component of the same family: the Forms rules for
+   every form control) is marked "applied, no question" with the decision it follows
+   (`stepwise-pr` §3, "Mechanical steps"); only what departs from it is asked. Write "What
+   already matches". Push, open the
    draft pull request with the plan as its description (`stepwise-pr` §2), with the labels that
    fit and `nextgen` when it applies; with an export, keep a **Departures from Figma so far**
    section.
@@ -202,6 +209,19 @@ platform and in every mode.
 ## Lessons learned
 
 Newest first. Each entry: date, component, what was off, what changed in the process.
+
+- **2026-12-14, after the Checkbox, how to go faster.** Looking back on the first runs, the team
+  named what slowed the sessions: the wait between two questions, and questions that, even
+  before the sheet, carried too much detail to grasp the context. Options padded to make a
+  choice also came back, though a rule already forbade them. So: every step that does not depend
+  on an open answer is prepared before the session, the next question is asked as soon as one is
+  answered, and the record follows one question behind (`stepwise-pr` §3); a question and its
+  sheet open with the base use case, the detail right under it, and the posted screenshot shows
+  only that short view (`review-sheet`, "What a sheet shows", "Screenshots"); every option says
+  when someone would choose it, and the shell refuses one that does not (`review-sheet`, "How
+  many options"); a step already answered by an earlier decision is applied without a question
+  (§1 plan, `stepwise-pr` §3). Grouping close siblings in one run was considered and refused
+  (ground rules, "One component per run").
 
 - **2026-12-11, Figma export (#148 step 6).** Semantic variables got scopes from a word of their
   path, and a test now fails on any scope too narrow for a bound field. The team asked that every
