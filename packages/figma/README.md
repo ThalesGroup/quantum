@@ -38,6 +38,12 @@ Quantum collections that no token produces any more, and a variant
 the design system no longer has, are listed in the warnings and left as they are: delete them
 once nothing uses them.
 
+To update a published library, run the plugin in a branch of the library file, review the
+branch, merge it, then publish from the main file. A Figma branch and its merge keep the id and
+the key of every variable, component set and variant, and the data the plugin tags them with
+(a variable created in the branch keeps in the main file the id and key it had there), so the instances in the files that use the library stay
+linked and keep their overrides when they accept the update (#148 step 4).
+
 The package ships the plugin only: `dist/manifest.json`, `dist/code.js` (the plugin, with every
 component and variable it draws) and `dist/ui.html` (its window).
 

@@ -14,6 +14,7 @@
         "A number variable bound to a line height is read as pixels: a unitless line height is set as a percentage instead",
         "No expression in a binding: a value computed from tokens (the focus ring's radius) is set without a variable",
         "Component sets with VARIANT, TEXT, BOOLEAN and INSTANCE_SWAP properties, instances, overrides kept on a swap where layer names match",
+        "Branches of a library file: a branch and its merge keep the ids, keys and shared plugin data of variables, component sets and variants modified in the branch, and of variables created there (#148 step 4; a component set or variant created in a branch not checked)",
         "Updating a component set in place: appendChild of a new variant to a set, editComponentProperty and deleteComponentProperty keeping the other keys, swapComponent, unbinding with setBoundVariable(field, null), shared plugin data on variables, sets and variants",
         "importComponentSetByKeyAsync: a component set of a published team library by its key alone, without the library enabled in the file (the Material Symbols library)",
         "Vectors: vectorPaths (absolute M, L, Q, C, Z only), a default stroke on a new vector, SCALE constraints",

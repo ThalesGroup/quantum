@@ -56,6 +56,12 @@ translates the Figma plan, so a change here is a change of both drawings.
 - A blueprint or plan change keeps the Penpot plugin's tests passing too (`packages/penpot/test/`,
   `pnpm test`): a new node type or Figma field needs its Penpot translation
   (`packages/penpot/AGENTS.md`).
+- A plugin change that touches how existing variables or component sets are found (their tags,
+  `quantum`/`token`, `quantum`/`component`, `quantum`/`variant`, or their ids) is checked through
+  a Figma branch again: run in a branch, merged, published, then compare the ids and keys before
+  and after with a read-only test build (#148 step 4: variables and component sets modified in
+  a branch, and variables created there, kept their id, key and tags in main; a component set
+  or a variant created in a branch was not checked).
 - Code that works around a limit of Figma says so with an `upstream(figma): …` marker in its
   comment, which the review of Figma's releases reads (`agents/design-tools.md`).
 - A new node type, bind key or plugin step comes with a test, and with the stand-in API taught
