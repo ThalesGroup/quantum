@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.18.2",
+  "version": "0.18.3",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -1066,6 +1066,26 @@
   ],
   "decisions": [
     {
+      "id": "disabled-text-dims",
+      "date": "2026-12-18",
+      "version": "0.18.3",
+      "area": "color",
+      "status": "active",
+      "text": "A disabled group draws its legend, required mark and description in the disabled text role, as a disabled option draws its label and description. An error message keeps its severity color.",
+      "rationale": "Applies Forms forms-disabled-text and the Checkbox group's disabled-text-dims (#147 step 13) without a new question or token change. Inactive controls are exempt from the WCAG text contrast minimum.",
+      "tokens": [
+        "radio-group.legend.color.disabled",
+        "radio-group.mark.color.disabled",
+        "radio-group.description.color.disabled",
+        "radio-group.option-label.color.disabled",
+        "radio-group.option-description.color.disabled",
+        "radio-group.message.color.error"
+      ],
+      "refs": [
+        "wcag:1.4.3"
+      ]
+    },
+    {
       "id": "error-state-forms",
       "date": "2026-12-18",
       "version": "0.18.2",
@@ -1569,6 +1589,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.18.3",
+      "date": "2026-12-18",
+      "note": "Decision disabled-text-dims: confirm the Forms disabled text and message roles without changing the rendering."
+    },
     {
       "version": "0.18.2",
       "date": "2026-12-18",
