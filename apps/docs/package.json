@@ -12,9 +12,9 @@
   "dependencies": {
     "@component-anatomy/core": "^0.2.0",
     "@quantum-ds/tokens": "workspace:*",
-    "@shikijs/transformers": "^4.6.0",
-    "astro": "^7.4.14",
-    "marked": "^18.4.0",
-    "shiki": "^4.6.0"
+    "@shikijs/transformers": "^4.6.1",
+    "astro": "^7.5.1",
+    "marked": "^18.4.1",
+    "shiki": "^4.6.1"
   }
 }
