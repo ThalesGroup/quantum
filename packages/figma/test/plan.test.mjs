@@ -135,7 +135,7 @@ test('semantic variables are scoped from a word of their path, never ALL_SCOPES 
   assert.deepEqual(scopes.get('space/4'), ['GAP', 'WIDTH_HEIGHT']);
   assert.deepEqual(scopes.get('size/4'), ['WIDTH_HEIGHT']);
   assert.deepEqual(scopes.get('corner-radius/md'), ['CORNER_RADIUS']);
-  assert.deepEqual(scopes.get('stroke-width/sm'), ['STROKE_FLOAT', 'WIDTH_HEIGHT']);
+  assert.deepEqual(scopes.get('stroke-width/default'), ['STROKE_FLOAT', 'WIDTH_HEIGHT']);
   assert.deepEqual(scopes.get('body/size/md'), ['FONT_SIZE']);
   assert.deepEqual(scopes.get('body/family'), ['FONT_FAMILY']);
   assert.deepEqual(scopes.get('effect/shadow/1'), ['EFFECT_COLOR']);
@@ -233,15 +233,16 @@ test('a slot a blueprint does not draw has no variable, unless a drawn token ali
   // The plan also creates every text style, drawn or not: the 13 others' members and the scale steps only they read add 80.
   // #148 step 1c: every icon is an instance (of the Icon placeholder or of the Material Symbols library): the font family and
   // weight of the Icon and of the 19 other icon parts (40) and of the icon font (font.icon.family, font.icon.weight.light: 2) are not drawn.
-  assert.equal(plan.variables.variables.length, 2231);
+  // #159 step 4: stroke-width.sm and stroke-width.md are one token, stroke-width.default, which removes 1.
+  assert.equal(plan.variables.variables.length, 2230);
 });
 
 test('the Text field draws its outline flush, a severity at its own width at rest and at the focus width, its token for two states, when focused', () => {
   const plan = figmaComponent(loaded, specOf('text-field'), BLUEPRINTS['text-field']);
   const ring = (severity, state) => plan.variants.find((v) => v.name === `Size=medium, Severity icon=message, Severity=${severity}, Content=value, Leading icon=false, State=${state}`).root.children.find((c) => c.name === 'control-row').children.find((c) => c.name === 'control').focusRing;
-  assert.deepEqual(ring('none', 'focus-visible'), { strokeWeight: 'text-field/control/outline-width/focus-visible', offset: -0.5, stroke: 'text-field/control/outline-color/focus-visible' });
-  assert.deepEqual(ring('error', 'default'), { strokeWeight: 'text-field/control/outline-width/error', offset: -0.5, stroke: 'text-field/control/outline-color/error' });
-  assert.deepEqual(ring('warning', 'focus-visible'), { strokeWeight: 'text-field/control/outline-width/focus-visible-warning', offset: -0.5, stroke: 'text-field/control/outline-color/warning' });
+  assert.deepEqual(ring('none', 'focus-visible'), { strokeWeight: 'text-field/control/outline-width/focus-visible', offset: -1, stroke: 'text-field/control/outline-color/focus-visible' });
+  assert.deepEqual(ring('error', 'default'), { strokeWeight: 'text-field/control/outline-width/error', offset: -1, stroke: 'text-field/control/outline-color/error' });
+  assert.deepEqual(ring('warning', 'focus-visible'), { strokeWeight: 'text-field/control/outline-width/focus-visible-warning', offset: -1, stroke: 'text-field/control/outline-color/warning' });
   assert.equal(ring('none', 'default'), undefined);
   assert.equal(ring('success', 'disabled'), undefined);
 });

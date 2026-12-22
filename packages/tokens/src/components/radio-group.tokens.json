@@ -64,7 +64,7 @@
         "medium": { "$value": "{size.3}" }
       },
       "border-radius": { "$type": "dimension", "$value": "{corner-radius.full}" },
-      "border-width": { "$type": "dimension", "$value": "{stroke-width.md}" },
+      "border-width": { "$type": "dimension", "$value": "{stroke-width.default}" },
       "background": {
         "$type": "color",
         "default": { "$value": "{form.control.background.default}" },

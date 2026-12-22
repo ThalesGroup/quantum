@@ -553,8 +553,8 @@
   "changelog": [
     {
       "version": "0.3.2",
-      "date": "2026-12-18",
-      "note": "Fix, no decision changed: the stroke scale is 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole, #159 step 4); every stroke-width.* and focus.ring.width the component aliases moves with it."
+      "date": "2026-12-22",
+      "note": "Fix, no decision changed: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); the strokes the component aliases move with it."
     },
     {
       "version": "0.3.1",

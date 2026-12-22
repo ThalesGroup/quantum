@@ -166,7 +166,6 @@ them out rather than restyle the components:
   input keeps about 95 % of their ink. Quantum gives the value a 1.5 line on the web
   (`text-field.control.line-height`); shadcn's theming variables have no type size or line height,
   and Tailwind's `--text-*--line-height` would move every text that uses the size.
-- **Border widths.** Quantum draws 0.5 px borders (`stroke-width.sm`); shadcn's `border` is 1 px.
 - **Hover and active colors.** Quantum has a token per state (`global.bg.accent.brand.hover`,
   `.active`); shadcn blends the rest color with opacity (`hover:bg-primary/90`, `bg-secondary/80`),
   so hovers are lighter, not darker, and there is no pressed state.

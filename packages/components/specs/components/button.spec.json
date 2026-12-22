@@ -830,12 +830,12 @@
   "decisions": [
     {
       "id": "focus-ring-foundation-kept-whole-strokes",
-      "date": "2026-12-18",
+      "date": "2026-12-22",
       "version": "0.31.0",
       "area": "accessibility",
       "status": "active",
       "text": "The button keeps the shared focus ring of the Focus ring foundation, at every size and emphasis: 2 px (focus.ring.width), color.focus.ring, 4 px from the button (focus.ring.offset). The Figma prototype draws 1 px in #497ede (global.border.base.brand.default; #1148a9 on most accent brand variants), 2 px from the button at extra small and small and 4 px above. A 2 px ring from the space scale is preferred for later, as a change of the whole system, tracked as a known issue.",
-      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
       "supersedes": [
         "focus-ring-foundation-kept"
       ],
@@ -853,12 +853,12 @@
     },
     {
       "id": "heights-from-prototype-whole-strokes",
-      "date": "2026-12-18",
+      "date": "2026-12-22",
       "version": "0.31.0",
       "area": "dimension",
       "status": "active",
-      "text": "The minimum height follows the Figma prototype from small up and keeps 24 px at extra small: space.24 / 28 / 36 / 44, extra small to large. Every other size, spacing, radius, border, type, icon and motion value is unchanged and comes straight from the Figma library's scales and the design system's additions: the corner radius follows the size (corner-radius.2xs, 2 px, at extra small and small; corner-radius.xs, 4 px, at medium and large); the border is stroke-width.sm (0.5 px) at every size, emphasis and intent; padding space.6 / 8 / 12 / 16, icon size.2 / 2 / 3 / 4 and label body.size.xs / sm / md / lg at medium weight, extra small to large; icons are Material Symbols Outlined glyphs (font.icon.*: fill off, weight 300, grade 0, optical size 20); state transitions take duration.fast and easing.standard.",
-      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "text": "The minimum height follows the Figma prototype from small up and keeps 24 px at extra small: space.24 / 28 / 36 / 44, extra small to large. Every other size, spacing, radius, border, type, icon and motion value is unchanged and comes straight from the Figma library's scales and the design system's additions: the corner radius follows the size (corner-radius.2xs, 2 px, at extra small and small; corner-radius.xs, 4 px, at medium and large); the border is stroke-width.default (1 px) at every size, emphasis and intent; padding space.6 / 8 / 12 / 16, icon size.2 / 2 / 3 / 4 and label body.size.xs / sm / md / lg at medium weight, extra small to large; icons are Material Symbols Outlined glyphs (font.icon.*: fill off, weight 300, grade 0, optical size 20); state transitions take duration.fast and easing.standard.",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
       "supersedes": [
         "heights-from-prototype"
       ],
@@ -867,7 +867,7 @@
         "button.label.typography.*",
         "button.icon.*",
         "corner-radius.*",
-        "stroke-width.sm",
+        "stroke-width.default",
         "space.*",
         "size.*",
         "body.*",
@@ -879,12 +879,12 @@
     },
     {
       "id": "focus-ring-strong-whole-strokes",
-      "date": "2026-12-18",
+      "date": "2026-12-22",
       "version": "0.31.0",
       "area": "accessibility",
       "status": "active",
-      "text": "The focus ring is the strong focus of the stroke scale, 2 px (stroke-width.lg), for every component, not the medium stroke the prototype hints for focus rings.",
-      "rationale": "A 2 px ring keeps the 2 CSS px thickness of WCAG 2.4.13 Focus Appearance (AAA); the medium stroke, 1 px, meets WCAG 2.2 AA but not that criterion. Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "text": "The focus ring is the thick stroke, 2 px (stroke-width.thick), for every component, not the default stroke the prototype hints for focus rings.",
+      "rationale": "A 2 px ring keeps the 2 CSS px thickness of WCAG 2.4.13 Focus Appearance (AAA); the default stroke, 1 px, meets WCAG 2.2 AA but not that criterion. Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
       "supersedes": [
         "focus-ring-strong"
       ],
@@ -1494,8 +1494,8 @@
   "changelog": [
     {
       "version": "0.31.0",
-      "date": "2026-12-18",
-      "note": "Decisions focus-ring-foundation-kept-whole-strokes, heights-from-prototype-whole-strokes, focus-ring-strong-whole-strokes: the stroke scale is 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole, #159 step 4); they restate focus-ring-foundation-kept, heights-from-prototype, focus-ring-strong with these widths. Every stroke-width.* and focus.ring.width the component aliases moves with it."
+      "date": "2026-12-22",
+      "note": "Decisions focus-ring-foundation-kept-whole-strokes, heights-from-prototype-whole-strokes, focus-ring-strong-whole-strokes: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); they restate focus-ring-foundation-kept, heights-from-prototype, focus-ring-strong with these names and widths. The strokes the component aliases move with it."
     },
     {
       "version": "0.30.4",

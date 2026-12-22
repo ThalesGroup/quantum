@@ -655,7 +655,7 @@
         ]
       },
       {
-        "text": "A visible focus indicator appears when the control receives focus: a 2 px outline in the focus color drawn flush over the border, at every size, so focus is visible by pointer and keyboard alike (WCAG 2.4.7). WCAG 2.4.13 Focus Appearance (AAA) is not met: the outline reaches 1.5 px beyond the 0.5 px border, and the part over the border changes contrast only 2.21:1 in light and 1.13:1 in dark, and the fields do not claim it.",
+        "text": "A visible focus indicator appears when the control receives focus: a 2 px outline in the focus color drawn flush over the border, at every size, so focus is visible by pointer and keyboard alike (WCAG 2.4.7). WCAG 2.4.13 Focus Appearance (AAA) is not met: the outline reaches 1 px beyond the 1 px border, and the part over the border changes contrast only 2.21:1 in light and 1.13:1 in dark, and the fields do not claim it.",
         "refs": [
           "wcag:2.4.7",
           "wcag:2.4.13",
@@ -673,7 +673,7 @@
         ]
       },
       {
-        "text": "The severity outline (1 px) and the focus outline (2 px) differ by width, so a field with a severity is not mistaken for a focused one, in forced colors too, where both take the same system color. At 1x the severity outline is as wide as the 1 px border at rest: the severity's color and the message say what the severity is, never the color alone.",
+        "text": "The severity outline (1 px) and the focus outline (2 px) differ by width, so a field with a severity is not mistaken for a focused one, in forced colors too, where both take the same system color. At rest the severity outline is as wide as the border it covers: the severity's color and the message say what the severity is, never the color alone.",
         "refs": [
           "wcag:1.4.1",
           "wcag-f78",
@@ -1442,12 +1442,12 @@
   "decisions": [
     {
       "id": "text-field-severities-whole-strokes",
-      "date": "2026-12-18",
+      "date": "2026-12-22",
       "version": "0.25.0",
       "area": "state",
       "status": "active",
       "text": "The Search field takes the Text field's severities (Forms decision forms-search-field-severity): the property severity (none, error, warning, success; none by default), the property message with the message part under the description, and the property severityIcon (message by default, after-control, none) with the severity-icon part. They are drawn with the Text field's values: the subtle fill of the severity at rest and on hover, its accent border and an outline flush over it (1 px at rest, 2 px with focus), the message and the icon in its functional color, the icon's glyph and size (decisions error-fill-subtle, severity-fill-subtle, severity-icon, severity-icon-glyphs and state-outline-flush, which now have their tokens; the mirror check compares them). On the web an error sets aria-invalid on the control, and aria-describedby references the description, then the icon after the control, then the message. The Search field keeps required and the required mark; it still has no read-only state and its clear control stays the browser's. A search that finds nothing is still reported by the results: the message says what is wrong with the query itself, such as a required search left empty.",
-      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
       "supersedes": [
         "text-field-severities"
       ],
@@ -1474,12 +1474,12 @@
     },
     {
       "id": "state-outline-flush-whole-strokes",
-      "date": "2026-12-18",
+      "date": "2026-12-22",
       "version": "0.25.0",
       "area": "state",
       "status": "active",
-      "text": "The Search field draws focus as the Text field does (decision state-outline-flush of the Text field, which holds the rule and its rationale): the border stays 0.5 px in every state and the outline is drawn flush over it, offset minus the border width, so the text never moves. Focus is an outline of focus.ring.width (2 px) in color.focus.ring. search-field.control.outline-offset.focus-visible is removed. pnpm validate compares the shared tokens with the Text field's through the mirror check. The Search field has no severity (decision no-error-state), so it has the focus part only.",
-      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "text": "The Search field draws focus as the Text field does (decision state-outline-flush of the Text field, which holds the rule and its rationale): the border stays 1 px in every state and the outline is drawn flush over it, offset minus the border width, so the text never moves. Focus is an outline of focus.ring.width (2 px) in color.focus.ring. search-field.control.outline-offset.focus-visible is removed. pnpm validate compares the shared tokens with the Text field's through the mirror check. The Search field has no severity (decision no-error-state), so it has the focus part only.",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
       "supersedes": [
         "state-outline-flush"
       ],
@@ -2171,8 +2171,8 @@
   "changelog": [
     {
       "version": "0.25.0",
-      "date": "2026-12-18",
-      "note": "Decisions text-field-severities-whole-strokes, state-outline-flush-whole-strokes: the stroke scale is 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole, #159 step 4); they restate text-field-severities, state-outline-flush with these widths. Every stroke-width.* and focus.ring.width the component aliases moves with it."
+      "date": "2026-12-22",
+      "note": "Decisions text-field-severities-whole-strokes, state-outline-flush-whole-strokes: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); they restate text-field-severities, state-outline-flush with these names and widths. The strokes the component aliases move with it."
     },
     {
       "version": "0.24.2",

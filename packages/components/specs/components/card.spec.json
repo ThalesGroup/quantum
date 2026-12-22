@@ -267,12 +267,12 @@
   "decisions": [
     {
       "id": "box-whole-strokes",
-      "date": "2026-12-18",
+      "date": "2026-12-22",
       "version": "0.2.0",
       "area": "dimension",
       "status": "active",
-      "text": "The surface has 16 px of padding, 8 px between title and content, a 0.5 px edge and 8 px corners; the title is the 16 px semi-bold heading style, the content 14 px body.",
-      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "text": "The surface has 16 px of padding, 8 px between title and content, a 1 px edge and 8 px corners; the title is the 16 px semi-bold heading style, the content 14 px body.",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
       "supersedes": [
         "box"
       ],
@@ -331,8 +331,8 @@
   "changelog": [
     {
       "version": "0.2.0",
-      "date": "2026-12-18",
-      "note": "Decision box-whole-strokes: the stroke scale is 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates box with these widths. Every stroke-width.* and focus.ring.width the component aliases moves with it."
+      "date": "2026-12-22",
+      "note": "Decision box-whole-strokes: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates box with these names and widths. The strokes the component aliases move with it."
     },
     {
       "version": "0.1.3",

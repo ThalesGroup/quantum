@@ -39,7 +39,7 @@
     {
       "id": "width",
       "name": "Width",
-      "text": "The strong focus width of the stroke scale, at every component size.",
+      "text": "The thick stroke of the stroke scale, at every component size.",
       "tokens": [
         "focus.ring.width"
       ]
@@ -139,7 +139,7 @@
         ]
       },
       {
-        "text": "The ring is a solid perimeter of 2 px, as thick as the 2 CSS pixel thick perimeter of the unfocused component, and its pixels contrast at least 3:1 with the same pixels unfocused (the surface), as WCAG 2.4.13 Focus Appearance asks (AAA, adopted as extra quality). The text-entry controls do not claim it: their ring covers their border, and the part over the border changes contrast only 2.21:1 in light and 1.13:1 in dark, and the rest reaches 1.5 px beyond the 0.5 px border, so the area test fails.",
+        "text": "The ring is a solid perimeter of 2 px, as thick as the 2 CSS pixel thick perimeter of the unfocused component, and its pixels contrast at least 3:1 with the same pixels unfocused (the surface), as WCAG 2.4.13 Focus Appearance asks (AAA, adopted as extra quality). The text-entry controls do not claim it: their ring covers their border, and the part over the border changes contrast only 2.21:1 in light and 1.13:1 in dark, and the rest reaches 1 px beyond the 1 px border, so the area test fails.",
         "refs": [
           "wcag:2.4.13"
         ]
@@ -297,12 +297,12 @@
   "decisions": [
     {
       "id": "focus-ring-strong-whole-strokes",
-      "date": "2026-12-18",
+      "date": "2026-12-22",
       "version": "0.5.0",
       "area": "dimension",
       "status": "active",
-      "text": "The focus ring is the strong focus of the stroke scale, 2 px (stroke-width.lg), for every component, not the medium stroke the prototype hints for focus rings.",
-      "rationale": "A 2 px ring keeps the 2 CSS px thickness of WCAG 2.4.13 Focus Appearance (AAA); the medium stroke, 1 px, meets WCAG 2.2 AA but not that criterion. Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "text": "The focus ring is the thick stroke, 2 px (stroke-width.thick), for every component, not the default stroke the prototype hints for focus rings.",
+      "rationale": "A 2 px ring keeps the 2 CSS px thickness of WCAG 2.4.13 Focus Appearance (AAA); the default stroke, 1 px, meets WCAG 2.2 AA but not that criterion. Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
       "supersedes": [
         "focus-ring-strong"
       ],
@@ -385,8 +385,8 @@
   "changelog": [
     {
       "version": "0.5.0",
-      "date": "2026-12-18",
-      "note": "Decision focus-ring-strong-whole-strokes: the stroke scale is 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates focus-ring-strong with these widths. Every stroke-width.* and focus.ring.width the component aliases moves with it."
+      "date": "2026-12-22",
+      "note": "Decision focus-ring-strong-whole-strokes: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates focus-ring-strong with these names and widths. The strokes the component aliases move with it."
     },
     {
       "version": "0.4.1",

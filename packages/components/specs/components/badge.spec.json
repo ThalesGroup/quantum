@@ -354,12 +354,12 @@
   "decisions": [
     {
       "id": "pill-sizes-whole-strokes",
-      "date": "2026-12-18",
+      "date": "2026-12-22",
       "version": "0.2.0",
       "area": "size",
       "status": "active",
-      "text": "A badge is a fully rounded pill with a 0.5 px border, 20 px high with 6 px inline padding and 12 px medium text (small) or 24 px high with 8 px padding and 14 px text (medium, the default).",
-      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "text": "A badge is a fully rounded pill with a 1 px border, 20 px high with 6 px inline padding and 12 px medium text (small) or 24 px high with 8 px padding and 14 px text (medium, the default).",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
       "supersedes": [
         "pill-sizes"
       ],
@@ -415,8 +415,8 @@
   "changelog": [
     {
       "version": "0.2.0",
-      "date": "2026-12-18",
-      "note": "Decision pill-sizes-whole-strokes: the stroke scale is 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates pill-sizes with these widths. Every stroke-width.* and focus.ring.width the component aliases moves with it."
+      "date": "2026-12-22",
+      "note": "Decision pill-sizes-whole-strokes: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates pill-sizes with these names and widths. The strokes the component aliases move with it."
     },
     {
       "version": "0.1.5",

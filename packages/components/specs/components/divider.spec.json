@@ -6,7 +6,7 @@
   "status": "draft",
   "role": "presentation",
   "summary": "A thin line that separates two groups of content.",
-  "description": "A divider is a hairline between two sections of content or two groups of controls: between items of a list, between a header and a body, between the actions of a toolbar. It is horizontal by default and vertical inside a row. A divider says that a topic or a group changes; spacing alone often says it as well, so a divider is used when the separation must be seen.",
+  "description": "A divider is a thin line between two sections of content or two groups of controls: between items of a list, between a header and a body, between the actions of a toolbar. It is horizontal by default and vertical inside a row. A divider says that a topic or a group changes; spacing alone often says it as well, so a divider is used when the separation must be seen.",
   "tags": [
     "layout",
     "separator"
@@ -190,12 +190,12 @@
   "decisions": [
     {
       "id": "hairline-whole-strokes",
-      "date": "2026-12-18",
+      "date": "2026-12-22",
       "version": "0.2.0",
       "area": "color",
       "status": "active",
-      "text": "The divider is a 0.5 px line (stroke-width.sm) in the fourth neutral base border color (global.border.base.neutral.4), in every mode.",
-      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "text": "The divider is a 1 px line (stroke-width.default) in the fourth neutral base border color (global.border.base.neutral.4), in every mode.",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
       "supersedes": [
         "hairline"
       ],
@@ -247,8 +247,8 @@
   "changelog": [
     {
       "version": "0.2.0",
-      "date": "2026-12-18",
-      "note": "Decision hairline-whole-strokes: the stroke scale is 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates hairline with these widths. Every stroke-width.* and focus.ring.width the component aliases moves with it."
+      "date": "2026-12-22",
+      "note": "Decision hairline-whole-strokes: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates hairline with these names and widths. The strokes the component aliases move with it."
     },
     {
       "version": "0.1.1",

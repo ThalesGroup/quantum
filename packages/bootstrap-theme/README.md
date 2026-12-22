@@ -248,7 +248,7 @@ Border width and default color, on root; Sass `$root-tokens`.
 
 | Bootstrap | ← Quantum | Light / dark | Why |
 | --- | --- | --- | --- |
-| `--bs-border-width` | `stroke-width.sm` | `0.5px` | The hairline every Quantum container and control border uses. |
+| `--bs-border-width` | `stroke-width.default` | `1px` | The stroke every Quantum container and control border uses. |
 | `--bs-border-color` | `global.border.base.neutral.3` | `#D5D5D5` / `#303030` | Bootstrap's default edge (tables, list groups, inputs before the text-field override): the neutral base step that stays visible in both modes. |
 | `--bs-border-color-translucent` | `global.border.level.edge.level.2` | `#DDDDDD` / `#303030` | Bootstrap draws the edge of raised surfaces (menu, dialog, popover, toast) with it: Quantum's edge of a level-2 surface, the dropdown menu border. |
 
@@ -392,7 +392,7 @@ Overlay easing, on root; Sass `$root-tokens`.
 | --- | --- | --- | --- |
 | `--bs-hr-border-color` | `divider.container.color` | `#B5B5B5` / `#363636` |  |
 | `--bs-hr-margin-y` | `divider.container.margin-block.horizontal` | `1rem` |  |
-| `--bs-vr-border-width` | `divider.container.border-width` | `0.5px` |  |
+| `--bs-vr-border-width` | `divider.container.border-width` | `1px` |  |
 
 
 #### Button
@@ -437,7 +437,7 @@ Every button, on `.btn, .btn-link, .btn-icon, .btn-solid, .btn-outline, .btn-sub
 
 | Bootstrap | ← Quantum | Light / dark | Why |
 | --- | --- | --- | --- |
-| `--bs-btn-border-width` | `button.container.border-width` | `0.5px` |  |
+| `--bs-btn-border-width` | `button.container.border-width` | `1px` |  |
 | `--bs-btn-transition-duration` | `button.container.transition.duration` | `150ms` |  |
 | `--bs-btn-transition-timing` | `button.container.transition.easing` | `cubic-bezier(0.2, 0, 0, 1)` |  |
 | `--bs-btn-disabled-opacity` | `1` (rule `effects.no-faded-text`) | `1` | Quantum shows disabled with its disabled colors (set per variant below), never by fading. |
@@ -494,7 +494,7 @@ Text disabled (ghost), on `.btn-text:disabled, .btn-text.disabled, .btn-text.btn
 | `--bs-control-line-height` | `text-field.control.line-height` | `1.5` | The value's shortest line on the web (decision value-line-not-clipped): Chromium and WebKit clip an input's text to its line box, and a 1.2 line cuts the stacked marks of Ấ or Ỗ. Bootstrap has no input-only selector, so a textarea's rows take 1.5 too (README, Not themable). |
 | `--bs-control-fg` | `text-field.control.color.default` | `#0E0E0E` / `#CFCFCF` |  |
 | `--bs-control-bg` | `text-field.control.background.default` | `#FDFDFD` / `#191919` |  |
-| `--bs-control-border-width` | `text-field.control.border-width` | `0.5px` |  |
+| `--bs-control-border-width` | `text-field.control.border-width` | `1px` |  |
 | `--bs-control-border-color` | `text-field.control.border-color.default` | `#8C8C8C` / `#9C9C9C` | The base neutral 5 border, the Forms family's, which the checkbox takes too (decision border-forms-family). Bootstrap's radio and switch read it as well, where the Quantum Radio group and Switch keep the accent neutral border (#132), so they are lighter than those. |
 | `--bs-control-border-radius` | `text-field.control.border-radius.medium` | `0.25rem` |  |
 | `--bs-control-box-shadow` | `none` (rule `effects.shadow`) | `none` | No shadow is drawn in Quantum: no inset shadow on fields. |
@@ -511,7 +511,7 @@ Text disabled (ghost), on `.btn-text:disabled, .btn-text.disabled, .btn-text.btn
 | --- | --- | --- | --- |
 | `--bs-control-min-height` | `text-field.control.min-height.small` | `1.75rem` |  |
 | `--bs-control-padding-x` | `text-field.control.padding-inline.small` | `0.5rem` |  |
-| `--bs-control-padding-y` | `space.3` | `0.1875rem` | Keeps a small input at its 28px min-height (line 21px + 2 x 3px + borders). |
+| `--bs-control-padding-y` | `space.2` | `0.125rem` | Keeps a small input at its 28px min-height (line 21px + 2 x 2px + borders). |
 | `--bs-control-font-size` | `text-field.control.typography.small` (fontSize) | `0.875rem` |  |
 | `--bs-control-line-height` | `text-field.control.line-height` | `1.5` |  |
 | `--bs-control-border-radius` | `text-field.control.border-radius.small` | `0.125rem` |  |
@@ -531,7 +531,7 @@ Focus ring offset (flush), on `.form-control:focus-visible, .form-control:focus-
 
 | Bootstrap | ← Quantum | Light / dark | Why |
 | --- | --- | --- | --- |
-| `--bs-focus-ring-offset` | `calc(-1 * {text-field.control.border-width})` | `calc(-1 * 0.5px)` | The ring covers the 0.5px border exactly (a token alias cannot negate a token). |
+| `--bs-focus-ring-offset` | `calc(-1 * {text-field.control.border-width})` | `calc(-1 * 1px)` | The ring covers the 1px border exactly (a token alias cannot negate a token). |
 
 Error, focused, on `.form-control.is-invalid:focus-visible, .form-control.is-invalid.form-adorn:focus-within` (and `[data-bs-validate] .form-control:user-invalid:focus-visible, [data-bs-validate] .form-control:user-invalid.form-adorn:focus-within`); Sass: written after the @use. Bootstrap reads --bs-danger-focus-ring on these rules (the theme sets it on the root to the one focus color for every other use). A focused Quantum field in error keeps the severity color at the focus width (step 7); the ring width is the root --bs-focus-ring-width.
 
@@ -579,7 +579,7 @@ Success (:user-valid), on `[data-bs-validate~=valid] .form-control:user-valid`; 
 | --- | --- | --- | --- |
 | `--bs-control-fg` | `text-field.control.color.default` | `#0E0E0E` / `#CFCFCF` |  |
 | `--bs-control-bg` | `text-field.control.background.default` | `#FDFDFD` / `#191919` |  |
-| `--bs-control-border-width` | `text-field.control.border-width` | `0.5px` |  |
+| `--bs-control-border-width` | `text-field.control.border-width` | `1px` |  |
 | `--bs-control-border-color` | `text-field.control.border-color.default` | `#8C8C8C` / `#9C9C9C` | The base neutral 5 border, the Forms family's, which the checkbox takes too (decision border-forms-family). Bootstrap's radio and switch read it as well, where the Quantum Radio group and Switch keep the accent neutral border (#132), so they are lighter than those. |
 | `--bs-control-border-radius` | `text-field.control.border-radius.medium` | `0.25rem` |  |
 
@@ -775,7 +775,7 @@ Error (:user-invalid), on `[data-bs-validate] .radio:user-invalid`; Sass: writte
 | --- | --- | --- | --- |
 | `--bs-card-bg` | `card.container.background.level-1` | `#F7F7F7` / `#212121` |  |
 | `--bs-card-border-color` | `card.container.border-color.level-1` | `#D5D5D5` / `#282828` |  |
-| `--bs-card-border-width` | `card.container.border-width` | `0.5px` |  |
+| `--bs-card-border-width` | `card.container.border-width` | `1px` |  |
 | `--bs-card-border-radius` | `card.container.border-radius` | `0.5rem` |  |
 | `--bs-card-spacer-x` | `card.container.padding` | `1rem` |  |
 | `--bs-card-spacer-y` | `card.container.padding` | `1rem` |  |
@@ -793,7 +793,7 @@ Error (:user-invalid), on `[data-bs-validate] .radio:user-invalid`; Sass: writte
 | `--bs-badge-padding-x` | `badge.container.padding-inline.medium` | `0.5rem` |  |
 | `--bs-badge-font-size` | `badge.label.typography.medium` (fontSize) | `0.875rem` |  |
 | `--bs-badge-font-weight` | `badge.label.typography.medium` (fontWeight) | `500` |  |
-| `--bs-badge-border-width` | `badge.container.border-width` | `0.5px` |  |
+| `--bs-badge-border-width` | `badge.container.border-width` | `1px` |  |
 | `--bs-badge-border-radius` | `badge.container.border-radius` | `9999px` |  |
 
 
@@ -806,7 +806,7 @@ Error (:user-invalid), on `[data-bs-validate] .radio:user-invalid`; Sass: writte
 | `--bs-alert-gap` | `alert.container.gap` | `0.75rem` |  |
 | `--bs-alert-padding-x` | `alert.container.padding` | `1rem` |  |
 | `--bs-alert-padding-y` | `alert.container.padding` | `1rem` |  |
-| `--bs-alert-border-width` | `alert.container.border-width` | `0.5px` |  |
+| `--bs-alert-border-width` | `alert.container.border-width` | `1px` |  |
 | `--bs-alert-border-radius` | `alert.container.border-radius` | `0.5rem` |  |
 | `--bs-alert-color` | `alert.message.color` | `#0E0E0E` / `#CFCFCF` | The color of an alert without a theme class; a themed alert takes the theme fg (Quantum's alert title color). |
 
@@ -825,7 +825,7 @@ Error (:user-invalid), on `[data-bs-validate] .radio:user-invalid`; Sass: writte
 | `--bs-accordion-color` | `accordion.panel.color` | `#313131` / `#B8B8B8` |  |
 | `--bs-accordion-bg` | `accordion.trigger.background.default` | `color(srgb 0 0 0 / 0)` | Quantum's accordion has no surface of its own. |
 | `--bs-accordion-border-color` | `accordion.item.border-color` | `#EAEAEA` / `#303030` |  |
-| `--bs-accordion-border-width` | `accordion.item.border-width` | `0.5px` |  |
+| `--bs-accordion-border-width` | `accordion.item.border-width` | `1px` |  |
 | `--bs-accordion-border-radius` | `accordion.trigger.border-radius` | `0.25rem` | Quantum rounds the trigger; Bootstrap rounds the group box, the only radius it exposes. |
 | `--bs-accordion-btn-color` | `accordion.title.color` | `#0E0E0E` / `#CFCFCF` |  |
 | `--bs-accordion-btn-bg` | `accordion.trigger.background.default` | `color(srgb 0 0 0 / 0)` |  |
@@ -948,7 +948,7 @@ Error (:user-invalid), on `[data-bs-validate] .radio:user-invalid`; Sass: writte
 | `--bs-menu-font-size` | `dropdown.item-label.typography` (fontSize) | `0.875rem` |  |
 | `--bs-menu-bg` | `dropdown.menu.background` | `#FDFDFD` / `#282828` |  |
 | `--bs-menu-border-color` | `dropdown.menu.border-color` | `#DDDDDD` / `#303030` |  |
-| `--bs-menu-border-width` | `dropdown.menu.border-width` | `0.5px` |  |
+| `--bs-menu-border-width` | `dropdown.menu.border-width` | `1px` |  |
 | `--bs-menu-border-radius` | `dropdown.menu.border-radius` | `0.5rem` |  |
 | `--bs-menu-box-shadow` | `none` (rule `effects.elevation`) | `none` | A Quantum menu stands apart by its surface level and border, not by a shadow. |
 | `--bs-menu-divider-bg` | `dropdown.separator.color` | `#EAEAEA` / `#767676` |  |
@@ -1046,16 +1046,15 @@ them, and the theme restyles nothing directly.
   under the pointer, where the Quantum Checkbox takes the Forms family's hover tint
   (`checkbox.control.background.hover`, decision `hover-fill-forms-family`).
 - **Checkbox and radio border width.** Bootstrap draws them with a `1px` border written in the
-  rule itself, with no variable: it is the width of Quantum's `stroke-width.md` (1px), but does not
+  rule itself, with no variable: it is the width of Quantum's `stroke-width.default` (1px), but does not
   follow the token. (The checkbox
   radius is themed: Bootstrap reads `--check-border-radius` since 6.0.0-alpha.2.)
-- **Severity line at rest.** A Quantum field in error or success draws its 0.5px border plus a
-  1px outline in the severity color, flush over it (`text-field.control.outline-width.*`,
-  `.outline-color.*`). Bootstrap draws no outline at rest; the theme colors the border only. Measured
-  in Chromium and WebKit, the 0.5px border paints the same single device pixel as Quantum's outline
-  at 1x, but at 2x it paints 1 device pixel where Quantum's outline paints 2: the severity line is
-  thinner on high-density screens. Firefox was not checked. `--bs-control-box-shadow` stays `none`: an inset shadow would paint a heavier line, and
-  forced colors drop box shadows. Focused, the field takes the 2px severity ring, as in Quantum.
+- **Severity line at rest.** A Quantum field in error or success draws its 1px border plus a 1px
+  outline in the severity color, flush over it (`text-field.control.outline-width.*`,
+  `.outline-color.*`). Bootstrap draws no outline at rest; the theme colors the 1px border, so the
+  line is as thick and only the CSS differs. `--bs-control-box-shadow` stays `none`: an inset
+  shadow would paint a heavier line, and forced colors drop box shadows. Focused, the field takes
+  the 2px severity ring, as in Quantum.
 - **Hover fill.** A Quantum field takes the level's hover fill under the pointer
   (`text-field.control.background.hover`, and the other controls' `background.hover`): Bootstrap
   has no hover rule or variable on `.form-control`.

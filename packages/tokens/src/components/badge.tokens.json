@@ -90,7 +90,7 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{stroke-width.sm}"
+        "$value": "{stroke-width.default}"
       },
       "border-radius": {
         "$type": "dimension",

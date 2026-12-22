@@ -521,12 +521,12 @@
   "decisions": [
     {
       "id": "sizes-whole-strokes",
-      "date": "2026-12-18",
+      "date": "2026-12-22",
       "version": "0.3.0",
       "area": "size",
       "status": "active",
       "text": "Two sizes from the Figma library's space scale: small (32 x 20 track, 12 px thumb, 14 px label) and medium (40 x 24 track, 16 px thumb, 16 px label, the default); the track border is 1 px and fully round, the thumb inset 2 px.",
-      "rationale": "Restated for the stroke scale of 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-18 (#159 step 4).",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
       "supersedes": [
         "sizes"
       ],
@@ -605,8 +605,8 @@
   "changelog": [
     {
       "version": "0.3.0",
-      "date": "2026-12-18",
-      "note": "Decision sizes-whole-strokes: the stroke scale is 0.5 / 1 / 2 px (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates sizes with these widths. Every stroke-width.* and focus.ring.width the component aliases moves with it."
+      "date": "2026-12-22",
+      "note": "Decision sizes-whole-strokes: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates sizes with these names and widths. The strokes the component aliases move with it."
     },
     {
       "version": "0.2.2",

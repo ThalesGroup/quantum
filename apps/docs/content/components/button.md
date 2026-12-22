@@ -185,7 +185,7 @@ This section explains the decisions behind it.
   colors; pointer focus shows none
   ([WCAG 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html),
   [WCAG 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)).
-  The ring uses the strong focus width of the stroke scale rather than a thinner one, so it keeps the 2 CSS pixel thickness of the AAA focus appearance
+  The ring uses the thick stroke rather than the default one, so it keeps the 2 CSS pixel thickness of the AAA focus appearance
   criterion, beyond what AA asks
   ([WCAG 2.4.13 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)).
 - **Keyboard, on every platform.** People who use a physical or assistive keyboard reach the
@@ -208,7 +208,7 @@ This section explains the decisions behind it.
 - **Borders are not the boundary.** A button is identified by its label, so the light border of
   subtle and ghost buttons (ghost buttons have none at rest) need no 3:1 contrast
   ([WCAG 1.4.11 Non-text Contrast, boundaries](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html#boundaries)).
-  This is also why the border can stay a hairline. The focus indicator still needs 3:1.
+  This is also why the border can stay light. The focus indicator still needs 3:1.
   Apple's guidelines ask for the same two things
   ([Apple HIG: Accessibility, vision](https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision)).
 - **Target size.** The floor everywhere is 24 by 24 CSS pixels, which extra small meets exactly

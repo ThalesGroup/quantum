@@ -8,7 +8,7 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{stroke-width.sm}"
+        "$value": "{stroke-width.default}"
       },
       "margin-block": {
         "$type": "dimension",

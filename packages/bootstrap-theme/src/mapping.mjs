@@ -211,7 +211,7 @@ export default {
       id: 'borders', section: 'Borders', title: 'Border width and default color', selector: ROOT, tier: 'semantic',
       sass: { map: '$root-tokens', strip: '--bs-' },
       tokens: {
-        '--bs-border-width': ['stroke-width.sm', 'The hairline every Quantum container and control border uses.'],
+        '--bs-border-width': ['stroke-width.default', 'The stroke every Quantum container and control border uses.'],
         '--bs-border-color': ['global.border.base.neutral.3', 'Bootstrap\'s default edge (tables, list groups, inputs before the text-field override): the neutral base step that stays visible in both modes.'],
         '--bs-border-color-translucent': ['global.border.level.edge.level.2', 'Bootstrap draws the edge of raised surfaces (menu, dialog, popover, toast) with it: Quantum\'s edge of a level-2 surface, the dropdown menu border.'],
       },
@@ -481,7 +481,7 @@ export default {
       tokens: {
         '--bs-control-min-height': 'text-field.control.min-height.small',
         '--bs-control-padding-x': 'text-field.control.padding-inline.small',
-        '--bs-control-padding-y': ['space.3', 'Keeps a small input at its 28px min-height (line 21px + 2 x 3px + borders).'],
+        '--bs-control-padding-y': ['space.2', 'Keeps a small input at its 28px min-height (line 21px + 2 x 2px + borders).'],
         '--bs-control-font-size': { token: 'text-field.control.typography.small', member: 'fontSize' },
         '--bs-control-line-height': 'text-field.control.line-height',
         '--bs-control-border-radius': 'text-field.control.border-radius.small',
@@ -503,7 +503,7 @@ export default {
       id: 'form-control-focus', section: 'Text field', component: 'text-field', title: 'Focus ring offset (flush)', tier: 'component',
       selector: '.form-control:focus-visible, .form-control:focus-within',
       why: 'Quantum draws the ring of a text-entry control flush over its border (Focus foundation, decision text-entry-flush): the offset is minus the border width. Bootstrap draws no outline at rest, so the 1 px severity outline of a Quantum field is not themable; the focused one is (below).',
-      tokens: { '--bs-focus-ring-offset': { template: 'calc(-1 * {text-field.control.border-width})', why: 'The ring covers the 0.5px border exactly (a token alias cannot negate a token).' } },
+      tokens: { '--bs-focus-ring-offset': { template: 'calc(-1 * {text-field.control.border-width})', why: 'The ring covers the 1px border exactly (a token alias cannot negate a token).' } },
     },
     {
       id: 'form-control-error-focus', section: 'Text field', component: 'text-field', title: 'Error, focused', tier: 'component',

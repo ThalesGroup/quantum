@@ -132,7 +132,7 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{stroke-width.sm}"
+        "$value": "{stroke-width.default}"
       },
       "background": {
         "$type": "color",
@@ -217,13 +217,13 @@
           "$value": "{focus.ring.width}"
         },
         "error": {
-          "$value": "{stroke-width.md}"
+          "$value": "{stroke-width.default}"
         },
         "warning": {
-          "$value": "{stroke-width.md}"
+          "$value": "{stroke-width.default}"
         },
         "success": {
-          "$value": "{stroke-width.md}"
+          "$value": "{stroke-width.default}"
         },
         "focus-visible-error": {
           "$value": "{focus.ring.width}",

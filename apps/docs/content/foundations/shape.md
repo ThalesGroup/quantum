@@ -8,8 +8,8 @@ order: 4
 ## Overview
 
 Shape is two scales. **Corner radius** goes from sharp (`none`) to large rounded corners
-(`2xl`), plus `full` for pill ends. **Stroke width** goes from no border to the strong stroke
-of the focus ring. Components and the docs site read both directly: there is no semantic layer on top of them.
+(`2xl`), plus `full` for pill ends. **Stroke width** has three choices: `none`, `default`
+and `thick`. Components and the docs site read both directly: there is no semantic layer on top of them.
 
 ## Radius
 
@@ -27,15 +27,14 @@ that radius (Focus ring foundation).
 
 ## Stroke
 
-The borders of buttons, fields, dividers and the outline of surfaces are the hairline
-`stroke-width.sm` (0.5 px), at every size.
+| Stroke | Width | When |
+| --- | --- | --- |
+| `stroke-width.none` | 0 | No stroke. |
+| `stroke-width.default` | 1 px | Every border, separator, check mark and severity outline, at every size. Take it unless there is a reason not to. |
+| `stroke-width.thick` | 2 px | A stroke that is thick on purpose: the focus ring, the medium and large Spinners. |
 
-The medium stroke (`stroke-width.md`, 1 px, an emphasis border) draws the borders of the choice
-controls (Checkbox, Radio, Switch), the rim of the Slider thumb, the severity outline of the
-fields and the small Spinner; the strong one (`stroke-width.lg`, 2 px) is the focus ring's and
-the larger Spinners'.
-
-The medium and strong strokes are whole pixels; the hairline is half of the medium.
+Nothing is thinner than 1 px: a fraction of a pixel looks different from one device, technology
+or design tool to the next.
 
 A component keeps the same border width in every variant. A variant that shows no border, such
 as the ghost button, draws a transparent one: switching variants or states never moves the
@@ -43,10 +42,8 @@ content by a pixel.
 
 ### Web
 
-Browsers snap border and outline widths to whole device pixels, so the hairline (0.5 px) draws
-one device pixel up to a 3x screen, and the other strokes are rounded down when their width
-times the density is not a whole number: the 2 px stroke draws 2 device pixels at 1.25x. Review borders on both a
-standard and a high-density screen.
+Browsers snap border and outline widths to whole device pixels, rounding down when the width
+times the density is not a whole number: the thick stroke draws 2 device pixels at 1.25x.
 
 ## Accessibility
 
@@ -66,6 +63,6 @@ standard and a high-density screen.
 
 ## Related
 
-- Focus ring: the strong stroke and the ring that follows the component's radius.
+- Focus ring: the thick stroke and the ring that follows the component's radius.
 - Color: the border colors and their contrast.
 - Elevation and effects: why shadows never replace a border.
