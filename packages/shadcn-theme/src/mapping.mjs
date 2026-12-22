@@ -40,8 +40,8 @@ export const VARIABLES = {
   destructive: { token: 'global.text.on-base.functional.error.default', reason: 'shadcn\'s one error color: the text of FieldError, of an invalid Field, of the destructive Alert and menu item, the aria-invalid border and the destructive Button fill. Most of these are text, so it takes the error text role, the one Text field messages use (text-field.message.color.error), made to pass 4.5:1 on levels 0 to 3 in both modes (step 24 Q2). The fill is one step darker than the Button\'s accent error fill in light mode (README, Not themable).' },
   'destructive-foreground': { token: 'global.text.on-accent.functional.error.default', reason: 'No longer in shadcn\'s documented set and not read by the new-york-v4 components (they write text-white); kept for blocks and older components that read it.' },
   border: { token: 'card.container.border-color.level-1', reason: 'Component decision: the edge of the Quantum Card at level 1 (= global.border.level.edge.level.1). shadcn\'s --border is mostly card, popover and table edges; Quantum\'s Divider is darker (divider.container.color = global.border.base.neutral.4), which separators lose.' },
-  input: { token: 'text-field.control.border-color.default', reason: 'Component decision: the border of a Quantum text field (= global.border.base.neutral.5, #8C8C8C light / #9C9C9C dark, 3:1 or more on every surface). shadcn has no input-specific border variable: --input is also read by its checkbox, radio, select, switch and textarea; the Quantum Checkbox and Textarea take this border too (Checkbox decision border-forms-family), while the Quantum Radio group, Select and Switch keep the accent neutral border (#313131 / #CFCFCF, #132), so shadcn\'s are lighter than those. shadcn also fills with it: the off Switch track, and every field in dark at 30 % (dark:bg-input/30), a grey Quantum\'s fields do not have (README, Not themable).' },
-  ring: { token: 'color.focus.ring', reason: 'The Quantum focus ring color (shadcn draws it as a 3px ring at 50%, not Quantum\'s solid 2px ring with offset).' },
+  input: { token: 'text-field.control.border-color.default', reason: 'Component decision: the border of a Quantum text field (= global.border.base.neutral.5, #8C8C8C light / #9C9C9C dark, 3:1 or more on every surface). shadcn has no input-specific border variable: --input is also read by its checkbox, radio, select, switch and textarea; Quantum Checkbox, Radio group and Textarea take this border too, while Select and Switch keep the accent neutral border (#313131 / #CFCFCF, #132). shadcn also fills with it: the off Switch track, and every field in dark at 30 % (dark:bg-input/30), a grey Quantum\'s fields do not have (README, Not themable).' },
+  ring: { token: 'color.focus.ring', reason: 'The Quantum focus ring color (shadcn draws it as a 3px ring at 50%, not Quantum\'s solid 2.4px ring with offset).' },
   'chart-1': { token: 'dataviz.role.brand.bg.accent.brand-1', reason: 'The Quantum brand data series, darkest first. The categorical alternative is dataviz.role.extended.wood.accent.extended-1..8.' },
   'chart-2': { token: 'dataviz.role.brand.bg.accent.brand-2' },
   'chart-3': { token: 'dataviz.role.brand.bg.accent.brand-3' },
@@ -240,6 +240,11 @@ export const COMPONENTS = [
   {
     quantum: 'radio-group', shadcn: 'radio-group',
     configs: [
+      { set: { intent: 'neutral' }, props: null, note: 'RadioGroupItem draws an unfilled circle with a primary dot, not the neutral filled radio.' },
+      { set: { intent: 'brand' }, props: null, note: 'RadioGroupItem draws an unfilled circle with a primary dot, not the brand filled radio.' },
+      { set: { size: 'small' }, props: null, note: 'RadioGroupItem has one fixed size in shadcn.' },
+      { set: { size: 'medium' }, props: null, note: 'RadioGroupItem has one fixed size in shadcn.' },
+      { set: { size: 'large' }, props: null, note: 'RadioGroupItem has one fixed size in shadcn; Large has no equivalent.' },
       { part: 'control', props: { component: 'RadioGroupItem' } },
       { part: 'legend', props: { component: 'FieldLegend (field)' } },
       { state: 'error', props: { 'aria-invalid': true } },

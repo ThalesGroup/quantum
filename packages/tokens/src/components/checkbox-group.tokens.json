@@ -1,5 +1,5 @@
 {
-  "$description": "Component tokens for Checkbox group. Path grammar: checkbox-group.<part>.<property>[.<orientation>|.<size>][.<state>]: colors vary by state only, the gap between options by orientation, control dimensions and type by size. Parts, options and states must exist in packages/components/specs/components/checkbox-group.spec.json. Values alias semantic tokens only.",
+  "$description": "Component tokens for Checkbox group. Path grammar: checkbox-group.<part>.<property>[.<orientation>|.<size>][.<state>]: colors vary by state only, the gap between options by orientation and size, control dimensions and type by size. Parts, options and states must exist in packages/components/specs/components/checkbox-group.spec.json. Values alias semantic tokens only.",
   "checkbox-group": {
     "container": {
       "row-gap": {
@@ -9,16 +9,28 @@
       },
       "gap": {
         "$type": "dimension",
-        "$description": "Between two options: closer in a column than the parts around them, so the list reads as one unit.",
-        "vertical": {
-          "$value": "{form.options.gap}"
+        "$description": "Between two options: a label-only column is 4 px apart at small and 6 px at medium/large; any option description makes the whole list 6 px apart. A row keeps its 16 px inline gap, and wrapped lines use the column gap.",
+        "small": {
+          "vertical": {
+            "$value": "{form.options.gap}"
+          }
+        },
+        "medium": {
+          "vertical": {
+            "$value": "{form.options.gap-expanded}"
+          }
+        },
+        "large": {
+          "vertical": {
+            "$value": "{form.options.gap-expanded}"
+          }
         },
         "horizontal": {
           "$value": "{form.options.gap-inline}"
         },
         "vertical-described": {
           "$value": "{form.options.gap-described}",
-          "$description": "In a column, as soon as one option has a description: every option of the list 6 px apart, the gap of the group's parts, so each option reads as its label and its help, 2 px apart, against 6 px to the next (decision options-gap-described)."
+          "$description": "In a column, as soon as one option has a description: every option of the list is 6 px apart at every size, so each option reads as its label and its help, 2 px apart, against 6 px to the next (decision options-gap-by-size)."
         }
       }
     },
@@ -84,7 +96,7 @@
       "margin-block-start": {
         "$type": "dimension",
         "$value": "{form.options.message-gap}",
-        "$description": "Between the last option and the group's message: 8 px, more than between two options (4 px, 6 px when described), so the message reads as the whole group's, not the last option's; the web takes back container.row-gap, the flex gap before it (decision message-gap-options)."
+        "$description": "Between the last option and the group's message: 8 px, more than between two options (4 px at small, 6 px at medium/large or with descriptions), so the message reads as the whole group's, not the last option's; the web takes back container.row-gap, the flex gap before it (decision message-gap-options)."
       },
       "color": {
         "$type": "color",
@@ -247,7 +259,7 @@
         "$type": "dimension",
         "focus-visible": {
           "$value": "{space.2}",
-          "$description": "2 px from the box, not the foundation's 4 px: the ring fits in the 4 px between two options (Focus rule choice-controls, decision focus-ring-offset-whole-strokes)."
+          "$description": "2 px from the box, not the foundation's 4 px: the ring fits in the 4 px between small-size options (Focus rule choice-controls, decision focus-ring-offset-whole-strokes)."
         }
       },
       "outline-color": {

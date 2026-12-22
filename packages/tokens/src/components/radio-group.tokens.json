@@ -1,13 +1,22 @@
 {
-  "$description": "Component tokens for Radio group. Path grammar: radio-group.<part>.<property>[.<orientation>|.<size>][.<state>]: colors vary by state only, the gap between options by orientation, control dimensions and type by size. Parts, options and states must exist in packages/components/specs/components/radio-group.spec.json. Values alias semantic tokens only.",
+  "$description": "Component tokens for Radio group. Path grammar: radio-group.<part>.<property>[.<orientation>|.<size>|.<intent>][.<state>]: selected colors vary by intent and state, the gap between options by orientation and size, control dimensions and type by size. Parts, options and states must exist in packages/components/specs/components/radio-group.spec.json. Values alias semantic tokens only.",
   "radio-group": {
     "container": {
-      "row-gap": { "$type": "dimension", "$value": "{form.container.gap}", "$description": "Between the legend and the options when no description follows (the legend's bottom margin), and between the options and the message. A description sits 2 px under its legend and 4 px above the options (description.margin-block-start, description.margin-block-end; Forms decision forms-group-description-gaps)." },
+      "row-gap": { "$type": "dimension", "$value": "{form.container.gap}", "$description": "Between the heading and the options. The description sits 2 px under its legend and 6 px above the options; the message has its own gap." },
       "gap": {
         "$type": "dimension",
-        "$description": "Between two options: closer in a column than the parts around them, so the list reads as one unit.",
-        "vertical": { "$value": "{space.4}" },
-        "horizontal": { "$value": "{space.16}" }
+        "$description": "Between two options: a label-only column is 4 px apart at small and 6 px at medium/large; any option description makes the whole list 6 px apart. A row keeps its 16 px inline gap, and wrapped lines use the column gap.",
+        "small": {
+          "vertical": { "$value": "{form.options.gap}" }
+        },
+        "medium": {
+          "vertical": { "$value": "{form.options.gap-expanded}" }
+        },
+        "large": {
+          "vertical": { "$value": "{form.options.gap-expanded}" }
+        },
+        "horizontal": { "$value": "{form.options.gap-inline}" },
+        "vertical-described": { "$value": "{form.options.gap-described}", "$description": "Between options when at least one has a description, and between wrapped lines with descriptions." }
       }
     },
     "legend": {
@@ -18,14 +27,15 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Legend text: the Forms family's label sizes per control size (form.label.font-size: body.size.sm, md), medium weight, the tight line height of single lines and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
+        "$description": "Legend text: the Forms family's label sizes per control size (form.label.font-size: body.size.sm, md, md), medium weight, the tight line height of single lines and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
         "small": { "$value": "{text.form.label.small}" },
-        "medium": { "$value": "{text.form.label.medium}" }
+        "medium": { "$value": "{text.form.label.medium}" },
+        "large": { "$value": "{text.form.label.large}" }
       }
     },
     "description": {
       "margin-block-start": { "$type": "dimension", "$value": "{space.2}", "$description": "Between the legend and its description: 2 px, as a Checkbox's label and its description, the two reading as one heading (Forms decision forms-group-description-gaps)." },
-      "margin-block-end": { "$type": "dimension", "$value": "{space.4}", "$description": "Between the description and the first option: 4 px, the gap between two options, closer than the 6 px between the other parts (Forms decision forms-group-description-gaps)." },
+      "margin-block-end": { "$type": "dimension", "$value": "{form.container.gap}", "$description": "Between the description and the first option, as between a legend alone and the options (Forms decision forms-group-heading-gap)." },
       "color": {
         "$type": "color",
         "default": { "$value": "{form.description.color.default}" },
@@ -33,12 +43,14 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Description text: the Forms family's description sizes per control size, smaller than the label (form.description.font-size: body.size.xs, xs), regular weight, the tight line height, the label's (Forms decision forms-text-line-height-tight), and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
+        "$description": "Description text: the Forms family's description sizes per control size, smaller than the label (form.description.font-size: body.size.xs, xs, sm), regular weight, the tight line height, the label's (Forms decision forms-text-line-height-tight), and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
         "small": { "$value": "{text.form.description.small}" },
-        "medium": { "$value": "{text.form.description.medium}" }
+        "medium": { "$value": "{text.form.description.medium}" },
+        "large": { "$value": "{text.form.description.large}" }
       }
     },
     "message": {
+      "margin-block-start": { "$type": "dimension", "$value": "{form.options.message-gap}", "$description": "Between the options and the group's message." },
       "color": {
         "$type": "color",
         "error": {
@@ -47,21 +59,24 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Message text: the Forms family's message sizes per control size, the label's (form.message.font-size: body.size.sm, md), larger than the description, so the message that says what to fix reads as easily as the field; medium weight, the tight line height, the label's (Forms decision forms-text-line-height-tight), and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
+        "$description": "Message text: the Forms family's message sizes per control size, the label's (form.message.font-size: body.size.sm, md, md), larger than the description, so the message that says what to fix reads as easily as the field; medium weight, the tight line height, the label's (Forms decision forms-text-line-height-tight), and the normal letter spacing (Forms foundation, rule anatomy, decisions forms-text-sizes and forms-token-family).",
         "small": { "$value": "{text.form.message.small}" },
-        "medium": { "$value": "{text.form.message.medium}" }
+        "medium": { "$value": "{text.form.message.medium}" },
+        "large": { "$value": "{text.form.message.large}" }
       }
     },
     "option": {
       "column-gap": { "$type": "dimension", "$value": "{space.8}", "$description": "Between the radio and its label column." },
-      "row-gap": { "$type": "dimension", "$value": "{space.2}", "$description": "Between an option's label and its description." }
+      "row-gap": { "$type": "dimension", "$value": "{space.2}", "$description": "Between an option's label and its description." },
+      "min-height": { "$type": "dimension", "$value": "{space.24}", "$description": "Minimum height of the web pointer target: the label's hit region extends around the option, and adjacent regions do not overlap." }
     },
     "control": {
       "$description": "The radio: a native radio button drawn by the component. The dot is drawn in its color token.",
       "size": {
         "$type": "dimension",
         "small": { "$value": "{size.2}" },
-        "medium": { "$value": "{size.3}" }
+        "medium": { "$value": "{size.3}" },
+        "large": { "$value": "{size.4}" }
       },
       "border-radius": { "$type": "dimension", "$value": "{corner-radius.full}" },
       "border-width": { "$type": "dimension", "$value": "{stroke-width.default}" },
@@ -69,34 +84,45 @@
         "$type": "color",
         "default": { "$value": "{form.control.background.default}" },
         "hover": { "$value": "{form.control.background.hover}" },
-        "checked": { "$value": "{global.bg.accent.brand.default}" },
-        "checked-error": {
-          "$value": "{global.bg.accent.brand.default}",
-          "$description": "The fill of a checked radio in error: its brand fill, the role of control.background.checked, inside its error border; the border and the message carry the error (decision checked-error-fill, Forms forms-choice-error-fill). A token for two states: it applies when the radio is checked and in error, and wins over control.background.checked and control.background.error (packages/tokens/AGENTS.md, Which token applies)."
+        "brand": {
+          "checked": { "$value": "{global.bg.accent.brand.default}" },
+          "checked-error": {
+            "$value": "{global.bg.accent.brand.default}",
+            "$description": "A checked radio in error keeps its brand fill inside the error border; this two-state token wins over checked and error, while disabled wins over both."
+          }
+        },
+        "neutral": {
+          "checked": { "$value": "{global.bg.accent.neutral.default}" },
+          "checked-error": {
+            "$value": "{global.bg.accent.neutral.default}",
+            "$description": "A checked radio in error keeps its neutral fill inside the error border; this two-state token wins over checked and error, while disabled wins over both."
+          }
         },
         "error": {
           "$value": "{form.control.background.error}",
-          "$description": "The fill of an unchecked box in error, inside its error border, at rest and on hover alike: the subtle error background, as a field in error (Forms foundation, decisions forms-severity-fill and forms-choice-error-fill); a checked radio keeps its brand fill (control.background.checked-error). The border and the message carry the error, the tint is not the cue."
+          "$description": "The fill of an unchecked radio in error, inside its error border, at rest and on hover alike; a checked radio keeps the fill of its intent."
         },
         "disabled": { "$value": "{global.bg.state.disabled.default}" }
       },
       "border-color": {
         "$type": "color",
-        "$description": "The border at rest keeps global.border.accent.neutral.default, an override of the Forms family's default (form.control.border-color.default, the field family's base neutral border) until this control's own refinement (decision form-family-aliases).",
-        "default": { "$value": "{global.border.accent.neutral.default}" },
-        "hover": { "$value": "{global.border.accent.neutral.default}" },
-        "checked": { "$value": "{global.border.accent.brand.default}" },
+        "$description": "The unchecked border at rest and on hover uses the Forms family's default border; hover changes the fill, not the border.",
+        "default": { "$value": "{form.control.border-color.default}" },
+        "hover": { "$value": "{form.control.border-color.default}" },
+        "brand": { "checked": { "$value": "{global.border.accent.brand.default}" } },
+        "neutral": { "checked": { "$value": "{global.border.accent.neutral.default}" } },
         "error": { "$value": "{form.control.border-color.error}" },
         "disabled": { "$value": "{global.border.state.disabled.default}" }
       },
       "color": {
         "$type": "color",
         "$description": "Color of the dot shown when checked.",
-        "checked": { "$value": "{global.icon.on-accent.brand.default}" },
+        "brand": { "checked": { "$value": "{global.icon.on-accent.brand.default}" } },
+        "neutral": { "checked": { "$value": "{global.icon.on-accent.neutral.primary}" } },
         "disabled": { "$value": "{global.icon.state.disabled.default}" }
       },
       "outline-width": { "$type": "dimension", "focus-visible": { "$value": "{focus.ring.width}" } },
-      "outline-offset": { "$type": "dimension", "focus-visible": { "$value": "{focus.ring.offset}" } },
+      "outline-offset": { "$type": "dimension", "focus-visible": { "$value": "{space.2}" } },
       "outline-color": { "$type": "color", "focus-visible": { "$value": "{color.focus.ring}" } },
       "transition": {
         "duration": { "$type": "duration", "$value": "{duration.fast}" },
@@ -111,8 +137,9 @@
       },
       "typography": {
         "$type": "typography",
-        "small": { "$value": "{text.paragraph.sm.regular}" },
-        "medium": { "$value": "{text.paragraph.md.regular}" }
+        "small": { "$value": "{text.label.sm.regular}" },
+        "medium": { "$value": "{text.label.md.regular}" },
+        "large": { "$value": "{text.label.md.regular}" }
       }
     },
     "option-description": {
@@ -123,8 +150,9 @@
       },
       "typography": {
         "$type": "typography",
-        "small": { "$value": "{text.label.xs.regular}" },
-        "medium": { "$value": "{text.label.sm.regular}" }
+        "small": { "$value": "{text.form.description.small}" },
+        "medium": { "$value": "{text.form.description.medium}" },
+        "large": { "$value": "{text.form.description.large}" }
       }
     },
     "severity-icon": {
@@ -190,6 +218,9 @@
         },
         "medium": {
           "$value": "{text.form.mark.medium}"
+        },
+        "large": {
+          "$value": "{text.form.mark.large}"
         }
       }
     },
@@ -212,6 +243,9 @@
           "$value": "{space.2}"
         },
         "medium": {
+          "$value": "{space.4}"
+        },
+        "large": {
           "$value": "{space.4}"
         }
       }

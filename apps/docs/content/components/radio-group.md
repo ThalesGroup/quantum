@@ -12,8 +12,14 @@ people check exactly one of them. Checking an option unchecks the previous one, 
 always has at most one answer. The group is the component: the options are its repeated part,
 each with a label, an optional description, a value and its own disabled state.
 
+By default no option is selected. A product may preselect a safe default. Once a person
+chooses a radio, selecting it again does not clear it: offer an explicit **None** option
+when returning to no preference is needed.
+
 This page applies to every platform. Where a platform differs, the difference sits under a
 sub-heading named after it (Web, iOS, Android, Desktop); everything else holds everywhere.
+On iOS and iPadOS the choice uses a platform-style list rather than the radio's circle and dot;
+the radio-specific appearance and spacing below describe the other platforms.
 
 ## When to use
 
@@ -43,10 +49,19 @@ sub-heading named after it (Web, iOS, Android, Desktop); everything else holds e
 | --- | --- |
 | Small | Dense panels and tables, with a 14 px label. |
 | Medium | Forms and settings, the default, with a 16 px label. |
+| Large | Larger radios for spacious forms, with a 16 px label. |
 
-The radio, the option label and its description scale together; the legend, the description and
-the message take the sizes of every field of the same size (the Forms foundation's anatomy).
-The exact values are tokens (Tokens tab).
+The option descriptions and the group's description use the same text size as the descriptions
+of other fields of that size (the Forms foundation's anatomy). The exact values are tokens
+(Tokens tab).
+
+Option labels use a tight line height. For wrapped labels with stacked marks on capitals,
+such as Vietnamese, a product may use the normal line height to avoid marks touching.
+
+## Intent
+
+The selected radio uses the neutral accent by default. Choose brand to make the group stand
+out among other choice controls.
 
 ## Legend, descriptions and message
 
@@ -60,10 +75,11 @@ By default the message starts with the severity icon, the Alert's `error` glyph 
 own words say the error. A radio group never draws the icon after its box, where its options follow it: a
 form set to `after-control` shows it in the message.
 
-The description sits 2 px under the legend, so the two read as one heading, and 4 px above the
-first option; everything else is 6 px apart, as in a field: the legend and the options when there
-is no description, the options and the message. The options are closer, 4 px apart in a column, so
-the list reads as one unit
+The description sits 2 px under the legend, so the two read as one heading. The heading stands
+6 px above the options; the message sits 8 px below them. Label-only options are 4 px apart in a
+column at small and 6 px apart at medium and large; if any option has a description, every option
+is 6 px apart at every size. In a row, options are 16 px apart; wrapped lines use the column gap
+for their size, or 6 px if any option has a description. Each option description sits 2 px under its label
 ([Forms: spacing](/foundations/forms#spacing)).
 
 ## Required mark
@@ -83,15 +99,16 @@ message's red; the web, iOS and macOS keep the words. In Figma the component dra
 ## States
 
 States belong to the options; the group as a whole only passes its disabled and severity
-properties down to them.
+properties down to them. The radio rendering in this table applies outside iOS and iPadOS,
+where a selected row shows a checkmark instead.
 
 | State | How it happens | What changes |
 | --- | --- | --- |
 | Default | Resting, unchecked. | An outlined, empty circle. |
 | Hover | A pointer rests over a radio or its label. Needs a pointing device: there is no hover on touch. | The empty circle takes a light tint. A checked radio does not change. |
-| Focus visible | Keyboard focus on a radio. | The shared focus ring appears outside it. Pointer focus shows no ring. |
-| Checked | The option's `checked` property, or activation. | The circle fills with the brand color and shows a dot. |
-| Error | The group's `severity` property set to error, after validation. | Every radio border takes the error color, every unchecked radio the subtle error fill (a checked radio keeps its brand fill); the message is shown, in the error color. A group of choices has no warning or success. |
+| Focus visible | Keyboard focus on a radio. | The shared focus ring appears 2 px outside it. Pointer focus shows no ring. |
+| Checked | The option's `checked` property, or activation. | The circle fills with the intent's accent color and shows a dot. |
+| Error | The group's `severity` property set to error, after validation. | Every radio border takes the error color, every unchecked radio the subtle error fill (a checked radio keeps its intent's fill); the message is shown, in the error color. A group of choices has no warning or success. |
 | Disabled | The group's `disabled` property, or an option's. | Radio, label and description drop to the shared disabled colors. |
 
 ## Content
@@ -111,8 +128,8 @@ The Specification tab lists the full accessibility contract, grouped into what h
 platform and what is specific to one. Each statement there links the source it comes from.
 This section explains the decisions behind it.
 
-- **Native radios in a named group.** The platform's radio controls expose each option's role
-  and checked state, and the group exposes its name, so the first thing people hear is the
+- **A named group.** The platform's controls expose each option's role
+  and selected state, and the group exposes its name, so the first thing people hear is the
   question, then the options
   ([WCAG 4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html),
   [APG Radio group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/),
@@ -124,26 +141,42 @@ This section explains the decisions behind it.
   [WCAG 1.3.1 Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html),
   [WAI tutorial: Labeling controls](https://www.w3.org/WAI/tutorials/forms/labels/),
   [APG: describing with aria-describedby](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/#describing_with_aria-describedby)).
-- **The radio is the boundary.** Its border, fill and dot need 3:1 against adjacent colors in
-  both modes, which is why the unchecked border is the dark accent neutral border and not a
-  light grey ([WCAG 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html#boundaries)).
+- **An initial choice.** A group may start with no option selected. On the web, a required
+  group must have a selection to pass form validation; an optional group with no selection
+  contributes no value to the form
+  ([WAI radio group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/),
+  [MDN radio inputs](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio)).
+- **The radio is the boundary.** On platforms using radios, its border, fill and dot need 3:1 against adjacent colors in
+  both modes. The unchecked border uses the same Forms family color as other fields
+  ([WCAG 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html#boundaries)).
   Text needs 4.5:1 ([WCAG 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html));
   the error text passes on every surface (5.79:1 on the level 1 surface in light mode, the lowest).
-- **Never color alone.** The dot shows the choice; the error is text, not only red borders
+- **Never color alone.** A dot or checkmark shows the choice; the error is text, not only red borders
   ([WCAG 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html),
   [WCAG 3.3.1 Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html),
   [WAI tutorial: User notifications](https://www.w3.org/WAI/tutorials/forms/notifications/)).
-- **Keyboard.** Tab enters the group on the checked option (or the first), Space checks the
-  focused option, and the arrow keys move the check through the options, wrapping around
+- **Keyboard.** On the web outside a toolbar, Tab enters on the checked option (or the first),
+  Space checks the focused option, and the arrow keys move the check through the options,
+  wrapping around. When none is checked, some browsers put focus on the last option when
+  entering with Shift+Tab. On Windows, RadioButtons does not wrap, and Ctrl+arrows moves focus
+  without choosing. Other platforms follow their own keyboard interactions
   ([WCAG 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html),
-  [APG keyboard interaction](https://www.w3.org/WAI/ARIA/apg/patterns/radio/#keyboardinteraction)).
-  Keyboard focus shows the shared ring
+  [APG keyboard interaction](https://www.w3.org/WAI/ARIA/apg/patterns/radio/#keyboardinteraction),
+  [Windows RadioButtons](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/radio-button#navigating-a-radiobuttons-group),
+  [Android focus](https://developer.android.com/develop/ui/compose/touch-input/focus),
+  [Apple keyboards](https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices)).
+  Keyboard focus is visible; radio controls show the shared ring
   ([WCAG 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html),
   [WCAG 2.4.13 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)).
-- **Target size.** A radio alone is under 24 px; the label is part of the target, and options
-  are spaced so the spacing exception applies: medium options are 24 px tall, 28 px from one to
-  the next, and small ones 21 px tall, 25 px apart, so their 24 px circles clear each other by 1 px
+- **Target size.** Each option has a pointer target at least 24 by 24 CSS pixels on the web.
+  Adjacent targets do not overlap
   ([WCAG 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).
+- **Text resizing.** Text wraps without clipping, including long words. On platforms where text
+  size can be raised, radio circles and dots grow with their labels; the iOS and iPadOS list
+  supports Dynamic Type. On the web, browser zoom enlarges text and radios together
+  ([WCAG 1.4.4 Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html),
+  [Apple typography](https://developer.apple.com/design/human-interface-guidelines/typography#Supporting-Dynamic-Type),
+  [Windows text wrapping](https://learn.microsoft.com/en-us/windows/apps/develop/input/text-scaling#use-text-wrapping)).
 - **Motion.** The color transition is dropped when people ask for less motion
   ([WCAG 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html),
   a AAA criterion adopted as extra quality).
@@ -166,21 +199,28 @@ This section explains the decisions behind it.
   ([MDN: :focus-visible](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible)),
   and the transition is switched off under
   [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion).
+- Each option's pointer target includes its radio, the space next to it, its label and the
+  side of its description.
 
 ### iOS
 
-- Each option (radio and label) must reach the 44 by 44 pt hit region, and the state is never
-  shown by color alone. Options 4 pt apart cannot share the room between them, so each option
-  row is at least 44 pt tall, the radio and its label centred in it, 4 pt from the next
+- Present the options as an exclusive list with a checkmark on the selected row. Expose the
+  selected state to accessibility services; the checkmark is an indicator, not a separate
+  touch target. Support Full Keyboard Access
+  ([Apple HIG: Lists and tables](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables),
+  [UIKit: selection lists](https://developer.apple.com/documentation/uikit/handling-row-selection-in-a-table-view),
+  [UIKit: selected accessibility trait](https://developer.apple.com/documentation/uikit/uiaccessibilitytraits/selected),
+  [Apple HIG: Keyboards](https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices)).
+- Each option has a 44 by 44 pt hit region, centred on its drawn row. Adjacent hit regions do
+  not overlap, and the state is never shown by color alone
   ([Apple HIG: Toggles, best practices](https://developer.apple.com/design/human-interface-guidelines/toggles#Best-practices),
   [Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
 
 ### Android
 
 - Lift the selection to the row with the `selectable` modifier and the `RadioButton` role, so
-  the label and the radio form one element whose state is announced; Material's RadioButton
-  enforces the 48 dp target when it can receive actions, so each option row is at least 48 dp
-  tall, 4 dp from the next
+  the label and the radio form one element whose state is announced. Each option has a 48 dp
+  hit region; reserve enough space that adjacent regions do not overlap
   ([Jetpack Compose: interactive elements](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#interactive-elements),
   [Jetpack Compose: minimum touch target sizes](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#minimum-target-sizes),
   [Jetpack Compose: state description](https://developer.android.com/develop/ui/compose/accessibility/semantics#state-description),
@@ -188,9 +228,10 @@ This section explains the decisions behind it.
 
 ### Desktop
 
-- On macOS, an option row (21 pt small, 24 pt medium) meets Apple's 20 by 20 pt minimum control
-  size, so the options keep their 4 pt
-  ([Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
+- On macOS, each option's hit region reaches 20 by 20 pt; on Windows with touch, it reaches
+  40 by 40 epx at 1.0x scale. Adjacent regions do not overlap
+  ([Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility),
+  [Windows: Targeting](https://learn.microsoft.com/en-us/windows/apps/develop/input/guidelines-for-targeting)).
 
 ## Related
 

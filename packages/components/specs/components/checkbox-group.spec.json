@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.33.0",
+  "version": "0.34.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
@@ -157,6 +157,7 @@
       "default": "medium",
       "description": "Box size, option label and description text size scale together; the legend, the description and the message take the field family's sizes per size (Forms rule anatomy).",
       "affects": [
+        "container",
         "option",
         "control",
         "option-label",
@@ -391,7 +392,7 @@
     "sizing": "fill",
     "notes": [
       "The legend comes first, the description 2 px under it (description.margin-block-start: the two read as one heading), then the options, container.row-gap (6 px) under the heading with or without its description (description.margin-block-end), then the message, message.margin-block-start (8 px) under the last option; on the web the legend's bottom margin carries the heading's gap when no description follows, since a rendered legend sits outside its fieldset's flow.",
-      "Options stack vertically, container.gap.vertical (4 px) apart, container.gap.vertical-described (6 px) as soon as one option has a description; in the horizontal orientation they flow on one line, container.gap.horizontal (16 px) apart, and a wrapped line stands from the next as a column's options.",
+      "Label-only options stack 4 px apart at small and 6 px at medium/large; any option description makes the whole list 6 px apart at every size. In a row options stand 16 px apart; wrapped lines use the size-based column gap, or 6 px when described.",
       "Within an option, the box sits before the label, centered on its first line; the option's description sits under its label."
     ]
   },
@@ -575,7 +576,7 @@
         ]
       },
       {
-        "text": "Each option is one target: the box, the 8 px between box and label, the label and the side of its description toggle it, and the target is at least 24 CSS pixels tall, centred on the row. Each option is at least 24 pixels minus the gap between options tall (20 pixels with 4, 18 with 6), so in a list two hit regions meet in the middle of the gap and never overlap: small and medium options are 24 pixels from one to the next, large ones 28, which meets the minimum by size, without the spacing exception. On the web the label's ::after carries it: a click on it is a click on the label, with no script.",
+        "text": "Each option is one target: the box, the 8 px between box and label, the label and the side of its description toggle it, and the target is at least 24 CSS pixels tall, centred on the row. Each option is at least 24 pixels minus the applicable size-based gap between options tall, so in a list two hit regions meet in the middle of the gap and never overlap, without the spacing exception. On the web the label's ::after carries it: a click on it is a click on the label, with no script.",
         "refs": [
           "wcag:2.5.8"
         ]
@@ -623,7 +624,7 @@
         ]
       },
       {
-        "text": "Apple's default control size on iOS is 44 x 44 pt: each option keeps its drawn row and its hit region, the whole option, is at least 44 pt tall, centred on the row; each option is at least 44 pt minus the gap between options tall (40 pt with 4 pt), so two hit regions meet in the middle of the gap and never overlap, options 44 pt from one to the next (decision touch-target-hit-region). The legend, the description and the message keep their gaps and grow with Dynamic Type. Avoid relying solely on different colors to communicate the state.",
+        "text": "Apple's default control size on iOS is 44 x 44 pt: each option keeps its drawn row and its hit region, the whole option, is at least 44 pt tall, centred on the row; each option is at least 44 pt minus the applicable size-based gap between options tall, so two hit regions meet in the middle of the gap and never overlap (decision touch-target-hit-region). The legend, the description and the message keep their gaps and grow with Dynamic Type. Avoid relying solely on different colors to communicate the state.",
         "refs": [
           "hig-toggles-best-practices",
           "hig-accessibility-mobility"
@@ -643,7 +644,7 @@
         ]
       },
       {
-        "text": "Android recommends a touch target of at least 48 x 48 dp: lift the selection to each option's row with the toggleable modifier and the Checkbox role (the box's own onCheckedChange set to null), so the label and the box form one element whose state is announced; Compose extends the row's touch target outside its bounds to 48 dp, and each option is at least 48 dp minus the gap between options tall (44 dp with 4 dp), so the touch areas meet and never overlap, as Compose asks.",
+        "text": "Android recommends a touch target of at least 48 x 48 dp: lift the selection to each option's row with the toggleable modifier and the Checkbox role (the box's own onCheckedChange set to null), so the label and the box form one element whose state is announced; Compose extends the row's touch target outside its bounds to 48 dp, and each option is at least 48 dp minus the applicable size-based gap between options tall, so the touch areas meet and never overlap, as Compose asks.",
         "refs": [
           "android-large-controls",
           "compose-target-sizes",
@@ -655,7 +656,7 @@
         ]
       },
       {
-        "text": "On macOS, Apple's minimum control size is 20 x 20 pt (28 x 28 pt by default): each option's hit region reaches 20 pt, a small option (17 pt drawn) at least 16 pt tall with 4 pt between options, so the options keep their spacing. On Windows, Microsoft sets touch targets at 7.5 mm (40 x 40 epx at a 1.0x scale): with touch, each option's hit region reaches 40 epx the same way, each option at least 36 epx tall with 4 epx between options.",
+        "text": "On macOS, Apple's minimum control size is 20 x 20 pt (28 x 28 pt by default): each option's hit region reaches 20 pt, a small option (17 pt drawn) remains separated by the 4 pt small-size gap, and medium and large options use the 6 pt gap. On Windows, Microsoft sets touch targets at 7.5 mm (40 x 40 epx at a 1.0x scale): with touch, each option's hit region reaches 40 epx the same way; the gap is 4 epx at small and 6 epx at medium/large.",
         "platforms": [
           "desktop"
         ],
@@ -1418,12 +1419,40 @@
   ],
   "decisions": [
     {
+      "id": "options-gap-by-size",
+      "date": "2026-12-22",
+      "version": "0.34.0",
+      "area": "layout",
+      "status": "active",
+      "text": "The group's parts retain the Forms family's gaps: the legend and description are 2 px apart, the heading and options 6 px, and the message 8 px below the options. Label-only options are 4 px apart at small and 6 px at medium and large; if any option has a description, every option is 6 px apart at every size. Options side by side remain 16 px apart, wrapped lines use the size-based column gap (or 6 px when described). Each option still contains its whole box, centred on the label's first line.",
+      "rationale": "Applies the team-approved Forms decision forms-option-gaps-by-size (#158 step 25.a) to Checkbox group. The message and inline gaps do not change; the spacing is shared with Radio group, and box containment remains unchanged.",
+      "tokens": [
+        "checkbox-group.container.gap.small.vertical",
+        "checkbox-group.container.gap.medium.vertical",
+        "checkbox-group.container.gap.large.vertical",
+        "checkbox-group.container.gap.vertical-described",
+        "checkbox-group.container.gap.horizontal",
+        "checkbox-group.container.row-gap",
+        "checkbox-group.description.margin-block-start",
+        "checkbox-group.description.margin-block-end",
+        "checkbox-group.message.margin-block-start",
+        "checkbox-group.option.min-height"
+      ],
+      "supersedes": [
+        "options-gaps-forms",
+        "row-wrap-gap",
+        "options-gap-described",
+        "box-contained",
+        "part-gaps"
+      ]
+    },
+    {
       "id": "focus-ring-offset-whole-strokes",
       "date": "2026-12-22",
       "version": "0.33.0",
       "area": "accessibility",
       "status": "active",
-      "text": "The focus ring stays the Focus foundation's width (focus.ring.width, 2 px) and color (color.focus.ring), on both intents, checked or not, and in error, but sits 2 px from the box (space.2, checkbox-group.control.outline-offset.focus-visible) instead of the foundation's 4 px, so it fits in the 4 px between two options, as the Checkbox does (Focus rule choice-controls). The Figma prototype draws a 1 px #497EDE ring ending 2 px from its 16 px box (drawn inside a 20 px rectangle, radius 3): a departure recorded here, nothing is reported back.",
+      "text": "The focus ring stays the Focus foundation's width (focus.ring.width, 2 px) and color (color.focus.ring), on both intents, checked or not, and in error, but sits 2 px from the box (space.2, checkbox-group.control.outline-offset.focus-visible) instead of the foundation's 4 px, so it fits in the 4 px between small-size options, as the Checkbox does (Focus rule choice-controls). The Figma prototype draws a 1 px #497EDE ring ending 2 px from its 16 px box (drawn inside a 20 px rectangle, radius 3): a departure recorded here, nothing is reported back.",
       "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
       "supersedes": [
         "focus-ring-offset"
@@ -1753,7 +1782,7 @@
       "date": "2026-12-10",
       "version": "0.23.1",
       "area": "dimension",
-      "status": "active",
+      "status": "superseded",
       "text": "The group's options and message gaps alias the Forms family's: container.gap.vertical → form.options.gap, container.gap.vertical-described → form.options.gap-described, container.gap.horizontal → form.options.gap-inline, message.margin-block-start → form.options.message-gap. Same values (4, 6, 16, 8 px); nothing renders differently.",
       "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.7; #132 G2): \"B, Forms rule\", the rhythm of points 8.4 to 8.6 made the Forms rule for every group of choices (Forms decision forms-option-gaps). The legend's and the description's gaps stay the group's own tokens. The Radio group takes the same aliases in its refinement (#132)."
     },
@@ -1762,7 +1791,7 @@
       "date": "2026-12-10",
       "version": "0.23.0",
       "area": "layout",
-      "status": "active",
+      "status": "superseded",
       "text": "In a row, options stay 16 px apart side by side (container.gap.horizontal → space.16); when the row wraps, its lines stand as close as a column's options: 4 px (container.gap.vertical), 6 px as soon as one option has a description (container.gap.vertical-described). No new token.",
       "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.6). Preparing it found that the options' flex gap was one value for both axes: a row that wrapped put its lines 16 px apart, the gap between two fields (form.gap.field), so a second line could read as another group. Asked as A (16 px both ways, today) / B (wrapped lines as a column, recommended): B. The wrapped lines read as one list with the rhythm of options-gap-described, and the group stays far tighter than the 16 px to the next field; side by side, 16 px keeps the next box twice as far as a label from its own box (8 px, box-label-gap). Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: side by side 16 px at every size; wrapped lines 4 px for labels alone, 6 px with descriptions, and under WCAG 1.4.12 text spacing; a row on one line renders as before. Set aside: 12 px side by side (1.5 times the box → label gap) and 24 px (a short row would spread). The Figma blueprint draws a row on one line (auto layout does not wrap): nothing to draw. The Radio group wraps the same way and would follow in its refinement (#132)."
     },
@@ -1772,7 +1801,7 @@
       "version": "0.22.0",
       "area": "layout",
       "status": "active",
-      "text": "The group's message sits 8 px (message.margin-block-start → space.8) under the last option, more than between two options (4 px, 6 px when described), so it reads as the whole group's, not the last option's. The legend keeps 6 px above the options (container.row-gap → form.container.gap). The Figma blueprint draws the message 6 px under the options (auto layout's one gap).",
+      "text": "The group's message sits 8 px (message.margin-block-start → space.8) under the last option, more than the options gap (4 px at small for label-only lists; 6 px at medium/large or when described), so it reads as the whole group's, not the last option's. The legend keeps 6 px above the options (container.row-gap → form.container.gap). The Figma blueprint draws the message 6 px under the options (auto layout's one gap).",
       "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.5), answering its own reservation in 8.2 that under a last option with a help the message could read as that option's. Asked as A (keep 6 px, the Forms part gap) / B (8 px, recommended); after 8.4 made a described list 6 px apart, a third value, C 12 px, was added and recommended; the team chose B. A message 8 px under the options is twice the gap of a list of labels alone and 2 px more than a described list's, and stays half the 16 px between fields (form.gap.field); the message also starts under the boxes, not under the labels (description-start-label), and carries its icon, color and size. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: 8 px at every size, with or without a help on the last option, in a column and in a row, and under WCAG 1.4.12 text spacing. A new component token (an existing space token, no semantic addition); the web takes back the fieldset's flex gap (container.row-gap) before the message. Set aside: 16 px (the next field's gap) and moving the message (8.2). A group-only departure from the Forms part gap (forms-part-gaps): the Checkbox and the Text field keep 6 px, their message belonging to one control; whether every group takes it is point 8.7. The Radio group has the same message and would follow in its refinement (#132)."
     },
     {
@@ -1780,7 +1809,7 @@
       "date": "2026-12-10",
       "version": "0.21.0",
       "area": "layout",
-      "status": "active",
+      "status": "superseded",
       "text": "In a column, options of labels alone stay 4 px apart (container.gap.vertical → space.4) at every size; as soon as one option has a description, every option of the list is 6 px apart (container.gap.vertical-described → space.6, the gap of the group's parts). A row keeps container.gap.horizontal. The whole list takes the gap, never one option, so its rhythm stays even.",
       "rationale": "Decided by the team on 2026-12-10 (#147 step 8, point 8.4), in its own words: \"Si c'est juste le label 4px entre les options peu importe la taille / Si il y a au moins un message ou une description, ça devrait être 6\" (an option has no message of its own in the model: the rule reads descriptions; the group's message is point 8.5). Asked as A (4 px everywhere, today) / B (the team's rule, recommended): B. With 4 px a described list ran together: an option's help sat 2 px under its own label and only 4 px above the next option's box; with 6 px each option reads as its label and its help, three times closer inside than to the next, while a short list keeps the tight rhythm the team asked for in 8.3. Measured on the fixed layout (box-contained) with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: labels alone, boxes 5 / 4 / 4 px apart (small / medium / large); with descriptions, a help 6 px above the next box at every size, and under WCAG 1.4.12 text spacing; a list with one described option takes 6 px between every option. On the web the column selects itself with :has(.ds-checkbox-group__option-description); the Figma blueprint cannot switch a bound gap with the Show option descriptions property and draws 4 px (notDrawn, step 22). Set aside: 6 px for every list (short lists stay tight) and 6 px only after the described option (the rhythm would change halfway). The Checkbox has no options; the Radio group shares the gap and the descriptions and would follow in its refinement (#132)."
     },
@@ -1789,7 +1818,7 @@
       "date": "2026-12-10",
       "version": "0.20.0",
       "area": "layout",
-      "status": "active",
+      "status": "superseded",
       "text": "Each option contains its whole box: when the box is taller than the label's line (large: a 24 px box on a 19 px line), it takes the label's line and makes room above it of half the difference, so the box, centred on the label's first line, never reaches into the space around it. Options stay 4 px (container.gap.vertical → space.4) apart box to box at every size, and a group's legend 6 px above the first box. Web layout only, no token changes; the Figma blueprint already draws a row as tall as the box.",
       "rationale": "An implementation fix, found on 2026-12-10 while preparing #147 step 8, point 8.4 (the gap between options, still to decide): the Driver saw that the large options did not look 4 px apart and showed in the browser's inspector that an option was only as tall as its label's line, the box sticking out of it; the team agreed to fix it (\"Probably yes. Tu es le développeur hein.\"). The box is centred on the label's first line by a negative top margin (box-first-line-web); at large that margin moved it 2 px above its option, into the gap: two large boxes stood 2 px apart, the legend 4 px above the first box, and a large Checkbox 14 px under the field above in a 16 px form gap. The root (Checkbox) and the option (group) now take the label's font size and line height and a top padding of max(0, (box − 1lh) / 2): 0 at small, under half a pixel at medium, 2 px at large, and 0 under WCAG 1.4.12 text spacing, where the line is taller than every box. Measured with Playwright, Inter loaded, Chromium 159 and WebKit 27.2 alike: between two boxes 5 / 4 / 4 px (small / medium / large, was 5 / 4 / 2), legend → first box 6 px (was 6 / 6 / 4), a help → the next box 4 px (was 4 / 4 / 2), a field → a large Checkbox 16 px (was 14); a large option is 2 px taller. Not a fix: a 6 px gap between large options (a token per size that only made up for the overflow). The focus ring still reaches over the next box (step 14). The Radio group, with the same layout and no large size (its medium moves under half a pixel), keeps it until its refinement (#132)."
     },
@@ -2201,7 +2230,7 @@
       "date": "2026-11-27",
       "version": "0.3.0",
       "area": "layout",
-      "status": "active",
+      "status": "superseded",
       "text": "The group's parts are 6 px apart (container.row-gap = space.6): the legend to the options when there is no description, the description to the options, the options to the message. The description sits right under its legend (0 px): the two read as one heading. Options stack vertically 4 px apart (container.gap.vertical = space.4), closer than the parts around them, so the list reads as one unit; the horizontal orientation keeps one wrapping line, 16 px apart. The values are the same on every platform; on iOS and Android each option row grows to the platform's minimum target and keeps the 4 pt or dp between rows. Before, the parts were 8 px apart, the options 8 px, and the legend touched its next part (0 px), as the gap never reached a rendered legend.",
       "rationale": "Decided by the team on 2026-11-26 (#105 step 10, point 5, option D, proposed by the team, its three assumed values confirmed: \"Yes, D as assumed, and deduce what's expected for the other platforms\"). It follows the Forms foundation's decision forms-part-gaps. Rejected: today's values (8 between parts and options, the legend at 0 to everything: a bug, the legend + * rule cancelling the margin its comment promised), A (6 everywhere, options 8 apart), B (fields 6, groups 8), C (8 everywhere, reopening the Text field's 6). Measured on the web: medium options 24 px tall, 28 px from one to the next; small options 21 px tall, 25 px apart, so the 24 px circles of WCAG 2.5.8's spacing exception clear each other by 1 px.",
       "supersedes": [
@@ -2290,6 +2319,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.34.0",
+      "date": "2026-12-22",
+      "note": "Decision options-gap-by-size (#158 step 25.a), following Forms: label-only options use 4 px at small and 6 px at medium/large; descriptions use 6 px at every size; wrapped lines use the column gap. The hit-region guideline now uses the applicable gap."
+    },
     {
       "version": "0.33.0",
       "date": "2026-12-22",

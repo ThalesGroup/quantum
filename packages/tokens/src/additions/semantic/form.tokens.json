@@ -22,10 +22,14 @@
     },
     "options": {
       "$type": "dimension",
-      "$description": "The rhythm of a group of choices (a Checkbox group, a Radio group): its options and its message (rule spacing, decision forms-option-gaps). A group's component tokens alias them.",
+      "$description": "The rhythm of a group of choices (a Checkbox group, a Radio group): its options and its message (rule spacing, decision forms-option-gaps-by-size). A group's component tokens alias them.",
       "gap": {
         "$value": "{space.4}",
-        "$description": "Between two options in a column when every option is a label alone: close enough to read as one list."
+        "$description": "Between label-only options in a column at small size, and between wrapped lines at small size: close enough to read as one list."
+      },
+      "gap-expanded": {
+        "$value": "{space.6}",
+        "$description": "Between label-only options in a column at medium and large sizes, and between wrapped lines at those sizes."
       },
       "gap-described": {
         "$value": "{space.6}",
@@ -33,7 +37,7 @@
       },
       "gap-inline": {
         "$value": "{space.16}",
-        "$description": "Between two options side by side in a row, twice the gap between a box and its own label; a row that wraps puts its lines form.options.gap (or gap-described) apart."
+        "$description": "Between two options side by side in a row, twice the gap between a box and its own label; wrapped lines use form.options.gap at small, form.options.gap-expanded at medium and large, or form.options.gap-described when any option has a description."
       },
       "message-gap": {
         "$value": "{space.8}",

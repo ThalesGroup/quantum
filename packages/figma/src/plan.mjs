@@ -116,7 +116,7 @@ export function semanticScopes(segments, type) {
   }
   // Sizes alias the space scale today (min-height 36 is space/36): WIDTH_HEIGHT goes once #151 is fixed.
   if (segments[0] === 'space') return ['GAP', 'WIDTH_HEIGHT'];
-  if (has('gap', 'gap-described', 'gap-inline', 'message-gap') || name === 'focus/ring/offset') return ['GAP'];
+  if (has('gap', 'gap-expanded', 'gap-described', 'gap-inline', 'message-gap') || name === 'focus/ring/offset') return ['GAP'];
   // Sizes: an icon is an instance, sized by its width and height (#148 step 1c).
   if (segments[0] === 'size') return ['WIDTH_HEIGHT'];
   if (segments[0] === 'corner-radius') return ['CORNER_RADIUS'];
@@ -140,6 +140,26 @@ export function semanticScopes(segments, type) {
 const COMPONENT_PART_SCOPES = {
   // A field's text, a checkbox's mark (a stroke) and a radio's dot (a shape).
   'control/color': ['TEXT_FILL', 'SHAPE_FILL', 'STROKE_COLOR'],
+  'radio-group/control/color': ['SHAPE_FILL'],
+  'radio-group/legend/color': ['TEXT_FILL'],
+  'radio-group/description/color': ['TEXT_FILL'],
+  'radio-group/option-label/color': ['TEXT_FILL'],
+  'radio-group/option-description/color': ['TEXT_FILL'],
+  'radio-group/mark/color': ['TEXT_FILL'],
+  'radio-group/message/color': ['TEXT_FILL'],
+  'radio-group/asterisk/color': ['TEXT_FILL'],
+  'radio-group/control/size': ['WIDTH_HEIGHT'],
+  'radio-group/severity-icon/size': ['WIDTH_HEIGHT'],
+  'radio-group/container/row-gap': ['GAP'],
+  'radio-group/description/margin-block-start': ['GAP'],
+  'radio-group/description/margin-block-end': ['GAP'],
+  'radio-group/option/row-gap': ['GAP'],
+  'radio-group/option/column-gap': ['GAP'],
+  'radio-group/message/margin-block-start': ['GAP'],
+  'radio-group/severity-icon/color': ['SHAPE_FILL'],
+  'radio-group/severity-icon/fill': [],
+  'radio-group/severity-icon/grade': [],
+  'radio-group/severity-icon/optical-size': [],
   'ring/color': ['STROKE_COLOR'],
   // An icon (breadcrumb, Icon) or a line drawn as a filled frame (dropdown, divider: #152).
   'separator/color': ['TEXT_FILL', 'SHAPE_FILL', 'FRAME_FILL'],

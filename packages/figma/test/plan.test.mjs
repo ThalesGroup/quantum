@@ -85,6 +85,24 @@ test('every blueprint draws or lists every token slot of its component', () => {
   }
 });
 
+test('choice-group Figma gaps select the size-specific column token', () => {
+  for (const id of ['radio-group', 'checkbox-group']) {
+    const plan = figmaComponent(loaded, specOf(id), BLUEPRINTS[id]);
+    const optionGap = (size, orientation = 'vertical') => {
+      const variant = plan.variants.find((v) =>
+        v.name.split(', ').includes(`Orientation=${orientation}`)
+        && v.name.split(', ').includes(`Size=${size}`)
+        && v.name.endsWith('State=default'));
+      assert.ok(variant, `${id} ${orientation} ${size}`);
+      return findNode(variant.root, 'options').bind.itemSpacing;
+    };
+    assert.equal(optionGap('small'), `${id}/container/gap/small/vertical`);
+    assert.equal(optionGap('medium'), `${id}/container/gap/medium/vertical`);
+    assert.equal(optionGap('large'), `${id}/container/gap/large/vertical`);
+    assert.equal(optionGap('medium', 'horizontal'), `${id}/container/gap/horizontal`);
+  }
+});
+
 test('the Button plan binds, in each variant, the tokens the web reads', () => {
   const plan = figmaComponent(loaded, button, BLUEPRINTS.button);
   const enums = button.properties.filter((p) => p.type === 'enum');
@@ -133,6 +151,7 @@ test('semantic variables are scoped from a word of their path, never ALL_SCOPES 
   assert.deepEqual(scopes.get('global/text/on-base/neutral/primary'), ['TEXT_FILL']);
   assert.deepEqual(scopes.get('global/icon/on-accent/brand/default'), ['SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR', 'FRAME_FILL']);
   assert.deepEqual(scopes.get('space/4'), ['GAP', 'WIDTH_HEIGHT']);
+  assert.deepEqual(scopes.get('form/options/gap-expanded'), ['GAP']);
   assert.deepEqual(scopes.get('size/4'), ['WIDTH_HEIGHT']);
   assert.deepEqual(scopes.get('corner-radius/md'), ['CORNER_RADIUS']);
   assert.deepEqual(scopes.get('stroke-width/default'), ['STROKE_FLOAT', 'WIDTH_HEIGHT']);
@@ -204,6 +223,68 @@ test('the fields\' placeholder colors are text fills, their start paddings and m
   assert.deepEqual(tf['text-field/icon/margin-inline'], ['GAP']);
 });
 
+test('Radio group dot colors are scoped only to shape fills', () => {
+  const plan = figmaComponent(loaded, specOf('radio-group'), BLUEPRINTS['radio-group']);
+  const colors = plan.variables.variables.filter((v) => v.name.startsWith('radio-group/control/color/'));
+  assert.deepEqual(colors.map((v) => v.name).sort(), [
+    'radio-group/control/color/brand/checked',
+    'radio-group/control/color/disabled',
+    'radio-group/control/color/neutral/checked',
+  ]);
+  for (const color of colors) assert.deepEqual(color.scopes, ['SHAPE_FILL'], color.name);
+});
+
+test('Radio group text colors are scoped only to text fills', () => {
+  const plan = figmaComponent(loaded, specOf('radio-group'), BLUEPRINTS['radio-group']);
+  const parts = ['legend', 'description', 'option-label', 'option-description', 'mark', 'message'];
+  const colors = plan.variables.variables.filter((v) =>
+    parts.some((part) => v.name.startsWith(`radio-group/${part}/color/`)));
+  assert.equal(colors.length, 11);
+  for (const color of colors) assert.deepEqual(color.scopes, ['TEXT_FILL'], color.name);
+});
+
+test('Radio group control and severity icon sizes are scoped only to dimensions', () => {
+  const plan = figmaComponent(loaded, specOf('radio-group'), BLUEPRINTS['radio-group']);
+  const sizes = plan.variables.variables.filter((v) =>
+    v.name.startsWith('radio-group/control/size/') || v.name.startsWith('radio-group/severity-icon/size/'));
+  assert.equal(sizes.length, 4);
+  for (const size of sizes) assert.deepEqual(size.scopes, ['WIDTH_HEIGHT'], size.name);
+});
+
+test('Radio group layout gaps are scoped only to gaps, including undrawn tokens', () => {
+  const variables = figmaVariables(loaded, [...loaded.byPath.keys()]).variables;
+  const scopes = new Map(variables.map((v) => [v.name, v.scopes]));
+  for (const name of [
+    'radio-group/container/row-gap',
+    'radio-group/description/margin-block-start',
+    'radio-group/description/margin-block-end',
+    'radio-group/option/row-gap',
+    'radio-group/option/column-gap',
+    'radio-group/message/margin-block-start',
+  ]) assert.deepEqual(scopes.get(name), ['GAP'], name);
+});
+
+test('Radio group icon font axes remain available for aliases but hidden from Figma pickers', () => {
+  const variables = figmaVariables(loaded, [...loaded.byPath.keys()]).variables;
+  const scopes = new Map(variables.map((v) => [v.name, v.scopes]));
+  for (const axis of ['fill', 'grade', 'optical-size']) {
+    assert.deepEqual(scopes.get(`radio-group/severity-icon/${axis}`), []);
+  }
+});
+
+test('Radio group severity icon color is scoped only to shape fills', () => {
+  const plan = figmaComponent(loaded, specOf('radio-group'), BLUEPRINTS['radio-group']);
+  const icon = plan.variables.variables.find((v) => v.name === 'radio-group/severity-icon/color/error');
+  assert.deepEqual(icon?.scopes, ['SHAPE_FILL']);
+});
+
+test('Radio group asterisk colors are scoped only to text fills', () => {
+  const variables = figmaVariables(loaded, [...loaded.byPath.keys()]).variables;
+  const colors = variables.filter((v) => v.name.startsWith('radio-group/asterisk/color/'));
+  assert.equal(colors.length, 2);
+  for (const color of colors) assert.deepEqual(color.scopes, ['TEXT_FILL'], color.name);
+});
+
 test('a slot a blueprint does not draw has no variable, unless a drawn token aliases it (#103 step 23, Q4)', () => {
   const specs = Object.keys(BLUEPRINTS).map(specOf);
   const plan = pluginPlan(loaded, specs, BLUEPRINTS);
@@ -234,7 +315,11 @@ test('a slot a blueprint does not draw has no variable, unless a drawn token ali
   // #148 step 1c: every icon is an instance (of the Icon placeholder or of the Material Symbols library): the font family and
   // weight of the Icon and of the 19 other icon parts (40) and of the icon font (font.icon.family, font.icon.weight.light: 2) are not drawn.
   // #159 step 4: stroke-width.sm and stroke-width.md are one token, stroke-width.default, which removes 1.
-  assert.equal(plan.variables.variables.length, 2230);
+  // #158 step 2: the Radio group's large size adds the control size and typographies.
+  // #158 step 7: the Radio group's drawn message gap adds one component variable; its Forms alias already exists.
+  // #158 step 10: a second intent adds four selected Radio group variables.
+  // #158 step 25.a: the new Forms gap adds one semantic and four size-specific component variables.
+  assert.equal(plan.variables.variables.length, 2271);
 });
 
 test('the Text field draws its outline flush, a severity at its own width at rest and at the focus width, its token for two states, when focused', () => {
@@ -356,7 +441,7 @@ test('State leaves out a state an enum axis sets: no variant names a severity tw
       assert.ok(axes.get(property.name).includes(String(s.value)), `${id}: ${property.name} draws ${s.value}`);
     }
   }
-  const counts = { 'text-field': 720, 'number-field': 720, textarea: 360, select: 144, checkbox: 144, 'checkbox-group': 240, 'radio-group': 80, 'search-field': 288 };
+  const counts = { 'text-field': 720, 'number-field': 720, textarea: 360, select: 144, checkbox: 144, 'checkbox-group': 240, 'radio-group': 240, 'search-field': 288 };
   for (const [id, count] of Object.entries(counts)) assert.equal(figmaComponent(loaded, specOf(id), BLUEPRINTS[id]).variants.length, count, id);
   const plan = figmaComponent(loaded, specOf('text-field'), BLUEPRINTS['text-field']);
   assert.deepEqual(plan.properties.find((p) => p.name === 'State').values, ['default', 'hover', 'focus-visible', 'readonly', 'disabled']);
@@ -419,11 +504,20 @@ test('the Checkbox sets its description 2 px under its label and centres its box
       assert.deepEqual(column.children.map((c) => c.name), [id === 'checkbox' ? 'label-row' : 'option-label', id === 'checkbox' ? 'description' : 'option-description']);
     }
   }
-  // The Radio group, sharing the helpers, keeps its two rows until its refinement (#132).
+  // The Radio group uses the same first-line layout and leaves its pointer target undrawn.
   const radio = figmaComponent(loaded, specOf('radio-group'), BLUEPRINTS['radio-group']);
   const option = find(radio.variants[0].root, 'option');
-  assert.deepEqual(option.children.map((c) => c.name), ['row', 'description-row']);
-  assert.equal(find(radio.variants[0].root, 'body'), undefined);
+  assert.deepEqual(option.children.map((c) => c.name), ['control-column', 'text-column']);
+  assert.equal(find(option, 'text-column').bind.itemSpacing, 'radio-group/option/row-gap');
+  assert.ok(radio.notDrawn.some((n) => n.slot === 'option.min-height'));
+  for (const [size, control, text] of [['small', 0.4, 0], ['medium', 0, 0.4], ['large', 0, 2.4]]) {
+    const root = radio.variants.find((v) => v.name.includes(`Size=${size}`)).root;
+    assert.equal(find(root, 'control-column').set.paddingTop, control, `radio-group ${size}`);
+    assert.equal(find(root, 'text-column').set.paddingTop, text, `radio-group ${size}`);
+  }
+  const body = find(radio.variants[0].root, 'body');
+  assert.equal(body.bind.itemSpacing, 'radio-group/message/margin-block-start');
+  assert.ok(radio.notDrawn.some((n) => n.slot === 'container.gap.vertical-described'));
 });
 
 test('a checked box in error binds the token for both states, the fill of its intent', () => {
@@ -431,20 +525,38 @@ test('a checked box in error binds the token for both states, the fill of its in
   const fillOf = (v) => find(v.root, (n) => typeof n.fills === 'string' && n.fills.includes('/control/background/')).fills;
   for (const id of ['checkbox', 'checkbox-group', 'radio-group']) {
     const plan = figmaComponent(loaded, specOf(id), BLUEPRINTS[id]);
-    // The Checkbox and its group fill a checked box with the accent of their intent (#147 point 10.1); the Radio group has no intent yet.
-    const intents = id === 'radio-group' ? [null] : ['brand', 'neutral'];
+    const intents = ['brand', 'neutral'];
     for (const intent of intents) {
       const at = (path) => `${id}/control/background/${intent ? `${intent}/` : ''}${path}`;
       const inError = plan.variants.filter((v) => /Severity=error/.test(v.name) && (!intent || v.name.includes(`Intent=${intent}`)));
       const checked = inError.filter((v) => /State=checked/.test(v.name));
       // Two placements of the severity icon (message, none) since #103 step 30; three sizes on the Checkbox and its group since #147 point 2b.
-      assert.equal(checked.length, id === 'checkbox' ? 6 : id === 'checkbox-group' ? 12 : 8, `${id} ${intent}`);
+      assert.equal(checked.length, id === 'checkbox' ? 6 : 12, `${id} ${intent}`);
       for (const v of checked) assert.equal(fillOf(v), at('checked-error'), v.name);
+      if (id === 'radio-group') {
+        const controlOf = (v) => find(v.root, (n) => n.name === 'control');
+        const dotOf = (v) => find(v.root, (n) => n.name === 'dot');
+        for (const v of checked) {
+          assert.equal(controlOf(v).strokes, `${id}/control/border-color/error`, v.name);
+          assert.equal(dotOf(v).fills, `${id}/control/color/${intent}/checked`, v.name);
+        }
+      }
       for (const v of inError.filter((v) => /State=indeterminate/.test(v.name))) assert.equal(fillOf(v), at('indeterminate-error'), v.name);
       // An empty box in error keeps the error fill, whatever the intent; the value in error is the checked fill's.
       assert.equal(fillOf(inError.find((v) => /State=default/.test(v.name))), `${id}/control/background/error`, id);
       assert.deepEqual(plan.values[at('checked-error')], plan.values[at('checked')], `${id} ${intent}`);
     }
+  }
+});
+
+test('the Radio group draws its focus ring 2 px from the control for both intents and severities', () => {
+  const plan = figmaComponent(loaded, specOf('radio-group'), BLUEPRINTS['radio-group']);
+  const findRing = (node) => node.focusRing ?? (node.children ?? []).map(findRing).find(Boolean);
+  const offset = 'radio-group/control/outline-offset/focus-visible';
+  assert.equal(plan.values[offset], 2);
+  for (const intent of ['neutral', 'brand']) for (const severity of ['none', 'error']) {
+    const variant = plan.variants.find((v) => v.name.includes(`Intent=${intent},`) && v.name.includes(`Severity=${severity},`) && v.name.endsWith('State=focus-visible'));
+    assert.equal(findRing(variant.root).offset, offset);
   }
 });
 

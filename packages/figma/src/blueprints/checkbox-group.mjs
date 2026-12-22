@@ -53,10 +53,8 @@ const options = (control, orientation, layout, firstLine) => ({
 
 /**
  * A group of options drawn with `control`: the Checkbox group's, and the Radio group's. `firstLine` gives each option
- * the Checkbox's layout (the description 2 px under its label, the box centred on its first line and contained); the
- * Radio group keeps its two rows until its refinement (#132). `messageGap` sets the options and the message in a
- * `body` frame spaced by message.margin-block-start (the Checkbox group's 8 px, decision message-gap-options); without
- * it the container's one gap separates them, the Radio group's.
+ * the Checkbox's layout (the description 2 px under its label, the box centred on its first line and contained).
+ * `messageGap` sets the options and message in a `body` frame spaced by message.margin-block-start.
  */
 export const group = (control, { firstLine = false, messageGap = false } = {}) => ({
   // The severity icon's placeholder, where the library does not give the glyph.
@@ -72,8 +70,7 @@ export const group = (control, { firstLine = false, messageGap = false } = {}) =
       {
         // The web's legend and description: the description sits description.margin-block-start
         // (2 px) under the legend, and container.row-gap separates the pair from the options (the
-        // legend's bottom margin on the web when no description follows; with a description the web
-        // takes 2 px back, DESCRIPTION_END below).
+        // legend's bottom margin on the web when no description follows, DESCRIPTION_END below).
         type: 'frame',
         name: 'heading',
         layout: 'VERTICAL',
@@ -107,10 +104,10 @@ export const group = (control, { firstLine = false, messageGap = false } = {}) =
 });
 
 /** Auto layout spaces the heading and the options by one gap whether the description shows or not. */
-export const DESCRIPTION_END = { slot: 'description.margin-block-end', reason: 'Figma auto layout separates the heading and the options by one gap, container.row-gap (6 px), whether the description shows or not: the Checkbox group\'s value (Forms decision forms-group-heading-gap, the same 6 px); the Radio group\'s 4 px between the description and the first option, until its refinement (#132), is drawn as 6 px.' };
+export const DESCRIPTION_END = { slot: 'description.margin-block-end', reason: 'Figma auto layout separates the heading and the options by one gap, container.row-gap (6 px), whether the description shows or not (Forms decision forms-group-heading-gap).' };
 
-/** A component property cannot switch a bound gap: the set draws a column 4 px apart, descriptions shown or not. */
-export const OPTIONS_DESCRIBED = { slot: 'container.gap.vertical-described', reason: 'A Figma boolean property (Show option descriptions) cannot switch the gap bound to the options frame: the set draws a column with container.gap.vertical (4 px) whether the option descriptions show or not; on the web a column whose options have descriptions takes 6 px (decision options-gap-described).' };
+/** Figma's size axis selects the gap, but its description boolean cannot switch it. */
+export const OPTIONS_DESCRIBED = { slot: 'container.gap.vertical-described', reason: 'The Size axis selects container.gap (4 px at small, 6 px at medium and large for a label-only list); the Show option descriptions boolean cannot switch the bound gap. Figma therefore draws that size-based gap whether descriptions show or not, while the web uses 6 px at every size when any option has a description (Forms decision forms-option-gaps-by-size).' };
 
 /** The pointer target is not drawn: Figma draws the row, the web reaches 24 px with a hit region around it. */
 export const OPTION_TARGET = { slot: 'option.min-height', reason: 'The pointer target is not drawn: the set draws each option\'s row at its own height, as the Checkbox does; on the web each option is at least 24 px minus the gap between options tall and its hit region, the label\'s ::after, reaches 24 px around the row (decision touch-target-hit-region), and on iOS and Android the hit region is the native row\'s.' };

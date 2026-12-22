@@ -48,13 +48,24 @@ Every participant other than the person who commits co-signs each step's commit
 
 ## What a sheet shows
 
+A sheet reads in two layers. The **short view** is enough to understand the question and
+answer it: the base use case, what changes, the options and the recommendation. The **full
+detail** (every state, size, surface level, mode and measurement) comes right after it, for
+whoever wants to check. A question that cannot be understood from the short view is not ready.
+
 The shell lays every sheet out the same way, top to bottom:
 
 - **Toolbar** (sticky, one line): logo, component, pull request and issue, step, question,
   progress dots, participants' avatars, and the **Compare** button.
-- **Hero**: the question, the participants, the progress, one tile per option (its light and
-  dark color when color is the question), on one row as wide as the options need; the tiles share
-  their rows (tags, name, title, colors), so the same content lines up from tile to tile.
+- **Hero**, the short view: the question, the participants, the progress, the **context** (the
+  base use case and what changes, two or three sentences, `sheet.context`), then one tile per
+  option on one row as wide as the options need. Each tile shows the option rendered once in
+  the base case (`sheet.base`: the default variant, light mode, surface level 0, unless the
+  question is about another case), its light and dark color when color is the question, and
+  **when someone would choose it** (`when`, one sentence). The tiles share their rows, so the
+  same content lines up from tile to tile.
+- **Full detail**, right under the hero, not folded: everything below. The posted screenshot
+  stops at the hero (see "Screenshots"), so it sums up the decision without the detail.
 - **Decision marks**, the same on the tiles, the table and the sub-headers: while the question is
   open, the recommended option is outlined in blue with a blue "Recommended" tag; once the team
   has chosen (`chosen` on the sheet, see "Recording the decision"), the chosen option is outlined
@@ -112,9 +123,13 @@ filter) work the same way for structural questions.
 ## Screenshots
 
 `sh .claude/skills/review-sheet/scripts/shot.sh <url> <out.png> [width] [height]` takes a 2x
-headless screenshot that exits by itself. The screenshot shared is always the default view (the
-URL without a query) at 1440 px wide and tall enough for the whole page: the entire page is
-posted, header included. Use them in the step comment of the pull request
+headless screenshot that exits by itself. The screenshot shared is always the short view: the
+default URL (no query) at 1440 px wide and cut at the bottom of the hero, so the full detail
+under it stays out (`shot.sh <url> <out.png> 1440 720`; adjust the height to the hero: the
+tiles whole, nothing of the detail). The full page (`shot.sh <url> <out.png> 1440 <its height>`)
+is posted too, but folded: in the comment, inside `<details><summary>Full review sheet</summary>`
+with a blank line before the image, so GitHub shows it only on a click and the thread stays
+short to scroll. Use them in the step comment of the pull request
 (`gh pr comment … --attach`) and in issues (`gh issue create … --attach`); for checking
 yourself, the browser pane works too (`computer` screenshot, `javascript_tool` to measure).
 
@@ -135,6 +150,10 @@ every option it is given, so a filler option costs their time.
   (accessibility, existing tokens or an addition worth asking), and its cost buys something the
   others do not. An option that reaches the same end state as another with more work and less
   safety, or that is there only to be rejected, is not real.
+- **The test:** write, for each option, the one sentence saying in which case someone would
+  choose it (`when` on the sheet, shown on its tile). An option for which you cannot write that
+  sentence honestly is not real: drop it. The shell refuses an option without `when` (the
+  reference and `today` excepted: they are shown for comparison, not offered).
 - **One real option:** still a step, asked as a proposal: **Yes / No** (Oui / Non in French), with the
   reason. "No" lets the team say what they want instead. The sheet has a single option tile
   (the proposal, recommended) next to the reference and today.
@@ -166,10 +185,30 @@ reply, the pull request and the decision:
 
 ## Asking the question
 
-One question per reply. After the answer, build the next question's sheet and ask it.
+One question per reply. After the answer, ask the next question at once: its sheet was
+prepared beforehand (`stepwise-pr` §3, "No wait between two questions").
+
+The reply reads in two layers, like the sheet. The **short part** comes first and is enough to
+answer: the base use case and what changes in two or three plain sentences, one line per option
+(what it does, when someone would choose it), the recommendation, the sheet's URL and the
+question. The **detail** comes after, under its own heading, for whoever wants to check: the
+tokens, the values per size, the matrices, the criteria and their sources.
 
 ```markdown
 ## Step 11, question 2: glyph size of the Icon button
+
+A medium Icon button draws its glyph at 20 px in a 32 px box; the Figma prototype draws it at
+16 px, which leaves more air around it. What changes is only the glyph, not the box.
+
+- **A. Keep 20 px:** when the glyph must read at a glance (toolbars, dense tables).
+- **B. 16 px, as the prototype (recommended):** when the button sits next to 14 px text, as it
+  mostly does; same ratio as the Button's icon.
+
+**Sheet:** <url>
+
+**A or B?**
+
+### Detail
 
 **Context.** Which part and token carry it (link the token file), today's values, the
 reference's values, why they differ. What stays fixed in this question (earlier answers, later
@@ -188,11 +227,9 @@ questions).
   with its source (`agents/accessibility.md`).
 
 **Where to check:**
-- **Question sheet:** <url> — what each row shows, what the toggle does.
+- **Question sheet, full detail:** <url>, under the options — what each row shows, what the toggle does.
 - **In a real screen:** <url> — where exactly on the page.
 - **The component today:** <url> (which tab, which table).
-
-**A or B?**
 ```
 
 With one real option:
@@ -200,13 +237,18 @@ With one real option:
 ```markdown
 ## Step 1: the Checkbox group mirrors the Checkbox
 
-**Proposal.** What changes, which tokens, what stays out, why it is the only real option.
+**Proposal.** In two or three plain sentences: what changes in the base use case, and why it
+is the only real option.
 
 **Set aside:** X (same result, more work, no check); Y (the two drift apart from step 3).
 
-**Where to check:** the sheet URL, the sections that show the proposal.
+**Sheet:** <url>
 
 **Yes or no?**
+
+### Detail
+
+Which tokens, what stays out, the sections of the sheet that show the proposal.
 ```
 
 - Give a recommendation and say why; the team decides.
