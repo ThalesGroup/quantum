@@ -494,7 +494,7 @@ Text disabled (ghost), on `.btn-text:disabled, .btn-text.disabled, .btn-text.btn
 | `--bs-control-line-height` | `text-field.control.line-height` | `1.5` | The value's shortest line on the web (decision value-line-not-clipped): Chromium and WebKit clip an input's text to its line box, and a 1.2 line cuts the stacked marks of Ấ or Ỗ. Bootstrap has no input-only selector, so a textarea's rows take 1.5 too (README, Not themable). |
 | `--bs-control-fg` | `text-field.control.color.default` | `#0E0E0E` / `#CFCFCF` |  |
 | `--bs-control-bg` | `text-field.control.background.default` | `#FDFDFD` / `#191919` |  |
-| `--bs-control-border-width` | `text-field.control.border-width` | `0.6px` |  |
+| `--bs-control-border-width` | `text-field.control.border-width` | `1px` |  |
 | `--bs-control-border-color` | `text-field.control.border-color.default` | `#8C8C8C` / `#9C9C9C` | The base neutral 5 border of the Forms family, also used by the Checkbox and Radio group. The Quantum Switch keeps its accent neutral border (#132). |
 | `--bs-control-border-radius` | `text-field.control.border-radius.medium` | `0.25rem` |  |
 | `--bs-control-box-shadow` | `none` (rule `effects.shadow`) | `none` | No shadow is drawn in Quantum: no inset shadow on fields. |
@@ -579,7 +579,7 @@ Success (:user-valid), on `[data-bs-validate~=valid] .form-control:user-valid`; 
 | --- | --- | --- | --- |
 | `--bs-control-fg` | `text-field.control.color.default` | `#0E0E0E` / `#CFCFCF` |  |
 | `--bs-control-bg` | `text-field.control.background.default` | `#FDFDFD` / `#191919` |  |
-| `--bs-control-border-width` | `text-field.control.border-width` | `0.6px` |  |
+| `--bs-control-border-width` | `text-field.control.border-width` | `1px` |  |
 | `--bs-control-border-color` | `text-field.control.border-color.default` | `#8C8C8C` / `#9C9C9C` | The base neutral 5 border of the Forms family, also used by the Checkbox and Radio group. The Quantum Switch keeps its accent neutral border (#132). |
 | `--bs-control-border-radius` | `text-field.control.border-radius.medium` | `0.25rem` |  |
 

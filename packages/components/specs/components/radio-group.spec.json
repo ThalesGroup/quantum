@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.23.1",
+  "version": "0.24.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -1195,6 +1195,50 @@
   ],
   "decisions": [
     {
+      "id": "large-size-stroke-scale-reconciliation",
+      "date": "2026-12-22",
+      "version": "0.24.0",
+      "area": "size",
+      "status": "active",
+      "text": "Three sizes, matching the Checkbox and Checkbox group: small, 16 px radios with 14 px option labels; medium, 20 px radios with 16 px option labels, the default; large, 24 px radios with the large field's text: legend 16 px, description 14 px, option labels 16 px, option descriptions 14 px, message 16 px. The radio remains round at every size and uses stroke-width.default (1 px) for its border.",
+      "rationale": "Reconciles the Radio group's Large-size decision (#158 step 2) with the stroke scale decision (#159 step 4); the existing three sizes remain, with the border on stroke-width.default.",
+      "supersedes": [
+        "sizes-whole-strokes",
+        "large-size"
+      ],
+      "tokens": [
+        "radio-group.control.size.*",
+        "radio-group.control.border-width",
+        "radio-group.control.border-radius",
+        "radio-group.legend.typography.*",
+        "radio-group.description.typography.*",
+        "radio-group.message.typography.*",
+        "radio-group.option-label.typography.*",
+        "radio-group.option-description.typography.*",
+        "radio-group.mark.typography.*",
+        "radio-group.asterisk.margin-inline-start.*"
+      ],
+      "refs": [
+        "wcag:2.5.8"
+      ]
+    },
+    {
+      "id": "sizes-whole-strokes",
+      "date": "2026-12-22",
+      "version": "0.24.0",
+      "area": "size",
+      "status": "superseded",
+      "text": "Two sizes: small (16 px radio, 14 px label) and medium (20 px radio, 16 px label, the default), as the Checkbox; the radio border is 1 px (stroke-width.default) and fully round.",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
+      "tokens": [
+        "radio-group.control.size.*",
+        "radio-group.control.border-width",
+        "radio-group.control.border-radius",
+        "radio-group.option-label.typography.*",
+        "radio-group.option-description.typography.*"
+      ]
+    },
+    {
       "id": "defaults-no-selection",
       "date": "2026-12-18",
       "version": "0.23.0",
@@ -1592,13 +1636,15 @@
       "date": "2026-12-18",
       "version": "0.11.0",
       "area": "size",
-      "status": "active",
-      "text": "Three sizes, matching the Checkbox and Checkbox group: small, 16 px radios with 14 px option labels; medium, 20 px radios with 16 px option labels, the default; large, 24 px radios with the large field's text: legend 16 px, description 14 px, option labels 16 px, option descriptions 14 px, message 16 px. The radio remains round at every size.",
+      "status": "superseded",
+      "text": "Three sizes, matching the Checkbox and Checkbox group: small, 16 px radios with 14 px option labels; medium, 20 px radios with 16 px option labels, the default; large, 24 px radios with the large field's text: legend 16 px, description 14 px, option labels 16 px, option descriptions 14 px, message 16 px. The radio remains round at every size and uses stroke-width.default (1 px) for its border.",
       "supersedes": [
         "sizes"
       ],
       "tokens": [
         "radio-group.control.size.*",
+        "radio-group.control.border-width",
+        "radio-group.control.border-radius",
         "radio-group.legend.typography.*",
         "radio-group.description.typography.*",
         "radio-group.message.typography.*",
@@ -1835,6 +1881,11 @@
   ],
   "changelog": [
     {
+      "version": "0.24.0",
+      "date": "2026-12-22",
+      "note": "Reconcile decisions large-size and sizes-whole-strokes: keep the three sizes and use stroke-width.default (1 px) for the round radio border."
+    },
+    {
       "version": "0.23.1",
       "date": "2026-12-18",
       "note": "Correct the text and icon contrast minima, scope web target and motion guidance, and mark the earlier color decisions superseded."
@@ -1941,8 +1992,8 @@
     },
     {
       "version": "0.11.0",
-      "date": "2026-12-18",
-      "note": "Decision large-size: add a 24 px Large radio with the large field's typography, per-size tokens, a Large example, and Bootstrap's .radio-lg mapping; update the target-size guidance."
+      "date": "2026-12-22",
+      "note": "Decisions sizes-whole-strokes and large-size: the radio border uses stroke-width.default (1 px) and remains round; add a 24 px Large radio with the large field's typography, per-size tokens, a Large example, and Bootstrap's .radio-lg mapping; update the target-size guidance. The stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4)."
     },
     {
       "version": "0.10.2",

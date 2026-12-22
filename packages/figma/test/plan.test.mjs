@@ -295,10 +295,11 @@ test('a slot a blueprint does not draw has no variable, unless a drawn token ali
   // The plan also creates every text style, drawn or not: the 13 others' members and the scale steps only they read add 80.
   // #148 step 1c: every icon is an instance (of the Icon placeholder or of the Material Symbols library): the font family and
   // weight of the Icon and of the 19 other icon parts (40) and of the icon font (font.icon.family, font.icon.weight.light: 2) are not drawn.
+  // #159 step 4: stroke-width.sm and stroke-width.md are one token, stroke-width.default, which removes 1.
   // #158 step 2: the Radio group's large size adds the control size and typographies.
   // #158 step 7: the Radio group's drawn message gap adds one component variable; its Forms alias already exists.
   // #158 step 10: a second intent adds four selected Radio group variables.
-  assert.equal(plan.variables.variables.length, 2267);
+  assert.equal(plan.variables.variables.length, 2266);
 });
 
 test('the Text field draws its outline flush, a severity at its own width at rest and at the focus width, its token for two states, when focused', () => {

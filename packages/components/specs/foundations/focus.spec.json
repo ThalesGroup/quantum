@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "focus",
   "name": "Focus ring",
-  "version": "0.4.2",
+  "version": "0.6.0",
   "status": "draft",
   "summary": "The one visible focus indicator every focusable component shows on keyboard focus.",
   "description": "People who move through an interface with a keyboard, a switch or another assistive input need to see which component will receive their next action. The focus ring is the system's single answer: the same solid ring, in the same color, at the same distance, around every focusable component, on every surface and in every mode. Components do not design their own focus indicator; they draw this one from their focus-visible tokens, which alias the tokens below.",
@@ -297,11 +297,46 @@
   ],
   "decisions": [
     {
+      "id": "choice-controls-after-stroke-scale",
+      "date": "2026-12-22",
+      "version": "0.6.0",
+      "area": "dimension",
+      "status": "active",
+      "text": "The Checkbox, Checkbox group and Radio group draw the focus ring 2 px from each control (space.2) instead of at the focus offset, with the focus color and the thick stroke (stroke-width.thick, 2 px).",
+      "rationale": "Reconciles the Radio group's choice-ring-offset decision (#158 step 15) with the whole stroke scale decision (#159 step 4).",
+      "supersedes": [
+        "choice-ring-offset",
+        "radio-choice-ring-offset"
+      ],
+      "tokens": [
+        "focus.ring.offset",
+        "focus.ring.width"
+      ]
+    },
+    {
+      "id": "focus-ring-strong-whole-strokes",
+      "date": "2026-12-22",
+      "version": "0.5.0",
+      "area": "dimension",
+      "status": "active",
+      "text": "The focus ring is the thick stroke, 2 px (stroke-width.thick), for every component, not the default stroke the prototype hints for focus rings.",
+      "rationale": "A 2 px ring keeps the 2 CSS px thickness of WCAG 2.4.13 Focus Appearance (AAA); the default stroke, 1 px, meets WCAG 2.2 AA but not that criterion. Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
+      "supersedes": [
+        "focus-ring-strong"
+      ],
+      "tokens": [
+        "focus.ring.width"
+      ],
+      "refs": [
+        "wcag:2.4.13"
+      ]
+    },
+    {
       "id": "radio-choice-ring-offset",
       "date": "2026-12-18",
       "version": "0.4.2",
       "area": "dimension",
-      "status": "active",
+      "status": "superseded",
       "text": "The Radio group follows choice-ring-offset: it draws the focus ring 2 px from each radio and is exempt from focus.ring.offset.",
       "rationale": "Applies the existing choice-controls rule in the Radio group's refinement (#158 step 15), without a new question.",
       "tokens": [
@@ -313,7 +348,7 @@
       "date": "2026-12-10",
       "version": "0.4.0",
       "area": "dimension",
-      "status": "active",
+      "status": "superseded",
       "text": "The Checkbox and the Checkbox group draw the ring 2 px from the box (space.2) instead of at the focus offset (4 px), keeping the ring width and the focus color; the validator no longer requires focus.ring.offset of them (rule choice-controls). Every other component keeps the focus offset; the Radio group, whose options are 4 px apart too, follows in its refinement.",
       "rationale": "Decided by the team on 2026-12-10 for the Checkbox (#147 step 14; its decision focus-ring-offset holds the options, the measurements and the rationale). Between two options 4 px apart, the 4 px offset plus the 2.4 px width crossed the neighbouring boxes by 2 px, under the box below and over the box above; at 2 px the ring stops at their edge (as the browsers draw it, 2 px wide) and keeps 2 px of surface from its own box, so its contrast stays the one pair checked here, against the surface (WCAG 1.4.11). The 2.4 px width keeps the 2.4.13 claim.",
       "tokens": [
@@ -378,6 +413,16 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.6.0",
+      "date": "2026-12-22",
+      "note": "Decision choice-controls-after-stroke-scale: apply the 2 px choice-control offset to the Radio group and use the thick stroke, following decisions radio-choice-ring-offset and focus-ring-strong-whole-strokes."
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-12-22",
+      "note": "Decision focus-ring-strong-whole-strokes: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates focus-ring-strong with these names and widths. The strokes the component aliases move with it."
+    },
     {
       "version": "0.4.2",
       "date": "2026-12-18",
