@@ -32,6 +32,7 @@ The tokens are rewritten for the next major version of Quantum. The package is b
 ### Fixes
 
 - The colors no longer carry float32 noise (`"alpha": 0.10000000149011612` is `0.1`): sRGB components have five decimals, the fewest that keep every hex, and alpha four. Every hex stays the same. The 70 % colors were `b2` (69.8 %) in `dist/css/`, against `B3` (70.2 %) in `dist/resources*.xml` and `0.7` everywhere else: they are `b3` in `dist/css/` too. The token build refuses a color with more decimals, or a hex its components do not give.
+- `dist/penpot/tokens.json` writes a token's description under `$description`, the key Penpot's Tokens panel imports, instead of `description`, which it dropped.
 
 ## 1.10.0
 

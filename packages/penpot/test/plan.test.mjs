@@ -87,6 +87,23 @@ test('a slot a blueprint does not draw has no Penpot token, unless a drawn token
   assert.equal(names.size, 1463);
 });
 
+test('the Penpot token file describes its tokens with `$description`, the only key the Tokens panel imports (#40)', () => {
+  const entries = [];
+  const walk = (node, trail) => {
+    for (const [key, child] of Object.entries(node)) {
+      if (key.startsWith('$') || !child || typeof child !== 'object') continue;
+      if ('$value' in child) entries.push([[...trail, key].join('.'), child]);
+      else walk(child, [...trail, key]);
+    }
+  };
+  walk(tokenFile, []);
+  assert.ok(entries.some(([, t]) => t.$description), 'no token has a description');
+  assert.deepEqual(entries.filter(([, t]) => Object.keys(t).some((k) => k !== '$description' && /description/i.test(k))).map(([p]) => p), []);
+  // The plugin reads the same key.
+  assert.deepEqual(tokensOf({ Foundation: { grey: { $type: 'color', $value: '#777777', $description: 'A grey' } } }).map((t) => t.description), ['A grey']);
+  assert.equal(tokensOf(tokenFile).filter((t) => t.description).length, entries.filter(([, t]) => t.$description).length);
+});
+
 test('penpotTokens gives a number as text where Penpot\'s plugin API takes only text', () => {
   assert.equal(pluginValue('number', 1.5), '1.5');
   assert.equal(pluginValue('opacity', 0), '0');

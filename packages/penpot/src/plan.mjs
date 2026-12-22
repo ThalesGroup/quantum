@@ -126,7 +126,7 @@ export function tokensOf(file) {
     for (const [key, child] of Object.entries(node ?? {})) {
       if (!child || typeof child !== 'object') continue;
       const name = prefix ? `${prefix}.${key}` : key;
-      if ('$value' in child) out.push({ set, name, type: TYPE_NAMES[child.$type] ?? child.$type, value: child.$value, description: child.description ?? '' });
+      if ('$value' in child) out.push({ set, name, type: TYPE_NAMES[child.$type] ?? child.$type, value: child.$value, description: child.$description ?? '' });
       else walk(set, child, name);
     }
   };

@@ -322,7 +322,7 @@ function designToolToken(token, index, tool) {
   const penpot = tool === 'penpot';
   const toolType = designToolType(token.path, type, { penpot });
   if (!toolType) return null;
-  const withDescription = (t) => (penpot ? { ...t, description: token.$description ?? '' } : t);
+  const withDescription = (t) => (penpot ? { ...t, $description: token.$description ?? '' } : t);
   if (alias) return withDescription({ $type: toolType, $value: original });
   const member = (m, value) => {
     if (aliasOf(value)) return value;
