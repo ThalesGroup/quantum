@@ -11,7 +11,7 @@
     "id": { "$ref": "component.schema.json#/$defs/kebab", "description": "Unique among foundations and components. Same id for the docs page (docs/foundations/<id>.md) and the site page." },
     "name": { "type": "string", "minLength": 1 },
     "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-    "status": { "enum": ["draft", "review", "stable", "deprecated"] },
+    "status": { "enum": ["draft", "alpha", "stable", "deprecated"] },
     "summary": { "type": "string", "minLength": 1, "description": "One sentence for listings." },
     "description": { "type": "string" },
     "tags": { "type": "array", "items": { "type": "string" } },

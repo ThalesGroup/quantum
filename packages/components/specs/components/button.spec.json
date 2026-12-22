@@ -2,8 +2,8 @@
   "$schema": "../schema/component.schema.json",
   "id": "button",
   "name": "Button",
-  "version": "0.31.0",
-  "status": "draft",
+  "version": "0.32.0",
+  "status": "alpha",
   "role": "button",
   "summary": "Triggers an action or event when activated.",
   "description": "A button lets people perform an action with a single activation: submit a form, open a dialog, confirm a choice. Its emphasis communicates how important the action is on the screen; its intent communicates what kind of action it is. Buttons never navigate; use a link for navigation.",
@@ -1492,6 +1492,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.32.0",
+      "date": "2026-12-22",
+      "note": "Promote the refined component to alpha: usable for evaluation while the API and details may still change."
+    },
     {
       "version": "0.31.0",
       "date": "2026-12-22",

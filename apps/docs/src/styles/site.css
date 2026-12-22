@@ -283,7 +283,7 @@ td.site-cite a { margin-inline-end: 0.75em; }
 /* Status + tier badges: the design system's intents (neutral, brand, error) at subtle or accent emphasis. */
 .site-status { display: inline-flex; align-items: center; gap: 0.35em; font-family: var(--body-family); font-size: var(--body-size-xs); font-weight: var(--body-weight-medium); line-height: var(--font-line-height-tight); padding: 0.3em 0.6em; border-radius: var(--corner-radius-full); vertical-align: middle; text-transform: capitalize; background: var(--global-bg-subtle-neutral-default); color: var(--global-text-on-subtle-neutral-default); }
 .site-status::before { content: ""; width: 6px; height: 6px; border-radius: var(--corner-radius-full); background: currentColor; }
-.site-status--review { background: var(--global-bg-subtle-brand-default); color: var(--global-text-on-subtle-brand-default); }
+.site-status--alpha { background: var(--global-bg-subtle-brand-default); color: var(--global-text-on-subtle-brand-default); }
 .site-status--stable { background: var(--global-bg-accent-brand-default); color: var(--global-text-on-accent-brand-default); }
 .site-status--deprecated { background: var(--global-bg-subtle-functional-error-default); color: var(--global-text-on-subtle-functional-error-default); }
 /* Compact form (sidebar): the dot only, label kept for assistive tech. */

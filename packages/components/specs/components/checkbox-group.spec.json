@@ -2,8 +2,8 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox-group",
   "name": "Checkbox group",
-  "version": "0.34.0",
-  "status": "draft",
+  "version": "0.35.0",
+  "status": "alpha",
   "role": "group",
   "summary": "Lets people pick any number of options from a short, visible set, under one legend.",
   "description": "A checkbox group shows every option at once, with a legend naming the choice, and lets people check any number of them, including none. It is the grouped form of the Checkbox: the group carries the legend, the shared help text and the error message, and each option its own label, description, value and checked state. Exactly one choice is a Radio group; a long list is a Select.",
@@ -2319,6 +2319,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.35.0",
+      "date": "2026-12-22",
+      "note": "Promote the refined component to alpha: usable for evaluation while the API and details may still change."
+    },
     {
       "version": "0.34.0",
       "date": "2026-12-22",
