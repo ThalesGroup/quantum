@@ -96,7 +96,7 @@ const year = new Date().getFullYear();
                   <li>
                     <a href={`${base}/components/${s.id}`} aria-current={isActive(`/components/${s.id}`) ? 'page' : isWithin(`/components/${s.id}`) ? 'true' : undefined}>
                       {s.data.name}
-                      <Status status={s.data.status} compact />
+                      <Status status={s.data.status} />
                     </a>
                   </li>
                 ))}
@@ -111,7 +111,7 @@ const year = new Date().getFullYear();
                   <li>
                     <a href={`${base}/foundations/${f.id}`} aria-current={isActive(`/foundations/${f.id}`) ? 'page' : isWithin(`/foundations/${f.id}`) ? 'true' : undefined}>
                       {f.data.name}
-                      <Status status={f.data.status} compact />
+                      <Status status={f.data.status} />
                     </a>
                   </li>
                 ))}
