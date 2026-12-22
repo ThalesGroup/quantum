@@ -94,6 +94,18 @@ const COMPONENT_SCOPES = {
 };
 
 /**
+ * The only surface colors offered on strokes: those the Slider's thumb outline (`bg/level/0`, and
+ * `bg/base/neutral/1` it aliases) and the Spinner's ring (its track and its arc) bind today. Each goes
+ * once #153 gives its part a role that fits.
+ */
+const STROKED_SURFACES = new Set([
+  'global/bg/level/0/default',
+  'global/bg/base/neutral/1',
+  'global/bg/base/neutral/3',
+  'global/bg/accent/brand/default',
+]);
+
+/**
  * Semantic variable -> its scopes, from a word of its path (#148 step 6; table in the step comment,
  * checked by a designer in an issue). Valid scopes per type:
  * https://developers.figma.com/docs/plugins/api/VariableScope/. First match wins.
@@ -111,8 +123,8 @@ export function semanticScopes(segments, type) {
     if (has('border', 'border-color', 'axis', 'grid', 'baseline', 'separator') || name === 'color/focus/ring') return ['STROKE_COLOR', 'FRAME_FILL']; // a line drawn as a filled frame (divider, #152)
     if (has('text', 'color', 'placeholder-color', 'mark') && !has('bg', 'background')) return ['TEXT_FILL'];
     if (segments.some((s) => s.startsWith('on-'))) return ['TEXT_FILL', 'SHAPE_FILL'];
-    // Surfaces, also as strokes: a spinner's track, a slider thumb's outline (#153).
-    return ['FRAME_FILL', 'SHAPE_FILL', 'STROKE_COLOR'];
+    // Surfaces are fills, never strokes, but for the few a component still strokes with (#153).
+    return STROKED_SURFACES.has(name) ? ['FRAME_FILL', 'SHAPE_FILL', 'STROKE_COLOR'] : ['FRAME_FILL', 'SHAPE_FILL'];
   }
   // Sizes alias the space scale today (min-height 36 is space/36): WIDTH_HEIGHT goes once #151 is fixed.
   if (segments[0] === 'space') return ['GAP', 'WIDTH_HEIGHT'];
