@@ -44,7 +44,7 @@ export function render(props = {}) {
     attrs: extra = {},
   } = props;
   const hasMessage = severity !== 'none' && Boolean(message);
-  // The severity icon: the Alert's glyph of the severity, as the Text field's (decision text-field-severities).
+  // The severity icon: the Alert's glyph of the severity, as the Text field's (decision text-field-severities-whole-strokes).
   const glyph = SEVERITY_GLYPHS[severity] ?? null;
   const iconPlace = glyph ? (severityIcon === 'after-control' ? 'after-control' : severityIcon === 'message' && hasMessage ? 'message' : null) : null;
 

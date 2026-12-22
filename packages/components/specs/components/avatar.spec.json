@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "avatar",
   "name": "Avatar",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "status": "draft",
   "role": "presentation",
   "summary": "Represents a person or an entity with a picture, or their initials when there is none.",
@@ -168,7 +168,7 @@
         ]
       },
       {
-        "text": "Initials contrast 7.37:1 (light) and 13.05:1 (dark) with the brand tint behind them; the picture is the person's and is not subject to a contrast requirement. The hairline border is decoration.",
+        "text": "Initials contrast 7.37:1 (light) and 13.05:1 (dark) with the brand tint behind them; the picture is the person's and is not subject to a contrast requirement. The thin border is decoration.",
         "refs": [
           "wcag:1.4.3",
           "wcag:1.4.11"
@@ -410,6 +410,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.1.3",
+      "date": "2026-12-22",
+      "note": "Fix, no decision changed: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); the strokes the component aliases move with it."
+    },
     {
       "version": "0.1.2",
       "date": "2026-12-17",

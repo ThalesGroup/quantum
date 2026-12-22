@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "slider",
   "name": "Slider",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "status": "draft",
   "role": "slider",
   "summary": "Lets people pick a value in a range by moving a thumb along a track.",
@@ -579,6 +579,24 @@
   ],
   "decisions": [
     {
+      "id": "sizes-whole-strokes",
+      "date": "2026-12-22",
+      "version": "0.2.0",
+      "area": "size",
+      "status": "active",
+      "text": "Two sizes from the space scale: small (4 px track, 16 px thumb) and medium (8 px track, 20 px thumb, the default); the control is 24 px high at both, the thumb has a 1 px rim.",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
+      "supersedes": [
+        "sizes"
+      ],
+      "tokens": [
+        "slider.control.height.*",
+        "slider.thumb.size.*",
+        "slider.control.min-height",
+        "slider.thumb.border-width"
+      ]
+    },
+    {
       "id": "track-and-thumb-colors",
       "date": "2026-10-03",
       "version": "0.1.0",
@@ -600,7 +618,7 @@
       "date": "2026-10-03",
       "version": "0.1.0",
       "area": "size",
-      "status": "active",
+      "status": "superseded",
       "text": "Two sizes from the space scale: small (4 px track, 16 px thumb) and medium (8 px track, 20 px thumb, the default); the control is 24 px high at both, the thumb has a 1.2 px rim.",
       "tokens": [
         "slider.control.height.*",
@@ -623,6 +641,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-22",
+      "note": "Decision sizes-whole-strokes: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates sizes with these names and widths. The strokes the component aliases move with it."
+    },
     {
       "version": "0.1.2",
       "date": "2026-12-17",

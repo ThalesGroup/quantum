@@ -8,8 +8,8 @@ order: 4
 ## Overview
 
 Shape is two scales. **Corner radius** goes from sharp (`none`) to large rounded corners
-(`2xl`), plus `full` for pill ends. **Stroke width** goes from no border to the strong stroke
-of the focus ring. Components and the docs site read both directly: there is no semantic layer on top of them.
+(`2xl`), plus `full` for pill ends. **Stroke width** has three choices: `none`, `default`
+and `thick`. Components and the docs site read both directly: there is no semantic layer on top of them.
 
 ## Radius
 
@@ -27,11 +27,14 @@ that radius (Focus ring foundation).
 
 ## Stroke
 
-Every border today, on controls, dividers and the outline of surfaces, is the hairline
-`stroke-width.sm` (0.6 px), at every size.
+| Stroke | Width | When |
+| --- | --- | --- |
+| `stroke-width.none` | 0 | No stroke. |
+| `stroke-width.default` | 1 px | Every border, separator, check mark and severity outline, at every size. Take it unless there is a reason not to. |
+| `stroke-width.thick` | 2 px | A stroke that is thick on purpose: the focus ring, the medium and large Spinners. |
 
-The medium stroke (an emphasis border) is unused today; the strong
-one is the focus ring's.
+Nothing is thinner than 1 px: a fraction of a pixel looks different from one device, technology
+or design tool to the next.
 
 A component keeps the same border width in every variant. A variant that shows no border, such
 as the ghost button, draws a transparent one: switching variants or states never moves the
@@ -39,9 +42,8 @@ content by a pixel.
 
 ### Web
 
-Browsers snap border and outline widths to whole device pixels, so the sub-pixel strokes (0.6
-and 1.2 px) look thinner or thicker than written depending on the screen density. Review
-borders on both a standard and a high-density screen.
+Browsers snap border and outline widths to whole device pixels, rounding down when the width
+times the density is not a whole number: the thick stroke draws 2 device pixels at 1.25x.
 
 ## Accessibility
 
@@ -61,6 +63,6 @@ borders on both a standard and a high-density screen.
 
 ## Related
 
-- Focus ring: the strong stroke and the ring that follows the component's radius.
+- Focus ring: the thick stroke and the ring that follows the component's radius.
 - Color: the border colors and their contrast.
 - Elevation and effects: why shadows never replace a border.

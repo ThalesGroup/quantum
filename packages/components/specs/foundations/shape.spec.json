@@ -2,10 +2,10 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "shape",
   "name": "Shape",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "status": "draft",
   "summary": "Corner radii and stroke widths: how round components are and how thick their borders are.",
-  "description": "Two scales shape every component: corner radius, from sharp to fully round, and stroke width, from none to the strong focus stroke. Components and the docs site read them directly, each component choosing its radius and border width in its own tokens.",
+  "description": "Two scales shape every component: corner radius, from sharp to fully round, and stroke width, none, default or thick. Components and the docs site read them directly, each component choosing its radius and border width in its own tokens.",
   "tags": [
     "shape",
     "radius",
@@ -24,12 +24,12 @@
     {
       "id": "stroke-scale",
       "name": "Stroke scale",
-      "text": "Stroke widths go from none through sm (the default border) and md (an emphasis border) to lg (the strong focus stroke, owned by the Focus ring foundation)."
+      "text": "Three strokes: none, default (1 px), for every border, separator and mark, and thick (2 px), for a stroke that is thick on purpose, such as the focus ring (owned by the Focus ring foundation). Nothing is thinner than 1 px."
     },
     {
       "id": "components",
       "name": "Components pick from the scales",
-      "text": "A component chooses its corner radius and border width from these scales in its own tokens: the controls take corner-radius.2xs (2 px) at extra small and small and corner-radius.xs (4 px) at medium and large, the Dropdown menu corner-radius.sm, and every border stroke-width.sm (0.6 px)."
+      "text": "A component chooses its corner radius and border width from these scales in its own tokens: the controls take corner-radius.2xs (2 px) at extra small and small and corner-radius.xs (4 px) at medium and large, the Dropdown menu corner-radius.sm, and every border stroke-width.default (1 px)."
     },
     {
       "id": "same-box",
@@ -38,8 +38,8 @@
     },
     {
       "id": "sub-pixel",
-      "name": "Sub-pixel widths",
-      "text": "Browsers snap border and outline widths to whole device pixels, so the sub-pixel strokes render thinner or thicker than written depending on the screen density.",
+      "name": "Snapped widths",
+      "text": "Browsers snap border and outline widths to whole device pixels, rounding down when the width times the density is not a whole number: thick draws 2 device pixels at 1.25x.",
       "platforms": [
         "web"
       ]
@@ -147,7 +147,26 @@
       }
     }
   ],
+  "decisions": [
+    {
+      "id": "stroke-scale-whole",
+      "date": "2026-12-22",
+      "version": "0.3.0",
+      "area": "dimension",
+      "status": "active",
+      "text": "The stroke scale has three values named by thickness: none (0), default (1 px), taken for every border, separator, mark and severity outline, and thick (2 px), for a stroke that is thick on purpose: the focus ring and the medium and large Spinners. No stroke is thinner than 1 px.",
+      "rationale": "Decided by the team on 2026-12-22 (#159 step 4), replacing sm, md and lg (0.6, 1.2 and 2.4 px). A stroke under 1 px renders differently from one device, technology or tool to the next; the names say how thick the stroke is and when to take it, rather than a size. Measured in Chromium at real screen densities and in WebKit, which agree: the borders that were sm draw 1 device pixel before and, now, 1 at 1x, 2 at 2x and 3 at 3x; those that were md do not change at 1x, 1.5x, 2x and 3x; thick does not change at 1x, 1.5x and 2x and draws one device pixel less at 1.25x (2 instead of 3) and 3x (6 instead of 7). Firefox, iOS and Android were not measured. Set aside: 0.5 / 1 / 2 px (keeps a stroke under 1 px); the name normal (used by the duration, line height and letter spacing scales; default says which one to take).",
+      "tokens": [
+        "stroke-width.*"
+      ]
+    }
+  ],
   "changelog": [
+    {
+      "version": "0.3.0",
+      "date": "2026-12-22",
+      "note": "Breaking: decision stroke-scale-whole (#159 step 4). stroke-width.sm and stroke-width.md become stroke-width.default, 1 px, and stroke-width.lg becomes stroke-width.thick, 2 px. Components keep their own token paths and restate the decisions that gave the previous widths."
+    },
     {
       "version": "0.2.1",
       "date": "2026-12-15",

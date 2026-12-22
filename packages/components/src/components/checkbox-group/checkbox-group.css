@@ -354,7 +354,7 @@
 }
 
 /* The check mark: two borders rotated, in currentColor from the control's color token; its legs a fraction of the
-   control size, its stroke control.mark-width at every size (decision mark-one-stroke). */
+   control size, its stroke control.mark-width at every size (decision mark-one-stroke-whole-strokes). */
 .ds-checkbox-group__control::after {
   content: "";
   display: block;

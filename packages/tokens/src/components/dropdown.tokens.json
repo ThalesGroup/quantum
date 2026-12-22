@@ -4,14 +4,14 @@
     "menu": {
       "background": { "$type": "color", "$value": "{global.bg.level.2.default}", "$description": "The menu is a level 2 surface, whatever the surface it opens over: in dark mode it stays lighter than the page and than a level 1 panel." },
       "border-color": { "$type": "color", "$value": "{global.border.level.edge.level.2}" },
-      "border-width": { "$type": "dimension", "$value": "{stroke-width.sm}" },
+      "border-width": { "$type": "dimension", "$value": "{stroke-width.default}" },
       "border-radius": { "$type": "dimension", "$value": "{corner-radius.sm}" },
       "padding": { "$type": "dimension", "$value": "{space.8}", "$description": "Wider than the focus ring and its offset, so the ring of an item is never cut by the menu edge." },
       "offset": { "$type": "dimension", "$value": "{space.4}", "$description": "Distance between the trigger and the menu." }
     },
     "separator": {
       "color": { "$type": "color", "$value": "{global.border.level.on-level.2}" },
-      "width": { "$type": "dimension", "$value": "{stroke-width.sm}" },
+      "width": { "$type": "dimension", "$value": "{stroke-width.default}" },
       "margin-block": { "$type": "dimension", "$value": "{space.4}" }
     },
     "item": {

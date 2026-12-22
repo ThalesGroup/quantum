@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "spinner",
   "name": "Spinner",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "status": "draft",
   "role": "status",
   "summary": "Says that something is loading when its length is unknown, as a turning ring with a label.",
@@ -307,6 +307,22 @@
   ],
   "decisions": [
     {
+      "id": "sizes-whole-strokes",
+      "date": "2026-12-22",
+      "version": "0.2.0",
+      "area": "size",
+      "status": "active",
+      "text": "Three sizes from the size scale: small (16 px, 1 px stroke), medium (24 px, 2 px, the default) and large (32 px, 2 px).",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
+      "supersedes": [
+        "sizes"
+      ],
+      "tokens": [
+        "spinner.ring.size.*",
+        "spinner.ring.border-width.*"
+      ]
+    },
+    {
       "id": "ring-colors",
       "date": "2026-10-03",
       "version": "0.1.0",
@@ -327,7 +343,7 @@
       "date": "2026-10-03",
       "version": "0.1.0",
       "area": "size",
-      "status": "active",
+      "status": "superseded",
       "text": "Three sizes from the size scale: small (16 px, 1.2 px stroke), medium (24 px, 2.4 px, the default) and large (32 px, 2.4 px).",
       "tokens": [
         "spinner.ring.size.*",
@@ -353,6 +369,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-22",
+      "note": "Decision sizes-whole-strokes: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates sizes with these names and widths. The strokes the component aliases move with it."
+    },
     {
       "version": "0.1.2",
       "date": "2026-12-17",

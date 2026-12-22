@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "search-field",
   "name": "Search field",
-  "version": "0.24.2",
+  "version": "0.25.0",
   "status": "draft",
   "role": "searchbox",
   "summary": "Lets people type what they are looking for.",
@@ -291,28 +291,28 @@
     {
       "id": "focus-visible",
       "trigger": "interaction",
-      "description": "Focus on the control, from the keyboard or a pointer: an editable field shows the focus color as a 2.4 px outline drawn flush over its border however it was focused; the border and the text do not move."
+      "description": "Focus on the control, from the keyboard or a pointer: an editable field shows the focus color as a 2 px outline drawn flush over its border however it was focused; the border and the text do not move."
     },
     {
       "id": "error",
       "trigger": "property",
       "property": "severity",
       "value": "error",
-      "description": "Severity error: the box is filled with the subtle error background, on hover too, an outline in the error color is drawn flush over the border (1.2 px at rest, 2.4 px with focus) and the message is shown under the control, in the error color."
+      "description": "Severity error: the box is filled with the subtle error background, on hover too, an outline in the error color is drawn flush over the border (1 px at rest, 2 px with focus) and the message is shown under the control, in the error color."
     },
     {
       "id": "warning",
       "trigger": "property",
       "property": "severity",
       "value": "warning",
-      "description": "Severity warning: the box is filled with the subtle warning background, on hover too, an outline in the warning color is drawn flush over the border (1.2 px at rest, 2.4 px with focus) and the message is shown under the control, in the warning color. No web state beyond the data attribute."
+      "description": "Severity warning: the box is filled with the subtle warning background, on hover too, an outline in the warning color is drawn flush over the border (1 px at rest, 2 px with focus) and the message is shown under the control, in the warning color. No web state beyond the data attribute."
     },
     {
       "id": "success",
       "trigger": "property",
       "property": "severity",
       "value": "success",
-      "description": "Severity success: the box is filled with the subtle success background, on hover too, an outline in the success color is drawn flush over the border (1.2 px at rest, 2.4 px with focus) and the message is shown under the control, in the success color. No web state beyond the data attribute."
+      "description": "Severity success: the box is filled with the subtle success background, on hover too, an outline in the success color is drawn flush over the border (1 px at rest, 2 px with focus) and the message is shown under the control, in the success color. No web state beyond the data attribute."
     },
     {
       "id": "disabled",
@@ -655,7 +655,7 @@
         ]
       },
       {
-        "text": "A visible focus indicator appears when the control receives focus: a 2.4 px outline in the focus color drawn flush over the border, at every size, so focus is visible by pointer and keyboard alike (WCAG 2.4.7). WCAG 2.4.13 Focus Appearance (AAA) is not met at 1x and 2x, because the part of the outline over the border changes contrast only 2.21:1 in light and 1.13:1 in dark, and the fields do not claim it.",
+        "text": "A visible focus indicator appears when the control receives focus: a 2 px outline in the focus color drawn flush over the border, at every size, so focus is visible by pointer and keyboard alike (WCAG 2.4.7). WCAG 2.4.13 Focus Appearance (AAA) is not met: the outline reaches 1 px beyond the 1 px border, and the part over the border changes contrast only 2.21:1 in light and 1.13:1 in dark, and the fields do not claim it.",
         "refs": [
           "wcag:2.4.7",
           "wcag:2.4.13",
@@ -673,7 +673,7 @@
         ]
       },
       {
-        "text": "The severity outline (1.2 px) and the focus outline (2.4 px) differ by width, so a field with a severity is not mistaken for a focused one, in forced colors too, where both take the same system color. At 1x the severity outline is as wide as the 1 px border at rest: the severity's color and the message say what the severity is, never the color alone.",
+        "text": "The severity outline (1 px) and the focus outline (2 px) differ by width, so a field with a severity is not mistaken for a focused one, in forced colors too, where both take the same system color. At rest the severity outline is as wide as the border it covers: the severity's color and the message say what the severity is, never the color alone.",
         "refs": [
           "wcag:1.4.1",
           "wcag-f78",
@@ -1441,6 +1441,61 @@
   ],
   "decisions": [
     {
+      "id": "text-field-severities-whole-strokes",
+      "date": "2026-12-22",
+      "version": "0.25.0",
+      "area": "state",
+      "status": "active",
+      "text": "The Search field takes the Text field's severities (Forms decision forms-search-field-severity): the property severity (none, error, warning, success; none by default), the property message with the message part under the description, and the property severityIcon (message by default, after-control, none) with the severity-icon part. They are drawn with the Text field's values: the subtle fill of the severity at rest and on hover, its accent border and an outline flush over it (1 px at rest, 2 px with focus), the message and the icon in its functional color, the icon's glyph and size (decisions error-fill-subtle, severity-fill-subtle, severity-icon, severity-icon-glyphs and state-outline-flush, which now have their tokens; the mirror check compares them). On the web an error sets aria-invalid on the control, and aria-describedby references the description, then the icon after the control, then the message. The Search field keeps required and the required mark; it still has no read-only state and its clear control stays the browser's. A search that finds nothing is still reported by the results: the message says what is wrong with the query itself, such as a required search left empty.",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
+      "supersedes": [
+        "text-field-severities"
+      ],
+      "tokens": [
+        "search-field.control.background.error",
+        "search-field.control.background.warning",
+        "search-field.control.background.success",
+        "search-field.control.border-color.error",
+        "search-field.control.border-color.warning",
+        "search-field.control.border-color.success",
+        "search-field.control.outline-width.error",
+        "search-field.control.outline-width.warning",
+        "search-field.control.outline-width.success",
+        "search-field.control.outline-color.error",
+        "search-field.control.outline-color.warning",
+        "search-field.control.outline-color.success",
+        "search-field.message.*",
+        "search-field.severity-icon.*"
+      ],
+      "refs": [
+        "wcag:3.3.1",
+        "mdn-input-search-required"
+      ]
+    },
+    {
+      "id": "state-outline-flush-whole-strokes",
+      "date": "2026-12-22",
+      "version": "0.25.0",
+      "area": "state",
+      "status": "active",
+      "text": "The Search field draws focus as the Text field does (decision state-outline-flush of the Text field, which holds the rule and its rationale): the border stays 1 px in every state and the outline is drawn flush over it, offset minus the border width, so the text never moves. Focus is an outline of focus.ring.width (2 px) in color.focus.ring. search-field.control.outline-offset.focus-visible is removed. pnpm validate compares the shared tokens with the Text field's through the mirror check. The Search field has no severity (decision no-error-state), so it has the focus part only.",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
+      "supersedes": [
+        "state-outline-flush"
+      ],
+      "tokens": [
+        "search-field.control.outline-width.*",
+        "search-field.control.outline-color.*"
+      ],
+      "refs": [
+        "wcag:2.4.7",
+        "wcag:1.4.11",
+        "wcag:2.4.13",
+        "understanding-focus-contrast",
+        "mdn-forced-colors"
+      ]
+    },
+    {
       "id": "help-message-line-height-tight",
       "date": "2026-12-09",
       "version": "0.24.0",
@@ -1510,7 +1565,7 @@
       "date": "2026-11-27",
       "version": "0.21.0",
       "area": "state",
-      "status": "active",
+      "status": "superseded",
       "text": "The Search field takes the Text field's severities (Forms decision forms-search-field-severity): the property severity (none, error, warning, success; none by default), the property message with the message part under the description, and the property severityIcon (message by default, after-control, none) with the severity-icon part. They are drawn with the Text field's values: the subtle fill of the severity at rest and on hover, its accent border and an outline flush over it (1.2 px at rest, 2.4 px with focus), the message and the icon in its functional color, the icon's glyph and size (decisions error-fill-subtle, severity-fill-subtle, severity-icon, severity-icon-glyphs and state-outline-flush, which now have their tokens; the mirror check compares them). On the web an error sets aria-invalid on the control, and aria-describedby references the description, then the icon after the control, then the message. The Search field keeps required and the required mark; it still has no read-only state and its clear control stays the browser's. A search that finds nothing is still reported by the results: the message says what is wrong with the query itself, such as a required search left empty.",
       "rationale": "Decided by the team on 2026-11-26 in the Forms foundation (#105 step 2b, point b1): A, the Text field's severities, among A; B, error only, like the choice controls; C, no required and no mark, a search being never required; D, required with no severity (an empty required search showed only the browser's bubble). A search input can be required (MDN), and a search inside a form, such as finding a company, can be mandatory. Applied in #103 step 26.",
       "supersedes": [
@@ -1945,7 +2000,7 @@
       "date": "2026-11-19",
       "version": "0.9.0",
       "area": "state",
-      "status": "active",
+      "status": "superseded",
       "text": "The Search field draws focus as the Text field does (decision state-outline-flush of the Text field, which holds the rule and its rationale): the border stays 0.6 px in every state and the outline is drawn flush over it, offset minus the border width, so the text never moves. Focus is an outline of focus.ring.width (2.4 px) in color.focus.ring. search-field.control.outline-offset.focus-visible is removed. pnpm validate compares the shared tokens with the Text field's through the mirror check. The Search field has no severity (decision no-error-state), so it has the focus part only.",
       "rationale": "Decided by the team on 2026-11-19 (E4a at offset minus 0.6 px); see the Text field's decision for the options, the rationale and the known consequences (2.4.13 not met at 1x and 2x).",
       "tokens": [
@@ -2114,6 +2169,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.25.0",
+      "date": "2026-12-22",
+      "note": "Decisions text-field-severities-whole-strokes, state-outline-flush-whole-strokes: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); they restate text-field-severities, state-outline-flush with these names and widths. The strokes the component aliases move with it."
+    },
     {
       "version": "0.24.2",
       "date": "2026-12-17",

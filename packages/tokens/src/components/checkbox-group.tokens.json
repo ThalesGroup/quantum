@@ -151,12 +151,12 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{stroke-width.md}"
+        "$value": "{stroke-width.default}"
       },
       "mark-width": {
         "$type": "dimension",
-        "$value": "{stroke-width.md}",
-        "$description": "The stroke of the check at every size, the Checkbox's (checkbox.control.mark-width): the box border's width (stroke-width.md, 1.2 px; decision mark-one-stroke)."
+        "$value": "{stroke-width.default}",
+        "$description": "The stroke of the check at every size, the Checkbox's (checkbox.control.mark-width): the box border's width (stroke-width.default, 1 px; decision mark-one-stroke-whole-strokes)."
       },
       "background": {
         "$type": "color",
@@ -247,7 +247,7 @@
         "$type": "dimension",
         "focus-visible": {
           "$value": "{space.2}",
-          "$description": "2 px from the box, not the foundation's 4 px: the ring fits in the 4 px between two options (Focus rule choice-controls, decision focus-ring-offset)."
+          "$description": "2 px from the box, not the foundation's 4 px: the ring fits in the 4 px between two options (Focus rule choice-controls, decision focus-ring-offset-whole-strokes)."
         }
       },
       "outline-color": {

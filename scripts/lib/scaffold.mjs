@@ -87,7 +87,7 @@ export function scaffoldComponent({ id, name, role, summary, today, a11y }) {
         container: {
           background: { $type: 'color', default: { default: { $value: '{global.bg.level.0.default}' } }, subtle: { default: { $value: '{global.bg.level.1.default}' } } },
           'border-color': { $type: 'color', $value: '{global.border.level.edge.level.0}' },
-          'border-width': { $type: 'dimension', $value: '{stroke-width.sm}' },
+          'border-width': { $type: 'dimension', $value: '{stroke-width.default}' },
           'border-radius': { $type: 'dimension', $value: '{corner-radius.xs}' },
           'padding-inline': { $type: 'dimension', $value: '{space.12}' },
           ...(focusable ? {

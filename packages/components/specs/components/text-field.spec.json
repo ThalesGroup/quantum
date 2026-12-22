@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "text-field",
   "name": "Text field",
-  "version": "0.31.2",
+  "version": "0.32.0",
   "status": "draft",
   "role": "textbox",
   "summary": "Lets people enter or edit a single line of text.",
@@ -303,28 +303,28 @@
     {
       "id": "focus-visible",
       "trigger": "interaction",
-      "description": "Focus on the control, from the keyboard or a pointer: an editable field shows the focus color as a 2.4 px outline drawn flush over its border however it was focused; the border and the text do not move."
+      "description": "Focus on the control, from the keyboard or a pointer: an editable field shows the focus color as a 2 px outline drawn flush over its border however it was focused; the border and the text do not move."
     },
     {
       "id": "error",
       "trigger": "property",
       "property": "severity",
       "value": "error",
-      "description": "Severity error: the box is filled with the subtle error background, on hover too, an outline in the error color is drawn flush over the border (1.2 px at rest, 2.4 px with focus) and the message is shown under the control, in the error color."
+      "description": "Severity error: the box is filled with the subtle error background, on hover too, an outline in the error color is drawn flush over the border (1 px at rest, 2 px with focus) and the message is shown under the control, in the error color."
     },
     {
       "id": "warning",
       "trigger": "property",
       "property": "severity",
       "value": "warning",
-      "description": "Severity warning: the box is filled with the subtle warning background, on hover too, an outline in the warning color is drawn flush over the border (1.2 px at rest, 2.4 px with focus) and the message is shown under the control, in the warning color. No web state beyond the data attribute."
+      "description": "Severity warning: the box is filled with the subtle warning background, on hover too, an outline in the warning color is drawn flush over the border (1 px at rest, 2 px with focus) and the message is shown under the control, in the warning color. No web state beyond the data attribute."
     },
     {
       "id": "success",
       "trigger": "property",
       "property": "severity",
       "value": "success",
-      "description": "Severity success: the box is filled with the subtle success background, on hover too, an outline in the success color is drawn flush over the border (1.2 px at rest, 2.4 px with focus) and the message is shown under the control, in the success color. No web state beyond the data attribute."
+      "description": "Severity success: the box is filled with the subtle success background, on hover too, an outline in the success color is drawn flush over the border (1 px at rest, 2 px with focus) and the message is shown under the control, in the success color. No web state beyond the data attribute."
     },
     {
       "id": "readonly",
@@ -646,7 +646,7 @@
         ]
       },
       {
-        "text": "A visible focus indicator appears when the control receives focus: a 2.4 px outline in the focus color drawn flush over the border, at every size, so focus is visible by pointer and keyboard alike (WCAG 2.4.7). WCAG 2.4.13 Focus Appearance (AAA) is not met at 1x and 2x, because the part of the outline over the border changes contrast only 2.21:1 in light and 1.13:1 in dark, and the fields do not claim it.",
+        "text": "A visible focus indicator appears when the control receives focus: a 2 px outline in the focus color drawn flush over the border, at every size, so focus is visible by pointer and keyboard alike (WCAG 2.4.7). WCAG 2.4.13 Focus Appearance (AAA) is not met: the outline reaches 1 px beyond the 1 px border, and the part over the border changes contrast only 2.21:1 in light and 1.13:1 in dark, and the fields do not claim it.",
         "refs": [
           "wcag:2.4.7",
           "wcag:2.4.13",
@@ -664,7 +664,7 @@
         ]
       },
       {
-        "text": "The severity outline (1.2 px) and the focus outline (2.4 px) differ by width, so a field with a severity is not mistaken for a focused one, in forced colors too, where both take the same system color. At 1x the severity outline is as wide as the 1 px border at rest: the severity's color and the message say what the severity is, never the color alone.",
+        "text": "The severity outline (1 px) and the focus outline (2 px) differ by width, so a field with a severity is not mistaken for a focused one, in forced colors too, where both take the same system color. At rest the severity outline is as wide as the border it covers: the severity's color and the message say what the severity is, never the color alone.",
         "refs": [
           "wcag:1.4.1",
           "wcag-f78",
@@ -1519,6 +1519,34 @@
   ],
   "decisions": [
     {
+      "id": "state-outline-flush-whole-strokes",
+      "date": "2026-12-22",
+      "version": "0.32.0",
+      "area": "state",
+      "status": "active",
+      "text": "A field draws its focus and severity indicators as outlines flush over its border, never as a thicker border: the border stays stroke-width.default (1 px) in every state, so the text never moves. Focus (:focus-visible, which an editable field matches for pointer and keyboard focus alike) is an outline of focus.ring.width (2 px) in color.focus.ring; a severity (error, warning or success) at rest is an outline of stroke-width.default (1 px) in the severity's border color (global.border.accent.functional.<severity>.default); a severity with focus is an outline of focus.ring.width in the severity's color, not the focus color. The outline offset is minus the border width, computed in the CSS as calc(-1 * border-width) because a DTCG alias cannot negate a token, so the outline covers the border exactly and the visible line is 2 px (focus, a severity with focus), 1 px of it outward, or 1 px (a severity at rest), exactly over the border. There is no separate ring with a gap any more: the four fields no longer read focus.ring.offset, and text-field.control.outline-offset.focus-visible is removed. The Number field, the Search field (focus only: it has no severity) and the Textarea follow through the mirror check (decision field-family-mirrors). The Focus foundation records the exception (decision text-entry-flush, Focus 0.3.0).",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
+      "supersedes": [
+        "state-outline-flush"
+      ],
+      "tokens": [
+        "text-field.control.outline-width.*",
+        "text-field.control.outline-color.*",
+        "text-field.control.border-width"
+      ],
+      "refs": [
+        "wcag:2.4.7",
+        "wcag:1.4.11",
+        "wcag:2.4.13",
+        "wcag:1.4.1",
+        "understanding-focus-contrast",
+        "wcag-f78",
+        "mdn-forced-colors",
+        "mdn-focus-visible",
+        "material-text-fields"
+      ]
+    },
+    {
       "id": "help-message-line-height-tight",
       "date": "2026-12-09",
       "version": "0.31.0",
@@ -2083,7 +2111,7 @@
       "date": "2026-11-19",
       "version": "0.9.0",
       "area": "state",
-      "status": "active",
+      "status": "superseded",
       "text": "A field draws its focus and severity indicators as outlines flush over its border, never as a thicker border: the border stays stroke-width.sm (0.6 px) in every state, so the text never moves. Focus (:focus-visible, which an editable field matches for pointer and keyboard focus alike) is an outline of focus.ring.width (2.4 px) in color.focus.ring; a severity (error, warning or success) at rest is an outline of stroke-width.md (1.2 px) in the severity's border color (global.border.accent.functional.<severity>.default); a severity with focus is an outline of focus.ring.width in the severity's color, not the focus color. The outline offset is minus the border width, computed in the CSS as calc(-1 * border-width) because a DTCG alias cannot negate a token, so the outline covers the border exactly and the visible line is 2.4 px (focus, a severity with focus) or 1.2 px (a severity at rest), growing outward. There is no separate ring with a gap any more: the four fields no longer read focus.ring.offset, and text-field.control.outline-offset.focus-visible is removed. The Number field, the Search field (focus only: it has no severity) and the Textarea follow through the mirror check (decision field-family-mirrors). The Focus foundation records the exception (decision text-entry-flush, Focus 0.3.0).",
       "rationale": "Decided by the team on 2026-11-19 among options: A, keep the 0.6 px border and the ring at a gap (today); B, the Figma library's 1.2 px border on focus and invalid; C, 1.2 px on invalid only; D, 1.2 px in every state; E1 and E3, a thicker border (or an inset outline) on focus, rejected because the text moves with the border and a border change is not repainted in forced colors as an outline is; E4, an outline over the border at offset 0 or minus the border width, colored (a) in the error color or (b) in the focus color when invalid. Chosen: E4a at offset minus 0.6 px. The text never moves, outlines are repainted in system colors in forced colors mode (MDN, forced-colors), and there is one focus width, 2.4 px, as the Button's. Material 3 draws the same pattern, a 1 dp outline at rest and a thicker one in primary on focus, and in the error color when invalid, with no color of its own for the focused error. Known consequences: (1) the severity outlines read the accent functional borders (decision forms-severity), which reach 3:1 against every surface level (Color foundation decision border-accent-functional-3-to-1), so they meet WCAG 1.4.11 where the base error border first chosen was 2.80:1 against surface level 3 in dark. (2) At offset minus 0.6 px, WCAG 2.4.13 Focus Appearance (AAA, information only) is not met at 1x and 2x: the part of the outline over the border changes contrast only 2.21:1 in light and 1.13:1 in dark, so the qualifying band is the outward 1 to 1.5 px, under the area the criterion asks for; the fields drop the Focus foundation's 2.4.13 claim, and 2.4.7 and 1.4.11 are still met. (3) At 1x, a severity at rest draws a 1 px line, as at rest (the outline covers the 1 px border): the color and the message are the cues, never the color alone (1.4.1). (4) The focus outline in the severity's color of a field with a severity breaks the Focus foundation's single focus color; the foundation records the exception. The severity outline stays distinguishable from the focus one by width (1.2 against 2.4 px), including in forced colors (F78).",
       "tokens": [
@@ -2275,6 +2303,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.32.0",
+      "date": "2026-12-22",
+      "note": "Decision state-outline-flush-whole-strokes: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates state-outline-flush with these names and widths. The strokes the component aliases move with it."
+    },
     {
       "version": "0.31.2",
       "date": "2026-12-17",

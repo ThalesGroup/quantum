@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "icon-button",
   "name": "Icon button",
-  "version": "0.15.2",
+  "version": "0.16.0",
   "status": "draft",
   "role": "button",
   "summary": "Triggers an action with an icon alone; its label is given to assistive technology.",
@@ -405,7 +405,7 @@
         ]
       },
       {
-        "text": "The focus ring is 2.4 px thick and drawn outside the border, so it covers at least the area of a 2 CSS pixel thick perimeter of the button at 3:1 or more, as WCAG 2.4.13 Focus Appearance asks (AAA, adopted as extra quality).",
+        "text": "The focus ring is 2 px thick and drawn outside the border, so it covers at least the area of a 2 CSS pixel thick perimeter of the button at 3:1 or more, as WCAG 2.4.13 Focus Appearance asks (AAA, adopted as extra quality).",
         "refs": [
           "wcag:2.4.13"
         ]
@@ -889,6 +889,31 @@
   ],
   "decisions": [
     {
+      "id": "sizes-from-button-whole-strokes",
+      "date": "2026-12-22",
+      "version": "0.16.0",
+      "area": "size",
+      "status": "active",
+      "text": "The square side is the button's height, space.24 / 28 / 36 / 44 from extra small to large, with the same 24 px floor at extra small so that every size meets WCAG 2.2 2.5.8 by its own size; the Figma prototype's icon=only square is 20 px at extra small. The glyph is the button's icon, size.2 / 3 / 4 / 4 (16 / 20 / 24 / 24 px), as in Figma, in Material Symbols Outlined (font.icon.*: fill off, weight 300, grade 0, optical size 20 at every size). The glyph sits centered in the square: Figma's padding (2 / 4 / 6 / 10 px) is the side minus the glyph, halved, and needs no token. Corners corner-radius.2xs / 2xs / xs / xs, border stroke-width.default, transitions duration.fast and easing.standard, as before.",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
+      "supersedes": [
+        "sizes-from-button"
+      ],
+      "tokens": [
+        "icon-button.container.min-height.*",
+        "icon-button.container.min-width.*",
+        "icon-button.icon.size.*",
+        "icon-button.icon.*",
+        "icon-button.container.border-radius.*",
+        "space.*",
+        "size.*",
+        "font.icon.*"
+      ],
+      "refs": [
+        "wcag:2.5.8"
+      ]
+    },
+    {
       "id": "ghost-brand-glyph-on-subtle",
       "date": "2026-11-16",
       "version": "0.15.0",
@@ -1052,7 +1077,7 @@
       "date": "2026-10-15",
       "version": "0.4.0",
       "area": "size",
-      "status": "active",
+      "status": "superseded",
       "text": "The square side is the button's height, space.24 / 28 / 36 / 44 from extra small to large, with the same 24 px floor at extra small so that every size meets WCAG 2.2 2.5.8 by its own size; the Figma prototype's icon=only square is 20 px at extra small. The glyph is the button's icon, size.2 / 3 / 4 / 4 (16 / 20 / 24 / 24 px), as in Figma, in Material Symbols Outlined (font.icon.*: fill off, weight 300, grade 0, optical size 20 at every size). The glyph sits centered in the square: Figma's padding (2 / 4 / 6 / 10 px) is the side minus the glyph, halved, and needs no token. Corners corner-radius.2xs / 2xs / xs / xs, border stroke-width.sm, transitions duration.fast and easing.standard, as before.",
       "tokens": [
         "icon-button.container.min-height.*",
@@ -1176,6 +1201,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.16.0",
+      "date": "2026-12-22",
+      "note": "Decision sizes-from-button-whole-strokes: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates sizes-from-button with these names and widths. The strokes the component aliases move with it."
+    },
     {
       "version": "0.15.2",
       "date": "2026-12-15",

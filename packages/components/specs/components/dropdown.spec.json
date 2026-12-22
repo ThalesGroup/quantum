@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "dropdown",
   "name": "Dropdown",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "status": "draft",
   "role": "disclosure",
   "summary": "A button that opens a menu of related actions.",
@@ -1095,6 +1095,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.7.3",
+      "date": "2026-12-22",
+      "note": "Fix, no decision changed: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); the strokes the component aliases move with it."
+    },
     {
       "version": "0.7.2",
       "date": "2026-12-17",

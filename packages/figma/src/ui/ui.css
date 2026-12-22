@@ -47,7 +47,7 @@ body {
   padding: 0;
   overflow-y: auto;
   list-style: none;
-  border: var(--stroke-width-sm) solid var(--global-border-subtle-neutral-default);
+  border: var(--stroke-width-default) solid var(--global-border-subtle-neutral-default);
   border-radius: var(--corner-radius-xs);
 }
 
@@ -63,7 +63,7 @@ body {
 }
 
 .qf-row + .qf-row {
-  border-top: var(--stroke-width-sm) solid var(--global-border-subtle-neutral-default);
+  border-top: var(--stroke-width-default) solid var(--global-border-subtle-neutral-default);
 }
 
 .qf-row[data-status="running"] {

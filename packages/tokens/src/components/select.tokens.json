@@ -71,7 +71,7 @@
       },
       "border-width": {
         "$type": "dimension",
-        "$value": "{stroke-width.sm}"
+        "$value": "{stroke-width.default}"
       },
       "background": {
         "$type": "color",

@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "switch",
   "name": "Switch",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "status": "draft",
   "role": "switch",
   "summary": "Turns a setting on or off, with immediate effect.",
@@ -520,6 +520,27 @@
   ],
   "decisions": [
     {
+      "id": "sizes-whole-strokes",
+      "date": "2026-12-22",
+      "version": "0.3.0",
+      "area": "size",
+      "status": "active",
+      "text": "Two sizes from the Figma library's space scale: small (32 x 20 track, 12 px thumb, 14 px label) and medium (40 x 24 track, 16 px thumb, 16 px label, the default); the track border is 1 px and fully round, the thumb inset 2 px.",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
+      "supersedes": [
+        "sizes"
+      ],
+      "tokens": [
+        "switch.control.width.*",
+        "switch.control.height.*",
+        "switch.thumb.size.*",
+        "switch.thumb.margin",
+        "switch.control.border-width",
+        "switch.control.border-radius",
+        "switch.label.typography.*"
+      ]
+    },
+    {
       "id": "help-message-line-height-tight",
       "date": "2026-12-09",
       "version": "0.2.0",
@@ -556,7 +577,7 @@
       "date": "2026-10-03",
       "version": "0.1.0",
       "area": "size",
-      "status": "active",
+      "status": "superseded",
       "text": "Two sizes from the Figma library's space scale: small (32 x 20 track, 12 px thumb, 14 px label) and medium (40 x 24 track, 16 px thumb, 16 px label, the default); the track border is 1.2 px and fully round, the thumb inset 2 px.",
       "tokens": [
         "switch.control.width.*",
@@ -582,6 +603,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.3.0",
+      "date": "2026-12-22",
+      "note": "Decision sizes-whole-strokes: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates sizes with these names and widths. The strokes the component aliases move with it."
+    },
     {
       "version": "0.2.2",
       "date": "2026-12-17",

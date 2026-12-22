@@ -24,13 +24,13 @@
       "border-width": {
         "$type": "dimension",
         "small": {
-          "$value": "{stroke-width.md}"
+          "$value": "{stroke-width.default}"
         },
         "medium": {
-          "$value": "{stroke-width.lg}"
+          "$value": "{stroke-width.thick}"
         },
         "large": {
-          "$value": "{stroke-width.lg}"
+          "$value": "{stroke-width.thick}"
         }
       },
       "border-color": {

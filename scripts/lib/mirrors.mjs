@@ -50,7 +50,7 @@ export const MIRRORS = [
     of: 'text-field',
     paths: [],
     // A search field has no read-only state; its severities, message and severity icon are the Text
-    // field's, compared like the rest (decision text-field-severities of the search field).
+    // field's, compared like the rest (decision text-field-severities-whole-strokes of the search field).
     ignore: ['control.background.readonly'],
     // The search glyph is the Text field's leading icon (decision leading-icon-optional): icon.* and
     // control.padding-inline-start.* are compared like the rest. padding-inline-start is a SUM, not an

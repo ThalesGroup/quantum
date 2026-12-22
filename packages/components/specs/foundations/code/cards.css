@@ -16,7 +16,7 @@
   .product-card {
     position: relative;
     padding: 1.25rem 1.5rem;
-    border: var(--stroke-width-sm) solid
+    border: var(--stroke-width-default) solid
       var(--global-border-level-edge-level-1);
     border-radius: var(--corner-radius-sm);
     background: var(--global-bg-level-1-default);

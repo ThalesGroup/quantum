@@ -104,10 +104,10 @@ scarcest; the severity icon, which says something, grows with its text.
 | --- | --- | --- |
 | Default | Resting. | An outlined box on the default surface. |
 | Hover | A pointer rests over the box. Needs a pointing device: there is no hover on touch. | The box takes the surface hover tint; the border does not change. |
-| Focus visible | The box has focus, from the keyboard or a pointer. | The focus color as a 2.4 px outline drawn flush over the border, which keeps its width, so the text does not move. An editable field shows it however it was focused. |
-| Error | `severity` property set to error, after validation. | The box takes the subtle error fill, on hover too; an outline in the error color is drawn flush over the border, 1.2 px at rest and 2.4 px with focus, and the message appears under the description (under the box when there is none), in the error color. The control is exposed as in error. |
-| Warning | `severity` property set to warning. | The box takes the subtle warning fill, on hover too; an outline in the warning color is drawn flush over the border, 1.2 px at rest and 2.4 px with focus, and the message appears under the description (under the box when there is none), in the warning color. No web state: the message says it. |
-| Success | `severity` property set to success. | The box takes the subtle success fill, on hover too; an outline in the success color is drawn flush over the border, 1.2 px at rest and 2.4 px with focus, and the message appears under the description (under the box when there is none), in the success color. No web state: the message says it. |
+| Focus visible | The box has focus, from the keyboard or a pointer. | The focus color as a 2 px outline drawn flush over the border, which keeps its width, so the text does not move. An editable field shows it however it was focused. |
+| Error | `severity` property set to error, after validation. | The box takes the subtle error fill, on hover too; an outline in the error color is drawn flush over the border, 1 px at rest and 2 px with focus, and the message appears under the description (under the box when there is none), in the error color. The control is exposed as in error. |
+| Warning | `severity` property set to warning. | The box takes the subtle warning fill, on hover too; an outline in the warning color is drawn flush over the border, 1 px at rest and 2 px with focus, and the message appears under the description (under the box when there is none), in the warning color. No web state: the message says it. |
+| Success | `severity` property set to success. | The box takes the subtle success fill, on hover too; an outline in the success color is drawn flush over the border, 1 px at rest and 2 px with focus, and the message appears under the description (under the box when there is none), in the success color. No web state: the message says it. |
 | Read-only | `readonly` property. | The box takes the level 1 surface, which is close to the resting one, so say in the description that it is read-only; the value can still be focused, read and copied. |
 | Disabled | `disabled` property. | Box, value, label and description drop to the shared disabled colors; the field leaves the keyboard order. |
 
@@ -198,13 +198,13 @@ This section explains the decisions behind it.
   ([WCAG 1.4.4 Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text)). These sizes
   are under the large text size, so their colors keep the 4.5:1 above; the help text passes
   everywhere, at 5.30:1 or more.
-- **Visible focus.** Focus shows a 2.4 px outline in the focus color, drawn flush over the border
+- **Visible focus.** Focus shows a 2 px outline in the focus color, drawn flush over the border
   ([WCAG 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html)),
   and Tab reaches the control ([WCAG 2.1.1 Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html)).
   The outline covers the border instead of sitting at a gap, so WCAG 2.4.13 Focus Appearance
   (AAA, extra quality) is not claimed: the part over the border changes contrast only 2.21:1 in
-  light and 1.13:1 in dark. A field with a severity draws 1.2 px in the severity's color and,
-  with focus, 2.4 px in the same color: width tells them apart, including in forced colors, and
+  light and 1.13:1 in dark. A field with a severity draws 1 px in the severity's color and,
+  with focus, 2 px in the same color: width tells them apart, including in forced colors, and
   the message says why, never the color alone
   ([WCAG 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html),
   [F78](https://www.w3.org/WAI/WCAG22/Techniques/failures/F78)). The severity colors are the

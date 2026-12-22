@@ -166,12 +166,11 @@ them out rather than restyle the components:
   input keeps about 95 % of their ink. Quantum gives the value a 1.5 line on the web
   (`text-field.control.line-height`); shadcn's theming variables have no type size or line height,
   and Tailwind's `--text-*--line-height` would move every text that uses the size.
-- **Border widths.** Quantum draws 0.6 px borders (`stroke-width.sm`); shadcn's `border` is 1 px.
 - **Hover and active colors.** Quantum has a token per state (`global.bg.accent.brand.hover`,
   `.active`); shadcn blends the rest color with opacity (`hover:bg-primary/90`, `bg-secondary/80`),
   so hovers are lighter, not darker, and there is no pressed state.
 - **The focus ring.** The color is Quantum's, but shadcn draws a 3 px ring at 50 % opacity plus a
-  `--ring` border, where Quantum draws a solid 2.4 px outline (`focus.ring.width`), flush over the border of a
+  `--ring` border, where Quantum draws a solid 2 px outline (`focus.ring.width`), flush over the border of a
   text-entry control such as `Input` or `Textarea` (Focus foundation, decision `text-entry-flush`)
   and 4 px outside other controls (`focus.ring.offset`).
 - **Disabled.** shadcn fades the whole control (`opacity-50`); Quantum swaps to the disabled

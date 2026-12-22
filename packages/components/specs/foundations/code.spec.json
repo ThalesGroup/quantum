@@ -2,7 +2,7 @@
   "$schema": "../schema/foundation.schema.json",
   "id": "code",
   "name": "Code",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "status": "draft",
   "summary": "The syntax highlighting colors of code, one per category, the surface of a block of code and the states of marked lines, readable on every surface in every mode.",
   "description": "Code samples, token paths and snippets are set in the mono family (Typography foundation); this foundation colors them. Each syntax category (keyword, variable, function, class and type, string, number, comment) has a semantic color, one of the code colors global.text.code; the design system adds colors for diffs, invalid code and links, and backgrounds for marked lines, all picked from colors it already has. A block of code sits on the code surface, global.bg.code.surface, the translucent neutral subtle fill. Everything else in code (plain identifiers, operators, punctuation) keeps the primary on-base text color. A highlighter maps the categories of its grammars to these colors: on the web, a Shiki theme generated from the tokens does it once for every mode, and a style sheet draws the marked lines.",
@@ -733,6 +733,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.3.2",
+      "date": "2026-12-22",
+      "note": "Fix, no decision changed: the CSS sample reads stroke-width.default, the new name of the default stroke (Shape foundation, decision stroke-scale-whole, #159 step 4)."
+    },
     {
       "version": "0.3.1",
       "date": "2026-12-15",

@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "select",
   "name": "Select",
-  "version": "0.10.3",
+  "version": "0.11.0",
   "status": "draft",
   "role": "combobox",
   "summary": "Lets people choose one option from a list that opens on demand.",
@@ -949,6 +949,25 @@
   ],
   "decisions": [
     {
+      "id": "sizes-whole-strokes",
+      "date": "2026-12-22",
+      "version": "0.11.0",
+      "area": "size",
+      "status": "active",
+      "text": "Three sizes from the Figma library's space and body scales: small (32 px high, 8 px inline padding, 14 px text), medium (40, 12, 16, the default) and large (48, 16, 20); the border is 1 px (stroke-width.default) and the corners 4 px (corner-radius.xs) at every size; label, description and error message keep 14 px.",
+      "rationale": "Restated for the stroke scale of default 1 px and thick 2 px (Shape foundation, decision stroke-scale-whole), decided by the team on 2026-12-22 (#159 step 4).",
+      "supersedes": [
+        "sizes"
+      ],
+      "tokens": [
+        "select.control.min-height.*",
+        "select.control.padding-inline.*",
+        "select.control.typography.*",
+        "select.control.border-width",
+        "select.control.border-radius"
+      ]
+    },
+    {
       "id": "help-message-line-height-tight",
       "date": "2026-12-09",
       "version": "0.10.0",
@@ -1112,7 +1131,7 @@
       "date": "2026-10-03",
       "version": "0.1.0",
       "area": "size",
-      "status": "active",
+      "status": "superseded",
       "text": "Three sizes from the Figma library's space and body scales: small (32 px high, 8 px inline padding, 14 px text), medium (40, 12, 16, the default) and large (48, 16, 20); the border is 0.6 px (stroke-width.sm) and the corners 4 px (corner-radius.xs) at every size; label, description and error message keep 14 px.",
       "tokens": [
         "select.control.min-height.*",
@@ -1167,6 +1186,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.11.0",
+      "date": "2026-12-22",
+      "note": "Decision sizes-whole-strokes: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); it restates sizes with these names and widths. The strokes the component aliases move with it."
+    },
     {
       "version": "0.10.3",
       "date": "2026-12-17",

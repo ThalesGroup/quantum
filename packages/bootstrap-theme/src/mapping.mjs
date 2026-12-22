@@ -211,7 +211,7 @@ export default {
       id: 'borders', section: 'Borders', title: 'Border width and default color', selector: ROOT, tier: 'semantic',
       sass: { map: '$root-tokens', strip: '--bs-' },
       tokens: {
-        '--bs-border-width': ['stroke-width.sm', 'The hairline every Quantum container and control border uses.'],
+        '--bs-border-width': ['stroke-width.default', 'The stroke every Quantum container and control border uses.'],
         '--bs-border-color': ['global.border.base.neutral.3', 'Bootstrap\'s default edge (tables, list groups, inputs before the text-field override): the neutral base step that stays visible in both modes.'],
         '--bs-border-color-translucent': ['global.border.level.edge.level.2', 'Bootstrap draws the edge of raised surfaces (menu, dialog, popover, toast) with it: Quantum\'s edge of a level-2 surface, the dropdown menu border.'],
       },
@@ -502,8 +502,8 @@ export default {
     {
       id: 'form-control-focus', section: 'Text field', component: 'text-field', title: 'Focus ring offset (flush)', tier: 'component',
       selector: '.form-control:focus-visible, .form-control:focus-within',
-      why: 'Quantum draws the ring of a text-entry control flush over its border (Focus foundation, decision text-entry-flush): the offset is minus the border width. Bootstrap draws no outline at rest, so the 1.2 px severity outline of a Quantum field is not themable; the focused one is (below).',
-      tokens: { '--bs-focus-ring-offset': { template: 'calc(-1 * {text-field.control.border-width})', why: 'The ring covers the 0.6px border exactly (a token alias cannot negate a token).' } },
+      why: 'Quantum draws the ring of a text-entry control flush over its border (Focus foundation, decision text-entry-flush): the offset is minus the border width. Bootstrap draws no outline at rest, so the 1 px severity outline of a Quantum field is not themable; the focused one is (below).',
+      tokens: { '--bs-focus-ring-offset': { template: 'calc(-1 * {text-field.control.border-width})', why: 'The ring covers the 1px border exactly (a token alias cannot negate a token).' } },
     },
     {
       id: 'form-control-error-focus', section: 'Text field', component: 'text-field', title: 'Error, focused', tier: 'component',
@@ -644,7 +644,7 @@ export default {
     {
       id: 'check-focus', section: 'Checkbox', component: 'checkbox', title: 'Focus ring offset', tier: 'component',
       selector: '.check:focus-visible',
-      why: 'Bootstrap declares --bs-focus-ring-offset: -1px on this rule, a ring over the box\'s border; Quantum draws it 2 px from the box, so it fits in the gap between two options (Checkbox decision focus-ring-offset, Focus rule choice-controls). The ring\'s width and color are the root focus ring.',
+      why: 'Bootstrap declares --bs-focus-ring-offset: -1px on this rule, a ring over the box\'s border; Quantum draws it 2 px from the box, so it fits in the gap between two options (Checkbox decision focus-ring-offset-whole-strokes, Focus rule choice-controls). The ring\'s width and color are the root focus ring.',
       tokens: { '--bs-focus-ring-offset': 'checkbox.control.outline-offset.focus-visible' },
     },
     {

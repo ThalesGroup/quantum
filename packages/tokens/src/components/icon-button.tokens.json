@@ -116,7 +116,7 @@
           "disabled": { "$value": "{global.border.state.disabled.default}" }
         }
       },
-      "border-width": { "$type": "dimension", "$value": "{stroke-width.sm}" },
+      "border-width": { "$type": "dimension", "$value": "{stroke-width.default}" },
       "border-radius": {
         "$type": "dimension",
         "xsmall": { "$value": "{corner-radius.2xs}" },

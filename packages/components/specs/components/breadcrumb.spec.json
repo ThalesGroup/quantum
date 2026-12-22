@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "breadcrumb",
   "name": "Breadcrumb",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "status": "draft",
   "role": "navigation",
   "summary": "Shows where the current page sits in a hierarchy, with a link to each level above it.",
@@ -551,6 +551,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.3.2",
+      "date": "2026-12-22",
+      "note": "Fix, no decision changed: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); the strokes the component aliases move with it."
+    },
     {
       "version": "0.3.1",
       "date": "2026-12-17",

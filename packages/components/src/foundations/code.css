@@ -19,7 +19,7 @@
 :where(pre:has(.line.highlighted, .line.diff)) .line::before { position: absolute; inset-inline-start: 0; inline-size: 2ch; text-align: center; }
 
 :where(pre) .line.highlighted { background-color: var(--global-bg-code-highlighted); }
-:where(pre) .line.highlighted:not(.error, .warning) { border-inline-start: var(--stroke-width-lg) solid currentColor; }
+:where(pre) .line.highlighted:not(.error, .warning) { border-inline-start: var(--stroke-width-thick) solid currentColor; }
 :where(pre) .line.diff.add { background-color: var(--global-bg-code-inserted); }
 :where(pre) .line.diff.add::before { content: "+"; content: "+" / "Added"; }
 :where(pre) .line.diff.remove { background-color: var(--global-bg-code-deleted); }

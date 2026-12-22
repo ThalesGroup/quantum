@@ -13,7 +13,7 @@
  * The box is a frame without auto layout, sized by control.size; its mark is drawn from the
  * control size as the CSS draws it: the check (two borders, rotated 45 degrees) as a vector path
  * through the center lines of those borders, the indeterminate bar (0.5 x size wide) as a horizontal
- * vector, both stroked control.mark-width wide in control.color (decision mark-one-stroke), centered,
+ * vector, both stroked control.mark-width wide in control.color (decision mark-one-stroke-whole-strokes), centered,
  * in the states that show them. The description is a boolean property (off, as in the template).
  *
  * With a severity, the message follows the rows container.gap below them (the web's grid row gap plus
@@ -31,8 +31,8 @@
 import { messageNode, withMark, SEVERITY_ICON_FONT, ASTERISK, MARKED_FIELDS } from './text-field.mjs';
 
 /** Center lines of the CSS check, in a 24 x 24 box the size of the control, for the medium box (20 px) and its
- *  1.2 px stroke (control.mark-width, the same at every size: the small's center lines differ by under 0.1 px). */
-const CHECK = 'M 5.297 12.172 L 9.879 16.754 L 18.703 7.93';
+ *  1 px stroke (control.mark-width, the same at every size: the small's center lines differ by under 0.1 px). */
+const CHECK = 'M 5.212 12.257 L 9.879 16.924 L 18.788 8.014';
 /** Center line of the CSS indeterminate bar. */
 const BAR = 'M 6 12 L 18 12';
 

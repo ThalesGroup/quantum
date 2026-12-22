@@ -118,7 +118,7 @@ test('dist/quantum.css: Quantum values where the brief expects them', () => {
   assert.equal(get(':root, :host', '--bs-primary-contrast'), 'light-dark(#FBFCFD, #09191D)');
   assert.equal(get(':root, :host', '--bs-radius-5'), '0.25rem');
   assert.equal(get(':root, :host', '--bs-radius-7'), '0.5rem');
-  assert.equal(get(':root, :host', '--bs-border-width'), '0.6px');
+  assert.equal(get(':root, :host', '--bs-border-width'), '1px');
   assert.match(get(':root, :host', '--bs-body-font-family'), /^Inter, /);
   assert.match(get(':root, :host', '--bs-font-mono'), /^"Fragment Mono", /);
   assert.equal(get('.form-control', '--bs-control-min-height'), '2.25rem');

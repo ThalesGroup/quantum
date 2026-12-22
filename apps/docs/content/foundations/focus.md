@@ -26,8 +26,8 @@ sub-heading named after it; everything else holds everywhere.
 - **Outside, with a gap.** The ring sits a few pixels away from the component's edge. The surface
   shows through the gap, which separates the ring from the component's own border and fill:
   the ring reads the same on an accent fill, a tinted fill or a borderless ghost.
-- **Strong.** It uses the strong focus width of the stroke scale, at every component size,
-  rather than a thinner one (see Accessibility).
+- **Strong.** It uses the thick stroke, at every component size,
+  rather than the default one (see Accessibility).
 - **One color.** The focus color is the brand accent of each mode. It does not change with the
   component's emphasis or intent, so it never looks like a variant or a state of the component
   itself.
@@ -104,12 +104,12 @@ the ring against that surface too, and pick a surface token that keeps it visibl
   own colors. A text-entry control draws its ring over its border and outward, so the outward part
   is checked the same way; its ring with a severity, in the severity's accent functional border
   color, reaches 3:1 on every surface level too.
-- **Big enough to notice.** At 2.4 px, the solid ring covers more than a 2 CSS pixel perimeter of
+- **Big enough to notice.** At 2 px, the solid ring covers a 2 CSS pixel perimeter of
   the component and changes those pixels by more than 3:1, which is what the AAA focus
   appearance criterion asks. The system adopts it as extra quality, beyond the AA target
   ([WCAG 2.4.13 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html)).
   The text-entry controls do not claim it: their ring covers their border, which it changes by
-  only 2.21:1 in light and 1.13:1 in dark, so the area test fails at 1x and 2x.
+  only 2.21:1 in light and 1.13:1 in dark, and reaches only 1 px beyond it, so the area test fails.
 - **Never hidden.** A visible ring is useless under a sticky header, a cookie banner or a
   floating toolbar: a focused component must never be entirely covered by content the product
   adds ([WCAG 2.4.11 Focus Not Obscured (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)).

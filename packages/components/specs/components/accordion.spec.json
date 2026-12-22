@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "accordion",
   "name": "Accordion",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "status": "draft",
   "role": "disclosure",
   "summary": "A stack of sections whose content shows and hides under a header people activate.",
@@ -177,7 +177,7 @@
     "wrap": false,
     "sizing": "fill",
     "notes": [
-      "Items stack, each closed by a hairline at its bottom; the trigger fills the width with the title at the start and the chevron at the end.",
+      "Items stack, each closed by a thin line at its bottom; the trigger fills the width with the title at the start and the chevron at the end.",
       "The panel sits under its trigger, inset by its padding, and pushes the following items down: an accordion never floats."
     ]
   },
@@ -270,7 +270,7 @@
         ]
       },
       {
-        "text": "Title text contrasts 19.03:1 (light) and 11.28:1 (dark) with the default surface, 18.00:1 and 10.33:1 on the hover tint; content text 12.78:1 and 8.86:1. The hairlines are decoration.",
+        "text": "Title text contrasts 19.03:1 (light) and 11.28:1 (dark) with the default surface, 18.00:1 and 10.33:1 on the hover tint; content text 12.78:1 and 8.86:1. The lines are decoration.",
         "refs": [
           "wcag:1.4.3",
           "wcag:1.4.11"
@@ -579,6 +579,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.2.3",
+      "date": "2026-12-22",
+      "note": "Fix, no decision changed: the stroke scale is none, default (1 px) and thick (2 px) (Shape foundation, decision stroke-scale-whole, #159 step 4); the strokes the component aliases move with it."
+    },
     {
       "version": "0.2.2",
       "date": "2026-12-17",
