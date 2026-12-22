@@ -22,7 +22,7 @@
         "large": { "$value": "{corner-radius.xs}" }
       },
       "border-width": { "$type": "dimension", "$value": "{stroke-width.md}" },
-      "mark-width": { "$type": "dimension", "$value": "{stroke-width.md}", "$description": "The stroke of the mark, the check and the indeterminate bar alike, at every size: the box border's width (stroke-width.md, 1 px), a light mark (decision mark-one-stroke)." },
+      "mark-width": { "$type": "dimension", "$value": "{stroke-width.md}", "$description": "The stroke of the mark, the check and the indeterminate bar alike, at every size: the box border's width (stroke-width.md, 1 px), a light mark (decision mark-one-stroke-whole-strokes)." },
       "background": {
         "$type": "color",
         "default": { "$value": "{form.control.background.default}" },
@@ -89,7 +89,7 @@
         "disabled": { "$value": "{global.icon.state.disabled.default}" }
       },
       "outline-width": { "$type": "dimension", "focus-visible": { "$value": "{focus.ring.width}" } },
-      "outline-offset": { "$type": "dimension", "focus-visible": { "$value": "{space.2}", "$description": "2 px from the box, not the foundation's 4 px: the ring fits in the 4 px between two options (Focus rule choice-controls, decision focus-ring-offset)." } },
+      "outline-offset": { "$type": "dimension", "focus-visible": { "$value": "{space.2}", "$description": "2 px from the box, not the foundation's 4 px: the ring fits in the 4 px between two options (Focus rule choice-controls, decision focus-ring-offset-whole-strokes)." } },
       "outline-color": { "$type": "color", "focus-visible": { "$value": "{color.focus.ring}" } },
       "transition": {
         "duration": { "$type": "duration", "$value": "{duration.fast}" },
@@ -104,7 +104,7 @@
       },
       "typography": {
         "$type": "typography",
-        "$description": "Label text: the option's own size per control size (body.size.sm, md, md: 14, 16 and 16 px; large takes the large field's label size, 16 px, decision large-size), as the Checkbox group's option labels, the Radio group's and the Switch's; not the field labels' form.label.font-size (Forms rule anatomy: options are choices, not names; decision label-option-size). Regular, the tight line height (1.2, decision label-option-line-height-tight; a product whose labels stack marks on capitals, as Vietnamese, may set it back to font.line-height.normal) and the normal letter spacing.",
+        "$description": "Label text: the option's own size per control size (body.size.sm, md, md: 14, 16 and 16 px; large takes the large field's label size, 16 px, decision large-size-whole-strokes), as the Checkbox group's option labels, the Radio group's and the Switch's; not the field labels' form.label.font-size (Forms rule anatomy: options are choices, not names; decision label-option-size). Regular, the tight line height (1.2, decision label-option-line-height-tight; a product whose labels stack marks on capitals, as Vietnamese, may set it back to font.line-height.normal) and the normal letter spacing.",
         "small": { "$value": "{text.label.sm.regular}" },
         "medium": { "$value": "{text.label.md.regular}" },
         "large": { "$value": "{text.label.md.regular}" }

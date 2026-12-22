@@ -527,7 +527,7 @@ Text disabled (ghost), on `.btn-text:disabled, .btn-text.disabled, .btn-text.btn
 | `--bs-control-line-height` | `text-field.control.line-height` | `1.5` |  |
 | `--bs-control-border-radius` | `text-field.control.border-radius.large` | `0.25rem` |  |
 
-Focus ring offset (flush), on `.form-control:focus-visible, .form-control:focus-within`; Sass: written after the @use. Quantum draws the ring of a text-entry control flush over its border (Focus foundation, decision text-entry-flush): the offset is minus the border width. Bootstrap draws no outline at rest, so the 1.2 px severity outline of a Quantum field is not themable; the focused one is (below).
+Focus ring offset (flush), on `.form-control:focus-visible, .form-control:focus-within`; Sass: written after the @use. Quantum draws the ring of a text-entry control flush over its border (Focus foundation, decision text-entry-flush): the offset is minus the border width. Bootstrap draws no outline at rest, so the 1 px severity outline of a Quantum field is not themable; the focused one is (below).
 
 | Bootstrap | ← Quantum | Light / dark | Why |
 | --- | --- | --- | --- |
@@ -662,7 +662,7 @@ Selection controls (root), on root; Sass `$root-tokens`.
 | `--bs-check-size` | `checkbox.control.size.large` | `1.5rem` |  |
 | `--bs-check-border-radius` | `checkbox.control.border-radius.large` | `0.25rem` |  |
 
-Focus ring offset, on `.check:focus-visible`; Sass: written after the @use. Bootstrap declares --bs-focus-ring-offset: -1px on this rule, a ring over the box's border; Quantum draws it 2 px from the box, so it fits in the gap between two options (Checkbox decision focus-ring-offset, Focus rule choice-controls). The ring's width and color are the root focus ring.
+Focus ring offset, on `.check:focus-visible`; Sass: written after the @use. Bootstrap declares --bs-focus-ring-offset: -1px on this rule, a ring over the box's border; Quantum draws it 2 px from the box, so it fits in the gap between two options (Checkbox decision focus-ring-offset-whole-strokes, Focus rule choice-controls). The ring's width and color are the root focus ring.
 
 | Bootstrap | ← Quantum | Light / dark | Why |
 | --- | --- | --- | --- |
@@ -1052,9 +1052,9 @@ them, and the theme restyles nothing directly.
 - **Severity line at rest.** A Quantum field in error or success draws its 0.5px border plus a
   1px outline in the severity color, flush over it (`text-field.control.outline-width.*`,
   `.outline-color.*`). Bootstrap draws no outline at rest; the theme colors the border only. Measured
-  in Chromium, the 0.5px border paints the same device pixels as Quantum's border and outline at 1x
-  and 2x (both snap to 1 and 2 device pixels), so only the CSS differs; WebKit and Firefox were not
-  checked. `--bs-control-box-shadow` stays `none`: an inset shadow would paint a heavier line, and
+  in Chromium and WebKit, the 0.5px border paints the same single device pixel as Quantum's outline
+  at 1x, but at 2x it paints 1 device pixel where Quantum's outline paints 2: the severity line is
+  thinner on high-density screens. Firefox was not checked. `--bs-control-box-shadow` stays `none`: an inset shadow would paint a heavier line, and
   forced colors drop box shadows. Focused, the field takes the 2px severity ring, as in Quantum.
 - **Hover fill.** A Quantum field takes the level's hover fill under the pointer
   (`text-field.control.background.hover`, and the other controls' `background.hover`): Bootstrap

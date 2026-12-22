@@ -2,7 +2,7 @@
  * Search field (packages/components/src/components/search-field/search-field.css): the text
  * field's stack (src/blueprints/text-field.mjs), FIELD_WIDTH px wide where the web stretches, with the
  * Text field's severities: the Severity axis, the message and the severity icon after the field or at the
- * start of the message, by the `severityIcon` variant (decision text-field-severities). Its required mark
+ * start of the message, by the `severityIcon` variant (decision text-field-severities-whole-strokes). Its required mark
  * is hidden by default: a search field stands alone (markedFields none).
  *
  * The `field` wraps the control and the search glyph (an instance of the Material Symbols library, #148 step 1c), which the web positions over the start edge

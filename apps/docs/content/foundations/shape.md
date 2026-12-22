@@ -35,8 +35,7 @@ controls (Checkbox, Radio, Switch), the rim of the Slider thumb, the severity ou
 fields and the small Spinner; the strong one (`stroke-width.lg`, 2 px) is the focus ring's and
 the larger Spinners'.
 
-The medium and strong strokes are whole pixels, so they draw sharp edges at every screen
-density; the hairline is half of the medium.
+The medium and strong strokes are whole pixels; the hairline is half of the medium.
 
 A component keeps the same border width in every variant. A variant that shows no border, such
 as the ghost button, draws a transparent one: switching variants or states never moves the
@@ -45,8 +44,9 @@ content by a pixel.
 ### Web
 
 Browsers snap border and outline widths to whole device pixels, so the hairline (0.5 px) draws
-one device pixel or more depending on the screen density and the browser. Review borders on
-both a standard and a high-density screen.
+one device pixel up to a 3x screen, and the other strokes are rounded down when their width
+times the density is not a whole number: the 2 px stroke draws 2 device pixels at 1.25x. Review borders on both a
+standard and a high-density screen.
 
 ## Accessibility
 

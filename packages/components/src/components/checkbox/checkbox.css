@@ -170,7 +170,7 @@
 
 /* The mark: a check (two borders rotated) when checked, a bar when indeterminate. Drawn in currentColor
    from the control's color token; its geometry is a fraction of the control size, never a literal length, and its
-   stroke is control.mark-width at every size, the check and the bar alike (decision mark-one-stroke). */
+   stroke is control.mark-width at every size, the check and the bar alike (decision mark-one-stroke-whole-strokes). */
 .ds-checkbox__control::after {
   content: "";
   display: block;

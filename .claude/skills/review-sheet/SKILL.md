@@ -153,8 +153,8 @@ The team decides in design values: tokens and whole pixels. A measured value wit
 reader, who cannot tell what to change. So, in the question, the tiles, the summary table, the
 reply, the pull request and the decision:
 
-- **Say values as the design gives them**: the token and its value (`space.2`, 2 px; a 1.2 px
-  stroke is `stroke-width.md`'s own value, not a decimal to round).
+- **Say values as the design gives them**: the token and its value (`space.2`, 2 px; a 0.5 px
+  stroke is `stroke-width.sm`'s own value, not a decimal to round).
 - **Round what you measured** to the whole pixel, or to the half pixel only when the half
   pixel is the point (a 1.5 px stroke rendered at 2x).
 - **Give the cause in design terms, never the decimal alone**: not "2.41 / 4.41 px under the

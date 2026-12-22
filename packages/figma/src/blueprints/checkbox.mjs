@@ -13,7 +13,7 @@
  * The box is a frame without auto layout, sized by control.size; its mark is drawn from the
  * control size as the CSS draws it: the check (two borders, rotated 45 degrees) as a vector path
  * through the center lines of those borders, the indeterminate bar (0.5 x size wide) as a horizontal
- * vector, both stroked control.mark-width wide in control.color (decision mark-one-stroke), centered,
+ * vector, both stroked control.mark-width wide in control.color (decision mark-one-stroke-whole-strokes), centered,
  * in the states that show them. The description is a boolean property (off, as in the template).
  *
  * With a severity, the message follows the rows container.gap below them (the web's grid row gap plus

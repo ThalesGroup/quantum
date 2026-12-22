@@ -39,7 +39,7 @@
     {
       "id": "sub-pixel",
       "name": "Sub-pixel widths",
-      "text": "Browsers snap border and outline widths to whole device pixels: the sm stroke (0.5 px) draws one device pixel or more depending on the screen density and the browser, while md (1 px) and lg (2 px) are whole CSS pixels.",
+      "text": "Browsers snap border and outline widths to whole device pixels: the sm stroke (0.5 px) draws one device pixel up to a 3x screen, and md (1 px) and lg (2 px) are rounded down when their width times the density is not a whole number.",
       "platforms": [
         "web"
       ]
@@ -154,8 +154,8 @@
       "version": "0.3.0",
       "area": "dimension",
       "status": "active",
-      "text": "The stroke scale is sm 0.5 px, md 1 px and lg 2 px: md and lg are whole pixels, drawn with sharp edges at every density and on every platform, and sm stays the hairline, half of md, keeping the doubling from step to step.",
-      "rationale": "Decided by the team on 2026-12-18 (#159 step 4) among options: A, keep 0.6 / 1.2 / 2.4 px; B, 0.5 / 1 / 2 px (chosen). Measured with Playwright at 1x, 2x and 3x: Chromium draws A and B the same at every density; WebKit draws them the same at 1x and 2x, and at 3x the lg step 6 device pixels instead of 7; iOS and Android, which do not snap strokes, draw md and lg on whole device pixels at 2x and 3x instead of fractions. 1 / 1 / 2 px was discussed and not kept: sm and md would be the same, and the borders thicker in Safari and on iOS and Android.",
+      "text": "The stroke scale is sm 0.5 px, md 1 px and lg 2 px: md and lg are whole pixels and sm stays the hairline, half of md, keeping the doubling from step to step.",
+      "rationale": "Decided by the team on 2026-12-18 (#159 step 4) among options: A, keep 0.6 / 1.2 / 2.4 px; B, 0.5 / 1 / 2 px (chosen). Round values in the tokens and the design tools. Measured again on 2026-12-22, in Chromium at real screen densities and in WebKit, which agree (the sheet shown on the day of the decision had emulated Chromium wrongly): A and B draw the same at 1x, 1.5x and 2x; lg draws one device pixel less at 1.25x (2 instead of 3), 1.75x, 2.5x and 3x, md one less at 1.75x and 2.5x, sm never changes from 1x to 3x. Firefox, iOS and Android were not measured. 1 / 1 / 2 px was discussed and not kept: sm and md would be the same, and the borders thicker on high-density screens.",
       "tokens": [
         "stroke-width.*"
       ]
