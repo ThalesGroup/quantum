@@ -76,9 +76,10 @@ own words say the error. A radio group never draws the icon after its box, where
 form set to `after-control` shows it in the message.
 
 The description sits 2 px under the legend, so the two read as one heading. The heading stands
-6 px above the options; the message sits 8 px below them. Options are 4 px apart in a column,
-or 6 px if any option has a description. In a row, options are 16 px apart; wrapped lines use
-the column gap. Each option description sits 2 px under its label
+6 px above the options; the message sits 8 px below them. Label-only options are 4 px apart in a
+column at small and 6 px apart at medium and large; if any option has a description, every option
+is 6 px apart at every size. In a row, options are 16 px apart; wrapped lines use the column gap
+for their size, or 6 px if any option has a description. Each option description sits 2 px under its label
 ([Forms: spacing](/foundations/forms#spacing)).
 
 ## Required mark

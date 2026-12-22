@@ -116,7 +116,7 @@ export function semanticScopes(segments, type) {
   }
   // Sizes alias the space scale today (min-height 36 is space/36): WIDTH_HEIGHT goes once #151 is fixed.
   if (segments[0] === 'space') return ['GAP', 'WIDTH_HEIGHT'];
-  if (has('gap', 'gap-described', 'gap-inline', 'message-gap') || name === 'focus/ring/offset') return ['GAP'];
+  if (has('gap', 'gap-expanded', 'gap-described', 'gap-inline', 'message-gap') || name === 'focus/ring/offset') return ['GAP'];
   // Sizes: an icon is an instance, sized by its width and height (#148 step 1c).
   if (segments[0] === 'size') return ['WIDTH_HEIGHT'];
   if (segments[0] === 'corner-radius') return ['CORNER_RADIUS'];

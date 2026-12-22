@@ -22,7 +22,7 @@
   --_checked-border-color: var(--radio-group-control-border-color-neutral-checked);
   --_checked-color: var(--radio-group-control-color-neutral-checked);
   /* Defaults = orientation "vertical", size "medium", state "default". */
-  --_options-gap: var(--radio-group-container-gap-vertical);
+  --_options-gap: var(--radio-group-container-gap-small-vertical);
   --_control-size: var(--radio-group-control-size-medium);
   --_legend-color: var(--radio-group-legend-color-default);
   --_mark-color: var(--radio-group-mark-color-default);
@@ -136,6 +136,15 @@
   --_message-letter-spacing: var(--radio-group-message-typography-large-letter-spacing);
 }
 
+.ds-radio-group[data-size="medium"] {
+  --_options-gap: var(--radio-group-container-gap-medium-vertical);
+  --_options-block-gap: var(--radio-group-container-gap-medium-vertical);
+}
+.ds-radio-group[data-size="large"] {
+  --_options-gap: var(--radio-group-container-gap-large-vertical);
+  --_options-block-gap: var(--radio-group-container-gap-large-vertical);
+}
+
 .ds-radio-group:not([data-orientation="horizontal"]):has(.ds-radio-group__option-description) {
   --_options-gap: var(--radio-group-container-gap-vertical-described);
 }
@@ -145,7 +154,7 @@
 }
 
 .ds-radio-group {
-  --_options-block-gap: var(--radio-group-container-gap-vertical);
+  --_options-block-gap: var(--radio-group-container-gap-small-vertical);
 }
 .ds-radio-group:has(.ds-radio-group__option-description) {
   --_options-block-gap: var(--radio-group-container-gap-vertical-described);

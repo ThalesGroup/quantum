@@ -344,24 +344,25 @@ description when it has one. The description sits 2 px under the legend, as a ch
 description under its label, so the two read as one heading, and the heading stands as far from
 the options whether or not it has a description.
 
-**A group of choices has its own rhythm.** Options that are labels alone stack 4 px apart, close
-enough to read as one list; as soon as one option has a description, every option of the list is
-6 px apart, so each help stays closer to its own label than to the next option. In a row, options
-stand 16 px apart, twice the gap between a box and its label, and a row that wraps puts its lines as
-close as a column's. The group's message sits 8 px under the last option, further than the options
-from each other, so it reads as the whole group's and not as the last option's. These are four
-tokens of the Forms family, `form.options.gap`, `form.options.gap-described`,
-`form.options.gap-inline` and `form.options.message-gap`, which a group's gaps point to; the 6 px
-between a control's parts is one too, `form.container.gap`
-([Tokens every control starts from](#tokens-every-control-starts-from)), while a group's 2 px under its legend is its own. The Checkbox group follows this rhythm; the Radio
-group still spaces its options 4 px apart, its description 4 px above them and its message 6 px
-under them until its refinement.
+**A group of choices has its own rhythm.** Label-only options stack 4 px apart at small and 6 px
+apart at medium and large, giving the roomier sizes a little more air while keeping the small list
+compact. As soon as one option has a description, every option of the list is 6 px apart at every
+size, so each help stays closer to its own label than to the next option. In a row, options stand
+16 px apart, twice the gap between a box and its label; wrapped lines use the column's gap for
+their size, or 6 px when any option has a description. The group's message sits 8 px under the
+last option, further than the options from each other, so it reads as the whole group's and not as
+the last option's. These are five tokens of the Forms family, `form.options.gap`,
+`form.options.gap-expanded`, `form.options.gap-described`, `form.options.gap-inline` and
+`form.options.message-gap`, which a group's gaps point to; the 6 px between a control's parts is
+one too, `form.container.gap` ([Tokens every control starts from](#tokens-every-control-starts-from)),
+while a group's 2 px under its legend is its own. Both Checkbox group and Radio group follow this
+rhythm.
 
 ### iOS
 
 Each option of a checkbox or radio group keeps its drawn row and reaches Apple's 44 by 44 pt with
-a hit region centred on it, as a field's: each option is at least 44 pt minus the gap between
-options tall, so two regions meet in the middle of the gap, 44 pt from one option to the next
+a hit region centred on it, as a field's: each option is at least 44 pt minus its size-based gap
+from the next option tall, so two regions meet in the middle of the gap and never overlap
 ([Apple HIG: accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
 The other gaps stay as on the web and grow with Dynamic Type.
 
@@ -370,7 +371,7 @@ The other gaps stay as on the web and grow with Dynamic Type.
 A group lifts each option's selection to its row, whose touch target Compose extends to 48 dp
 outside its bounds
 ([Compose: minimum target sizes](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#minimum-target-sizes)):
-each option is at least 48 dp minus the gap between options tall, so the touch areas meet and
+each option is at least 48 dp minus its size-based gap from the next option tall, so the touch areas meet and
 never overlap. The other gaps stay as on the web. The Radio group still states rows at least
 44 pt / 48 dp tall until its refinement.
 

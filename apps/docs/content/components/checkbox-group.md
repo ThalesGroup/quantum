@@ -37,15 +37,15 @@ checked, and activating it checks or unchecks them all
 
 Orientation is the Radio group's: vertical by default, horizontal for two or three short options.
 The sizes are the Checkbox's: small (16 px boxes), medium (20 px boxes, the default) or large
-(24 px boxes, next to large fields; the Radio group has no large yet). The description sits 2 px under
+(24 px boxes, next to large fields), matching the Radio group. The description sits 2 px under
 the legend, and the heading, the legend with or without its description, 6 px above the options
-([Forms: spacing](/foundations/forms#spacing)). In a column, options that are labels alone stand 4 px
-apart, close enough to read as one list; as soon as one option has a description, every option is 6 px
-apart, so each help stays closer to its own label than to the next option. The message sits 8 px under the
-last option, further than the options from each other, so it reads as the whole group's and not as the
-last option's. In a row, options stand 16 px apart side by side; when the row wraps, its lines are as
-close as a column's options, so they still read as one list. The Radio group still spaces its options 4 px
-apart, its description 4 px above them, its message 6 px under them and its wrapped lines 16 px apart.
+([Forms: spacing](/foundations/forms#spacing)). In a column, label-only options stand 4 px apart at
+small and 6 px apart at medium and large; when any option has a description, every option is 6 px
+apart at every size, so each help stays closer to its own label than to the next option. The message
+sits 8 px under the last option, further than the options from each other, so it reads as the whole
+group's and not as the last option's. In a row, options stand 16 px apart side by side; wrapped lines
+use the column gap for their size, or 6 px when any option has a description. The Radio group follows
+the same spacing.
 
 When people raise the text size (Dynamic Type on iOS, the font size on Android, text scaling on
 Windows), the label grows and the box grows with it, as an icon next to its text: at twice the text
@@ -135,8 +135,8 @@ This section explains the decisions behind it.
   [WCAG 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html),
   [WCAG 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)).
 - **Focus, target size and motion** follow the Checkbox: each option is one target, its hit
-  region at least 24 px tall, and each option at least 20 px tall with 4 px between options (18 px
-  with 6), so small options stand 24 px apart and two regions never overlap
+  region at least 24 px tall, and each option at least 24 px minus the applicable size-based gap
+  tall, so two regions meet in the middle of the gap and never overlap
   ([WCAG 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html),
   [WCAG 2.4.13 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html),
   [WCAG 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html),
@@ -180,8 +180,8 @@ This section explains the decisions behind it.
   [Apple HIG: Accessibility, speech](https://developer.apple.com/design/human-interface-guidelines/accessibility#Speech)).
 - Each option keeps its drawn row and its hit region, the whole option, reaches the 44 by 44 pt
   default control size, centred on the row; the state is never shown by color alone. Each option
-  is at least 40 pt tall with 4 pt between options, so two hit regions meet in the middle of the
-  gap and never overlap: options stand 44 pt apart
+  is at least 44 pt minus the applicable size-based gap tall, so two hit regions meet in the
+  middle of the gap and never overlap
   ([Apple HIG: Toggles, best practices](https://developer.apple.com/design/human-interface-guidelines/toggles#Best-practices),
   [Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
 
@@ -197,7 +197,7 @@ This section explains the decisions behind it.
   [two-dimensional traversal](https://developer.android.com/develop/ui/compose/touch-input/focus/change-focus-traversal-order#two-dimensional-focus-traversal)).
 - Lift the toggle to each option's row with the `toggleable` modifier and the `Checkbox` role;
   Compose extends the row's touch target outside its bounds to 48 dp, and each option is at least
-  44 dp tall with 4 dp between options, so the touch areas meet and never overlap
+  48 dp minus the applicable size-based gap tall, so the touch areas meet and never overlap
   ([Jetpack Compose: interactive elements](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#interactive-elements),
   [Jetpack Compose: minimum touch target sizes](https://developer.android.com/develop/ui/compose/accessibility/api-defaults#minimum-target-sizes),
   [Android accessibility: use large, simple controls](https://developer.android.com/guide/topics/ui/accessibility/apps#large-controls)).
@@ -222,8 +222,9 @@ This section explains the decisions behind it.
   [single tab stop](https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#assign-single-tab-stop-to-familiar-ui-patterns),
   [navigation](https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#navigation),
   [Space key](https://learn.microsoft.com/en-us/windows/apps/develop/input/keyboard-interactions#space-key)).
-- On macOS each option's hit region reaches Apple's 20 by 20 pt minimum control size, so the
-  options keep their 4 pt ([Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
+- On macOS each option's hit region reaches Apple's 20 by 20 pt minimum control size; the small
+  gap is 4 pt and medium/large gaps are 6 pt
+  ([Apple HIG: Accessibility, mobility](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility)).
 - On Windows with touch each option's hit region reaches Microsoft's 7.5 mm touch target, 40 by
   40 epx, the same way ([Windows: guidelines for touch targets](https://learn.microsoft.com/en-us/windows/apps/develop/input/guidelines-for-targeting)).
 - On Windows the asterisk of a required group stays in its UI Automation Name, the legend as

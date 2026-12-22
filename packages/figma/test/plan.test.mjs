@@ -85,6 +85,24 @@ test('every blueprint draws or lists every token slot of its component', () => {
   }
 });
 
+test('choice-group Figma gaps select the size-specific column token', () => {
+  for (const id of ['radio-group', 'checkbox-group']) {
+    const plan = figmaComponent(loaded, specOf(id), BLUEPRINTS[id]);
+    const optionGap = (size, orientation = 'vertical') => {
+      const variant = plan.variants.find((v) =>
+        v.name.split(', ').includes(`Orientation=${orientation}`)
+        && v.name.split(', ').includes(`Size=${size}`)
+        && v.name.endsWith('State=default'));
+      assert.ok(variant, `${id} ${orientation} ${size}`);
+      return findNode(variant.root, 'options').bind.itemSpacing;
+    };
+    assert.equal(optionGap('small'), `${id}/container/gap/small/vertical`);
+    assert.equal(optionGap('medium'), `${id}/container/gap/medium/vertical`);
+    assert.equal(optionGap('large'), `${id}/container/gap/large/vertical`);
+    assert.equal(optionGap('medium', 'horizontal'), `${id}/container/gap/horizontal`);
+  }
+});
+
 test('the Button plan binds, in each variant, the tokens the web reads', () => {
   const plan = figmaComponent(loaded, button, BLUEPRINTS.button);
   const enums = button.properties.filter((p) => p.type === 'enum');
@@ -133,6 +151,7 @@ test('semantic variables are scoped from a word of their path, never ALL_SCOPES 
   assert.deepEqual(scopes.get('global/text/on-base/neutral/primary'), ['TEXT_FILL']);
   assert.deepEqual(scopes.get('global/icon/on-accent/brand/default'), ['SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR', 'FRAME_FILL']);
   assert.deepEqual(scopes.get('space/4'), ['GAP', 'WIDTH_HEIGHT']);
+  assert.deepEqual(scopes.get('form/options/gap-expanded'), ['GAP']);
   assert.deepEqual(scopes.get('size/4'), ['WIDTH_HEIGHT']);
   assert.deepEqual(scopes.get('corner-radius/md'), ['CORNER_RADIUS']);
   assert.deepEqual(scopes.get('stroke-width/default'), ['STROKE_FLOAT', 'WIDTH_HEIGHT']);
@@ -299,7 +318,8 @@ test('a slot a blueprint does not draw has no variable, unless a drawn token ali
   // #158 step 2: the Radio group's large size adds the control size and typographies.
   // #158 step 7: the Radio group's drawn message gap adds one component variable; its Forms alias already exists.
   // #158 step 10: a second intent adds four selected Radio group variables.
-  assert.equal(plan.variables.variables.length, 2266);
+  // #158 step 25.a: the new Forms gap adds one semantic and four size-specific component variables.
+  assert.equal(plan.variables.variables.length, 2271);
 });
 
 test('the Text field draws its outline flush, a severity at its own width at rest and at the focus width, its token for two states, when focused', () => {

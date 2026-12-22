@@ -23,7 +23,7 @@
   --_checked-error-background: var(--checkbox-group-control-background-neutral-checked-error);
   --_checked-border-color: var(--checkbox-group-control-border-color-neutral-checked);
   --_checked-color: var(--checkbox-group-control-color-neutral-checked);
-  --_options-gap: var(--checkbox-group-container-gap-vertical);
+  --_options-gap: var(--checkbox-group-container-gap-small-vertical);
   --_control-size: var(--checkbox-group-control-size-medium);
   --_control-radius: var(--checkbox-group-control-border-radius-medium);
   --_legend-color: var(--checkbox-group-legend-color-default);
@@ -140,8 +140,16 @@
   --_message-letter-spacing: var(--checkbox-group-message-typography-large-letter-spacing);
 }
 
-/* A column whose options have descriptions: every option of the list takes the parts' gap, so an option's help stays
-   closer to its label (2 px) than to the next option; a list of labels alone stays tight (decision options-gap-described). */
+.ds-checkbox-group[data-size="medium"] {
+  --_options-gap: var(--checkbox-group-container-gap-medium-vertical);
+  --_options-block-gap: var(--checkbox-group-container-gap-medium-vertical);
+}
+.ds-checkbox-group[data-size="large"] {
+  --_options-gap: var(--checkbox-group-container-gap-large-vertical);
+  --_options-block-gap: var(--checkbox-group-container-gap-large-vertical);
+}
+
+/* A column whose options have descriptions: every option takes the described gap at every size. */
 .ds-checkbox-group:not([data-orientation="horizontal"]):has(.ds-checkbox-group__option-description) {
   --_options-gap: var(--checkbox-group-container-gap-vertical-described);
 }
@@ -150,10 +158,9 @@
   --_options-gap: var(--checkbox-group-container-gap-horizontal);
 }
 
-/* The gap between two options in a column or between two wrapped lines of a row, which two hit regions share
-   (decision touch-target-hit-region). */
+/* The gap between two options or wrapped lines; hit regions share it at their midpoint. */
 .ds-checkbox-group {
-  --_options-block-gap: var(--checkbox-group-container-gap-vertical);
+  --_options-block-gap: var(--checkbox-group-container-gap-small-vertical);
 }
 .ds-checkbox-group:has(.ds-checkbox-group__option-description) {
   --_options-block-gap: var(--checkbox-group-container-gap-vertical-described);
@@ -182,8 +189,8 @@
   letter-spacing: var(--_mark-letter-spacing);
 }
 /* A legend sits outside the flex flow of its fieldset: the row gap is written as its bottom margin.
-   A description sits 2 px under its legend, the two read as one heading, and 4 px above the options, the gap between
-   two options; the row gap after it is taken back (Forms decision forms-group-description-gaps). */
+   The description sits 2 px under its legend; the heading stays 6 px above the options
+   (Forms decision forms-group-heading-gap). */
 .ds-checkbox-group__legend {
   margin-block-end: var(--checkbox-group-container-row-gap);
 }
@@ -217,14 +224,8 @@
 .ds-checkbox-group[data-orientation="horizontal"] .ds-checkbox-group__options {
   flex-direction: row;
   flex-wrap: wrap;
-  /* A row that wraps keeps its options 16 px apart side by side and puts its lines as close as a column's options
-     (4 px, 6 px once one has a description), so the lines read as one list, never as the next field's 16 px
-     (decision row-wrap-gap). */
-  row-gap: var(--checkbox-group-container-gap-vertical);
-}
-
-.ds-checkbox-group[data-orientation="horizontal"]:has(.ds-checkbox-group__option-description) .ds-checkbox-group__options {
-  row-gap: var(--checkbox-group-container-gap-vertical-described);
+  /* A row that wraps keeps its options 16 px apart side by side and uses the size-based column gap between lines. */
+  row-gap: var(--_options-block-gap);
 }
 
 @property --_message-line {
@@ -316,7 +317,7 @@
   align-items: start;
   /* An option contains its whole box: a box taller than the label's line (large) is centred on that line by moving up,
      so the option takes the label's line and makes room above it, and the box never reaches into the gap between
-     options (decision box-contained). 0 when the line is as tall as the box or taller (WCAG 1.4.12). */
+     options (decision options-gap-by-size). 0 when the line is as tall as the box or taller (WCAG 1.4.12). */
   font-size: var(--_label-font-size);
   line-height: var(--_label-line-height);
   padding-block-start: max(0px, (var(--_control-size) - 1lh) / 2);

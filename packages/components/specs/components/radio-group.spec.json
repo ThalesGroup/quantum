@@ -2,7 +2,7 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.24.0",
+  "version": "0.25.0",
   "status": "draft",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
@@ -157,6 +157,7 @@
       "default": "medium",
       "description": "Radio size, option label and description text size scale together; the legend, the description and the message take the field family's sizes per size (Forms rule anatomy).",
       "affects": [
+        "container",
         "option",
         "control",
         "option-label",
@@ -391,7 +392,7 @@
     "sizing": "fill",
     "notes": [
       "The description sits 2 px under the legend; the heading stands 6 px above the options, and the message 8 px below them.",
-      "Options stack 4 px apart, or 6 px when any has a description. In a row they stand 16 px apart; wrapped lines use the column gap.",
+      "Label-only options stack 4 px apart at small and 6 px at medium/large. Any option description makes the whole list 6 px apart at every size. In a row options stand 16 px apart; wrapped lines use the size-based column gap, or 6 px when described.",
       "Where radios are used, the contained radio sits before the label, centered on its first line; the option's description sits 2 px under its label. On iOS and iPadOS the selected list row shows a checkmark."
     ]
   },
@@ -1195,6 +1196,27 @@
   ],
   "decisions": [
     {
+      "id": "options-gap-by-size",
+      "date": "2026-12-22",
+      "version": "0.25.0",
+      "area": "layout",
+      "status": "active",
+      "text": "The options and message follow the Forms family's gaps: label-only options are 4 px apart at small and 6 px at medium and large; if any option has a description, every option is 6 px apart at every size. Options side by side remain 16 px apart, wrapped lines use the size-based column gap (or 6 px when described), and the message stays 8 px below the options.",
+      "rationale": "Applies the team-approved Forms decision forms-option-gaps-by-size (#158 step 25.a) to Radio group. The message and inline gaps do not change; the spacing is shared with Checkbox group.",
+      "tokens": [
+        "radio-group.container.gap.small.vertical",
+        "radio-group.container.gap.medium.vertical",
+        "radio-group.container.gap.large.vertical",
+        "radio-group.container.gap.vertical-described",
+        "radio-group.container.gap.horizontal",
+        "radio-group.message.margin-block-start"
+      ],
+      "supersedes": [
+        "options-gaps-forms",
+        "row-wrap-gap"
+      ]
+    },
+    {
       "id": "large-size-stroke-scale-reconciliation",
       "date": "2026-12-22",
       "version": "0.24.0",
@@ -1498,7 +1520,7 @@
       "date": "2026-12-18",
       "version": "0.16.0",
       "area": "layout",
-      "status": "active",
+      "status": "superseded",
       "text": "The options and message use the Forms family's gaps: 4 px between plain options, 6 px when any option has a description, 16 px between options side by side and 8 px before the message.",
       "rationale": "Applies Forms forms-option-gaps and the Checkbox group's options-gaps-forms, options-gap-described and message-gap-options decisions (#147 steps 8.4, 8.5 and 8.7) without a new question. The previous vertical gap was 4 px for all options and the message gap 6 px.",
       "tokens": [
@@ -1516,7 +1538,7 @@
       "date": "2026-12-18",
       "version": "0.16.0",
       "area": "layout",
-      "status": "active",
+      "status": "superseded",
       "text": "When a horizontal row wraps, its lines use the vertical options gap: 4 px, or 6 px when an option has a description. Options side by side remain 16 px apart.",
       "rationale": "Applies the Checkbox group's row-wrap-gap decision (#147 step 8.6) without a new question. Wrapped rows previously used the 16 px horizontal gap. The Figma blueprint draws one unwrapped row.",
       "tokens": [
@@ -1880,6 +1902,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.25.0",
+      "date": "2026-12-22",
+      "note": "Decision options-gap-by-size (#158 step 25.a), following Forms: label-only options use 4 px at small and 6 px at medium/large; descriptions use 6 px at every size; wrapped lines use the column gap."
+    },
     {
       "version": "0.24.0",
       "date": "2026-12-22",

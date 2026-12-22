@@ -1,12 +1,20 @@
 {
-  "$description": "Component tokens for Radio group. Path grammar: radio-group.<part>.<property>[.<orientation>|.<size>|.<intent>][.<state>]: selected colors vary by intent and state, the gap between options by orientation, control dimensions and type by size. Parts, options and states must exist in packages/components/specs/components/radio-group.spec.json. Values alias semantic tokens only.",
+  "$description": "Component tokens for Radio group. Path grammar: radio-group.<part>.<property>[.<orientation>|.<size>|.<intent>][.<state>]: selected colors vary by intent and state, the gap between options by orientation and size, control dimensions and type by size. Parts, options and states must exist in packages/components/specs/components/radio-group.spec.json. Values alias semantic tokens only.",
   "radio-group": {
     "container": {
       "row-gap": { "$type": "dimension", "$value": "{form.container.gap}", "$description": "Between the heading and the options. The description sits 2 px under its legend and 6 px above the options; the message has its own gap." },
       "gap": {
         "$type": "dimension",
-        "$description": "Between two options: closer in a column than the parts around them, so the list reads as one unit.",
-        "vertical": { "$value": "{form.options.gap}" },
+        "$description": "Between two options: a label-only column is 4 px apart at small and 6 px at medium/large; any option description makes the whole list 6 px apart. A row keeps its 16 px inline gap, and wrapped lines use the column gap.",
+        "small": {
+          "vertical": { "$value": "{form.options.gap}" }
+        },
+        "medium": {
+          "vertical": { "$value": "{form.options.gap-expanded}" }
+        },
+        "large": {
+          "vertical": { "$value": "{form.options.gap-expanded}" }
+        },
         "horizontal": { "$value": "{form.options.gap-inline}" },
         "vertical-described": { "$value": "{form.options.gap-described}", "$description": "Between options when at least one has a description, and between wrapped lines with descriptions." }
       }
