@@ -72,8 +72,8 @@ body.site {
 .site-sidebar__section + .site-sidebar__section { margin-top: var(--space-8); border-top: var(--stroke-width-default) solid var(--global-border-level-on-level-0); }
 .site-sidebar__title { display: flex; align-items: center; min-height: 29px; margin: 0; padding: 0 var(--space-4); font-size: var(--body-size-2xs); font-weight: var(--body-weight-medium); letter-spacing: var(--font-letter-spacing-tight-xs); text-transform: uppercase; color: var(--global-text-on-base-neutral-tertiary); }
 .site-sidebar__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
-/* position: relative keeps the visually hidden status word inside the (scrolling) sidebar. */
 .site-sidebar__list a[aria-current] { color: var(--global-text-on-base-neutral-primary); background: var(--global-bg-level-1-default); border-color: var(--global-border-level-edge-level-1); }
+.site-sidebar__list .site-status { flex: none; white-space: nowrap; }
 
 .site-content { flex: 1 1 auto; min-width: 0; display: flex; justify-content: center; gap: var(--space-64); padding: var(--space-40) var(--space-64) var(--space-80); }
 .site-main { flex: 1 1 auto; min-width: 0; max-width: var(--site-content); }
@@ -281,15 +281,10 @@ td.site-cite a { margin-inline-end: 0.75em; }
 .site-page-header:has(.site-tabs) { margin-bottom: 1.5rem; }
 
 /* Status + tier badges: the design system's semantic intents at subtle or accent emphasis. */
-.site-status { display: inline-flex; align-items: center; gap: 0.35em; font-family: var(--body-family); font-size: var(--body-size-xs); font-weight: var(--body-weight-medium); line-height: var(--font-line-height-tight); padding: 0.3em 0.6em; border-radius: var(--corner-radius-full); vertical-align: middle; text-transform: capitalize; background: var(--global-bg-subtle-neutral-default); color: var(--global-text-on-subtle-neutral-default); }
-.site-status::before { content: ""; width: 6px; height: 6px; border-radius: var(--corner-radius-full); background: currentColor; }
+.site-status { display: inline-flex; align-items: center; font-family: var(--body-family); font-size: var(--body-size-xs); font-weight: var(--body-weight-medium); line-height: var(--font-line-height-tight); padding: 0.3em 0.6em; border-radius: var(--corner-radius-full); vertical-align: middle; text-transform: capitalize; background: var(--global-bg-subtle-neutral-default); color: var(--global-text-on-subtle-neutral-default); }
 .site-status--alpha { background: var(--global-bg-subtle-brand-default); color: var(--global-text-on-subtle-brand-default); }
 .site-status--stable { background: var(--global-bg-subtle-functional-success-default); color: var(--global-text-on-subtle-functional-success-default); }
 .site-status--deprecated { background: var(--global-bg-subtle-functional-error-default); color: var(--global-text-on-subtle-functional-error-default); }
-/* Compact form (sidebar): the dot only, label kept for assistive tech. */
-.site-status--dot { padding: 0; background: none; font-size: 0; }
-.site-status--dot.site-status--stable::before { display: none; }
-.site-status--dot::before { width: 7px; height: 7px; }
 .site-tier { display: inline-block; font-size: var(--body-size-xs); font-weight: var(--body-weight-medium); text-transform: uppercase; padding: 0.2em 0.6em; border-radius: var(--corner-radius-full); }
 .site-tier--raw { background: var(--global-bg-subtle-neutral-default); color: var(--global-text-on-subtle-neutral-default); }
 .site-tier--semantic { background: var(--global-bg-subtle-brand-default); color: var(--global-text-on-subtle-brand-default); }
