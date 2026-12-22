@@ -9,7 +9,7 @@
  * token one variable per member (`…/typography/medium/font-size`), as in the CSS; aliases stay
  * variable aliases, so the chain component -> semantic -> raw survives in Figma. A variable's web
  * code syntax is the token's CSS custom property. A component plan holds only the tokens it reaches;
- * the plugin also carries every token's variable for its "Variables only" command (withEveryVariable).
+ * the plugin creates every token's variable, drawn or not (withEveryVariable).
  *
  * A component is drawn from its blueprint (packages/figma/src/blueprints/<id>.mjs, format below),
  * expanded over every configuration of its spec with the active-token rule of scripts/lib/token-map.mjs:
@@ -423,7 +423,7 @@ export function figmaVariables(loaded, paths) {
  *   (Figma) and in the default variant's annotation (Penpot, at most 300 characters).
  * - `notDrawn`: `[{ slot, reason }]`, the token slots Figma cannot draw. Every slot of the
  *   component is bound by the blueprint or listed here (`uncovered` lists the others). A listed
- *   slot has no variable (nor Penpot token): the library holds what its components draw.
+ *   slot is not in the component's variables (nor a Penpot token); withEveryVariable adds it in Figma.
  *
  * The variants are every enum option x every axis value x every state of the spec (`v` is
  * `{ props, axes, state }`), the default first on each axis: Figma's default variant is the
@@ -703,7 +703,7 @@ export const MANIFEST = {
   ui: 'ui.html',
   editorType: ['figma'],
   documentAccess: 'dynamic-page',
-  // Two commands (figma.command): the variables and the components, or every variable alone, for a
+  // Two commands (figma.command): every variable and the components, or every variable alone, for a
   // file that uses the tokens without the components (#148 step 1b: the plugin is the one way in).
   menu: [
     { name: 'Variables and components', command: 'components' },
@@ -717,12 +717,11 @@ export const MANIFEST = {
 };
 
 /**
- * A plugin plan whose variables are every token's, for the "Variables only" command; `reached`
- * names the variables its components bind, the ones the "Variables and components" command creates.
+ * A plugin plan whose variables are every token's, bound by a component or not: designers use them
+ * in pages too, and a scale with missing steps reads as an error. Both commands create them all.
  */
 export function withEveryVariable(loaded, plan) {
-  const every = figmaVariables(loaded, [...loaded.byPath.keys()]);
-  return { ...plan, variables: every, reached: plan.variables.variables.map((v) => v.name) };
+  return { ...plan, variables: figmaVariables(loaded, [...loaded.byPath.keys()]) };
 }
 
 /**

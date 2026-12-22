@@ -21,9 +21,8 @@
  * aliases, and no typography variable of its own (team, #148 step 8: Figma drops a style whose
  * fields a text binds). Running it again updates the styles in place.
  *
- * The "Variables only" command (figma.command `variables`) does step 1 and the text styles, for
- * every token, and draws nothing; "Variables and components" creates only the variables the
- * components and the text styles bind.
+ * Both commands create every token's variable and the text styles; "Variables only" (figma.command
+ * `variables`) stops there and draws nothing.
  *
  * The window (`__html__`, src/ui/ui.mjs) follows the run: the plugin posts a message per step and
  * yields every few variants so that it repaints; it stays open on the summary until closed.
@@ -71,11 +70,10 @@ function tagOf(variable) {
 }
 
 /**
- * Creates or updates the plan's collections and variables. `every` lists the name of every variable
- * the tokens produce (`PLAN.variables`, whatever the command syncs): a variable of these collections
- * that is none of them, by tag or by name, is an orphan, reported and left as it is.
+ * Creates or updates the plan's collections and variables. A variable of these
+ * collections that is none of the plan's, by tag or by name, is an orphan, reported and left as it is.
  */
-async function syncVariables(plan, every) {
+async function syncVariables(plan) {
   var existingCollections = await figma.variables.getLocalVariableCollectionsAsync();
   var existingVariables = await figma.variables.getLocalVariablesAsync();
   var collections = {};
@@ -145,7 +143,7 @@ async function syncVariables(plan, every) {
 
   // Orphans: in a Quantum collection, produced by no token any more (deleted or renamed in the repository).
   var produced = {};
-  every.forEach(function (name) { produced[tokenPathOf(name)] = true; });
+  plan.variables.forEach(function (spec) { produced[tokenPathOf(spec.name)] = true; });
   var ours = {};
   Object.keys(collections).forEach(function (key) { ours[collections[key].collection.id] = true; });
   var orphans = existingVariables.filter(function (v) {
@@ -1089,31 +1087,16 @@ async function drawComponent(plan, progress) {
 
 // ---------------------------------------------------------------------------
 
-/**
- * The variables a command creates: every token's ("Variables only"), or those the components bind
- * (`PLAN.reached`; a plan without it binds all of its variables).
- */
-function variablesFor(command) {
-  var all = PLAN.variables;
-  if (command === 'variables' || !PLAN.reached) return all;
-  var keep = {};
-  PLAN.reached.forEach(function (name) { keep[name] = true; });
-  var list = all.variables.filter(function (v) { return keep[v.name]; });
-  var used = {};
-  list.forEach(function (v) { used[v.collection] = true; });
-  return { collections: all.collections.filter(function (c) { return used[c.key]; }), variables: list, skipped: all.skipped };
-}
-
 async function main() {
   figma.showUI(__html__, { width: 380, height: 560, themeColors: true, title: 'Quantum components' });
   var variablesOnly = figma.command === 'variables';
   var total = PLAN.components.reduce(function (n, c) { return n + c.variants.length; }, 0);
-  var vars = variablesFor(figma.command);
+  var vars = PLAN.variables;
   var detail = vars.variables.length + ' in ' + vars.collections.length + ' collections';
   if (variablesOnly) post({ type: 'command', command: 'variables', detail: detail });
   post({ type: 'variables', status: 'running' });
   await tick();
-  variables = await syncVariables(vars, PLAN.variables.variables.map(function (v) { return v.name; }));
+  variables = await syncVariables(vars);
   try {
     await figma.loadFontAsync(FALLBACK_FONT);
   } catch (e) {

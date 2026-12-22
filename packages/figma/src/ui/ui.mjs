@@ -29,8 +29,7 @@ const row = (key, name, detail) => `<li class="qf-row" data-key="${escape(key)}"
  */
 export function renderUi(plan, { fonts, css }) {
   const variants = plan.components.reduce((n, c) => n + c.variants.length, 0);
-  // The variables of "Variables and components": those the components bind (plan.reached).
-  const vars = plan.reached ? { count: plan.reached.length, collections: new Set(plan.variables.variables.filter((v) => plan.reached.includes(v.name)).map((v) => v.collection)).size } : { count: plan.variables.variables.length, collections: plan.variables.collections.length };
+  const vars = { count: plan.variables.variables.length, collections: plan.variables.collections.length };
   const summary = `${plan.components.length} component${plan.components.length > 1 ? 's' : ''}, ${variants} variants, ${vars.count} variables`;
   const rows = [
     row('variables', 'Variables', `${vars.count} in ${vars.collections} collections`),
