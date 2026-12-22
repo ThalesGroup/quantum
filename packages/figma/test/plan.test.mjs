@@ -146,7 +146,12 @@ test('semantic variables are scoped from a word of their path, never ALL_SCOPES 
   const every = figmaVariables(loaded, [...loaded.byPath.keys()]).variables.filter((v) => v.collection === 'semantic');
   for (const v of every) assert.ok(!v.scopes.includes('ALL_SCOPES'), v.name);
   const scopes = new Map(every.map((v) => [v.name, v.scopes]));
-  assert.deepEqual(scopes.get('global/bg/accent/brand/default'), ['FRAME_FILL', 'SHAPE_FILL', 'STROKE_COLOR']);
+  assert.deepEqual(scopes.get('global/bg/accent/neutral/default'), ['FRAME_FILL', 'SHAPE_FILL']);
+  // Surfaces stay out of the stroke picker, but for those the Slider and the Spinner still stroke with (#153).
+  assert.deepEqual(
+    every.filter((v) => /(^|\/)(bg|background)(\/|$)/.test(v.name) && v.scopes.includes('STROKE_COLOR')).map((v) => v.name).sort(),
+    ['global/bg/accent/brand/default', 'global/bg/base/neutral/1', 'global/bg/base/neutral/3', 'global/bg/level/0/default'],
+  );
   assert.deepEqual(scopes.get('global/border/accent/brand/default'), ['STROKE_COLOR', 'FRAME_FILL']);
   assert.deepEqual(scopes.get('global/text/on-base/neutral/primary'), ['TEXT_FILL']);
   assert.deepEqual(scopes.get('global/icon/on-accent/brand/default'), ['SHAPE_FILL', 'TEXT_FILL', 'STROKE_COLOR', 'FRAME_FILL']);
