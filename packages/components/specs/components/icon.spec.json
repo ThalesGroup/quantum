@@ -2,8 +2,8 @@
   "$schema": "../schema/component.schema.json",
   "id": "icon",
   "name": "Icon",
-  "version": "0.10.2",
-  "status": "draft",
+  "version": "0.11.0",
+  "status": "alpha",
   "role": "presentation",
   "summary": "A glyph of the system's icon set, decorative or named.",
   "description": "An icon draws one glyph of the icon set (Material Symbols, the Iconography foundation) at a size and in a color of the system. Next to text it is decoration and says nothing to assistive technology; alone, it must be named by what it means, and is then exposed as an image. Icons inside the other components (buttons, alerts, selects) are those components' parts, styled by their tokens; this component is for icons placed by a product in its own content.",
@@ -764,6 +764,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.11.0",
+      "date": "2026-12-22",
+      "note": "Promote the refined component to alpha: usable for evaluation while the API and details may still change."
+    },
     {
       "version": "0.10.2",
       "date": "2026-11-25",

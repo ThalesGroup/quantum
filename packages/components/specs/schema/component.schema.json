@@ -39,7 +39,7 @@
     "status": {
       "enum": [
         "draft",
-        "review",
+        "alpha",
         "stable",
         "deprecated"
       ]

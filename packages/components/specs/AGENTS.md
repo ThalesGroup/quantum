@@ -13,7 +13,7 @@ cross-references to tokens, docs and web files.
 
 | Section | Meaning |
 | --- | --- |
-| `id`, `name`, `version`, `status` | Identity. `status`: draft → review → stable → deprecated. Bump `version` on any visible change and add a `changelog` entry (newest first). |
+| `id`, `name`, `version`, `status` | Identity. `status`: draft → alpha → stable → deprecated. `draft` is the AI-generated first pass; `alpha` is refined and usable for evaluation while API and details may change; `stable` is validated for adoption. Bump `version` on any visible change and add a `changelog` entry (newest first). |
 | `role` | Component role (what it *is*): a composite implying semantics, keyboard and ARIA for every platform. Enum in the schema. |
 | `summary`, `description`, `tags` | One sentence for listings; longer prose; free tags. |
 | `anatomy[]` | Ordered parts. Each has `id`, `role` (part role: what it *does*), `required`, optional `repeatable`, `decorative` (pure decoration, hidden from assistive technology), `parent`, `component` (when the part is a subcomponent), `properties` (instance properties of a repeatable part, see below), `visibleIn` (states in which the part is shown, a menu shown when `expanded`). First part = root, role `container`. |

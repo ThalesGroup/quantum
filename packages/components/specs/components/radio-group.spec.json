@@ -2,8 +2,8 @@
   "$schema": "../schema/component.schema.json",
   "id": "radio-group",
   "name": "Radio group",
-  "version": "0.25.0",
-  "status": "draft",
+  "version": "0.26.0",
+  "status": "alpha",
   "role": "group",
   "summary": "Lets people choose exactly one option from a short, visible set.",
   "description": "A radio group shows every option at once, with a legend naming the choice, and lets people check exactly one of them: checking an option unchecks the previous one. Use it when the options are few and worth reading side by side; a long list of options is a Select, and independent on/off options are Checkboxes. The group is one component: the options are its repeated part, each with its own label, description, value and disabled state.",
@@ -1902,6 +1902,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.26.0",
+      "date": "2026-12-22",
+      "note": "Promote the refined component to alpha: usable for evaluation while the API and details may still change."
+    },
     {
       "version": "0.25.0",
       "date": "2026-12-22",

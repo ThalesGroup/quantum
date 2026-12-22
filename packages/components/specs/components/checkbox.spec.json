@@ -2,8 +2,8 @@
   "$schema": "../schema/component.schema.json",
   "id": "checkbox",
   "name": "Checkbox",
-  "version": "0.26.0",
-  "status": "draft",
+  "version": "0.27.0",
+  "status": "alpha",
   "role": "checkbox",
   "summary": "Lets people turn one option on or off, or pick any number of options from a list.",
   "description": "A checkbox is a binary choice with a visible label: checked or unchecked, and a third, partially checked look when it stands for a group whose members disagree. Several checkboxes side by side let people pick any number of options; one checkbox alone confirms a statement (accepting terms, remembering a session). A setting that takes effect immediately is a Switch; a choice of exactly one option is a Radio group.",
@@ -1977,6 +1977,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.27.0",
+      "date": "2026-12-22",
+      "note": "Promote the refined component to alpha: usable for evaluation while the API and details may still change."
+    },
     {
       "version": "0.26.0",
       "date": "2026-12-22",

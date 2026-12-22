@@ -52,6 +52,8 @@ Before opening a pull request, run `pnpm check` and `pnpm impact --base origin/m
 
 ## Releases
 
+Component and foundation maturity follows `draft -> alpha -> stable -> deprecated`. Draft is the AI-generated first pass. Alpha is refined and usable for evaluation while the API and details may still change. Stable means validated for adoption. Deprecated remains for components and foundations that are being retired.
+
 Each package is versioned and released on its own. Quantum NextGen only releases alpha versions for now (`<major>.<minor>.<patch>-alpha.<n>`), published on npm under the `alpha` dist-tag (`npm install @quantum-ds/tokens@alpha`) so that `latest` stays on the stable version, and without a GitHub release, so that the [Releases](https://github.com/ThalesGroup/quantum/releases) page keeps showing stable versions only.
 
 To release a new version, update the `version` field and the `CHANGELOG.md` of the package in a pull request against `nextgen`. Once it is merged, tag the merge commit `<package name>@<version>` and push the tag, for example:

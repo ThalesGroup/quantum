@@ -2,8 +2,8 @@
   "$schema": "../schema/component.schema.json",
   "id": "icon-button",
   "name": "Icon button",
-  "version": "0.16.0",
-  "status": "draft",
+  "version": "0.17.0",
+  "status": "alpha",
   "role": "button",
   "summary": "Triggers an action with an icon alone; its label is given to assistive technology.",
   "description": "An icon button performs an action, like a button, but shows only an icon: it saves room in toolbars, table rows and headers where the action is familiar enough to be recognized from its symbol. It has no visible text, so it always carries a label that assistive technology announces as its name. Like every button, it never navigates.",
@@ -1201,6 +1201,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "0.17.0",
+      "date": "2026-12-22",
+      "note": "Promote the refined component to alpha: usable for evaluation while the API and details may still change."
+    },
     {
       "version": "0.16.0",
       "date": "2026-12-22",
