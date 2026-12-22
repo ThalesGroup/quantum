@@ -102,7 +102,7 @@ Figma development plugin of `@quantum-ds/figma` into `packages/figma/dist/` (not
 build` builds it too; run it again after any change to a spec or a token). In the Figma desktop
 app, **Plugins > Development > Import plugin from manifest…** with
 `packages/figma/dist/manifest.json`, then run **Quantum components** > **Variables and
-components** in a design file (**Variables only** creates every token's variable and draws
+components** in a design file (**Variables only** creates the same variables, every token's, and draws
 nothing: the one way to get the tokens into Figma, `@quantum-ds/tokens` has no Figma format,
 #148 step 1b): its window
 (built with the design system) shows the progress of each component and the warnings, and stays
@@ -112,10 +112,10 @@ Without ids it draws every component; with ids, those and the components their i
 - **Variables.** One collection per token tier: `Quantum / 1. Raw` (no scope, so in no picker,
   but published like the others so that projects can alias it from their own semantic variables), `Quantum / 2. Semantic` (scoped from a word of each path, `semanticScopes`, so that the pickers
   offer a text color for text and a gap for a gap; a `Light` and a `Dark` mode, from the token modes; a second mode
-  needs a paid Figma plan) and `Quantum / 3. Component`, holding only the tokens the drawn
-  components reach: a slot a blueprint lists in `notDrawn` has no variable, unless a drawn token
-  aliases it (#103 step 23, Q4; the library holds what its components draw, as they draw the web
-  specification). Figma lists the collections by name, so the number keeps the tier order; in the pickers,
+  needs a paid Figma plan) and `Quantum / 3. Component`. Both commands create the
+  variable of every token, bound by a drawn component or not, the slots a blueprint lists in
+  `notDrawn` included: designers use the tokens in their pages too, and a scale with missing steps
+  reads as an error. Only the types Figma has no variable for (durations, easings) are left out. Figma lists the collections by name, so the number keeps the tier order; in the pickers,
   where Raw never shows, Semantic comes before Component (#148 step 7). A variable is named after its token path (`button/container/gap/medium`), a
   typography token gives one variable per member (`button/label/typography/medium/font-size`),
   aliases stay aliases, and the web code syntax is the token's CSS variable. These are the

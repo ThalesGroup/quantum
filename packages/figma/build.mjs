@@ -10,8 +10,8 @@
  * tokens:build` first, as `pnpm figma:export` and `pnpm build` do) and plan.json (the plan, to
  * read). In the Figma desktop app: Plugins > Development > Import plugin from manifest…, pick
  * packages/figma/dist/manifest.json, then run "Quantum components" in a design file: "Variables and
- * components" draws the components on the variables they bind, "Variables only" creates every
- * token's variable and draws nothing. Not
+ * components" creates every token's variable and draws the components bound to them, "Variables
+ * only" creates the same variables and draws nothing. Not
  * committed (dist/ is ignored): `pnpm build` and `pnpm figma:export` write it again.
  */
 import fs from 'node:fs';
@@ -73,7 +73,7 @@ function main() {
 
   const rel = path.relative(ROOT, OUT);
   for (const c of plan.components) console.log(`${c.name} ${c.version}: ${c.variants.length} variants${c.uncovered.length ? ` (not drawn, not listed: ${c.uncovered.join(', ')})` : ''}`);
-  console.log(`${plan.reached.length} variables for the components, ${plan.variables.variables.length} with "Variables only", in ${plan.variables.collections.map((c) => c.name).join(', ')}`);
+  console.log(`${plan.variables.variables.length} variables in ${plan.variables.collections.map((c) => c.name).join(', ')}`);
   if (plan.variables.skipped.length) console.log(`${plan.variables.skipped.length} tokens left out: Figma has no variable type for them (durations, easings)`);
   console.log(`Wrote ${rel}/. In Figma: Plugins > Development > Import plugin from manifest… > ${rel}/manifest.json`);
 }

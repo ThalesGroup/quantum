@@ -1228,8 +1228,7 @@ test('"Variables only" creates every token\'s variable and draws nothing (#148 s
   assert.deepEqual(logs, []);
   assert.equal(fake.figma.root.children.find((p) => p.name === 'Button'), undefined);
   assert.equal(fake.variables.length, plan.variables.variables.length);
-  assert.ok(plan.variables.variables.length > plan.reached.length);
-  // Tokens no drawn slot reads are there too (the components' command leaves them out).
+  // Tokens no drawn slot reads are there too.
   const names = new Set(fake.variables.map((v) => v.name));
   for (const name of ['space/2', 'text-field/asterisk/color/default']) assert.ok(names.has(name), name);
   assert.deepEqual(fake.collections.map((c) => [c.name, c.modes.map((m) => m.name)]), [
@@ -1242,12 +1241,15 @@ test('"Variables only" creates every token\'s variable and draws nothing (#148 s
   assert.equal(fake.figma.messages.find((m) => m.type === 'command').command, 'variables');
 });
 
-test('"Variables and components" creates only the variables its components bind', async () => {
+test('"Variables and components" creates every token\'s variable, bound by a component or not', async () => {
   const fake = fakeFigma({ fonts: FONTS });
   const { message, plan } = await runPlugin(fake, ['button'], { command: 'components', every: true });
-  assert.equal(fake.variables.length, plan.reached.length);
-  assert.deepEqual(new Set(fake.variables.map((v) => v.name)), new Set(plan.reached));
-  assert.match(message, new RegExp(`, ${plan.reached.length} variables, ${plan.textStyles.length} text styles\\.$`));
+  assert.deepEqual(new Set(fake.variables.map((v) => v.name)), new Set(figmaVariables(loaded, [...loaded.byPath.keys()]).variables.map((v) => v.name)));
+  // Whole scales: the level borders no component binds are there too.
+  const names = new Set(fake.variables.map((v) => v.name));
+  for (const n of [0, 1, 2, 3]) for (const family of ['edge/level', 'on-level']) assert.ok(names.has(`global/border/level/${family}/${n}`), `${family}/${n}`);
+  assert.ok(fake.figma.root.children.find((p) => p.name === 'Button').children.length, 'the Button is drawn');
+  assert.match(message, new RegExp(`, ${plan.variables.variables.length} variables, ${plan.textStyles.length} text styles\\.$`));
 });
 
 test('a component that cannot be drawn fails alone; the others are drawn', async () => {

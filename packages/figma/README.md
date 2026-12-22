@@ -19,14 +19,14 @@ pnpm add @quantum-ds/figma@alpha
 
 Then, in the Figma desktop app: **Plugins > Development > Import plugin from manifest…**, pick
 `node_modules/@quantum-ds/figma/dist/manifest.json`, open a design file and run **Quantum
-components** > **Variables and components**, or **Variables only** to create every token's
-variable without drawing anything. Its window, built with the design system, shows the progress of the run (the
+components** > **Variables and components**, or **Variables only** to create the
+variables without drawing anything. Its window, built with the design system, shows the progress of the run (the
 variables, then each component, with its status) and the warnings at the end; close it when it
-is done. Both commands create or update three variable collections (`Quantum / 1. Raw`, `Quantum / 2. Semantic` with a
+is done. Both commands create or update every token's variable, in three collections (`Quantum / 1. Raw`, `Quantum / 2. Semantic` with a
 Light and a Dark mode, `Quantum / 3. Component`) and a text style per text style of the
 Typography foundation (`Display`, `Heading/1`, `Paragraph/md/Regular`, `Code/md`…), and
 **Variables and components** draws each component on its own page, its texts set with those
-styles, creating only the variables the components and the text styles bind.
+styles.
 
 Running the plugin again updates everything in place. A variable keeps its id, so the layers
 bound to it stay bound, even when it was renamed by hand (it gets its token's name back, with a
