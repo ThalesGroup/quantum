@@ -43,11 +43,11 @@
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
   },
   "devDependencies": {
-    "@directededges/specs-schema": "0.42.0",
+    "@directededges/specs-schema": "0.44.0",
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
     "pixelmatch": "8.0.0",
-    "playwright": "1.66.0",
+    "playwright": "1.66.1",
     "pngjs": "7.0.0"
   },
   "packageManager": "pnpm@12.10.1"
